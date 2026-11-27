@@ -23,4 +23,10 @@ Known quirks are in `apps/docs/content/docs/kds-api.mdx`. Update that page when 
 
 ## ui-sdk
 
-Before using ui-sdk, follow the ui-sdk skill (`.claude/skills/ui-sdk`) and read `node_modules/@ui-sdk/react/docs/llms.txt`. To build a new component, also search `node_modules/@ui-sdk/react/docs/core.md` by heading, and read `rendering.md` next to it. The packages are installed in `packages/adressevaelger` and `apps/docs`.
+`<AddressInput>` (`packages/adressevaelger/src/react/address-input.tsx`) is built on ui-sdk's Autocomplete, but ui-sdk is an implementation detail: never export ui-sdk components, names or entry points from the package, and keep the docs app free of direct ui-sdk imports.
+
+Before changing that code, follow the ui-sdk skill (`.claude/skills/ui-sdk`) and read `packages/adressevaelger/node_modules/@ui-sdk/react/docs/llms.txt`. To build a new part, also search `docs/core.md` there by heading, and read `rendering.md` next to it.
+
+## Blocks
+
+`blocks/<name>` are copy-paste integrations for component libraries (antd so far). Each is its own private workspace package with its own dependencies, tests and demo page. The docs app must never depend on a block or its library: it shows the block's source with `<include>` and iframes the demo (dev: the block's dev server; build: `apps/docs/scripts/copy-blocks.ts` copies `blocks/<name>/dist` into `public/blocks/<name>/`). Register a new block in `apps/docs/src/components/blocks/block-preview.tsx`, `apps/docs/scripts/copy-blocks.ts` and `apps/docs/turbo.json`.

@@ -6,13 +6,16 @@
   "exports": {
     "./client": "./src/client/index.ts",
     "./core": "./src/core/index.ts",
-    "./react": "./src/react/index.ts",
-    "./ui-sdk": "./src/ui-sdk/index.ts"
+    "./react": "./src/react/index.ts"
   },
   "scripts": {
     "lint": "bun lint --deny-warnings",
     "typecheck": "bun check",
     "test": "bun test"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.17",
+    "@ui-sdk/react": "0.1.0-beta.17"
   },
   "devDependencies": {
     "@happy-dom/global-registrator": "21.0.4",
@@ -23,25 +26,15 @@
     "@types/bun": "1.4.5",
     "@types/react": "19.3.1",
     "@types/react-dom": "19.3.0",
-    "@ui-sdk/core": "0.1.0-beta.17",
-    "@ui-sdk/react": "0.1.0-beta.17",
     "happy-dom": "21.0.4",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "peerDependencies": {
-    "@ui-sdk/core": "0.1.0-beta.17",
-    "@ui-sdk/react": "0.1.0-beta.17",
     "react": ">=19",
     "react-dom": ">=19"
   },
   "peerDependenciesMeta": {
-    "@ui-sdk/core": {
-      "optional": true
-    },
-    "@ui-sdk/react": {
-      "optional": true
-    },
     "react": {
       "optional": true
     },

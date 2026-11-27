@@ -378,11 +378,12 @@ export function createAddressAutosuggest(
       const before = rawOptions;
       rawOptions = { ...rawOptions, ...next };
       const kindChanged = (before.kind ?? "address") !== kind();
+      // A new client is used from the next search on. Searching again here would loop in
+      // React components that create their client inline on every render.
       const searchChanged =
         kindChanged ||
         before.limit !== rawOptions.limit ||
         before.includeProvisional !== rawOptions.includeProvisional ||
-        before.client !== rawOptions.client ||
         String(before.municipalityCodes ?? "") !== String(rawOptions.municipalityCodes ?? "");
       if (kindChanged) {
         template = null;

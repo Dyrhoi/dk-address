@@ -2,94 +2,198 @@ import { afterEach, describe, expect, test } from "bun:test";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createClient } from "../src/client/index.ts";
 import {
+  AddressInput,
   suggestionKey,
   useAddressAutosuggest,
-  type UseAddressAutosuggestOptions,
+  useAddressInput,
+  type AddressInputProps,
 } from "../src/react/index.ts";
 import { fixtureFetch } from "./helpers.ts";
 
 afterEach(cleanup);
 
-function AddressField(props: UseAddressAutosuggestOptions) {
-  const { getLabelProps, getInputProps, getListboxProps, getOptionProps, isOpen, state } =
-    useAddressAutosuggest(props);
+const streetFlow = ["search-vesterbrog", "search-vesterbrogade-street", "street-house-numbers"];
+
+function SelectionReadout() {
+  const { state } = useAddressInput();
+  return <output data-testid="selection">{state.selection?.details?.label ?? "none"}</output>;
+}
+
+function Field({ fixtures, ...props }: Omit<AddressInputProps, "client"> & { fixtures: string[] }) {
   return (
-    <div>
-      {/* getLabelProps adds htmlFor, which the linter cannot see through the spread. */}
-      {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
-      <label {...getLabelProps()}>Address</label>
-      <input {...getInputProps()} />
-      {isOpen && (
-        <ul {...getListboxProps()}>
-          {state.suggestions.map((suggestion, index) => (
-            <li key={suggestionKey(suggestion)} {...getOptionProps({ index })}>
-              {suggestion.label}
-            </li>
-          ))}
-        </ul>
-      )}
-      <output>{state.selection?.status ?? "none"}</output>
-    </div>
+    <AddressInput
+      client={createClient({ fetch: fixtureFetch(...fixtures) })}
+      debounceMs={0}
+      {...props}
+    >
+      <AddressInput.Label>Address</AddressInput.Label>
+      <AddressInput.Control data-testid="control">
+        <AddressInput.Input style={{ width: "20rem" }} />
+        <AddressInput.Clear>Clear</AddressInput.Clear>
+      </AddressInput.Control>
+      <AddressInput.Popup>
+        <AddressInput.Empty>No addresses found.</AddressInput.Empty>
+        <AddressInput.List>
+          {(suggestion) => (
+            <AddressInput.Item
+              suggestion={suggestion}
+              className={(state) => (state.highlighted ? "item is-highlighted" : "item")}
+            />
+          )}
+        </AddressInput.List>
+      </AddressInput.Popup>
+      <SelectionReadout />
+    </AddressInput>
   );
 }
 
-function renderField() {
-  const client = createClient({
-    fetch: fixtureFetch("search-vesterbrog", "search-vesterbrogade-street", "street-house-numbers"),
-  });
-  render(<AddressField client={client} debounceMs={0} />);
+function renderField(props: Partial<Parameters<typeof Field>[0]> = {}) {
+  render(<Field fixtures={streetFlow} {...props} />);
   const input = screen.getByRole("combobox", { name: "Address" }) as HTMLInputElement;
   input.focus();
   return input;
 }
 
-describe("useAddressAutosuggest", () => {
-  test("wires combobox ARIA to the listbox", async () => {
+async function typeAndWait(input: HTMLInputElement, text: string, options: number) {
+  fireEvent.change(input, { target: { value: text } });
+  await waitFor(() => expect(screen.getAllByRole("option")).toHaveLength(options));
+}
+
+describe("AddressInput", () => {
+  test("shows suggestions as options with their type", async () => {
     const input = renderField();
-    expect(input.getAttribute("aria-expanded")).toBe("false");
-    fireEvent.change(input, { target: { value: "Vesterbrog" } });
-    const listbox = await screen.findByRole("listbox");
-    expect(screen.getAllByRole("option")).toHaveLength(33);
+    await typeAndWait(input, "Vesterbrog", 33);
+    const [first] = screen.getAllByRole("option");
+    expect(first!.textContent).toBe("Vesterbrogade 1620 København V");
+    expect(first!.getAttribute("data-type")).toBe("street");
     expect(input.getAttribute("aria-expanded")).toBe("true");
-    expect(input.getAttribute("aria-controls")).toBe(listbox.id);
-    expect(input.getAttribute("aria-autocomplete")).toBe("list");
+    expect(screen.getByTestId("control").hasAttribute("data-open")).toBe(true);
   });
 
-  test("ArrowDown + Enter on a street leaves the caret in the house-number gap", async () => {
+  test("picking a street keeps the list open with the caret in the house-number gap", async () => {
     const input = renderField();
-    fireEvent.change(input, { target: { value: "Vesterbrog" } });
-    await screen.findByRole("listbox");
-
+    await typeAndWait(input, "Vesterbrog", 33);
     fireEvent.keyDown(input, { key: "ArrowDown" });
-    const [first] = screen.getAllByRole("option");
-    expect(input.getAttribute("aria-activedescendant")).toBe(first!.id);
-    expect(first!.getAttribute("aria-selected")).toBe("true");
-
     fireEvent.keyDown(input, { key: "Enter" });
     await waitFor(() => expect(input.value).toBe("Vesterbrogade , 1620 København V"));
-    expect(input.selectionStart).toBe(14);
-    expect(input.selectionEnd).toBe(14);
+    await waitFor(() => expect(input.selectionStart).toBe(14));
     await waitFor(() => expect(screen.getAllByRole("option")).toHaveLength(100));
   });
 
-  test("clicking an option picks it and keeps focus in the input", async () => {
+  test("clicking a suggestion picks it and keeps focus in the input", async () => {
     const input = renderField();
-    fireEvent.change(input, { target: { value: "Vesterbrog" } });
-    const [first] = await screen.findAllByRole("option");
+    await typeAndWait(input, "Vesterbrog", 33);
+    const [first] = screen.getAllByRole("option");
+    fireEvent.pointerDown(first!);
     fireEvent.mouseDown(first!);
+    fireEvent.pointerUp(first!);
+    fireEvent.mouseUp(first!);
     fireEvent.click(first!);
     await waitFor(() => expect(input.value).toBe("Vesterbrogade , 1620 København V"));
     expect(document.activeElement).toBe(input);
-    expect(input.selectionStart).toBe(14);
   });
 
-  test("Escape closes the list, then clears the input", async () => {
+  test("passes className and style through, with className as a function of state", async () => {
     const input = renderField();
+    expect(input.style.width).toBe("20rem");
+    await typeAndWait(input, "Vesterbrog", 33);
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    await waitFor(() =>
+      expect(screen.getAllByRole("option")[0]!.className).toBe("item is-highlighted"),
+    );
+    expect(screen.getAllByRole("option")[1]!.className).toBe("item");
+  });
+
+  test("renders one Item per suggestion when List has no children", async () => {
+    render(
+      <AddressInput
+        client={createClient({ fetch: fixtureFetch("search-vesterbrog") })}
+        debounceMs={0}
+      >
+        <AddressInput.Label>Address</AddressInput.Label>
+        <AddressInput.Input />
+        <AddressInput.Popup>
+          <AddressInput.List />
+        </AddressInput.Popup>
+      </AddressInput>,
+    );
+    const input = screen.getByRole("combobox", { name: "Address" }) as HTMLInputElement;
+    input.focus();
+    await typeAndWait(input, "Vesterbrog", 33);
+  });
+
+  test("finishes on a house number when searching access addresses", async () => {
+    const input = renderField({
+      kind: "accessAddress",
+      fixtures: ["search-access-vesterbrogade-28", "access-address"],
+    });
+    await typeAndWait(input, "Vesterbrogade 28, 1620 København V", 1);
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    fireEvent.keyDown(input, { key: "Enter" });
+    await waitFor(() =>
+      expect(screen.getByTestId("selection").textContent).toBe(
+        "Vesterbrogade 28, 1620 København V",
+      ),
+    );
+    expect(input.getAttribute("aria-expanded")).toBe("false");
+  });
+
+  test("Clear empties the field", async () => {
+    const input = renderField();
+    await typeAndWait(input, "Vesterbrog", 33);
+    fireEvent.click(screen.getByRole("button", { name: "Clear" }));
+    await waitFor(() => expect(input.value).toBe(""));
+  });
+
+  test("parts outside AddressInput explain what is wrong", () => {
+    const originalError = console.error;
+    console.error = () => {};
+    try {
+      expect(() => render(<AddressInput.Input />)).toThrow(
+        "<AddressInput.Input> must be inside <AddressInput>",
+      );
+    } finally {
+      console.error = originalError;
+    }
+  });
+});
+
+function CustomUi() {
+  const { state, store, inputRef } = useAddressAutosuggest({
+    client: createClient({ fetch: fixtureFetch(...streetFlow) }),
+    debounceMs: 0,
+  });
+  return (
+    <div>
+      <input
+        aria-label="Address"
+        ref={inputRef}
+        value={state.value}
+        onChange={(event) => store.setInput(event.target.value)}
+      />
+      {state.suggestions.map((suggestion) => (
+        <button
+          key={suggestionKey(suggestion)}
+          type="button"
+          onClick={() => void store.select(suggestion)}
+        >
+          {suggestion.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+describe("useAddressAutosuggest", () => {
+  test("drives any input and moves its caret after a pick", async () => {
+    render(<CustomUi />);
+    const input = screen.getByRole("textbox", { name: "Address" }) as HTMLInputElement;
+    input.focus();
     fireEvent.change(input, { target: { value: "Vesterbrog" } });
-    await screen.findByRole("listbox");
-    fireEvent.keyDown(input, { key: "Escape" });
-    expect(screen.queryByRole("listbox")).toBeNull();
-    fireEvent.keyDown(input, { key: "Escape" });
-    expect(input.value).toBe("");
+    const street = await screen.findByRole("button", { name: "Vesterbrogade 1620 København V" });
+    fireEvent.click(street);
+    input.focus();
+    await waitFor(() => expect(input.value).toBe("Vesterbrogade , 1620 København V"));
+    await waitFor(() => expect(input.selectionStart).toBe(14));
   });
 });

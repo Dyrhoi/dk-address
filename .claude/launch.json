@@ -7,6 +7,13 @@
       "runtimeArgs": ["--filter", "docs", "dev"],
       "port": 3000,
       "autoPort": true
+    },
+    {
+      "name": "block-antd",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["--filter", "@repo/block-antd", "dev"],
+      "port": 3101,
+      "autoPort": false
     }
   ]
 }

@@ -16,3 +16,5 @@ node_modules
 .tanstack
 
 .source
+# Copied from blocks/*/dist by scripts/copy-blocks.ts
+/public/blocks/

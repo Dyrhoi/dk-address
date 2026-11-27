@@ -1,11 +1,11 @@
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 import type { ReactNode } from "react";
-import { ReactDemo } from "./react-demo";
-import { UiSdkDemo } from "./ui-sdk-demo";
+import { AddressInputDemo } from "./address-input-demo";
+import { DesignSystemDemo } from "./design-system/form-demo";
 
 const demos = {
-  react: ReactDemo,
-  "ui-sdk": UiSdkDemo,
+  "address-input": AddressInputDemo,
+  "design-system": DesignSystemDemo,
 };
 
 /**

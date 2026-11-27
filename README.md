@@ -2,16 +2,25 @@
 
 A headless, English-first address autosuggest for [KDS Adressevælger](https://confluence.kds.dk/spaces/ADV/pages/234782998), the replacement for DAWA's autocomplete. Bun + Turborepo monorepo.
 
-| Path                                                 | What it is                                                                                                                                                                                          |
-| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`packages/adressevaelger`](packages/adressevaelger) | `@repo/adressevaelger`: `/client` (typed KDS client), `/core` (framework-free state machine with caret placement), `/react` (`useAddressAutosuggest`), `/ui-sdk` (unstyled `<AddressAutocomplete>`) |
-| [`apps/docs`](apps/docs)                             | Fumadocs + TanStack Start docs with live stories against the real API (`bun run dev` in `apps/docs`, then open http://localhost:3000/docs)                                                          |
-| [`scripts/probe.ts`](scripts/probe.ts)               | CLI for poking the raw KDS API and recording test fixtures                                                                                                                                          |
+| Path                                                 | What it is                                                                                                                                                                                                                       |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`packages/adressevaelger`](packages/adressevaelger) | `@repo/adressevaelger`: `/client` (typed KDS client), `/core` (framework-free state machine with caret placement), `/react` (unstyled `<AddressInput>` compound components and `useAddressAutosuggest()` for other UI libraries) |
+| [`blocks/antd`](blocks/antd)                         | Copy-paste antd 6 block, tested here with its own dependencies; the docs iframe its demo                                                                                                                                         |
+| [`apps/docs`](apps/docs)                             | Fumadocs + TanStack Start docs with live stories against the real API (`bun run dev` from the root starts the docs and the block demos, then open http://localhost:3000/docs)                                                    |
+| [`scripts/probe.ts`](scripts/probe.ts)               | CLI for poking the raw KDS API and recording test fixtures                                                                                                                                                                       |
 
 ## Requirements
 
 - Bun 1.4.6-canary.1 or newer. `bun lint` is not in a stable release yet (1.4.5 has only `bun check` and `bun fmt`). Install it with `bun upgrade --canary`.
 - Node.js 24+
+
+## Getting started
+
+```sh
+bun install
+bun run dev    # docs at http://localhost:3000/docs, antd block demo at http://localhost:3101
+bun run test   # all tests run against recorded KDS responses; no network needed
+```
 
 ## Commands
 
@@ -77,6 +86,14 @@ Formatting uses one root `.oxfmtrc.json` with oxfmt defaults. `.gitattributes` k
 ```
 
 Swap `react-library` for `base` or `react` as needed. Apps go in `apps/`.
+
+## Blocks
+
+`blocks/<name>` are copy-paste integrations for component libraries, shown on the docs' "Design systems" pages. Each is a private workspace package with the library as its own dependency, tests against the recorded KDS fixtures, and a demo page (`bun run dev` in [`blocks/antd`](blocks/antd) serves it at http://localhost:3101).
+
+The docs never depend on a block or its library. They show the block's source with `<include>` and embed its demo in an iframe: the block's dev server while developing, and in the build a static copy that [`apps/docs/scripts/copy-blocks.ts`](apps/docs/scripts/copy-blocks.ts) puts in `public/blocks/<name>/`.
+
+To add a block, copy `blocks/antd`, swap the library and give its dev server a free port. Then register it in [`block-preview.tsx`](apps/docs/src/components/blocks/block-preview.tsx), `copy-blocks.ts` and [`apps/docs/turbo.json`](apps/docs/turbo.json) (so the docs build waits for the block's build).
 
 ## Exploring the KDS API
 

@@ -1,0 +1,52 @@
+---
+title: Overview
+description: How to hook the KDS address search into the design system you already have.
+---
+
+Everything specific to KDS lives in one store: the search, the caret gaps, house-number prefix matching and the details lookup. Only the UI around it changes, so pick the layer that matches what you already have:
+
+| You have                                                                    | Use                                                 | Guide                                                      |
+| --------------------------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------- |
+| Your own components and tokens, or no component library                     | `<AddressInput>` parts, styled with your classes    | [Your own components](/docs/design-systems/own-components) |
+| A component library with its own autocomplete (antd, MUI, Mantine, Chakra…) | `useAddressAutosuggest()` driving that autocomplete | Blocks below, e.g. [antd](/docs/design-systems/antd)       |
+| No React                                                                    | `createAddressAutosuggest()` from `/core`           | [Core](/docs/core)                                         |
+
+## Hooking into a component library
+
+Your library's autocomplete already does the ARIA, the keyboard, the popup and the styling. Don't render ours next to it; drive yours with the store instead. `useAddressAutosuggest(options)` renders nothing and returns `{ state, store, inputRef }`:
+
+```tsx
+import { suggestionKey, useAddressAutosuggest } from "@repo/adressevaelger/react";
+
+const { state, store, inputRef } = useAddressAutosuggest({ kind: "address" });
+```
+
+Then connect it to your library's props:
+
+| Store                               | Typical autocomplete prop                                                  |
+| ----------------------------------- | -------------------------------------------------------------------------- |
+| `state.value`                       | the controlled input text (`value`, `inputValue`)                          |
+| `store.setInput(text)`              | the typing callback (`onSearch`, `onInputChange`)                          |
+| `state.suggestions`                 | `options`, keyed by `suggestionKey(suggestion)`, labelled however you like |
+| `store.select(suggestion)`          | the pick callback (`onSelect`, `onChange` with a picked option)            |
+| `state.open`, `store.setOpen(open)` | controlled `open` and its change callback                                  |
+| `state.status`                      | loading and empty content                                                  |
+| `inputRef`                          | the real `<input>` element, so the caret moves into the gap after a pick   |
+| `state.selection`                   | the form value, usually `state.selection.details.id`                       |
+
+**Gotchas** we hit while building the [antd block](/docs/design-systems/antd):
+
+- **Keep typing and picking apart.** Many autocompletes also call their change handler with the picked option's value. Send only typing to `setInput`, or the option key ends up in the input.
+- **Turn the library's filtering off.** KDS already filtered the results (`filterOption={false}`, `filterOptions={(options) => options}`…).
+- **The library closes the popup after every pick.** When a pick only refines the text (a street, a building), the store keeps the list open. Ignore the library's close request that follows a pick; it may arrive a render later, not in the same tick.
+- **Listen for the pick, not the text change.** Picking an option whose label equals the current text may not change the text at all.
+- **Find the real input.** Use the library's ref, an input-props slot (`inputProps`, `renderInput`), or `nativeElement.querySelector("input")`, and assign it to `inputRef.current`.
+- **Use the address id as the form value.** Report the id once a final address is picked and `undefined` when the text is edited; prefill an id with `store.selectById(id)`.
+
+## Blocks
+
+Blocks are copy-paste files for one component library, each tested against a real version of that library, with a live demo.
+
+| Block                             | What you get                                                                                |
+| --------------------------------- | ------------------------------------------------------------------------------------------- |
+| [antd](/docs/design-systems/antd) | antd 6 `AutoComplete` that works as a `Form.Item` control, with the address id as its value |
