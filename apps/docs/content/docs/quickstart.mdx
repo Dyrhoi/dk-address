@@ -1,0 +1,42 @@
+---
+title: Quickstart
+description: Install the package and render a working address field.
+---
+
+## Install
+
+```sh
+bun add @repo/adressevaelger
+```
+
+The React components need React 19 or newer. No API key is needed: KDS's shared token is the default.
+
+## Render a field
+
+```tsx
+import { AddressInput } from "@repo/adressevaelger/react";
+
+export function AddressField() {
+  return (
+    <AddressInput onSelect={(selection) => console.log(selection.details)}>
+      <AddressInput.Label>Address</AddressInput.Label>
+      <AddressInput.Input />
+      <AddressInput.Popup>
+        <AddressInput.List />
+      </AddressInput.Popup>
+    </AddressInput>
+  );
+}
+```
+
+## Try it
+
+Type `Vesterbrog`, pick the first street, type `28`, pick the house number, type `st` and pick a unit. `onSelect` then receives the full address: its id, floor, door, municipality, postal code and position. [How it works](/docs/how-it-works) explains each step.
+
+Nothing is styled yet. Give each part a `className` (plain CSS, CSS modules or Tailwind all work), or try the live story on the [AddressInput](/docs/reference/address-input) page first.
+
+## Next steps
+
+- [Styling AddressInput](/docs/guides/styling): style the parts and wrap them in your own field component, or start from the [shadcn/ui block](/docs/blocks/shadcn).
+- [Component libraries](/docs/guides/component-libraries): use Ant Design, MUI or Mantine's autocomplete instead of ours.
+- [Forms](/docs/guides/styling#5-wire-it-into-forms): submit the address id, require a real pick, prefill from a stored id.

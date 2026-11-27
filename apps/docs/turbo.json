@@ -3,7 +3,7 @@
   "extends": ["//"],
   "tasks": {
     "build": {
-      "dependsOn": ["$TURBO_EXTENDS$", "@repo/block-antd#build"]
+      "dependsOn": ["$TURBO_EXTENDS$", "@repo/block-antd#build", "@repo/block-shadcn#build"]
     }
   }
 }

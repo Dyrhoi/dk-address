@@ -1,0 +1,84 @@
+---
+title: AddressInput
+description: Headless compound components for the address field. They render no styles; you style every part.
+---
+
+<DemoPreview name="address-input">
+
+<include>../../../src/components/demos/address-input-demo.tsx</include>
+
+</DemoPreview>
+
+## Anatomy
+
+```tsx
+import { AddressInput } from "@repo/adressevaelger/react";
+
+<AddressInput onSelect={(selection) => save(selection.details)}>
+  <AddressInput.Label>Address</AddressInput.Label>
+  <AddressInput.Control>
+    <AddressInput.Input placeholder="Vesterbrogade 28…" />
+    <AddressInput.Clear aria-label="Clear">×</AddressInput.Clear>
+  </AddressInput.Control>
+  <AddressInput.Popup>
+    <AddressInput.Status>{(status) => (status.loading ? "Searching…" : null)}</AddressInput.Status>
+    <AddressInput.Empty>
+      {(empty) => (empty.empty && !empty.loading ? "No matches" : null)}
+    </AddressInput.Empty>
+    <AddressInput.List>
+      {(suggestion) => <AddressInput.Item suggestion={suggestion} />}
+    </AddressInput.List>
+  </AddressInput.Popup>
+</AddressInput>;
+```
+
+| Part           | Renders  | Notes                                                                                                                               |
+| -------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `AddressInput` | nothing  | Takes every [core option](/docs/reference/core#options) plus `name`, `required`, `disabled`, `readOnly`, `autoHighlight` and `loop` |
+| `.Label`       | `label`  | Names the input                                                                                                                     |
+| `.Control`     | `div`    | Optional box around the input and clear button; `data-open`, `data-loading`                                                         |
+| `.Input`       | `input`  | The combobox; `data-open`                                                                                                           |
+| `.Clear`       | `button` | Empties the field and keeps focus in it                                                                                             |
+| `.Popup`       | `div`    | Positioned against the input with `side`, `align`, `sideOffset`, `alignOffset`, `collisionPadding`                                  |
+| `.Status`      | `div`    | Announces loading and counts; children can be a function of `{ loading, count }`                                                    |
+| `.Empty`       | `div`    | Shows when nothing matched; children can be a function of `{ empty, loading, query }`                                               |
+| `.List`        | `div`    | The listbox; children can be a function of each suggestion, and with no children it renders one `Item` per suggestion               |
+| `.Item`        | `div`    | One suggestion; shows its label unless given children; `data-type`, `data-highlighted`                                              |
+
+## Styling
+
+Nothing is styled. Every part takes `className` and `style`, plus its element's props, so plain CSS, CSS modules, inline styles and Tailwind all work:
+
+```tsx
+<AddressInput.Item
+  suggestion={suggestion}
+  className={(state) => (state.highlighted ? "item item--active" : "item")}
+  style={{ padding: "0.25rem 0.5rem" }}
+/>
+```
+
+`className` and `style` can be functions of the part's state, and the same state shows as attributes for CSS:
+
+| Part      | `className` / `style` function gets      | Attributes                                                                         |
+| --------- | ---------------------------------------- | ---------------------------------------------------------------------------------- |
+| `Control` | (plain `div`)                            | `data-open`, `data-loading`                                                        |
+| `Input`   | `{ open, disabled, readOnly, required }` | `data-open`, `data-disabled`                                                       |
+| `Clear`   | `{ disabled }`                           | `data-disabled`                                                                    |
+| `Popup`   | `{ open, status }`                       | `data-open`, `data-side`, `data-align`, `data-starting-style`, `data-ending-style` |
+| `Item`    | `{ highlighted, disabled }`              | `data-highlighted`, `data-disabled`, `data-type`                                   |
+
+The popup sets `--anchor-width` (the input's width) and `--available-height` (room to the viewport edge), e.g. `w-(--anchor-width) max-h-(--available-height)`. Animate it with `data-starting-style` and `data-ending-style`; it waits for your transition before unmounting. The [Styling AddressInput](/docs/guides/styling) guide shows full Tailwind and CSS examples, and the [shadcn/ui block](/docs/blocks/shadcn) is a complete styled version.
+
+To read the state or the selection from inside `<AddressInput>`, use [`useAddressInput()`](/docs/reference/hooks#useaddressinput).
+
+## Keyboard
+
+| Key                         | Does                                 |
+| --------------------------- | ------------------------------------ |
+| <kbd>↓</kbd> / <kbd>↑</kbd> | Open the list and move the highlight |
+| <kbd>Enter</kbd>            | Pick the highlighted suggestion      |
+| <kbd>Escape</kbd>           | Close the list                       |
+
+The combobox follows the [ARIA combobox pattern with list autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/). Behaviour, focus, positioning and ARIA come from [ui-sdk](https://ui-sdk.dev) under the hood; you never import it.
+
+Using a component library with its own autocomplete, like Ant Design or MUI? Skip `AddressInput` and drive that autocomplete with [`useAddressAutosuggest()`](/docs/reference/hooks#useaddressautosuggest).

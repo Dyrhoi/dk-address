@@ -1,9 +1,11 @@
 ---
-title: Your own components
-description: No component library? Wrap AddressInput once in your own field component, with your tokens, icons, copy and form wiring.
+title: Styling AddressInput
+description: For shadcn/ui, Tailwind, CSS modules or hand-written CSS. Style the headless parts and wrap them once in your own field component.
 ---
 
-When your design system is your own components and tokens, build on `AddressInput`. It ships no styles, no icons and no copy: your design system decides how the field looks, and app code uses _your_ component, not ours. This guide builds an `AddressField` like the one below. (Using a component library with its own autocomplete instead? See the [overview](/docs/design-systems).)
+If you style everything yourself, this is your path. `AddressInput` is in the spirit of shadcn/ui: unstyled parts that already handle the behaviour (ARIA, keyboard, focus, popup positioning, the caret gaps and the KDS search), in your own component that you style and own. It ships no styles, no icons and no copy.
+
+This guide builds an `AddressField` like the one below. Using shadcn/ui? The [shadcn/ui block](/docs/blocks/shadcn) is a finished one, styled with your theme's tokens. Using a component library with its own autocomplete instead, like Ant Design? See [Component libraries](/docs/guides/component-libraries).
 
 <DemoPreview name="design-system">
 
@@ -61,7 +63,7 @@ export const AddressRoot = AddressInput;
 
 ## 2. Style with your tokens
 
-Every part takes `className` and `style` and forwards its element's props, so use whichever styling approach your design system already uses. [React → Styling](/docs/react#styling) lists the state and attributes each part exposes.
+Every part takes `className` and `style` and forwards its element's props, so use whichever styling approach your design system already uses. [AddressInput → Styling](/docs/reference/address-input#styling) lists the state and attributes each part exposes.
 
 **Tailwind**
 

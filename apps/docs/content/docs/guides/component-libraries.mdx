@@ -1,19 +1,13 @@
 ---
-title: Overview
-description: How to hook the KDS address search into the design system you already have.
+title: Component libraries
+description: Drive Ant Design, MUI or Mantine's own autocomplete with the address store.
 ---
 
-Everything specific to KDS lives in one store: the search, the caret gaps, house-number prefix matching and the details lookup. Only the UI around it changes, so pick the layer that matches what you already have:
+Styling everything yourself, for example with shadcn/ui? See [Styling AddressInput](/docs/guides/styling). Not sure which applies? See [Choose your approach](/docs#choose-your-approach).
 
-| You have                                                                    | Use                                                 | Guide                                                      |
-| --------------------------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------- |
-| Your own components and tokens, or no component library                     | `<AddressInput>` parts, styled with your classes    | [Your own components](/docs/design-systems/own-components) |
-| A component library with its own autocomplete (antd, MUI, Mantine, Chakra…) | `useAddressAutosuggest()` driving that autocomplete | Blocks below, e.g. [antd](/docs/design-systems/antd)       |
-| No React                                                                    | `createAddressAutosuggest()` from `/core`           | [Core](/docs/core)                                         |
+## Hooking in
 
-## Hooking into a component library
-
-Your library's autocomplete already does the ARIA, the keyboard, the popup and the styling. Don't render ours next to it; drive yours with the store instead. `useAddressAutosuggest(options)` renders nothing and returns `{ state, store, inputRef }`:
+Your library's autocomplete already does the ARIA, the keyboard, the popup and the styling. Don't render ours next to it; drive yours with the store instead. [`useAddressAutosuggest(options)`](/docs/reference/hooks#useaddressautosuggest) renders nothing and returns `{ state, store, inputRef }`:
 
 ```tsx
 import { suggestionKey, useAddressAutosuggest } from "@repo/adressevaelger/react";
@@ -34,7 +28,7 @@ Then connect it to your library's props:
 | `inputRef`                          | the real `<input>` element, so the caret moves into the gap after a pick   |
 | `state.selection`                   | the form value, usually `state.selection.details.id`                       |
 
-**Gotchas** we hit while building the [antd block](/docs/design-systems/antd):
+**Gotchas** we hit while building the [Ant Design block](/docs/blocks/antd):
 
 - **Keep typing and picking apart.** Many autocompletes also call their change handler with the picked option's value. Send only typing to `setInput`, or the option key ends up in the input.
 - **Turn the library's filtering off.** KDS already filtered the results (`filterOption={false}`, `filterOptions={(options) => options}`…).
@@ -45,8 +39,9 @@ Then connect it to your library's props:
 
 ## Blocks
 
-Blocks are copy-paste files for one component library, each tested against a real version of that library, with a live demo.
+Blocks are copy-paste files, each tested against a real version of its library, with a live demo.
 
-| Block                             | What you get                                                                                |
-| --------------------------------- | ------------------------------------------------------------------------------------------- |
-| [antd](/docs/design-systems/antd) | antd 6 `AutoComplete` that works as a `Form.Item` control, with the address id as its value |
+| Block                            | What you get                                                                                                  |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| [Ant Design](/docs/blocks/antd)  | Ant Design 6 `AutoComplete` that works as a `Form.Item` control, with the address id as its value             |
+| [shadcn/ui](/docs/blocks/shadcn) | `AddressInput` styled with your shadcn/ui theme. Not a library autocomplete: it's the headless parts, styled. |

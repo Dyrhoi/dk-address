@@ -1,8 +1,5 @@
 import { createRoot } from "react-dom/client";
 import { Demo } from "./demo";
 
-// Match the embedding page's color scheme, or browsers paint an opaque iframe background.
-const dark = new URLSearchParams(location.search).get("theme") === "dark";
-document.documentElement.style.colorScheme = dark ? "dark" : "light";
-
+// The theme (color-scheme) is set by an inline script in index.html, before first paint.
 createRoot(document.getElementById("root")!).render(<Demo />);

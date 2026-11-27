@@ -1,6 +1,0 @@
-{
-  "title": "Design systems",
-  "icon": "Palette",
-  "defaultOpen": true,
-  "pages": ["index", "own-components", "antd"]
-}

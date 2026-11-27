@@ -1,3 +1,21 @@
 {
-  "pages": ["index", "react", "design-systems", "core", "client", "kds-api"]
+  "pages": [
+    "---[Rocket]Get started---",
+    "index",
+    "quickstart",
+    "how-it-works",
+    "---[BookOpen]Guides---",
+    "guides/styling",
+    "guides/component-libraries",
+    "---[Blocks]Blocks---",
+    "blocks/shadcn",
+    "blocks/antd",
+    "---[Code]Reference---",
+    "reference/address-input",
+    "reference/hooks",
+    "reference/core",
+    "reference/client",
+    "---[Library]Background---",
+    "kds-api"
+  ]
 }

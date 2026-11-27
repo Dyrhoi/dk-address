@@ -2,12 +2,12 @@
 
 A headless, English-first address autosuggest for [KDS Adressevælger](https://confluence.kds.dk/spaces/ADV/pages/234782998), the replacement for DAWA's autocomplete. Bun + Turborepo monorepo.
 
-| Path                                                 | What it is                                                                                                                                                                                                                       |
-| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`packages/adressevaelger`](packages/adressevaelger) | `@repo/adressevaelger`: `/client` (typed KDS client), `/core` (framework-free state machine with caret placement), `/react` (unstyled `<AddressInput>` compound components and `useAddressAutosuggest()` for other UI libraries) |
-| [`blocks/antd`](blocks/antd)                         | Copy-paste antd 6 block, tested here with its own dependencies; the docs iframe its demo                                                                                                                                         |
-| [`apps/docs`](apps/docs)                             | Fumadocs + TanStack Start docs with live stories against the real API (`bun run dev` from the root starts the docs and the block demos, then open http://localhost:3000/docs)                                                    |
-| [`scripts/probe.ts`](scripts/probe.ts)               | CLI for poking the raw KDS API and recording test fixtures                                                                                                                                                                       |
+| Path                                                           | What it is                                                                                                                                                                                                                       |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`packages/adressevaelger`](packages/adressevaelger)           | `@repo/adressevaelger`: `/client` (typed KDS client), `/core` (framework-free state machine with caret placement), `/react` (unstyled `<AddressInput>` compound components and `useAddressAutosuggest()` for other UI libraries) |
+| [`blocks/antd`](blocks/antd), [`blocks/shadcn`](blocks/shadcn) | Copy-paste Ant Design and shadcn/ui blocks, each tested with its own dependencies; the docs iframe their demos                                                                                                                   |
+| [`apps/docs`](apps/docs)                                       | Fumadocs + TanStack Start docs with live stories against the real API (`bun run dev` from the root starts the docs and the block demos, then open http://localhost:3000/docs)                                                    |
+| [`scripts/probe.ts`](scripts/probe.ts)                         | CLI for poking the raw KDS API and recording test fixtures                                                                                                                                                                       |
 
 ## Requirements
 
@@ -18,7 +18,7 @@ A headless, English-first address autosuggest for [KDS Adressevælger](https://c
 
 ```sh
 bun install
-bun run dev    # docs at http://localhost:3000/docs, antd block demo at http://localhost:3101
+bun run dev    # docs at http://localhost:3000/docs; block demos at :3101 (Ant Design) and :3102 (shadcn/ui)
 bun run test   # all tests run against recorded KDS responses; no network needed
 ```
 
@@ -89,7 +89,7 @@ Swap `react-library` for `base` or `react` as needed. Apps go in `apps/`.
 
 ## Blocks
 
-`blocks/<name>` are copy-paste integrations for component libraries, shown on the docs' "Design systems" pages. Each is a private workspace package with the library as its own dependency, tests against the recorded KDS fixtures, and a demo page (`bun run dev` in [`blocks/antd`](blocks/antd) serves it at http://localhost:3101).
+`blocks/<name>` are copy-paste integrations for component libraries, shown in the docs' "Blocks" section. Each is a private workspace package with the library as its own dependency, tests against the recorded KDS fixtures, and a demo page served by `bun run dev` (Ant Design on :3101, shadcn/ui on :3102).
 
 The docs never depend on a block or its library. They show the block's source with `<include>` and embed its demo in an iframe: the block's dev server while developing, and in the build a static copy that [`apps/docs/scripts/copy-blocks.ts`](apps/docs/scripts/copy-blocks.ts) puts in `public/blocks/<name>/`.
 

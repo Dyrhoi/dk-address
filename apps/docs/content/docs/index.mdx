@@ -1,38 +1,13 @@
 ---
-title: Overview
+title: Introduction
 description: A headless, English-first address autosuggest for KDS Adressevælger, the replacement for DAWA's autocomplete.
-icon: MapPin
+references:
+  - title: KDS Adressevælger
+    href: https://confluence.kds.dk/spaces/ADV/pages/234782998/Adressev%C3%A6lger+Adressevask
+    icon: kds
 ---
 
-`@repo/adressevaelger` turns [KDS Adressevælger](https://confluence.kds.dk/spaces/ADV/pages/234782998), Klimadatastyrelsen's replacement for DAWA's autocomplete, into an address field that guides people from a street name to a full address.
-
-## Install
-
-```sh
-bun add @repo/adressevaelger
-```
-
-The React components need React 19 or newer. No API key is needed: KDS's shared token is the default.
-
-## Quick start
-
-```tsx
-import { AddressInput } from "@repo/adressevaelger/react";
-
-export function AddressField() {
-  return (
-    <AddressInput onSelect={(selection) => console.log(selection.details)}>
-      <AddressInput.Label>Address</AddressInput.Label>
-      <AddressInput.Input />
-      <AddressInput.Popup>
-        <AddressInput.List />
-      </AddressInput.Popup>
-    </AddressInput>
-  );
-}
-```
-
-Type `Vesterbrog`, pick the first street, type `28`, pick the house number, type `st` and pick a unit. `onSelect` then receives the full address. Nothing is styled; add your own `className` to each part, or try the live story on the [React](/docs/react) page.
+`@repo/adressevaelger` turns <Reference href="https://confluence.kds.dk/spaces/ADV/pages/234782998/Adressev%C3%A6lger+Adressevask" icon="kds">KDS Adressevælger</Reference>, Klimadatastyrelsen's replacement for DAWA's autocomplete, into an address field that guides people from a street name to a full address. New here? Start with the [Quickstart](/docs/quickstart).
 
 ## What you get
 
@@ -41,12 +16,20 @@ Type `Vesterbrog`, pick the first street, type `28`, pick the house number, type
 - **English, typed results.** One `Suggestion` union instead of five Danish hit shapes, and plain errors instead of Danish text bodies.
 - **Headless.** Every part takes your `className` and `style`, or skip our components and drive your component library's own autocomplete.
 
+## Choose your approach
+
+Everything specific to KDS lives in one store: the search, the caret gaps, house-number prefix matching and the details lookup. Only the UI around it changes, so pick the layer that matches what you already have:
+
+| You have                                                                         | Use                                                 | Read                                                                                                  |
+| -------------------------------------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| You style everything yourself: shadcn/ui, Tailwind, CSS modules                  | `<AddressInput>` parts, styled with your classes    | [Styling AddressInput](/docs/guides/styling), or the [shadcn/ui block](/docs/blocks/shadcn)           |
+| A component library with its own autocomplete: Ant Design, MUI, Mantine, Chakra… | `useAddressAutosuggest()` driving that autocomplete | [Component libraries](/docs/guides/component-libraries), or the [Ant Design block](/docs/blocks/antd) |
+| No React                                                                         | `createAddressAutosuggest()`                        | [Core](/docs/reference/core)                                                                          |
+
 ## Entry points
 
-| Import                        | What it is                                                                                                      | Docs                                                         |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| `@repo/adressevaelger/react`  | `<AddressInput>` compound components, `useAddressInput()`, and `useAddressAutosuggest()` for other UI libraries | [React](/docs/react), [Design systems](/docs/design-systems) |
-| `@repo/adressevaelger/core`   | Framework-free state machine: debounced search, caret, slots, selection                                         | [Core](/docs/core)                                           |
-| `@repo/adressevaelger/client` | Typed client for the KDS endpoints, including two undocumented ones                                             | [Client](/docs/client)                                       |
-
-The [KDS API notes](/docs/kds-api) list the quirks the package works around.
+| Import                        | What it is                                                                                                      |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `@repo/adressevaelger/react`  | `<AddressInput>` compound components, `useAddressInput()`, and `useAddressAutosuggest()` for other UI libraries |
+| `@repo/adressevaelger/core`   | Framework-free state machine: debounced search, caret, slots, selection                                         |
+| `@repo/adressevaelger/client` | Typed client for the KDS endpoints, including two undocumented ones                                             |

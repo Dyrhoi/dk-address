@@ -1,16 +1,18 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { useFumadocsLoader } from "fumadocs-core/source/client";
-import { DocsLayout } from "fumadocs-ui/layouts/docs";
+// The spacious layout puts the page in a raised card next to a flat sidebar.
+import { DocsLayout } from "fumadocs-ui/layouts/spacious";
 import {
   DocsBody,
   DocsDescription,
   DocsPage,
   DocsTitle,
   MarkdownCopyButton,
-} from "fumadocs-ui/layouts/docs/page";
+} from "fumadocs-ui/layouts/spacious/page";
 import { Suspense, use } from "react";
 import { useMDXComponents } from "@/components/mdx";
+import { ReferenceButtons } from "@/components/references";
 import { baseOptions } from "@/lib/layout.shared";
 import { docs, source } from "@/lib/source";
 
@@ -50,7 +52,8 @@ function Content({ path, markdownUrl }: { path: string; markdownUrl: string }) {
     <DocsPage toc={toc}>
       <DocsTitle>{page.title}</DocsTitle>
       <DocsDescription>{page.description}</DocsDescription>
-      <div className="flex flex-row gap-2 items-center border-b -mt-4 pb-6">
+      <div className="flex flex-row flex-wrap gap-2 items-center border-b -mt-4 pb-6">
+        <ReferenceButtons references={page.references ?? []} />
         <MarkdownCopyButton markdownUrl={markdownUrl} />
       </div>
       <DocsBody>

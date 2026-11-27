@@ -4,6 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>antd block</title>
+    <script>
+      // Match the embedding page's theme before anything paints. A color-scheme that differs
+      // from the parent page makes browsers paint an opaque (white) iframe background.
+      {
+        const dark = new URLSearchParams(location.search).get("theme") === "dark";
+        document.documentElement.style.colorScheme = dark ? "dark" : "light";
+      }
+    </script>
     <style>
       html,
       body {

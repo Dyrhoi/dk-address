@@ -1,6 +1,52 @@
 @import "tailwindcss";
-@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/ruby.css";
 @import "fumadocs-ui/css/preset.css";
+/* preset.css only registers the docs, flux, home and notebook layouts' classes. */
+@import "fumadocs-ui/css/generated/spacious.css";
+
+/*
+ * Ruby's structure (tinted borders, accents and secondary surfaces) with warm colours:
+ * ivory paper, warm near-black text and a clay orange, instead of Ruby's crimson.
+ * Text colours keep at least 4.5:1 against the background.
+ */
+/* The spacious layout paints the page card with fd-background and the frame around it with fd-card. */
+@theme {
+  --color-fd-background: hsl(48, 40%, 98.5%);
+  --color-fd-foreground: hsl(30, 12%, 12%);
+  --color-fd-primary: hsl(16, 56%, 43%);
+  --color-fd-primary-foreground: hsl(48, 33%, 97%);
+  --color-fd-border: hsla(30, 25%, 40%, 0.2);
+  --color-fd-ring: hsl(16, 56%, 43%);
+  --color-fd-accent: hsl(32, 48%, 91%);
+  --color-fd-accent-foreground: hsl(18, 55%, 26%);
+  --color-fd-muted: hsl(42, 22%, 93%);
+  --color-fd-muted-foreground: hsl(30, 10%, 37%);
+  --color-fd-secondary: hsl(38, 36%, 90%);
+  --color-fd-secondary-foreground: hsl(25, 28%, 18%);
+  --color-fd-card: hsl(44, 30%, 94%);
+  --color-fd-card-foreground: hsl(30, 12%, 12%);
+  --color-fd-popover: hsl(45, 40%, 99%);
+  --color-fd-popover-foreground: hsl(30, 12%, 12%);
+}
+
+.dark {
+  --color-fd-background: hsl(30, 8%, 10%);
+  --color-fd-foreground: hsl(40, 22%, 91%);
+  --color-fd-primary: hsl(18, 72%, 63%);
+  --color-fd-primary-foreground: hsl(30, 15%, 8%);
+  --color-fd-border: hsla(30, 25%, 60%, 0.16);
+  --color-fd-ring: hsl(18, 72%, 63%);
+  --color-fd-accent: hsl(24, 22%, 16%);
+  --color-fd-accent-foreground: hsl(24, 70%, 80%);
+  --color-fd-muted: hsl(30, 8%, 12%);
+  --color-fd-muted-foreground: hsl(35, 12%, 66%);
+  --color-fd-secondary: hsl(28, 10%, 14%);
+  --color-fd-secondary-foreground: hsl(40, 22%, 91%);
+  --color-fd-card: hsl(30, 8%, 7%);
+  --color-fd-card-foreground: hsl(40, 22%, 91%);
+  --color-fd-popover: hsl(30, 8%, 9%);
+  --color-fd-popover-foreground: hsl(40, 22%, 91%);
+}
 
 html {
   scrollbar-gutter: stable;

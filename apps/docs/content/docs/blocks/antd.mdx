@@ -1,0 +1,57 @@
+---
+title: Ant Design
+description: An Ant Design 6 AutoComplete driven by the KDS address store, ready to use as a Form.Item control.
+references:
+  - title: AutoComplete
+    href: https://ant.design/components/auto-complete
+    icon: antd
+  - title: Form
+    href: https://ant.design/components/form
+    icon: antd
+---
+
+<BlockPreview name="antd" minHeight={520}>
+
+<include>../../../../../blocks/antd/src/address-auto-complete.tsx</include>
+
+</BlockPreview>
+
+Both fields are real Ant Design `Form.Item`s: the first is required, the second starts filled in from `initialValues`. Press **Save** to see the submitted address ids.
+
+## Install
+
+1. Install the dependencies: `antd@6`, `@ant-design/icons@6` and `@repo/adressevaelger`.
+2. Copy `address-auto-complete.tsx` (the **Code** tab) into your app.
+3. Recommended: Ant Design's Select, and so `AutoComplete`, renders `autocomplete="new-password"` by default, which makes password managers offer to generate a password for the address field. Turn it off app-wide with `<ConfigProvider select={{ autoComplete: "off" }}>`, as the demo does.
+
+## Use
+
+```tsx
+import { Form } from "antd";
+import { AddressAutoComplete } from "./address-auto-complete";
+
+<Form initialValues={{ addressId: savedId }} onFinish={(values) => save(values.addressId)}>
+  <Form.Item
+    label="Address"
+    name="addressId"
+    rules={[{ required: true, message: "Pick an address from the list" }]}
+  >
+    <AddressAutoComplete />
+  </Form.Item>
+</Form>;
+```
+
+- **The value is the address id.** Picking a final address sets it; editing or clearing the text sets it to `undefined`, so `required` means "an address was picked", not "something was typed".
+- **Prefill and reset go through the form.** An id from `initialValues` or `setFieldsValue` fills in the text; resetting clears it.
+- **Details** come as the second argument of `onChange(id, details)`: floor, door, municipality, postal code and the position.
+- **Props:** every core option (`kind`, `municipalityCodes`, `limit`, `includeProvisional`, `debounceMs`, `client`) plus `placeholder`, `disabled`, `status`, `className`, `style` and `id`. `Form.Item` sets `id` and `status`, so its label and error state work like any Ant Design control.
+
+## How it works
+
+The block is [`useAddressAutosuggest()`](/docs/reference/hooks#useaddressautosuggest) wired to Ant Design's `AutoComplete`:
+
+- Typing goes through `showSearch.onSearch`, and picks through `onSelect`. `onChange` is not used, because Ant Design calls it with the picked option's key.
+- `showSearch.filterOption` is `false`, since KDS already filtered.
+- `open` is controlled by the store. Ant Design asks to close the popup a render after every pick, so close requests within 500 ms of a pick are ignored; the store closes the popup itself when an address is final.
+- The `ref` gives Ant Design's root element; the block hands its `<input>` to `inputRef`, so the caret lands in the gap after a pick.
+- `popupRender` adds the gap hint ("Type the house number") above the options, and each option shows an icon and a hint for its type.
