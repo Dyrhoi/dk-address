@@ -1,29 +1,31 @@
 {
   "name": "kds-address",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "check-types": "turbo run check-types"
+    "typecheck": "turbo run typecheck",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check"
   },
   "devDependencies": {
-    "prettier": "3.9.6",
-    "turbo": "^2.11.13",
+    "oxfmt": "0.72.0",
+    "oxlint": "1.87.0",
+    "turbo": "2.11.13",
     "typescript": "7.0.2"
-  },
-  "engines": {
-    "node": ">=24"
   },
   "devEngines": {
     "packageManager": {
       "name": "bun",
-      "version": "1.3.14"
+      "version": "1.4.6-canary.1"
     }
   },
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ]
+  "engines": {
+    "node": ">=24"
+  }
 }
