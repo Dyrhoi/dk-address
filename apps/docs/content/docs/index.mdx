@@ -1,0 +1,49 @@
+---
+title: Overview
+description: A headless, English-first address autosuggest for KDS Adressevælger, the replacement for DAWA's autocomplete.
+icon: MapPin
+---
+
+[Adressevælger](https://confluence.kds.dk/spaces/ADV/pages/234782998) is Klimadatastyrelsen's address search, the replacement for DAWA's autocomplete. `@repo/adressevaelger` wraps it so building an address field takes a few lines:
+
+- **English, typed results.** One `Suggestion` union instead of five Danish hit shapes, and plain errors instead of Danish text bodies.
+- **Caret placement.** Picking a street leaves the caret where the house number goes (`Vesterbrogade |, 1620 København V`). Picking a house number leaves it where floor and door go. KDS's own component does neither.
+- **House numbers by prefix.** KDS only matches whole house numbers, so typing `2` on the way to `28` finds nothing. After a street is picked, the street's house numbers are matched as you type.
+- **Headless.** A framework-free store, a React hook with prop getters, and an unstyled ui-sdk component.
+
+## Entry points
+
+| Import                        | What it is                                                                     |
+| ----------------------------- | ------------------------------------------------------------------------------ |
+| `@repo/adressevaelger/client` | Typed client for the KDS endpoints, including two undocumented ones            |
+| `@repo/adressevaelger/core`   | Framework-free state machine: debounced search, caret, slots, selection        |
+| `@repo/adressevaelger/react`  | `useAddressAutosuggest()` with combobox prop getters                           |
+| `@repo/adressevaelger/ui-sdk` | `<AddressAutocomplete>`, an unstyled [ui-sdk](https://ui-sdk.dev) Autocomplete |
+
+## Try it
+
+The [React](/docs/react) and [ui-sdk](/docs/ui-sdk) pages have live stories against the real API. Type `Vesterbrog`, pick the first street, type `28`, pick the house number, type `st` and pick a unit.
+
+```tsx
+import { suggestionKey, useAddressAutosuggest } from "@repo/adressevaelger/react";
+
+function AddressField() {
+  const { getLabelProps, getInputProps, getListboxProps, getOptionProps, isOpen, state } =
+    useAddressAutosuggest({ onSelect: (selection) => console.log(selection.details) });
+  return (
+    <>
+      <label {...getLabelProps()}>Address</label>
+      <input {...getInputProps()} />
+      {isOpen && (
+        <ul {...getListboxProps()}>
+          {state.suggestions.map((suggestion, index) => (
+            <li key={suggestionKey(suggestion)} {...getOptionProps({ index })}>
+              {suggestion.label}
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+```

@@ -1,0 +1,610 @@
+{
+  "url": "https://adressevaelger.dk/adresser/soeg?tekst=christian%208&token=adressevaelger123",
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "beskrivelse": "",
+    "fund": [
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christian 10 Gade 8",
+        "vejNavn": "Christian 10 Gade",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christian 3 Vej 8",
+        "vejNavn": "Christian 3 Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christian 4 Vej 8",
+        "vejNavn": "Christian 4 Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christian 8.s Vej 8",
+        "vejNavn": "Christian 8.s Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christian D.IIs.Gade 8",
+        "vejNavn": "Christian D.IIs.Gade",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christian II's Allé 8",
+        "vejNavn": "Christian II's Allé",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christian IVs Vej 8",
+        "vejNavn": "Christian IVs Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christian IX's Gade 8",
+        "vejNavn": "Christian IX's Gade",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christian IX's Vej 8",
+        "vejNavn": "Christian IX's Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christian Jacobsens Vej 8",
+        "vejNavn": "Christian Jacobsens Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christian Richardts Vej 8",
+        "vejNavn": "Christian Richardts Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christian Svendsens Gade 8",
+        "vejNavn": "Christian Svendsens Gade",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christian VII Vej 8",
+        "vejNavn": "Christian VII Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christian Winthers Vej 8",
+        "vejNavn": "Christian Winthers Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christian X's Alle 8",
+        "vejNavn": "Christian X's Alle",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christian X's Vej 8",
+        "vejNavn": "Christian X's Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christianehøj 8",
+        "vejNavn": "Christianehøj",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christians Brygge 8",
+        "vejNavn": "Christians Brygge",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christians Torv 8",
+        "vejNavn": "Christians Torv",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansborg Ridebane 8",
+        "vejNavn": "Christiansborg Ridebane",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansborgvej 8",
+        "vejNavn": "Christiansborgvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansdal 8",
+        "vejNavn": "Christiansdal",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansdalsvej 8",
+        "vejNavn": "Christiansdalsvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansdalvej 8",
+        "vejNavn": "Christiansdalvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansfeldvej 8",
+        "vejNavn": "Christiansfeldvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansgade 8",
+        "vejNavn": "Christiansgade",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansgave 8",
+        "vejNavn": "Christiansgave",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christianshave 8",
+        "vejNavn": "Christianshave",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christianshavns Kanal 8",
+        "vejNavn": "Christianshavns Kanal",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christianshavns Voldgade 8",
+        "vejNavn": "Christianshavns Voldgade",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christianshedevej 8",
+        "vejNavn": "Christianshedevej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansholms Parallelvej 8",
+        "vejNavn": "Christiansholms Parallelvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansholms Parkvej 8",
+        "vejNavn": "Christiansholms Parkvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansholms Tværvej 8",
+        "vejNavn": "Christiansholms Tværvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansholms Vænge 8",
+        "vejNavn": "Christiansholms Vænge",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansholmsgade 8",
+        "vejNavn": "Christiansholmsgade",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christianshusvej 8",
+        "vejNavn": "Christianshusvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christianshvilevej 8",
+        "vejNavn": "Christianshvilevej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christianshåbsvej 8",
+        "vejNavn": "Christianshåbsvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christianshøj 8",
+        "vejNavn": "Christianshøj",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christianshøjvej 8",
+        "vejNavn": "Christianshøjvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christianslund 8",
+        "vejNavn": "Christianslund",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christianslundsvej 8",
+        "vejNavn": "Christianslundsvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christianslundvej 8",
+        "vejNavn": "Christianslundvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansminde 8",
+        "vejNavn": "Christiansminde",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansminde Havekoloni 8",
+        "vejNavn": "Christiansminde Havekoloni",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansmindeparken 8",
+        "vejNavn": "Christiansmindeparken",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansmindevej 8",
+        "vejNavn": "Christiansmindevej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansvej 8",
+        "vejNavn": "Christiansvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansø 8",
+        "vejNavn": "Christiansø",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansøvej 8",
+        "vejNavn": "Christiansøvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Christiansøvænget 8",
+        "vejNavn": "Christiansøvænget",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr Christensensvej 8",
+        "vejNavn": "Chr Christensensvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr Dannings Vej 8",
+        "vejNavn": "Chr Dannings Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr Den 2 Vej 8",
+        "vejNavn": "Chr Den 2 Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr F Jensensvej 8",
+        "vejNavn": "Chr F Jensensvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr Hansensvej 8",
+        "vejNavn": "Chr Hansensvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr Hauchs Alle 8",
+        "vejNavn": "Chr Hauchs Alle",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr Kiilsgaards Vej 8",
+        "vejNavn": "Chr Kiilsgaards Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr Kongsbaks Vej 8",
+        "vejNavn": "Chr Kongsbaks Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr L Westergårds Alle 8",
+        "vejNavn": "Chr L Westergårds Alle",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr Lindes Vej 8",
+        "vejNavn": "Chr Lindes Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr Ludwigs Vej 8",
+        "vejNavn": "Chr Ludwigs Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr Mathiesensgade 8",
+        "vejNavn": "Chr Mathiesensgade",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr Mølstedsgade 8",
+        "vejNavn": "Chr Mølstedsgade",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr Nielsensvej 8",
+        "vejNavn": "Chr Nielsensvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr Pedersvej 8",
+        "vejNavn": "Chr Pedersvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr Pelles Vej 8",
+        "vejNavn": "Chr Pelles Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr Rasmussens Vej 8",
+        "vejNavn": "Chr Rasmussens Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr Svendsensvej 8",
+        "vejNavn": "Chr Svendsensvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr Thisteds Vej 8",
+        "vejNavn": "Chr Thisteds Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr V Jensensvej 8",
+        "vejNavn": "Chr V Jensensvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr Winthers Vej 8",
+        "vejNavn": "Chr Winthers Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr Winthersvej 8",
+        "vejNavn": "Chr Winthersvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr Ågårdsvej 8",
+        "vejNavn": "Chr Ågårdsvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Andersens Vej 8",
+        "vejNavn": "Chr. Andersens Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Bergs Vej 8",
+        "vejNavn": "Chr. Bergs Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Bruuns Vej 8",
+        "vejNavn": "Chr. Bruuns Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Dalgas Vej 8",
+        "vejNavn": "Chr. Dalgas Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Damsgaards Gade 8",
+        "vejNavn": "Chr. Damsgaards Gade",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. E. Bartholdys Alle 8",
+        "vejNavn": "Chr. E. Bartholdys Alle",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Hansensvej 8",
+        "vejNavn": "Chr. Hansensvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Hauns Alle 8",
+        "vejNavn": "Chr. Hauns Alle",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Jensens Vej 8",
+        "vejNavn": "Chr. Jensens Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Jensensvej 8",
+        "vejNavn": "Chr. Jensensvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Kornmaalers Vej 8",
+        "vejNavn": "Chr. Kornmaalers Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Larsens Vej 8",
+        "vejNavn": "Chr. Larsens Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Lehns Vænge 8",
+        "vejNavn": "Chr. Lehns Vænge",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Limkildes Vej 8",
+        "vejNavn": "Chr. Limkildes Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Lunds Allé 8",
+        "vejNavn": "Chr. Lunds Allé",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Lynges Vej 8",
+        "vejNavn": "Chr. Lynges Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Molbechs Vej 8",
+        "vejNavn": "Chr. Molbechs Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Møllers Vej 8",
+        "vejNavn": "Chr. Møllers Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Nielsens Plads 8",
+        "vejNavn": "Chr. Nielsens Plads",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Ohlsenvænget 8",
+        "vejNavn": "Chr. Ohlsenvænget",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Pedersensvej 8",
+        "vejNavn": "Chr. Pedersensvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Petersensvej 8",
+        "vejNavn": "Chr. Petersensvej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Richardts Vej 8",
+        "vejNavn": "Chr. Richardts Vej",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Richtersgade 8",
+        "vejNavn": "Chr. Richtersgade",
+        "husNummer": "8"
+      },
+      {
+        "type": "vejnavnhusnummer",
+        "titel": "Chr. Schous Vej 8",
+        "vejNavn": "Chr. Schous Vej",
+        "husNummer": "8"
+      }
+    ]
+  }
+}

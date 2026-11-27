@@ -1,0 +1,5 @@
+{
+  "url": "https://adressevaelger.dk/adresser/soeg?tekst=Vesterbrog&maksimum=500&token=adressevaelger123",
+  "status": 400,
+  "body": "maksimum skal være <= 200 (500)"
+}

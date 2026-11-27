@@ -1,0 +1,350 @@
+{
+  "url": "https://adressevaelger.dk/adresser/soeg?tekst=l%C3%A6rke&token=adressevaelger123",
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "beskrivelse": "",
+    "fund": [
+      {
+        "type": "vejnavn",
+        "titel": "Lærke Alle",
+        "vejNavn": "Lærke Alle"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkealle",
+        "vejNavn": "Lærkealle"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkebakken",
+        "vejNavn": "Lærkebakken"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkebækvej",
+        "vejNavn": "Lærkebækvej"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkedalen",
+        "vejNavn": "Lærkedalen"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkedals Allé",
+        "vejNavn": "Lærkedals Allé"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkedalsvej",
+        "vejNavn": "Lærkedalsvej"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkedalvej",
+        "vejNavn": "Lærkedalvej"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkeengen",
+        "vejNavn": "Lærkeengen"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkegade",
+        "vejNavn": "Lærkegade"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkegården",
+        "vejNavn": "Lærkegården"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkegårdsvej",
+        "vejNavn": "Lærkegårdsvej"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkegårdsvænget",
+        "vejNavn": "Lærkegårdsvænget"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkehaven",
+        "vejNavn": "Lærkehaven"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkehegnet",
+        "vejNavn": "Lærkehegnet"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkeholm",
+        "vejNavn": "Lærkeholm"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkeholtvej",
+        "vejNavn": "Lærkeholtvej"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkehækken",
+        "vejNavn": "Lærkehækken"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkehøj",
+        "vejNavn": "Lærkehøj"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkehøjen",
+        "vejNavn": "Lærkehøjen"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkehøjvej",
+        "vejNavn": "Lærkehøjvej"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkekrogen",
+        "vejNavn": "Lærkekrogen"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkelodden",
+        "vejNavn": "Lærkelodden"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkelunden",
+        "vejNavn": "Lærkelunden"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkelundsvej",
+        "vejNavn": "Lærkelundsvej"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkeløkken",
+        "vejNavn": "Lærkeløkken"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkemarken",
+        "vejNavn": "Lærkemarken"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkemose",
+        "vejNavn": "Lærkemose"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkemosen",
+        "vejNavn": "Lærkemosen"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkemosevej",
+        "vejNavn": "Lærkemosevej"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærken",
+        "vejNavn": "Lærken"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkenborg Alle",
+        "vejNavn": "Lærkenborg Alle"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkenborgvej",
+        "vejNavn": "Lærkenborgvej"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkene",
+        "vejNavn": "Lærkene"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkens Kvarter",
+        "vejNavn": "Lærkens Kvarter"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkens Kvt",
+        "vejNavn": "Lærkens Kvt"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkeparken",
+        "vejNavn": "Lærkeparken"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkereden",
+        "vejNavn": "Lærkereden"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkesangsvej",
+        "vejNavn": "Lærkesangsvej"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkeskellet",
+        "vejNavn": "Lærkeskellet"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkeskoven",
+        "vejNavn": "Lærkeskoven"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkeskovvej",
+        "vejNavn": "Lærkeskovvej"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkespjældet",
+        "vejNavn": "Lærkespjældet"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkesporen",
+        "vejNavn": "Lærkesporen"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkesti",
+        "vejNavn": "Lærkesti"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkestien",
+        "vejNavn": "Lærkestien"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkestræde",
+        "vejNavn": "Lærkestræde"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkesvinget",
+        "vejNavn": "Lærkesvinget"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkesøvej",
+        "vejNavn": "Lærkesøvej"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærketoften",
+        "vejNavn": "Lærketoften"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærketræet",
+        "vejNavn": "Lærketræet"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkevang",
+        "vejNavn": "Lærkevang"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkevangen",
+        "vejNavn": "Lærkevangen"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkevangsvej",
+        "vejNavn": "Lærkevangsvej"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkevej",
+        "vejNavn": "Lærkevej"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkevej Grønninghoved",
+        "vejNavn": "Lærkevej Grønninghoved"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkevej Væltesbakke",
+        "vejNavn": "Lærkevej Væltesbakke"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkevejen",
+        "vejNavn": "Lærkevejen"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkevænget",
+        "vejNavn": "Lærkevænget"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lærkevængevej",
+        "vejNavn": "Lærkevængevej"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lerchenborg",
+        "vejNavn": "Lerchenborg"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lerchenborgvej",
+        "vejNavn": "Lerchenborgvej"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lerchenfeldvej",
+        "vejNavn": "Lerchenfeldvej"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lerchesgade",
+        "vejNavn": "Lerchesgade"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lerchesvej",
+        "vejNavn": "Lerchesvej"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lerkenfeldvej",
+        "vejNavn": "Lerkenfeldvej"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lerkenfeltvej",
+        "vejNavn": "Lerkenfeltvej"
+      },
+      {
+        "type": "vejnavn",
+        "titel": "Lerkespield",
+        "vejNavn": "Lerkespield"
+      }
+    ]
+  }
+}

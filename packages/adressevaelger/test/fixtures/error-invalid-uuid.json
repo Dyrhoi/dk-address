@@ -1,0 +1,5 @@
+{
+  "url": "https://adressevaelger.dk/adresser/not-a-uuid?token=adressevaelger123",
+  "status": 400,
+  "body": "id skal være en gyldig uuid (not-a-uuid)"
+}

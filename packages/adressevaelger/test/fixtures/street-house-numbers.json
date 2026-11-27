@@ -1,0 +1,3169 @@
+{
+  "url": "https://adressevaelger.dk/navngivenvejpostnumre/60c6e9dd-9655-4d19-8df8-648ad40c1baf/husnumre?token=adressevaelger123",
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "husnumre": [
+      {
+        "id_lokalid": "0a3f507b-2327-32b8-e044-0003ba298018",
+        "husnummertekst": "3",
+        "adgangsadressebetegnelse": "Vesterbrogade 3, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2026-11-10T12:48:01.716Z",
+        "virkningtil": null,
+        "registreringfra": "2026-11-10T12:48:01.716Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2327-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              724194.23,
+              6175634.68
+            ]
+          },
+          "koordinater": {
+            "x": 724194.23,
+            "y": 6175634.68
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "c4e6c6ff-94b4-450e-a6d5-4afd1a122566",
+        "husnummertekst": "4",
+        "adgangsadressebetegnelse": "Vesterbrogade 4, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "d97d6782-3d40-4b72-97ae-9ec650d34270",
+          "status": "8",
+          "virkningfra": "2016-01-19T15:16:01.153+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              724133.88,
+              6175669.41
+            ]
+          },
+          "koordinater": {
+            "x": 724133.88,
+            "y": 6175669.41
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-2321-32b8-e044-0003ba298018",
+        "husnummertekst": "1A",
+        "adgangsadressebetegnelse": "Vesterbrogade 1A, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2025-08-21T18:07:58.913Z",
+        "virkningtil": null,
+        "registreringfra": "2025-08-21T18:07:58.913Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2321-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2021-06-18T08:14:02.896896+00:00",
+          "virkningtil": null,
+          "registreringfra": "2021-06-18T08:14:02.896896+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              724318.048636098,
+              6175728.82145765
+            ]
+          },
+          "koordinater": {
+            "x": 724318.048636098,
+            "y": 6175728.82145765
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-2322-32b8-e044-0003ba298018",
+        "husnummertekst": "1B",
+        "adgangsadressebetegnelse": "Vesterbrogade 1B, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2025-08-21T18:07:58.913Z",
+        "virkningtil": null,
+        "registreringfra": "2025-08-21T18:07:58.913Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2322-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2021-06-18T08:14:02.912501+00:00",
+          "virkningtil": null,
+          "registreringfra": "2021-06-18T08:14:02.912501+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              724310.153865461,
+              6175723.5014624
+            ]
+          },
+          "koordinater": {
+            "x": 724310.153865461,
+            "y": 6175723.5014624
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-2324-32b8-e044-0003ba298018",
+        "husnummertekst": "2A",
+        "adgangsadressebetegnelse": "Vesterbrogade 2A, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2324-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              724278.49,
+              6175765.07
+            ]
+          },
+          "koordinater": {
+            "x": 724278.49,
+            "y": 6175765.07
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-2325-32b8-e044-0003ba298018",
+        "husnummertekst": "2B",
+        "adgangsadressebetegnelse": "Vesterbrogade 2B, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2019-02-07T08:45:17.864Z",
+        "virkningtil": null,
+        "registreringfra": "2019-02-07T08:45:17.864Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2325-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2019-02-07T08:45:17.864934+00:00",
+          "virkningtil": null,
+          "registreringfra": "2019-02-07T08:45:17.864934+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              724244.780810853,
+              6175740.80088269
+            ]
+          },
+          "koordinater": {
+            "x": 724244.780810853,
+            "y": 6175740.80088269
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-2326-32b8-e044-0003ba298018",
+        "husnummertekst": "2D",
+        "adgangsadressebetegnelse": "Vesterbrogade 2D, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2019-02-01T13:09:26.399Z",
+        "virkningtil": null,
+        "registreringfra": "2019-02-01T13:09:26.399Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2326-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2019-02-01T13:09:26.399071+00:00",
+          "virkningtil": null,
+          "registreringfra": "2019-02-01T13:09:26.399071+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              724221.518057148,
+              6175737.79732753
+            ]
+          },
+          "koordinater": {
+            "x": 724221.518057148,
+            "y": 6175737.79732753
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "88d1a8b4-522b-4c71-8a4e-a8bb1242918d",
+        "husnummertekst": "2R",
+        "adgangsadressebetegnelse": "Vesterbrogade 2R, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "a09385a8-c299-4916-83c5-631cfa1e9da5",
+          "status": "8",
+          "virkningfra": "2017-01-12T14:25:07.65+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              724202.79,
+              6175744.95
+            ]
+          },
+          "koordinater": {
+            "x": 724202.79,
+            "y": 6175744.95
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "622f33e7-31bd-4bf6-b645-5e61d5a75bf0",
+        "husnummertekst": "2S",
+        "adgangsadressebetegnelse": "Vesterbrogade 2S, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "537d097c-e1d8-4753-9f0e-d9a90e9eb535",
+          "status": "8",
+          "virkningfra": "2017-03-16T09:47:03.337+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              724206.26,
+              6175743.81
+            ]
+          },
+          "koordinater": {
+            "x": 724206.26,
+            "y": 6175743.81
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "041d4349-0d32-4a9c-a1c5-8d41518c0ecc",
+        "husnummertekst": "2T",
+        "adgangsadressebetegnelse": "Vesterbrogade 2T, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2021-07-20T13:00:06.611Z",
+        "virkningtil": null,
+        "registreringfra": "2021-07-20T13:00:06.611Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "25bc712a-5754-4440-b391-17f4954e38cb",
+          "status": "8",
+          "virkningfra": "2017-01-12T14:41:06.893+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              724210.62,
+              6175730.63
+            ]
+          },
+          "koordinater": {
+            "x": 724210.62,
+            "y": 6175730.63
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "2c0b9289-24a7-4c15-9cf6-c468891e1a74",
+        "husnummertekst": "2U",
+        "adgangsadressebetegnelse": "Vesterbrogade 2U, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "836dd03f-39e2-4fc6-a195-11721ebfafb8",
+          "status": "8",
+          "virkningfra": "2018-02-22T14:08:30.603+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              724207.16,
+              6175715.25
+            ]
+          },
+          "koordinater": {
+            "x": 724207.16,
+            "y": 6175715.25
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "c3a3f1c0-2b63-4db8-97c8-e25e63bc309e",
+        "husnummertekst": "2V",
+        "adgangsadressebetegnelse": "Vesterbrogade 2V, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "07f9d943-75c4-41eb-9a1f-a92893c23025",
+          "status": "8",
+          "virkningfra": "2017-01-12T14:42:16.933+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              724196.02,
+              6175707.99
+            ]
+          },
+          "koordinater": {
+            "x": 724196.02,
+            "y": 6175707.99
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "a8a75ef8-aa45-412c-8775-ec4a2a0ebe1e",
+        "husnummertekst": "2X",
+        "adgangsadressebetegnelse": "Vesterbrogade 2X, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "06eb8a6f-8dba-415e-a225-f108452d15bf",
+          "status": "8",
+          "virkningfra": "2017-01-12T14:43:44.42+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              724187.61,
+              6175701.04
+            ]
+          },
+          "koordinater": {
+            "x": 724187.61,
+            "y": 6175701.04
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "8f49d562-6db0-4a14-88af-64c38cabca5d",
+        "husnummertekst": "2Y",
+        "adgangsadressebetegnelse": "Vesterbrogade 2Y, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "511fbb6c-035d-454e-aeff-c1d6a7b1373b",
+          "status": "8",
+          "virkningfra": "2017-01-12T14:44:35+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              724181.4,
+              6175702.95
+            ]
+          },
+          "koordinater": {
+            "x": 724181.4,
+            "y": 6175702.95
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "d8749c11-b6ec-498b-b20f-5a22cc9ef0d3",
+        "husnummertekst": "2Z",
+        "adgangsadressebetegnelse": "Vesterbrogade 2Z, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "23f2a345-263d-44d9-bc31-4ae9e9085d33",
+          "status": "8",
+          "virkningfra": "2017-09-25T12:47:02.377+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              724179.08,
+              6175704.86
+            ]
+          },
+          "koordinater": {
+            "x": 724179.08,
+            "y": 6175704.86
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-2343-32b8-e044-0003ba298018",
+        "husnummertekst": "20",
+        "adgangsadressebetegnelse": "Vesterbrogade 20, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2343-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723777,
+              6175441.56
+            ]
+          },
+          "koordinater": {
+            "x": 723777,
+            "y": 6175441.56
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-2347-32b8-e044-0003ba298018",
+        "husnummertekst": "22",
+        "adgangsadressebetegnelse": "Vesterbrogade 22, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2025-01-14T12:50:44.136Z",
+        "virkningtil": null,
+        "registreringfra": "2025-01-14T12:50:44.136Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2347-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723755.88,
+              6175432.19
+            ]
+          },
+          "koordinater": {
+            "x": 723755.88,
+            "y": 6175432.19
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "00264a51-1a25-4f0c-8110-f8fcc978c14e",
+        "husnummertekst": "23",
+        "adgangsadressebetegnelse": "Vesterbrogade 23, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2021-01-15T17:42:00.292Z",
+        "virkningtil": null,
+        "registreringfra": "2021-01-15T17:42:00.292Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "4ab7e1ab-8393-497e-8971-d30884e11ab3",
+          "status": "8",
+          "virkningfra": "2014-09-08T09:22:39.817+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723816.7,
+              6175426.18
+            ]
+          },
+          "koordinater": {
+            "x": 723816.7,
+            "y": 6175426.18
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-2348-32b8-e044-0003ba298018",
+        "husnummertekst": "24",
+        "adgangsadressebetegnelse": "Vesterbrogade 24, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2348-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723734.65,
+              6175422.54
+            ]
+          },
+          "koordinater": {
+            "x": 723734.65,
+            "y": 6175422.54
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-234b-32b8-e044-0003ba298018",
+        "husnummertekst": "25",
+        "adgangsadressebetegnelse": "Vesterbrogade 25, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-234b-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723801.25,
+              6175419.04
+            ]
+          },
+          "koordinater": {
+            "x": 723801.25,
+            "y": 6175419.04
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-234c-32b8-e044-0003ba298018",
+        "husnummertekst": "26",
+        "adgangsadressebetegnelse": "Vesterbrogade 26, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2022-11-13T10:50:25.514Z",
+        "virkningtil": null,
+        "registreringfra": "2022-11-13T10:50:25.514Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-234c-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723716.39,
+              6175414.48
+            ]
+          },
+          "koordinater": {
+            "x": 723716.39,
+            "y": 6175414.48
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-234d-32b8-e044-0003ba298018",
+        "husnummertekst": "27",
+        "adgangsadressebetegnelse": "Vesterbrogade 27, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-234d-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723777.23,
+              6175409.79
+            ]
+          },
+          "koordinater": {
+            "x": 723777.23,
+            "y": 6175409.79
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-234e-32b8-e044-0003ba298018",
+        "husnummertekst": "28",
+        "adgangsadressebetegnelse": "Vesterbrogade 28, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-234e-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723695.38,
+              6175405.25
+            ]
+          },
+          "koordinater": {
+            "x": 723695.38,
+            "y": 6175405.25
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "911d5353-0c95-4ab2-842a-309c07d52dc4",
+        "husnummertekst": "29",
+        "adgangsadressebetegnelse": "Vesterbrogade 29, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2019-01-30T14:11:55.791Z",
+        "virkningtil": null,
+        "registreringfra": "2019-01-30T14:11:55.791Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "936a3ed3-9e04-4159-879e-22c8f103de4a",
+          "status": "8",
+          "virkningfra": "2017-05-16T09:26:55.937+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723781.45,
+              6175355.8
+            ]
+          },
+          "koordinater": {
+            "x": 723781.45,
+            "y": 6175355.8
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-2357-32b8-e044-0003ba298018",
+        "husnummertekst": "30",
+        "adgangsadressebetegnelse": "Vesterbrogade 30, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2020-04-27T11:31:56.377Z",
+        "virkningtil": null,
+        "registreringfra": "2020-04-27T11:31:56.377Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2357-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723657.7,
+              6175389.34
+            ]
+          },
+          "koordinater": {
+            "x": 723657.7,
+            "y": 6175389.34
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-2344-32b8-e044-0003ba298018",
+        "husnummertekst": "20A",
+        "adgangsadressebetegnelse": "Vesterbrogade 20A, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2344-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723768.93,
+              6175465.27
+            ]
+          },
+          "koordinater": {
+            "x": 723768.93,
+            "y": 6175465.27
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-2345-32b8-e044-0003ba298018",
+        "husnummertekst": "20B",
+        "adgangsadressebetegnelse": "Vesterbrogade 20B, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2345-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723755.08,
+              6175480.19
+            ]
+          },
+          "koordinater": {
+            "x": 723755.08,
+            "y": 6175480.19
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-2346-32b8-e044-0003ba298018",
+        "husnummertekst": "20C",
+        "adgangsadressebetegnelse": "Vesterbrogade 20C, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2346-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723764.49,
+              6175484.31
+            ]
+          },
+          "koordinater": {
+            "x": 723764.49,
+            "y": 6175484.31
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-2349-32b8-e044-0003ba298018",
+        "husnummertekst": "24A",
+        "adgangsadressebetegnelse": "Vesterbrogade 24A, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2349-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723718.53,
+              6175449.49
+            ]
+          },
+          "koordinater": {
+            "x": 723718.53,
+            "y": 6175449.49
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-234a-32b8-e044-0003ba298018",
+        "husnummertekst": "24B",
+        "adgangsadressebetegnelse": "Vesterbrogade 24B, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-234a-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723726.74,
+              6175452.51
+            ]
+          },
+          "koordinater": {
+            "x": 723726.74,
+            "y": 6175452.51
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "66a7d8ac-d28d-4c75-805b-8046913fdb2c",
+        "husnummertekst": "25B",
+        "adgangsadressebetegnelse": "Vesterbrogade 25B, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "064ca459-7488-4e2e-8d78-75bc969ffe34",
+          "status": "8",
+          "virkningfra": "2015-08-17T12:17:27.197+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723793.03,
+              6175417.32
+            ]
+          },
+          "koordinater": {
+            "x": 723793.03,
+            "y": 6175417.32
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-234f-32b8-e044-0003ba298018",
+        "husnummertekst": "29A",
+        "adgangsadressebetegnelse": "Vesterbrogade 29A, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-234f-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723787.63,
+              6175352.67
+            ]
+          },
+          "koordinater": {
+            "x": 723787.63,
+            "y": 6175352.67
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-2350-32b8-e044-0003ba298018",
+        "husnummertekst": "29B",
+        "adgangsadressebetegnelse": "Vesterbrogade 29B, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2350-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723792.17,
+              6175339.81
+            ]
+          },
+          "koordinater": {
+            "x": 723792.17,
+            "y": 6175339.81
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-2351-32b8-e044-0003ba298018",
+        "husnummertekst": "29C",
+        "adgangsadressebetegnelse": "Vesterbrogade 29C, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2351-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723804.22,
+              6175340.41
+            ]
+          },
+          "koordinater": {
+            "x": 723804.22,
+            "y": 6175340.41
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-2352-32b8-e044-0003ba298018",
+        "husnummertekst": "29D",
+        "adgangsadressebetegnelse": "Vesterbrogade 29D, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2352-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723818.07,
+              6175345.67
+            ]
+          },
+          "koordinater": {
+            "x": 723818.07,
+            "y": 6175345.67
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-2353-32b8-e044-0003ba298018",
+        "husnummertekst": "29E",
+        "adgangsadressebetegnelse": "Vesterbrogade 29E, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2353-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723837.18,
+              6175345.69
+            ]
+          },
+          "koordinater": {
+            "x": 723837.18,
+            "y": 6175345.69
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-2354-32b8-e044-0003ba298018",
+        "husnummertekst": "29F",
+        "adgangsadressebetegnelse": "Vesterbrogade 29F, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2354-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723848.62,
+              6175349.71
+            ]
+          },
+          "koordinater": {
+            "x": 723848.62,
+            "y": 6175349.71
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-2355-32b8-e044-0003ba298018",
+        "husnummertekst": "29G",
+        "adgangsadressebetegnelse": "Vesterbrogade 29G, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2355-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723852.06,
+              6175346.85
+            ]
+          },
+          "koordinater": {
+            "x": 723852.06,
+            "y": 6175346.85
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      },
+      {
+        "id_lokalid": "0a3f507b-2356-32b8-e044-0003ba298018",
+        "husnummertekst": "29H",
+        "adgangsadressebetegnelse": "Vesterbrogade 29H, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "status": "3",
+        "virkningfra": "2018-07-04T16:00:00.000Z",
+        "virkningtil": null,
+        "registreringfra": "2018-07-04T16:00:00.000Z",
+        "registreringtil": null,
+        "adgangspunkt": {
+          "id_lokalid": "0a3f507b-2356-32b8-e044-0003ba298018",
+          "status": "8",
+          "virkningfra": "2009-11-25T00:07:37+00:00",
+          "virkningtil": null,
+          "registreringfra": "2018-05-03T16:58:34+00:00",
+          "registreringtil": null,
+          "geometri": {
+            "type": "Point",
+            "crs": {
+              "type": "name",
+              "properties": {
+                "name": "EPSG:25832"
+              }
+            },
+            "coordinates": [
+              723848.11,
+              6175361.99
+            ]
+          },
+          "koordinater": {
+            "x": 723848.11,
+            "y": 6175361.99
+          }
+        },
+        "postnummer": {
+          "id_lokalid": "894e278e-504c-45b7-86fc-370db28b9a26",
+          "navn": "København V",
+          "postnr": "1620",
+          "status": "3",
+          "virkningfra": "2026-08-21T10:55:01.471875+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-08-21T10:55:01.471875+00:00",
+          "registreringtil": null
+        },
+        "navngivenvej": {
+          "id_lokalid": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "vejnavn": "Vesterbrogade",
+          "virkningfra": "2026-11-25T10:40:28.120647+00:00",
+          "virkningtil": null,
+          "registreringfra": "2026-11-25T10:40:28.120647+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejkommunedel": {
+          "id_lokalid": "5c9634dd-4eae-11e8-93fd-066cff24d637",
+          "kommune": "0101",
+          "vejkode": "8204",
+          "navngivenvej": "8693473f-abf4-476b-99ab-4a35135ce47e",
+          "virkningfra": "2025-06-06T21:20:41.29484+00:00",
+          "virkningtil": null,
+          "registreringfra": "2025-06-06T21:20:41.29484+00:00",
+          "registreringtil": null
+        },
+        "navngivenvejpostnummer": {
+          "id_lokalid": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+          "virkningfra": "2020-12-18T15:17:19.000774+00:00",
+          "virkningtil": null,
+          "registreringfra": "2020-12-18T15:17:19.000774+00:00",
+          "registreringtil": null
+        },
+        "supplerendebynavn": {
+          "id_lokalid": null,
+          "status": null,
+          "supplerendebynavn": null,
+          "navn": null,
+          "virkningfra": null,
+          "virkningtil": null,
+          "registreringfra": null,
+          "registreringtil": null
+        }
+      }
+    ]
+  },
+  "note": "Trimmed to house numbers starting with 2 plus 1A, 1B, 3, 4 and 30. The live response has 341 entries."
+}

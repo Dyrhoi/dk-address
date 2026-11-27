@@ -1,0 +1,307 @@
+{
+  "url": "https://adressevaelger.dk/adresser/soeg?tekst=Vesterbrog&token=adressevaelger123",
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "beskrivelse": "",
+    "fund": [
+      {
+        "id": "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbrogade 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "postnr": "1620",
+        "postdistrikt": "København V",
+        "antal_husnumre": 343
+      },
+      {
+        "id": "67bc2f96-c904-4b96-a322-ca54e14412f9",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbrogade 1800 Frederiksberg C",
+        "vejnavn": "Vesterbrogade",
+        "postnr": "1800",
+        "postdistrikt": "Frederiksberg C",
+        "antal_husnumre": 50
+      },
+      {
+        "id": "6d3f678b-e80b-4a09-9421-8e9b1f85f4c7",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbrogade 3250 Gilleleje",
+        "vejnavn": "Vesterbrogade",
+        "postnr": "3250",
+        "postdistrikt": "Gilleleje",
+        "antal_husnumre": 165
+      },
+      {
+        "id": "765df519-9646-4ba3-9050-2c132f157ee1",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbrogade 4930 Maribo",
+        "vejnavn": "Vesterbrogade",
+        "postnr": "4930",
+        "postdistrikt": "Maribo",
+        "antal_husnumre": 67
+      },
+      {
+        "id": "771debec-8389-413d-805d-19cd31f94855",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbrogade 6000 Kolding",
+        "vejnavn": "Vesterbrogade",
+        "postnr": "6000",
+        "postdistrikt": "Kolding",
+        "antal_husnumre": 27
+      },
+      {
+        "id": "bc46fc71-ec45-404b-a0c0-9d46faa1d20d",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbrogade 7000 Fredericia",
+        "vejnavn": "Vesterbrogade",
+        "postnr": "7000",
+        "postdistrikt": "Fredericia",
+        "antal_husnumre": 39
+      },
+      {
+        "id": "85812b4a-126a-4135-928c-00e5d8fdc274",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbrogade 7100 Vejle",
+        "vejnavn": "Vesterbrogade",
+        "postnr": "7100",
+        "postdistrikt": "Vejle",
+        "antal_husnumre": 127
+      },
+      {
+        "id": "449dd20d-daa2-4627-abf6-e3204e57d902",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbrogade 7200 Grindsted",
+        "vejnavn": "Vesterbrogade",
+        "postnr": "7200",
+        "postdistrikt": "Grindsted",
+        "antal_husnumre": 23
+      },
+      {
+        "id": "390767c5-b32f-436a-976f-ebb9c159214a",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbrogade 7500 Holstebro",
+        "vejnavn": "Vesterbrogade",
+        "postnr": "7500",
+        "postdistrikt": "Holstebro",
+        "antal_husnumre": 57
+      },
+      {
+        "id": "5b9a24e2-1d00-4914-b7fb-c69fc8c51236",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbrogade 7600 Struer",
+        "vejnavn": "Vesterbrogade",
+        "postnr": "7600",
+        "postdistrikt": "Struer",
+        "antal_husnumre": 58
+      },
+      {
+        "id": "5a3d1f16-0fff-4fc2-a7c7-6c7493bf8bea",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbrogade 7860 Spøttrup",
+        "vejnavn": "Vesterbrogade",
+        "postnr": "7860",
+        "postdistrikt": "Spøttrup",
+        "antal_husnumre": 46
+      },
+      {
+        "id": "9f683eea-301a-49c8-b400-239f500f1538",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbrogade 8000 Aarhus C",
+        "vejnavn": "Vesterbrogade",
+        "postnr": "8000",
+        "postdistrikt": "Aarhus C",
+        "antal_husnumre": 51
+      },
+      {
+        "id": "1b4a00c1-64ac-4d0e-9f92-f270b9e1da50",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbrogade 8600 Silkeborg",
+        "vejnavn": "Vesterbrogade",
+        "postnr": "8600",
+        "postdistrikt": "Silkeborg",
+        "antal_husnumre": 3
+      },
+      {
+        "id": "46ea83b9-b79f-490b-af1b-59484c9b37fc",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbrogade 8722 Hedensted",
+        "vejnavn": "Vesterbrogade",
+        "postnr": "8722",
+        "postdistrikt": "Hedensted",
+        "antal_husnumre": 35
+      },
+      {
+        "id": "2271b300-52ab-4e3b-a0db-2ed09c226aed",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbrogade 8800 Viborg",
+        "vejnavn": "Vesterbrogade",
+        "postnr": "8800",
+        "postdistrikt": "Viborg",
+        "antal_husnumre": 60
+      },
+      {
+        "id": "a56393bf-494e-42e7-9835-00cc24bca105",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbrogade 9400 Nørresundby",
+        "vejnavn": "Vesterbrogade",
+        "postnr": "9400",
+        "postdistrikt": "Nørresundby",
+        "antal_husnumre": 29
+      },
+      {
+        "id": "49de4d01-38c4-4995-887e-2a3caa7032e9",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbro 3720 Aakirkeby",
+        "vejnavn": "Vesterbro",
+        "postnr": "3720",
+        "postdistrikt": "Aakirkeby",
+        "antal_husnumre": 23
+      },
+      {
+        "id": "fb1260be-00c3-4718-a605-fe494289e19c",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbro 4500 Nykøbing Sj",
+        "vejnavn": "Vesterbro",
+        "postnr": "4500",
+        "postdistrikt": "Nykøbing Sj",
+        "antal_husnumre": 83
+      },
+      {
+        "id": "15804701-b0d1-4b54-b99d-cca900fe1c0a",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbro 4660 Store Heddinge",
+        "vejnavn": "Vesterbro",
+        "postnr": "4660",
+        "postdistrikt": "Store Heddinge",
+        "antal_husnumre": 58
+      },
+      {
+        "id": "27533c59-e04d-4e51-aa4d-be8c18e4522f",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbro 4720 Præstø",
+        "vejnavn": "Vesterbro",
+        "postnr": "4720",
+        "postdistrikt": "Præstø",
+        "antal_husnumre": 49
+      },
+      {
+        "id": "5b6a1476-ccf7-4891-895b-003f96ef4fa4",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbro 5000 Odense C",
+        "vejnavn": "Vesterbro",
+        "postnr": "5000",
+        "postdistrikt": "Odense C",
+        "antal_husnumre": 182
+      },
+      {
+        "id": "35c9276a-482e-4664-84f9-45779c355d7a",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbro 5970 Ærøskøbing",
+        "vejnavn": "Vesterbro",
+        "postnr": "5970",
+        "postdistrikt": "Ærøskøbing",
+        "antal_husnumre": 25
+      },
+      {
+        "id": "f95c5f28-14a7-42ab-9014-fe371c7d98bb",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbro 7900 Nykøbing M",
+        "vejnavn": "Vesterbro",
+        "postnr": "7900",
+        "postdistrikt": "Nykøbing M",
+        "antal_husnumre": 48
+      },
+      {
+        "id": "33218d52-b42a-48de-ace8-45ef0431643a",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbro 8464 Galten",
+        "vejnavn": "Vesterbro",
+        "postnr": "8464",
+        "postdistrikt": "Galten",
+        "antal_husnumre": 44
+      },
+      {
+        "id": "e06a3896-9414-4471-bc92-4132f54da3b5",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbro 8570 Trustrup",
+        "vejnavn": "Vesterbro",
+        "postnr": "8570",
+        "postdistrikt": "Trustrup",
+        "antal_husnumre": 31
+      },
+      {
+        "id": "aaf3d8f5-b37e-4189-ac1a-92e844182d37",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbro 8850 Bjerringbro",
+        "vejnavn": "Vesterbro",
+        "postnr": "8850",
+        "postdistrikt": "Bjerringbro",
+        "antal_husnumre": 3
+      },
+      {
+        "id": "c461b340-0ee9-4f62-afdb-b46fe8e60489",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbro 8881 Thorsø",
+        "vejnavn": "Vesterbro",
+        "postnr": "8881",
+        "postdistrikt": "Thorsø",
+        "antal_husnumre": 2
+      },
+      {
+        "id": "78c2d1e4-dac5-429b-bf17-6000161bd615",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbro 8970 Havndal",
+        "vejnavn": "Vesterbro",
+        "postnr": "8970",
+        "postdistrikt": "Havndal",
+        "antal_husnumre": 67
+      },
+      {
+        "id": "fa232c42-a556-4517-85c3-05f30592710d",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbro 9000 Aalborg",
+        "vejnavn": "Vesterbro",
+        "postnr": "9000",
+        "postdistrikt": "Aalborg",
+        "antal_husnumre": 164
+      },
+      {
+        "id": "257dd783-dee5-41e0-8328-e63f683ba3d4",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbro 9631 Gedsted",
+        "vejnavn": "Vesterbro",
+        "postnr": "9631",
+        "postdistrikt": "Gedsted",
+        "antal_husnumre": 48
+      },
+      {
+        "id": "8444439b-185e-48f1-b9dd-79b45a98c81d",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbro 9881 Bindslev",
+        "vejnavn": "Vesterbro",
+        "postnr": "9881",
+        "postdistrikt": "Bindslev",
+        "antal_husnumre": 16
+      },
+      {
+        "id": "5f88afbc-296a-42b4-a12e-06e4e1bed5fa",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbro Torv 4500 Nykøbing Sj",
+        "vejnavn": "Vesterbro Torv",
+        "postnr": "4500",
+        "postdistrikt": "Nykøbing Sj",
+        "antal_husnumre": 2
+      },
+      {
+        "id": "b77c5ede-c66b-4a5b-8caa-c646d8457edd",
+        "type": "navngivenvejpostnummer",
+        "titel": "Vesterbro Torv 8000 Aarhus C",
+        "vejnavn": "Vesterbro Torv",
+        "postnr": "8000",
+        "postdistrikt": "Aarhus C",
+        "antal_husnumre": 13
+      }
+    ]
+  }
+}

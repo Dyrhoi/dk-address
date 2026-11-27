@@ -1,0 +1,36 @@
+---
+title: React
+description: useAddressAutosuggest, a headless hook with combobox prop getters.
+icon: Atom
+---
+
+<DemoPreview name="react">
+
+<include>../../src/components/demos/react-demo.tsx</include>
+
+</DemoPreview>
+
+## Usage
+
+`useAddressAutosuggest(options)` creates one store for the component's lifetime and returns prop getters for your own markup. It follows the [ARIA combobox pattern with list autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/):
+
+| Getter                      | Gives                                                                                                                |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `getLabelProps()`           | `id`, `htmlFor`                                                                                                      |
+| `getInputProps(props?)`     | `role="combobox"`, `value`, `onChange`, keyboard handling, `aria-expanded`, `aria-controls`, `aria-activedescendant` |
+| `getListboxProps(props?)`   | `role="listbox"`, `aria-labelledby`, and keeps focus in the input on mouse down                                      |
+| `getOptionProps({ index })` | `role="option"`, `aria-selected`, `data-highlighted`, pick on click                                                  |
+
+Pass your own props through the getters; your handlers run first.
+
+## Keyboard
+
+| Key                         | Does                                           |
+| --------------------------- | ---------------------------------------------- |
+| <kbd>↓</kbd> / <kbd>↑</kbd> | Open the list, then move the highlight (wraps) |
+| <kbd>Enter</kbd>            | Pick the highlighted suggestion                |
+| <kbd>Escape</kbd>           | Close the list; again to clear the input       |
+
+## Options
+
+Everything from [core](/docs/core#options), plus `autoHighlight` (highlight the first suggestion so <kbd>Enter</kbd> picks it). The result also has `state`, `isOpen`, `highlightedIndex`, `select`, `selectById`, `clear` and the underlying `store`.

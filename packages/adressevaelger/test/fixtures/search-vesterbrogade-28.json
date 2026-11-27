@@ -1,0 +1,94 @@
+{
+  "url": "https://adressevaelger.dk/adresser/soeg?tekst=Vesterbrogade%2028%2C%201620%20K%C3%B8benhavn%20V&token=adressevaelger123",
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "beskrivelse": "",
+    "fund": [
+      {
+        "type": "adresse",
+        "id": "afe009e6-ebef-4936-b0be-21cafba6e3e6",
+        "titel": "Vesterbrogade 28, 1620 København V",
+        "husnummerId": "0a3f507b-234e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50a1-919f-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 28, st. 1, 1620 København V",
+        "husnummerId": "0a3f507b-234e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50a1-91a0-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 28, st. 2, 1620 København V",
+        "husnummerId": "0a3f507b-234e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50a1-91a1-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 28, st. 3, 1620 København V",
+        "husnummerId": "0a3f507b-234e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50a1-91a2-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 28, st. 4, 1620 København V",
+        "husnummerId": "0a3f507b-234e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "20df0fd6-4e2b-4d4a-b84e-5960e47a7baf",
+        "titel": "Vesterbrogade 28, st., 1620 København V",
+        "husnummerId": "0a3f507b-234e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50a1-91a4-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 28, 1. tv, 1620 København V",
+        "husnummerId": "0a3f507b-234e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50a1-91a3-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 28, 1. th, 1620 København V",
+        "husnummerId": "0a3f507b-234e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50a1-91a6-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 28, 2. tv, 1620 København V",
+        "husnummerId": "0a3f507b-234e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50a1-91a5-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 28, 2. th, 1620 København V",
+        "husnummerId": "0a3f507b-234e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50a1-91a8-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 28, 3. tv, 1620 København V",
+        "husnummerId": "0a3f507b-234e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50a1-91a7-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 28, 3. th, 1620 København V",
+        "husnummerId": "0a3f507b-234e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50a1-91aa-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 28, 4. tv, 1620 København V",
+        "husnummerId": "0a3f507b-234e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50a1-91a9-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 28, 4. th, 1620 København V",
+        "husnummerId": "0a3f507b-234e-32b8-e044-0003ba298018"
+      }
+    ]
+  }
+}

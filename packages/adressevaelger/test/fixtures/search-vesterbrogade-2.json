@@ -1,0 +1,9 @@
+{
+  "url": "https://adressevaelger.dk/adresser/soeg?tekst=Vesterbrogade%202%2C%201620%20K%C3%B8benhavn%20V&token=adressevaelger123",
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "beskrivelse": "",
+    "fund": []
+  }
+}

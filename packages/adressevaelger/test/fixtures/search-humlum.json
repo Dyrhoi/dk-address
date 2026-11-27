@@ -1,0 +1,362 @@
+{
+  "url": "https://adressevaelger.dk/adresser/soeg?tekst=Vesterbrogade%20%2C%207600%20Struer&token=adressevaelger123",
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "beskrivelse": "",
+    "fund": [
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ebf6-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 1, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a746-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ebf7-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 2, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a747-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f5092-a748-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 3, Humlum, 7600 Struer",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "3"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f5092-a749-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 4, Humlum, 7600 Struer",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "4"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ebff-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 5, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a74a-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "2c1b234e-35ae-456e-ade4-6e3f22f6241f",
+        "titel": "Vesterbrogade 6, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a74b-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec00-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 7, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a74c-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f5092-a74d-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 8, Humlum, 7600 Struer",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "8"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec03-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 9, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a74e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec04-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 10, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a74f-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec05-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 11, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a750-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec06-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 12, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a751-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec07-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 13, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a752-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec08-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 14A, st., Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a753-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec0a-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 14B, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a754-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "dde78bd8-150d-41da-bf34-ce069347487d",
+        "titel": "Vesterbrogade 14C, 1., Humlum, 7600 Struer",
+        "husnummerId": "3a5c5486-a087-4d55-aa10-e3eabca852e0"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec0b-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 15, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a755-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec0c-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 16, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a756-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec0d-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 17, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a757-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec0e-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 18, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a758-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "d9357777-1fad-461d-b8f6-ee04be8ea742",
+        "titel": "Vesterbrogade 19, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a759-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec0f-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 20, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a75a-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec10-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 21, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a75b-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec11-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 22, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a75c-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec12-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 23, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a75d-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec13-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 24, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a75e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec14-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 25, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a75f-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec15-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 27, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a760-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec16-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 28, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a761-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec17-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 29, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a762-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec18-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 30, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a763-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec19-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 31, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a764-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec1a-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 32, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a765-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec1b-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 33, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a766-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "3bfae077-66c7-426f-8824-746545c117f7",
+        "titel": "Vesterbrogade 33A, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a767-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec1c-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 34, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a768-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec1d-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 35, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a769-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec1e-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 36, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a76a-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec1f-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 37, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a76b-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec20-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 38, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a76c-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec21-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 39, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a76d-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec22-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 40, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a76e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec23-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 41, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a76f-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec24-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 42, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a770-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec25-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 44, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a771-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec26-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 45, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a772-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec27-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 47, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a774-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec28-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 48, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a775-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f5092-a776-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 49, Humlum, 7600 Struer",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "49"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec2c-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 50, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a777-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "063d5d04-3c30-4e91-86f6-c786584b11cc",
+        "titel": "Vesterbrogade 51, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a778-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec2d-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 52, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a779-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec2e-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 53, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a77a-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec2f-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 54, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a77b-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec30-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 55, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a77c-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec31-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 56, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a77d-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec32-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 57, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a77e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50be-ec33-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 59, Humlum, 7600 Struer",
+        "husnummerId": "0a3f5092-a77f-32b8-e044-0003ba298018"
+      }
+    ]
+  }
+}

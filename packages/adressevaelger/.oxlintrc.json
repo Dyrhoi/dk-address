@@ -1,0 +1,21 @@
+{
+  "extends": ["./node_modules/@repo/oxlint-config/react-library.json"],
+  "overrides": [
+    {
+      "files": ["src/client/**", "src/core/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["react", "react/*", "react-dom", "react-dom/*", "@ui-sdk/*"],
+                "message": "client and core must stay framework-free. Put framework code in src/react or src/ui-sdk."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

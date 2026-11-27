@@ -8,3 +8,19 @@ Read `docs/README.md` inside that installed package first, then read the relevan
 
 This block is written and re-added by `turbo` before repository-scoped commands when an AI agent is detected. In the Turborepo source repository, its template is defined in `crates/turborepo-cli/src/cli/agent_guidance.rs`. Removing the managed block while updates are enabled means a later qualifying invocation will add it again. Set `"agentGuidance": true` in the root `turbo.json` or `turbo.jsonc` to opt in; this does not remove an existing block. Keep the block committed with your work to avoid an uncommitted change on the next agent invocation.
 <!-- END:turborepo-agent-rules -->
+
+# Project notes
+
+## KDS Adressevælger API
+
+Before relying on how the KDS API behaves, check it with the probe CLI. It calls `https://adressevaelger.dk` directly, without our wrapper:
+
+- `bun scripts/probe.ts search "<text>" [--kind address|accessAddress] [--param key=value]`
+- `bun scripts/probe.ts get <address|accessAddress|street> <id> [--units|--house-numbers] [--shape]`
+- `--save <file>` records a response as a test fixture in `packages/adressevaelger/test/fixtures/`.
+
+Known quirks are in `apps/docs/content/docs/kds-api.mdx`. Update that page when you find a new one.
+
+## ui-sdk
+
+Before using ui-sdk, follow the ui-sdk skill (`.claude/skills/ui-sdk`) and read `node_modules/@ui-sdk/react/docs/llms.txt`. To build a new component, also search `node_modules/@ui-sdk/react/docs/core.md` by heading, and read `rendering.md` next to it. The packages are installed in `packages/adressevaelger` and `apps/docs`.

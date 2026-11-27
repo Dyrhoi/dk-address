@@ -1,0 +1,61 @@
+---
+title: Core
+description: The framework-free state machine behind both bindings.
+icon: Cog
+---
+
+```ts
+import { createAddressAutosuggest } from "@repo/adressevaelger/core";
+
+const store = createAddressAutosuggest({ kind: "address", onSelect: console.log });
+const stop = store.subscribe(() => render(store.getState()));
+input.addEventListener("input", () => store.setInput(input.value));
+```
+
+## Picking a suggestion
+
+KDS returns different levels depending on how specific the text is, and jumps straight down a level when only one match is left. `select(suggestion)` either **refines** (new text, caret moved, list stays open, searches again at once) or **completes** (text set to the label, list closed, details loaded):
+
+| Type                                    | `kind: "address"`                        | `kind: "accessAddress"` |
+| --------------------------------------- | ---------------------------------------- | ----------------------- |
+| `streetName` (KDS `vejnavn`)            | `Lærkesti \|`                            | same                    |
+| `streetNameNumber` (`vejnavnhusnummer`) | `Christian 10 Gade 8\|`                  | same                    |
+| `street` (`navngivenvejpostnummer`)     | `Vesterbrogade \|, 1620 København V`     | same                    |
+| `accessAddress` (`husnummer`)           | `Vesterbrogade 28, \|, 1620 København V` | **completes**           |
+| `address` (`adresse`)                   | **completes**                            | (not returned)          |
+
+`|` is where the caret goes. The gaps use KDS's own punctuation, so typing into them produces the canonical title: `Vesterbrogade 28, st. 1, 1620 København V`.
+
+## Slots
+
+After a refine, `state.slot` describes the gap while the user fills it: `{ start, end, kind: "houseNumber" | "unit", text }`. Editing outside the gap clears it. Use it for hints such as a placeholder inside the gap.
+
+While the slot is a house number, the street's house numbers (fetched once after the street pick, about 20 KB gzipped) are matched by prefix and merged after KDS's own results. Turn it off with `houseNumberPrefix: false`.
+
+## State
+
+| Field         | Meaning                                                     |
+| ------------- | ----------------------------------------------------------- |
+| `value`       | The input text                                              |
+| `caret`       | `{ position, revision }` after a pick, `null` while typing  |
+| `slot`        | The gap being filled, or `null`                             |
+| `suggestions` | Normalized suggestions                                      |
+| `status`      | `idle`, `loading`, `success` or `error`                     |
+| `open`        | Whether the list should show                                |
+| `selection`   | `{ suggestion, status, details, error }` after a final pick |
+
+## Options
+
+| Option               | Default          |                                                   |
+| -------------------- | ---------------- | ------------------------------------------------- |
+| `client`             | `createClient()` | See [client](/docs/client)                        |
+| `kind`               | `"address"`      | `"accessAddress"` stops at house numbers          |
+| `debounceMs`         | `100`            | Picks search immediately                          |
+| `limit`              | KDS's 100        | Up to 200                                         |
+| `municipalityCodes`  |                  | e.g. `["0101"]`                                   |
+| `includeProvisional` | `false`          | Provisional (foreløbige) addresses                |
+| `houseNumberPrefix`  | `true`           | Prefix-match house numbers after a street pick    |
+| `fetchDetails`       | `true`           | Look up the full address after a final pick       |
+| `onSelect`           |                  | Called with the selection once details are loaded |
+
+Methods: `getState`, `subscribe`, `setInput`, `select`, `selectById` (prefill from a stored id), `setOpen`, `setOptions`, `clear`, `destroy` (cancels pending work; the store stays usable).

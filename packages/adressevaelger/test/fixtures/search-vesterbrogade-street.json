@@ -1,0 +1,685 @@
+{
+  "url": "https://adressevaelger.dk/adresser/soeg?tekst=Vesterbrogade%20%2C%201620%20K%C3%B8benhavn%20V&token=adressevaelger123",
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "beskrivelse": "",
+    "fund": [
+      {
+        "type": "adresse",
+        "id": "ce6cf0a3-6227-4388-b2cd-a1dedf161d9a",
+        "titel": "Vesterbrogade 1A, 1620 København V",
+        "husnummerId": "0a3f507b-2321-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "d799bfc6-5c7c-44f2-9eaa-452e597dc688",
+        "titel": "Vesterbrogade 1B, 1620 København V",
+        "husnummerId": "0a3f507b-2322-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2323-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 1C, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "1C"
+      },
+      {
+        "type": "adresse",
+        "id": "7af6b4e4-39a6-47a7-81bd-45a2400d14d9",
+        "titel": "Vesterbrogade 1D, 1620 København V",
+        "husnummerId": "2c4168f0-a048-4803-b42e-d006ed5b2eb8"
+      },
+      {
+        "type": "husnummer",
+        "id": "127211e5-85aa-4c76-bc8f-f33e0dff4d98",
+        "titel": "Vesterbrogade 1E, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "1E"
+      },
+      {
+        "type": "husnummer",
+        "id": "f9417664-2978-4e68-9cdb-26c983f5d98c",
+        "titel": "Vesterbrogade 1F, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "1F"
+      },
+      {
+        "type": "husnummer",
+        "id": "48866c4e-d272-4277-9742-5360f4f69e95",
+        "titel": "Vesterbrogade 1G, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "1G"
+      },
+      {
+        "type": "adresse",
+        "id": "27d8cbd0-85f1-45ca-bea6-5d03e542b084",
+        "titel": "Vesterbrogade 1H, 1620 København V",
+        "husnummerId": "436d97f4-60c3-434a-9b23-39bb97fdee0a"
+      },
+      {
+        "type": "husnummer",
+        "id": "e2c69b84-e212-47b7-b72c-d25d39ef6176",
+        "titel": "Vesterbrogade 1L, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "1L"
+      },
+      {
+        "type": "adresse",
+        "id": "f12ac087-0a15-4f08-bc6d-846aefa1faf3",
+        "titel": "Vesterbrogade 1M, 1620 København V",
+        "husnummerId": "47417fb1-ddcd-4709-b173-02baf478c906"
+      },
+      {
+        "type": "adresse",
+        "id": "20d050a2-2c29-4a49-8df9-4527b5c8c551",
+        "titel": "Vesterbrogade 1P, 1620 København V",
+        "husnummerId": "12dee348-535d-43e6-b1db-631e497f8e7b"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2324-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 2A, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "2A"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2325-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 2B, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "2B"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2326-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 2D, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "2D"
+      },
+      {
+        "type": "adresse",
+        "id": "a5855e94-e1e5-42d6-9b22-c84ea0e9df81",
+        "titel": "Vesterbrogade 2R, 1620 København V",
+        "husnummerId": "88d1a8b4-522b-4c71-8a4e-a8bb1242918d"
+      },
+      {
+        "type": "adresse",
+        "id": "712a61cd-d941-4a51-a129-f82de7f07509",
+        "titel": "Vesterbrogade 2S, 1620 København V",
+        "husnummerId": "622f33e7-31bd-4bf6-b645-5e61d5a75bf0"
+      },
+      {
+        "type": "adresse",
+        "id": "0b982214-5d77-44cf-a103-f9678c71e122",
+        "titel": "Vesterbrogade 2T, 1620 København V",
+        "husnummerId": "041d4349-0d32-4a9c-a1c5-8d41518c0ecc"
+      },
+      {
+        "type": "adresse",
+        "id": "7495ea27-3161-4f4a-b135-906f16405983",
+        "titel": "Vesterbrogade 2U, 1620 København V",
+        "husnummerId": "2c0b9289-24a7-4c15-9cf6-c468891e1a74"
+      },
+      {
+        "type": "adresse",
+        "id": "76dd0e83-45df-4943-8365-152f582ce729",
+        "titel": "Vesterbrogade 2V, 1620 København V",
+        "husnummerId": "c3a3f1c0-2b63-4db8-97c8-e25e63bc309e"
+      },
+      {
+        "type": "adresse",
+        "id": "ecc0294a-5fb8-435a-bd99-f1e0a630abf1",
+        "titel": "Vesterbrogade 2X, 1620 København V",
+        "husnummerId": "a8a75ef8-aa45-412c-8775-ec4a2a0ebe1e"
+      },
+      {
+        "type": "adresse",
+        "id": "986fcf6a-ac04-4bf4-9208-611b2b3bb1dd",
+        "titel": "Vesterbrogade 2Y, 1620 København V",
+        "husnummerId": "8f49d562-6db0-4a14-88af-64c38cabca5d"
+      },
+      {
+        "type": "adresse",
+        "id": "2f5317d3-7727-4e4c-8f77-12dec42048a4",
+        "titel": "Vesterbrogade 2Z, 1620 København V",
+        "husnummerId": "d8749c11-b6ec-498b-b20f-5a22cc9ef0d3"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2327-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 3, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "3"
+      },
+      {
+        "type": "adresse",
+        "id": "771aba4a-df5e-4c00-8157-054d4bdc66c4",
+        "titel": "Vesterbrogade 3A, 1620 København V",
+        "husnummerId": "35453a34-3519-4274-a8be-e3cecb040abe"
+      },
+      {
+        "type": "husnummer",
+        "id": "fd94cab5-4959-40c0-9ef5-65ad380900f8",
+        "titel": "Vesterbrogade 3B, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "3B"
+      },
+      {
+        "type": "husnummer",
+        "id": "c4e6c6ff-94b4-450e-a6d5-4afd1a122566",
+        "titel": "Vesterbrogade 4, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "4"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2328-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 4A, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "4A"
+      },
+      {
+        "type": "adresse",
+        "id": "4d1f5d9c-641d-411d-977c-179db90d63cd",
+        "titel": "Vesterbrogade 4B, 1620 København V",
+        "husnummerId": "0a3f507b-2329-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-232a-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 5, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "5"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-232b-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 6A, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "6A"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-232c-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 6C, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "6C"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-232d-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 6D, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "6D"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-232e-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 6E, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "6E"
+      },
+      {
+        "type": "adresse",
+        "id": "840b3431-4049-4c99-b1d7-f151114fc0f7",
+        "titel": "Vesterbrogade 7, 1620 København V",
+        "husnummerId": "0a3f507b-232f-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2330-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 8, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "8"
+      },
+      {
+        "type": "adresse",
+        "id": "b49a26f1-59ce-4a8d-9813-638ffb1df244",
+        "titel": "Vesterbrogade 9, 1620 København V",
+        "husnummerId": "5a27bd56-cd59-4935-9719-2548793b38b5"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2331-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 9A, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "9A"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2332-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 9B, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "9B"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2333-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 10, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "10"
+      },
+      {
+        "type": "adresse",
+        "id": "4da8f974-2bb7-4d75-ac5b-1644cf26ca82",
+        "titel": "Vesterbrogade 11, 1620 København V",
+        "husnummerId": "e536d0cd-6013-4be0-b335-27d027cb8749"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2334-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 11A, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "11A"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2335-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 11B, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "11B"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2336-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 11C, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "11C"
+      },
+      {
+        "type": "adresse",
+        "id": "9d4fedd8-644e-441e-8f68-8f3a53043599",
+        "titel": "Vesterbrogade 11G, 1620 København V",
+        "husnummerId": "34c6f017-3935-4969-8825-d8d9ccd95b41"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2337-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 12, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "12"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2338-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 13, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "13"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2339-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 14, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "14"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-233a-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 14A, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "14A"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-233b-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 14B, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "14B"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-233c-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 15, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "15"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-233d-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 15A, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "15A"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-233e-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 16, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "16"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-233f-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 17, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "17"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2340-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 17A, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "17A"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2341-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 18, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "18"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2342-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 19, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "19"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2343-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 20, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "20"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2344-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 20A, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "20A"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2345-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 20B, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "20B"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2346-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 20C, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "20C"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2347-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 22, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "22"
+      },
+      {
+        "type": "adresse",
+        "id": "e3bed47e-991f-4a82-a549-cb88c99be9f6",
+        "titel": "Vesterbrogade 23, 1620 København V",
+        "husnummerId": "00264a51-1a25-4f0c-8110-f8fcc978c14e"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2348-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 24, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "24"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2349-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 24A, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "24A"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-234a-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 24B, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "24B"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-234b-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 25, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "25"
+      },
+      {
+        "type": "adresse",
+        "id": "da013d3f-c695-4e17-be80-21bc064be482",
+        "titel": "Vesterbrogade 25B, 1620 København V",
+        "husnummerId": "66a7d8ac-d28d-4c75-805b-8046913fdb2c"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-234c-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 26, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "26"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-234d-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 27, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "27"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-234e-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 28, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "28"
+      },
+      {
+        "type": "adresse",
+        "id": "3ac16943-958d-4bf2-b711-072bf1af4131",
+        "titel": "Vesterbrogade 29, 1620 København V",
+        "husnummerId": "911d5353-0c95-4ab2-842a-309c07d52dc4"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-234f-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 29A, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "29A"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2350-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 29B, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "29B"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2351-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 29C, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "29C"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2352-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 29D, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "29D"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2353-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 29E, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "29E"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2354-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 29F, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "29F"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2355-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 29G, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "29G"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2356-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 29H, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "29H"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2357-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 30, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "30"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2358-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 31, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "31"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2359-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 32, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "32"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-235a-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 33, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "33"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-235b-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 33A, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "33A"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-235c-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 34, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "34"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-235d-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 35, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "35"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-235e-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 35A, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "35A"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-235f-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 36, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "36"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2360-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 37, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "37"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2361-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 38, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "38"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2362-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 38A, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "38A"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2363-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 39, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "39"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2364-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 40, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "40"
+      },
+      {
+        "type": "adresse",
+        "id": "43bebb41-6b5f-4e52-812b-efbe4b567baa",
+        "titel": "Vesterbrogade 40A, 1620 København V",
+        "husnummerId": "f75db1fd-81ee-432a-96a1-381908ce748b"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2365-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 41, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "41"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2366-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 41A, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "41A"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2367-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 41B, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "41B"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50a1-9278-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 41C, st., 1620 København V",
+        "husnummerId": "0a3f507b-2368-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-2369-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 41D, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "41D"
+      },
+      {
+        "type": "husnummer",
+        "id": "0a3f507b-236a-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 41E, 1620 København V",
+        "vejnavn": "Vesterbrogade",
+        "husnummer": "41E"
+      }
+    ]
+  }
+}

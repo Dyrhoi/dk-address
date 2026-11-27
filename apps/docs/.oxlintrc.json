@@ -1,0 +1,4 @@
+{
+  "extends": ["./node_modules/@repo/oxlint-config/react.json"],
+  "ignorePatterns": ["src/routeTree.gen.ts", ".source", ".output", ".nitro", ".tanstack"]
+}

@@ -1,0 +1,40 @@
+{
+  "url": "https://adressevaelger.dk/adresser/soeg?tekst=Vesterbrogade%2028%2C%20st%2C%201620%20K%C3%B8benhavn%20V&token=adressevaelger123",
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "beskrivelse": "",
+    "fund": [
+      {
+        "type": "adresse",
+        "id": "0a3f50a1-919f-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 28, st. 1, 1620 København V",
+        "husnummerId": "0a3f507b-234e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50a1-91a0-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 28, st. 2, 1620 København V",
+        "husnummerId": "0a3f507b-234e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50a1-91a1-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 28, st. 3, 1620 København V",
+        "husnummerId": "0a3f507b-234e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "0a3f50a1-91a2-32b8-e044-0003ba298018",
+        "titel": "Vesterbrogade 28, st. 4, 1620 København V",
+        "husnummerId": "0a3f507b-234e-32b8-e044-0003ba298018"
+      },
+      {
+        "type": "adresse",
+        "id": "20df0fd6-4e2b-4d4a-b84e-5960e47a7baf",
+        "titel": "Vesterbrogade 28, st., 1620 København V",
+        "husnummerId": "0a3f507b-234e-32b8-e044-0003ba298018"
+      }
+    ]
+  }
+}
