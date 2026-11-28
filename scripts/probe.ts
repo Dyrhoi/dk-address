@@ -2,7 +2,7 @@
 /**
  * Probe the raw KDS Adressevælger API (https://adressevaelger.dk).
  *
- * This deliberately talks to the API directly, not through @repo/adressevaelger,
+ * This deliberately talks to the API directly, not through @dk-address/client,
  * so it shows what KDS actually returns. Use it to explore quirks and to record
  * test fixtures.
  *

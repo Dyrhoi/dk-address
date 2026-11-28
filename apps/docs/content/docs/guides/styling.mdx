@@ -32,7 +32,7 @@ export interface AddressFieldProps extends Omit<AddressInputProps, "children"> {
 **Styled parts.** Re-export each part with your classes, shadcn-style, when product teams need to rearrange the anatomy. A part's `className` may be a string or a function of its state, so merge yours with the caller's using a small helper:
 
 ```tsx
-import { AddressInput, type AddressInputItemProps } from "@repo/adressevaelger/react";
+import { AddressInput, type AddressInputItemProps } from "@dk-address/react";
 
 type ClassName<State> = string | ((state: State) => string | undefined) | undefined;
 
@@ -149,10 +149,10 @@ Picking a street or a building doesn't finish the field: the text is rewritten a
 
 ## 7. Test your wrapper
 
-Pass a `client` with a fake `fetch` so tests never hit KDS:
+Pass a `client` from `@dk-address/client` with a fake `fetch`, so tests never hit KDS:
 
 ```tsx
-import { createClient } from "@repo/adressevaelger/client";
+import { createClient } from "@dk-address/client";
 
 const client = createClient({ fetch: fakeFetch });
 

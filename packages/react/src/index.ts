@@ -17,17 +17,17 @@ export {
   useAddressAutosuggest,
   type UseAddressAutosuggestResult,
 } from "./use-address-autosuggest.ts";
-export { suggestionKey } from "../client/normalize.ts";
+export { suggestionKey } from "@dk-address/client";
 export type {
   AccessAddress,
   Address,
   SearchKind,
   Suggestion,
   SuggestionType,
-} from "../client/types.ts";
+} from "@dk-address/client";
 export type {
   AddressAutosuggest,
   AutosuggestOptions,
   AutosuggestState,
   Selection,
-} from "../core/store.ts";
+} from "@dk-address/core";

@@ -7,7 +7,7 @@ references:
     icon: kds
 ---
 
-`@repo/adressevaelger` turns <Reference href="https://confluence.kds.dk/spaces/ADV/pages/234782998/Adressev%C3%A6lger+Adressevask" icon="kds">KDS Adressevælger</Reference>, Klimadatastyrelsen's replacement for DAWA's autocomplete, into an address field that guides people from a street name to a full address. New here? Start with the [Quickstart](/docs/quickstart).
+dk-address turns <Reference href="https://confluence.kds.dk/spaces/ADV/pages/234782998/Adressev%C3%A6lger+Adressevask" icon="kds">KDS Adressevælger</Reference>, Klimadatastyrelsen's replacement for DAWA's autocomplete, into an address field that guides people from a street name to a full address. New here? Start with the [Quickstart](/docs/quickstart).
 
 ## What you get
 
@@ -26,10 +26,12 @@ Everything specific to KDS lives in one store: the search, the caret gaps, house
 | A component library with its own autocomplete: Ant Design, MUI, Mantine, Chakra… | `useAddressAutosuggest()` driving that autocomplete | [Component libraries](/docs/guides/component-libraries), or the [Ant Design block](/docs/blocks/antd) |
 | No React                                                                         | `createAddressAutosuggest()`                        | [Core](/docs/reference/core)                                                                          |
 
-## Entry points
+## Packages
 
-| Import                        | What it is                                                                                                      |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `@repo/adressevaelger/react`  | `<AddressInput>` compound components, `useAddressInput()`, and `useAddressAutosuggest()` for other UI libraries |
-| `@repo/adressevaelger/core`   | Framework-free state machine: debounced search, caret, slots, selection                                         |
-| `@repo/adressevaelger/client` | Typed client for the KDS endpoints, including two undocumented ones                                             |
+| Package              | What it is                                                                                                      |
+| -------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `@dk-address/react`  | `<AddressInput>` compound components, `useAddressInput()`, and `useAddressAutosuggest()` for other UI libraries |
+| `@dk-address/core`   | Framework-free state machine: debounced search, caret, slots, selection                                         |
+| `@dk-address/client` | Typed client for the KDS endpoints, including two undocumented ones                                             |
+
+`@dk-address/react` brings `core` and `client` along. To import from one of those directly, such as `createClient()` to pass your own `fetch` in tests, add it to your dependencies too.

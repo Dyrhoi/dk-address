@@ -1,5 +1,5 @@
-// antd 6 block for @repo/adressevaelger. Copy this file into your app.
-// Needs: antd@6, @ant-design/icons@6, @repo/adressevaelger.
+// antd 6 block for @dk-address/react. Copy this file into your app.
+// Needs: antd@6, @ant-design/icons@6, @dk-address/react.
 
 import {
   AimOutlined,
@@ -15,7 +15,7 @@ import {
   type Address,
   type AutosuggestOptions,
   type Suggestion,
-} from "@repo/adressevaelger/react";
+} from "@dk-address/react";
 import { AutoComplete, Flex, Spin, Typography } from "antd";
 import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from "react";
 

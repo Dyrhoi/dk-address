@@ -11,7 +11,7 @@ references:
 ---
 
 ```ts
-import { createClient } from "@repo/adressevaelger/client";
+import { createClient } from "@dk-address/client";
 
 const kds = createClient(); // token defaults to KDS's shared "adressevaelger123"
 const suggestions = await kds.search("Vesterbrogade 28 1620", { kind: "address", limit: 20 });

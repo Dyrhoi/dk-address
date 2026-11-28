@@ -5,7 +5,7 @@ import {
   type AutosuggestOptions,
   type AutosuggestState,
   type Caret,
-} from "../core/store.ts";
+} from "@dk-address/core";
 
 /** Create one store for the component's lifetime, keep its options in sync and subscribe to it. */
 export function useAutosuggestStore(options: AutosuggestOptions): {

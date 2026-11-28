@@ -1,4 +1,4 @@
-import type { AutosuggestState, SearchKind } from "@repo/adressevaelger/react";
+import type { AutosuggestState, SearchKind } from "@dk-address/react";
 
 export function KindToggle({
   value,

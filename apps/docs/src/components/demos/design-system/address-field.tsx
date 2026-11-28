@@ -3,7 +3,7 @@ import {
   useAddressInput,
   type AddressInputProps,
   type Suggestion,
-} from "@repo/adressevaelger/react";
+} from "@dk-address/react";
 import { Building2, House, MapPin, Signpost, X } from "lucide-react";
 import { useEffect, useId, type ReactNode } from "react";
 

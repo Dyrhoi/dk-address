@@ -7,16 +7,15 @@ import { Component, type ReactNode } from "react";
 import { describe, expect, test } from "vitest";
 import { type Locator, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
-import { createClient } from "../../src/client/index.ts";
+import { createClient } from "@dk-address/client";
+import { fixtureFetch, sleep, type FixtureName } from "@repo/kds-fixtures";
 import {
   AddressInput,
   suggestionKey,
   useAddressAutosuggest,
   useAddressInput,
   type AddressInputProps,
-} from "../../src/react/index.ts";
-import type { FixtureName } from "../fixtures.ts";
-import { fixtureFetch, sleep } from "../helpers.ts";
+} from "../src/index.ts";
 
 const streetFlow: FixtureName[] = [
   "search-vesterbrog",

@@ -11,6 +11,10 @@ This block is written and re-added by `turbo` before repository-scoped commands 
 
 # Project notes
 
+## Packages
+
+`@dk-address/client`, `@dk-address/core` and `@dk-address/react` (`packages/client`, `packages/core`, `packages/react`) are the packages we publish; `react` depends on `core`, which depends on `client`. Everything else is private and named `@repo/*`. `client` and `core` stay framework-free: React and ui-sdk code goes in `@dk-address/react`.
+
 ## Dependencies
 
 A dependency used by more than one workspace gets an exact version (no `^` or `~`) in the root `package.json` catalog (`workspaces.catalog`), and each workspace lists it as `"catalog:"`. Move a dependency there as soon as a second workspace adds it. Keep `tailwindcss` and `@tailwindcss/vite` on the same version. `peerDependencies` keep their ranges. After editing a manifest, run `bun install` and commit `bun.lock`.
@@ -21,15 +25,15 @@ Before relying on how the KDS API behaves, check it with the probe CLI. It calls
 
 - `bun scripts/probe.ts search "<text>" [--kind address|accessAddress] [--param key=value]`
 - `bun scripts/probe.ts get <address|accessAddress|street> <id> [--units|--house-numbers] [--shape]`
-- `--save <file>` records a response as a test fixture in `packages/adressevaelger/test/fixtures/`. Then add it to `packages/adressevaelger/test/fixtures.ts` (static imports, so the browser bundle has it too).
+- `--save <file>` records a response as a test fixture in `packages/kds-fixtures/src/fixtures/`. Then add it to `packages/kds-fixtures/src/fixtures.ts` (static imports, so the browser bundle has it too).
 
 Known quirks are in `apps/docs/content/docs/kds-api.mdx`. Update that page when you find a new one.
 
 ## ui-sdk
 
-`<AddressInput>` (`packages/adressevaelger/src/react/address-input.tsx`) is built on ui-sdk's Autocomplete, but ui-sdk is an implementation detail: never export ui-sdk components, names or entry points from the package, and keep the docs app free of direct ui-sdk imports.
+`<AddressInput>` (`packages/react/src/address-input.tsx`) is built on ui-sdk's Autocomplete, but ui-sdk is an implementation detail: never export ui-sdk components, names or entry points from `@dk-address/react`, and keep the docs app free of direct ui-sdk imports.
 
-Before changing that code, follow the ui-sdk skill (`.claude/skills/ui-sdk`) and read `packages/adressevaelger/node_modules/@ui-sdk/react/docs/llms.txt`. To build a new part, also search `docs/core.md` there by heading, and read `rendering.md` next to it.
+Before changing that code, follow the ui-sdk skill (`.claude/skills/ui-sdk`) and read `packages/react/node_modules/@ui-sdk/react/docs/llms.txt`. To build a new part, also search `docs/core.md` there by heading, and read `rendering.md` next to it.
 
 ## Blocks
 

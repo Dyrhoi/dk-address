@@ -1,4 +1,4 @@
-import { AddressInput, useAddressInput, type SearchKind } from "@repo/adressevaelger/react";
+import { AddressInput, useAddressInput, type SearchKind } from "@dk-address/react";
 import { useState } from "react";
 import { KindToggle, StateInspector } from "./state-inspector";
 

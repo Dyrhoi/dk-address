@@ -4,7 +4,7 @@ description: The framework-free state machine behind both bindings.
 ---
 
 ```ts
-import { createAddressAutosuggest } from "@repo/adressevaelger/core";
+import { createAddressAutosuggest } from "@dk-address/core";
 
 const store = createAddressAutosuggest({ kind: "address", onSelect: console.log });
 const stop = store.subscribe(() => render(store.getState()));

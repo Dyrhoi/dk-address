@@ -1,14 +1,15 @@
-import { createClient, type AdressevaelgerClient } from "../client/client.ts";
-import { isAbortError } from "../client/errors.ts";
-import { sanitizeQuery } from "../client/query.ts";
-import type {
-  AccessAddress,
-  AccessAddressSuggestion,
-  Address,
-  AddressSuggestion,
-  SearchKind,
-  Suggestion,
-} from "../client/types.ts";
+import {
+  createClient,
+  isAbortError,
+  sanitizeQuery,
+  type AccessAddress,
+  type AccessAddressSuggestion,
+  type Address,
+  type AddressSuggestion,
+  type AdressevaelgerClient,
+  type SearchKind,
+  type Suggestion,
+} from "@dk-address/client";
 import { matchHouseNumbers, mergeSuggestions } from "./house-numbers.ts";
 import { planSelection, type SlotTemplate } from "./refine.ts";
 import { readSlot, type Slot } from "./slot.ts";

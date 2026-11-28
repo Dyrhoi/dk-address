@@ -12,4 +12,4 @@ export {
 export { matchHouseNumbers, mergeSuggestions } from "./house-numbers.ts";
 export { planSelection, type SelectionPlan, type SlotKind, type SlotTemplate } from "./refine.ts";
 export { readSlot, type Slot } from "./slot.ts";
-export { suggestionKey } from "../client/normalize.ts";
+export { suggestionKey } from "@dk-address/client";

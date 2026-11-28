@@ -5,7 +5,8 @@ import {
   type AdressevaelgerClient,
   type StreetSuggestion,
   type Suggestion,
-} from "../src/client/index.ts";
+} from "@dk-address/client";
+import { fixtureFetch, sleep, type FixtureName } from "@repo/kds-fixtures";
 import {
   createAddressAutosuggest,
   matchHouseNumbers,
@@ -13,9 +14,7 @@ import {
   planSelection,
   readSlot,
   type Selection,
-} from "../src/core/index.ts";
-import type { FixtureName } from "./fixtures.ts";
-import { fixtureFetch, sleep } from "./helpers.ts";
+} from "../src/index.ts";
 
 const vesterbrogade: StreetSuggestion = {
   type: "street",

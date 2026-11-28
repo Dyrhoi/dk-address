@@ -4,6 +4,6 @@
     "**/routeTree.gen.ts",
     ".claude/skills/**",
     "skills-lock.json",
-    "**/test/fixtures/**"
+    "packages/kds-fixtures/src/fixtures/**"
   ]
 }

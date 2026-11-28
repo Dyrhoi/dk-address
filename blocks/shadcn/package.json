@@ -11,7 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@repo/adressevaelger": "workspace:*",
+    "@dk-address/react": "workspace:*",
     "clsx": "2.1.1",
     "lucide-react": "catalog:",
     "react": "catalog:",
@@ -19,6 +19,8 @@
     "tailwind-merge": "3.7.1"
   },
   "devDependencies": {
+    "@dk-address/client": "workspace:*",
+    "@repo/kds-fixtures": "workspace:*",
     "@repo/oxlint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@repo/vitest-config": "workspace:*",

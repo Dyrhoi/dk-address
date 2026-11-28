@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { AdressevaelgerError, createClient, sanitizeQuery } from "../src/client/index.ts";
-import { fixtureFetch, staticFetch } from "./helpers.ts";
+import { fixtureFetch, staticFetch } from "@repo/kds-fixtures";
+import { AdressevaelgerError, createClient, sanitizeQuery } from "../src/index.ts";
 
 const EMPTY = { status: "ok", beskrivelse: "", fund: [] };
 

@@ -2,15 +2,14 @@
  * Runs in real Chrome through Vitest browser mode, with the block inside an Ant Design
  * `Form.Item`. Requests are answered from recorded fixtures, so there is no network.
  */
-import { createClient } from "@repo/adressevaelger/client";
+import { createClient } from "@dk-address/client";
 import { Form, type FormInstance } from "antd";
 import { useEffect } from "react";
 import { describe, expect, test } from "vitest";
 import { page, userEvent, type Locator } from "vitest/browser";
 import { render } from "vitest-browser-react";
 // The library's recorded KDS responses, so tests never hit the real API.
-import type { FixtureName } from "../../../packages/adressevaelger/test/fixtures.ts";
-import { fixtureFetch } from "../../../packages/adressevaelger/test/helpers.ts";
+import { fixtureFetch, type FixtureName } from "@repo/kds-fixtures";
 import {
   AddressAutoComplete,
   type AddressAutoCompleteProps,

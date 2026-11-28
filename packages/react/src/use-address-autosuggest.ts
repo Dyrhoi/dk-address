@@ -1,5 +1,5 @@
 import { useRef, type RefObject } from "react";
-import type { AddressAutosuggest, AutosuggestOptions, AutosuggestState } from "../core/store.ts";
+import type { AddressAutosuggest, AutosuggestOptions, AutosuggestState } from "@dk-address/core";
 import { useAutosuggestStore, useCaretPlacement } from "./use-autosuggest-store.ts";
 
 export interface UseAddressAutosuggestResult {

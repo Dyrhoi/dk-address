@@ -20,14 +20,13 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { suggestionKey } from "../client/normalize.ts";
-import type { Suggestion } from "../client/types.ts";
+import { suggestionKey, type Suggestion } from "@dk-address/client";
 import type {
   AddressAutosuggest,
   AutosuggestOptions,
   AutosuggestState,
   Selection,
-} from "../core/store.ts";
+} from "@dk-address/core";
 import { useAddressAutosuggest } from "./use-address-autosuggest.ts";
 
 // ui-sdk's Autocomplete does the combobox ARIA, keyboard, focus and popup positioning.

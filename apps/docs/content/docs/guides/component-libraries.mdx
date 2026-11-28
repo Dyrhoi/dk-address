@@ -10,7 +10,7 @@ Styling everything yourself, for example with shadcn/ui? See [Styling AddressInp
 Your library's autocomplete already does the ARIA, the keyboard, the popup and the styling. Don't render ours next to it; drive yours with the store instead. [`useAddressAutosuggest(options)`](/docs/reference/hooks#useaddressautosuggest) renders nothing and returns `{ state, store, inputRef }`:
 
 ```tsx
-import { suggestionKey, useAddressAutosuggest } from "@repo/adressevaelger/react";
+import { suggestionKey, useAddressAutosuggest } from "@dk-address/react";
 
 const { state, store, inputRef } = useAddressAutosuggest({ kind: "address" });
 ```

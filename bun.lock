@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "kds-address",
+      "name": "dk-address",
       "devDependencies": {
         "oxfmt": "0.72.0",
         "oxlint": "1.87.0",
@@ -14,7 +14,7 @@
     "apps/docs": {
       "name": "docs",
       "dependencies": {
-        "@repo/adressevaelger": "workspace:*",
+        "@dk-address/react": "workspace:*",
         "@tanstack/react-router": "1.170.46",
         "@tanstack/react-router-devtools": "1.167.3",
         "@tanstack/react-start": "1.169.5",
@@ -47,12 +47,14 @@
       "version": "0.0.0",
       "dependencies": {
         "@ant-design/icons": "6.3.4",
-        "@repo/adressevaelger": "workspace:*",
+        "@dk-address/react": "workspace:*",
         "antd": "6.7.2",
         "react": "catalog:",
         "react-dom": "catalog:",
       },
       "devDependencies": {
+        "@dk-address/client": "workspace:*",
+        "@repo/kds-fixtures": "workspace:*",
         "@repo/oxlint-config": "workspace:*",
         "@repo/typescript-config": "workspace:*",
         "@repo/vitest-config": "workspace:*",
@@ -70,7 +72,7 @@
       "name": "@repo/block-shadcn",
       "version": "0.0.0",
       "dependencies": {
-        "@repo/adressevaelger": "workspace:*",
+        "@dk-address/react": "workspace:*",
         "clsx": "2.1.1",
         "lucide-react": "catalog:",
         "react": "catalog:",
@@ -78,6 +80,8 @@
         "tailwind-merge": "3.7.1",
       },
       "devDependencies": {
+        "@dk-address/client": "workspace:*",
+        "@repo/kds-fixtures": "workspace:*",
         "@repo/oxlint-config": "workspace:*",
         "@repo/typescript-config": "workspace:*",
         "@repo/vitest-config": "workspace:*",
@@ -94,14 +98,55 @@
         "vitest-browser-react": "catalog:",
       },
     },
-    "packages/adressevaelger": {
-      "name": "@repo/adressevaelger",
+    "packages/client": {
+      "name": "@dk-address/client",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@repo/kds-fixtures": "workspace:*",
+        "@repo/oxlint-config": "workspace:*",
+        "@repo/typescript-config": "workspace:*",
+        "@types/bun": "catalog:",
+        "vitest": "catalog:",
+      },
+    },
+    "packages/core": {
+      "name": "@dk-address/core",
       "version": "0.0.0",
       "dependencies": {
+        "@dk-address/client": "workspace:*",
+      },
+      "devDependencies": {
+        "@repo/kds-fixtures": "workspace:*",
+        "@repo/oxlint-config": "workspace:*",
+        "@repo/typescript-config": "workspace:*",
+        "@types/bun": "catalog:",
+        "vitest": "catalog:",
+      },
+    },
+    "packages/kds-fixtures": {
+      "name": "@repo/kds-fixtures",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@repo/oxlint-config": "workspace:*",
+        "@repo/typescript-config": "workspace:*",
+        "@types/bun": "catalog:",
+      },
+    },
+    "packages/oxlint-config": {
+      "name": "@repo/oxlint-config",
+      "version": "0.0.0",
+    },
+    "packages/react": {
+      "name": "@dk-address/react",
+      "version": "0.0.0",
+      "dependencies": {
+        "@dk-address/client": "workspace:*",
+        "@dk-address/core": "workspace:*",
         "@ui-sdk/core": "0.1.0-beta.17",
         "@ui-sdk/react": "0.1.0-beta.17",
       },
       "devDependencies": {
+        "@repo/kds-fixtures": "workspace:*",
         "@repo/oxlint-config": "workspace:*",
         "@repo/typescript-config": "workspace:*",
         "@repo/vitest-config": "workspace:*",
@@ -120,14 +165,6 @@
         "react": ">=19",
         "react-dom": ">=19",
       },
-      "optionalPeers": [
-        "react",
-        "react-dom",
-      ],
-    },
-    "packages/oxlint-config": {
-      "name": "@repo/oxlint-config",
-      "version": "0.0.0",
     },
     "packages/typescript-config": {
       "name": "@repo/typescript-config",
@@ -214,6 +251,12 @@
     "@base-ui/utils": ["@base-ui/utils@0.5.0", "", { "dependencies": { "@babel/runtime": "^7.29.7 || ^8.0.0", "@floating-ui/utils": "^0.2.12", "reselect": "^5.3.0", "use-sync-external-store": "^1.7.0" }, "peerDependencies": { "@types/react": "^17 || ^18 || ^19", "react": "^17 || ^18 || ^19", "react-dom": "^17 || ^18 || ^19" }, "optionalPeers": ["@types/react"] }, "sha512-dYGGcEttjkYiMoa5nHm8vLaJ2UcuTWxo3BFAwOYXeRg/q7UVVvA6cacEIXEs3FgBfK1CGtW1ptElqs7wsx+t9A=="],
 
     "@blazediff/core": ["@blazediff/core@1.10.0", "", {}, "sha512-AOQff0zgR7cGsZL+4E7hVkmujoPUpm0J9xzWGWZj5wCjd3gmxESXAPfKyuzs93VdpQNFhHlBhfOjrcZ+XTERtQ=="],
+
+    "@dk-address/client": ["@dk-address/client@workspace:packages/client"],
+
+    "@dk-address/core": ["@dk-address/core@workspace:packages/core"],
+
+    "@dk-address/react": ["@dk-address/react@workspace:packages/react"],
 
     "@emnapi/core": ["@emnapi/core@2.0.0-beta.2", "", { "dependencies": { "@emnapi/wasi-threads": "2.2.0", "tslib": "^2.4.0" } }, "sha512-MzCVoWtcg4Pm2B3je5mMvYMvj3MmBKw+fU7vbsJc9/iT8ip6/eYIHo/Dsm/mr+wsHB6SEyJDuxB09Yy6r/8+4A=="],
 
@@ -479,11 +522,11 @@
 
     "@rc-component/virtual-list": ["@rc-component/virtual-list@1.6.0", "", { "dependencies": { "@babel/runtime": "^8.0.0", "@rc-component/resize-observer": "^1.0.1", "@rc-component/util": "^1.4.0", "clsx": "^2.1.1" }, "peerDependencies": { "react": ">=18.0.0", "react-dom": ">=18.0.0" } }, "sha512-aHPlTWVtfgDmzb4oJNrqBW1yeEdFeIS28EoJLQ/dGBgZPRlrQ84c2Rk/Il6JxDUV5P7FDtNFD0aXc7EB22kR3Q=="],
 
-    "@repo/adressevaelger": ["@repo/adressevaelger@workspace:packages/adressevaelger"],
-
     "@repo/block-antd": ["@repo/block-antd@workspace:blocks/antd"],
 
     "@repo/block-shadcn": ["@repo/block-shadcn@workspace:blocks/shadcn"],
+
+    "@repo/kds-fixtures": ["@repo/kds-fixtures@workspace:packages/kds-fixtures"],
 
     "@repo/oxlint-config": ["@repo/oxlint-config@workspace:packages/oxlint-config"],
 

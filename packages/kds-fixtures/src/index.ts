@@ -1,4 +1,7 @@
+// Test helpers that answer KDS requests from recorded responses, shared by every package and block.
 import { fixtures, type FixtureName } from "./fixtures.ts";
+
+export type { FixtureName };
 
 /** A response recorded with `bun scripts/probe.ts … --save`. */
 export interface Fixture {

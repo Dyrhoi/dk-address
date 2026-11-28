@@ -1,4 +1,4 @@
-import type { Selection } from "@repo/adressevaelger/react";
+import type { Selection } from "@dk-address/react";
 import { MapPinIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import {

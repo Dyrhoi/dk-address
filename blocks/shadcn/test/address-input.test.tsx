@@ -3,12 +3,12 @@
  * see Tailwind's output and not just class names. Requests are answered from recorded fixtures.
  */
 import "../src/styles.css";
-import { createClient } from "@repo/adressevaelger/client";
+import { createClient } from "@dk-address/client";
 import { describe, expect, test } from "vitest";
 import { userEvent, type Locator } from "vitest/browser";
 import { render } from "vitest-browser-react";
 // The library's recorded KDS responses, so tests never hit the real API.
-import { fixtureFetch } from "../../../packages/adressevaelger/test/helpers.ts";
+import { fixtureFetch } from "@repo/kds-fixtures";
 import {
   AddressInput,
   AddressInputClear,

@@ -1,4 +1,4 @@
-import type { AccessAddress, AccessAddressSuggestion, Suggestion } from "../client/types.ts";
+import type { AccessAddress, AccessAddressSuggestion, Suggestion } from "@dk-address/client";
 
 const collator = new Intl.Collator("da", { numeric: true, sensitivity: "base" });
 

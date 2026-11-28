@@ -1,14 +1,19 @@
-# kds-address
+# dk-address
 
 A headless, English-first address autosuggest for [KDS Adressevælger](https://confluence.kds.dk/spaces/ADV/pages/234782998), the replacement for DAWA's autocomplete. Bun + Turborepo monorepo.
 
-| Path                                                           | What it is                                                                                                                                                                                                                       |
-| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`packages/adressevaelger`](packages/adressevaelger)           | `@repo/adressevaelger`: `/client` (typed KDS client), `/core` (framework-free state machine with caret placement), `/react` (unstyled `<AddressInput>` compound components and `useAddressAutosuggest()` for other UI libraries) |
-| [`blocks/antd`](blocks/antd), [`blocks/shadcn`](blocks/shadcn) | Copy-paste Ant Design and shadcn/ui blocks, each tested with its own dependencies; the docs iframe their demos                                                                                                                   |
-| [`apps/docs`](apps/docs)                                       | Fumadocs + TanStack Start docs with live stories against the real API (`bun run dev` from the root starts the docs and the block demos, then open http://localhost:3000/docs)                                                    |
-| [`packages/vitest-config`](packages/vitest-config)             | `@repo/vitest-config`: shared Vitest browser-mode settings for testing React in real Chrome                                                                                                                                      |
-| [`scripts/probe.ts`](scripts/probe.ts)                         | CLI for poking the raw KDS API and recording test fixtures                                                                                                                                                                       |
+| Path                                                           | What it is                                                                                                                                                                    |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`packages/client`](packages/client)                           | `@dk-address/client`: typed KDS client                                                                                                                                        |
+| [`packages/core`](packages/core)                               | `@dk-address/core`: framework-free state machine with caret placement                                                                                                         |
+| [`packages/react`](packages/react)                             | `@dk-address/react`: unstyled `<AddressInput>` compound components and `useAddressAutosuggest()` for other UI libraries                                                       |
+| [`packages/kds-fixtures`](packages/kds-fixtures)               | `@repo/kds-fixtures`: recorded KDS responses and `fixtureFetch()`, for the tests of every package and block                                                                   |
+| [`blocks/antd`](blocks/antd), [`blocks/shadcn`](blocks/shadcn) | Copy-paste Ant Design and shadcn/ui blocks, each tested with its own dependencies; the docs iframe their demos                                                                |
+| [`apps/docs`](apps/docs)                                       | Fumadocs + TanStack Start docs with live stories against the real API (`bun run dev` from the root starts the docs and the block demos, then open http://localhost:3000/docs) |
+| [`packages/vitest-config`](packages/vitest-config)             | `@repo/vitest-config`: shared Vitest browser-mode settings for testing React in real Chrome                                                                                   |
+| [`scripts/probe.ts`](scripts/probe.ts)                         | CLI for poking the raw KDS API and recording test fixtures                                                                                                                    |
+
+`@dk-address/*` are the packages we will publish to npm (they stay `private` until they have a build step). Everything named `@repo/*` stays inside this repo.
 
 ## Requirements
 
@@ -44,7 +49,7 @@ CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs format check, l
 
 Anything that renders React runs in real, headless Chrome, with trusted clicks and key presses. There is no jsdom, happy-dom or Testing Library: caret placement, focus, popups and virtualized lists only behave for real in a browser.
 
-Every package tests with [Vitest](https://vitest.dev), on Node. React tests run in [browser mode](https://vitest.dev/guide/browser/), through Playwright. Each package has a `vitest.config.ts` that spreads `browserTest(playwright)` from [`@repo/vitest-config`](packages/vitest-config), which sets up Chrome, the timeouts and ui-sdk's strict mode. `packages/adressevaelger` adds a `unit` project for `/client` and `/core`, whose tests in `test/*.test.ts` run on Node without a browser. Its browser tests are in `test/browser/`.
+Every package tests with [Vitest](https://vitest.dev), on Node. React tests run in [browser mode](https://vitest.dev/guide/browser/), through Playwright. `packages/react` and each block have a `vitest.config.ts` that spreads `browserTest(playwright)` from [`@repo/vitest-config`](packages/vitest-config), which sets up Chrome, the timeouts and ui-sdk's strict mode. `packages/client` and `packages/core` render nothing, so their tests run on Node without a browser.
 
 - Render with `render()` from `vitest-browser-react` and find elements by role and name (`getByRole("combobox", { name: "Address" })`). Enter text with `locator.fill()`, press keys with `userEvent.keyboard("{ArrowDown}")`, and wait with `expect.element()` or `expect.poll()`. A stuck wait fails with its own message before the 5 s test timeout.
 - When a test fails, Vitest prints a timeline of its steps and saves a screenshot to `.vitest/attachments/`. When an element can't be found, it prints the page's accessibility tree. Run `bun run test -- --browser.headless=false` in a package to watch the tests run.
@@ -53,7 +58,7 @@ Every package tests with [Vitest](https://vitest.dev), on Node. React tests run 
 
 Run tests with `bun run test`, through turbo or inside a package. Vitest needs `node` on `PATH`: under Bun its worker pool doesn't start.
 
-Every test answers KDS requests from recorded fixtures (`fixtureFetch()` in `packages/adressevaelger/test/helpers.ts`), so nothing touches the network.
+Every test answers KDS requests from recorded fixtures (`fixtureFetch()` from [`@repo/kds-fixtures`](packages/kds-fixtures/src/index.ts)), so nothing touches the network.
 
 ## Shared configs
 
@@ -122,7 +127,7 @@ To add a block, copy `blocks/antd`, swap the library and give its dev server a f
 bun scripts/probe.ts search "Vesterbrogade 28 1620"
 bun scripts/probe.ts search "Vesterbrog" --kind accessAddress --param kommunekode=0101
 bun scripts/probe.ts get address 0a3f50a1-919f-32b8-e044-0003ba298018 --shape
-bun scripts/probe.ts get street 60c6e9dd-9655-4d19-8df8-648ad40c1baf --house-numbers --save packages/adressevaelger/test/fixtures/street-house-numbers.json
+bun scripts/probe.ts get street 60c6e9dd-9655-4d19-8df8-648ad40c1baf --house-numbers --save packages/kds-fixtures/src/fixtures/street-house-numbers.json
 ```
 
-Flags: `--kind`, `--param key=value`, `--raw`, `--shape`, `--save <file>`, `--n <rows>` and `--token`. The file's header has the full usage. After saving a fixture, add it to [`packages/adressevaelger/test/fixtures.ts`](packages/adressevaelger/test/fixtures.ts) so tests (including the browser bundle) can load it by name. What we've learned so far is on the docs site's "KDS API notes" page ([`apps/docs/content/docs/kds-api.mdx`](apps/docs/content/docs/kds-api.mdx)).
+Flags: `--kind`, `--param key=value`, `--raw`, `--shape`, `--save <file>`, `--n <rows>` and `--token`. The file's header has the full usage. After saving a fixture, add it to [`packages/kds-fixtures/src/fixtures.ts`](packages/kds-fixtures/src/fixtures.ts) so tests (including the browser bundle) can load it by name. What we've learned so far is on the docs site's "KDS API notes" page ([`apps/docs/content/docs/kds-api.mdx`](apps/docs/content/docs/kds-api.mdx)).

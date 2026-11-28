@@ -1,5 +1,5 @@
-// shadcn/ui block for @repo/adressevaelger. Copy into components/ui/address-input.tsx.
-// Needs: @repo/adressevaelger, lucide-react, and the cn() helper every shadcn/ui project has.
+// shadcn/ui block for @dk-address/react. Copy into components/ui/address-input.tsx.
+// Needs: @dk-address/react, lucide-react, and the cn() helper every shadcn/ui project has.
 "use client";
 
 import {
@@ -16,7 +16,7 @@ import {
   type AddressInputProps,
   type AddressInputStatusProps,
   type Suggestion,
-} from "@repo/adressevaelger/react";
+} from "@dk-address/react";
 import { Building2Icon, HouseIcon, MapPinIcon, SignpostIcon, XIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";

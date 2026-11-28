@@ -1,4 +1,4 @@
-import type { SearchKind, Suggestion } from "../client/types.ts";
+import type { SearchKind, Suggestion } from "@dk-address/client";
 
 /** What the empty gap at the caret is waiting for. */
 export type SlotKind = "houseNumber" | "unit";

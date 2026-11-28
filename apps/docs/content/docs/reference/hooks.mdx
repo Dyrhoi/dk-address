@@ -8,12 +8,12 @@ description: Read the address field's state, or run the address search under you
 | [`useAddressInput()`](#useaddressinput)             | Read and act on the state of an `<AddressInput>` from inside it               | Nothing; needs `<AddressInput>` around it |
 | [`useAddressAutosuggest()`](#useaddressautosuggest) | Run the address search with your own input, or another library's autocomplete | Nothing; works on its own                 |
 
-Both come from `@repo/adressevaelger/react`.
+Both come from `@dk-address/react`.
 
 ## useAddressInput
 
 ```tsx
-import { AddressInput, useAddressInput } from "@repo/adressevaelger/react";
+import { AddressInput, useAddressInput } from "@dk-address/react";
 
 function SelectedAddress() {
   const { state } = useAddressInput();
@@ -41,7 +41,7 @@ Typical uses are a hidden form input with the selected id, a hint while a [gap](
 ## useAddressAutosuggest
 
 ```tsx
-import { suggestionKey, useAddressAutosuggest } from "@repo/adressevaelger/react";
+import { suggestionKey, useAddressAutosuggest } from "@dk-address/react";
 
 function MyAddressField() {
   const { state, store, inputRef } = useAddressAutosuggest({ kind: "address" });

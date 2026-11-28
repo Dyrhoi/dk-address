@@ -12,12 +12,14 @@
   },
   "dependencies": {
     "@ant-design/icons": "6.3.4",
-    "@repo/adressevaelger": "workspace:*",
+    "@dk-address/react": "workspace:*",
     "antd": "6.7.2",
     "react": "catalog:",
     "react-dom": "catalog:"
   },
   "devDependencies": {
+    "@dk-address/client": "workspace:*",
+    "@repo/kds-fixtures": "workspace:*",
     "@repo/oxlint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@repo/vitest-config": "workspace:*",

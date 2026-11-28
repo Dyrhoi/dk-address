@@ -1,0 +1,21 @@
+{
+  "name": "@dk-address/client",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "bun lint --deny-warnings",
+    "typecheck": "bun check",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@repo/kds-fixtures": "workspace:*",
+    "@repo/oxlint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/bun": "catalog:",
+    "vitest": "catalog:"
+  }
+}
