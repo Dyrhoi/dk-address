@@ -3,7 +3,7 @@
  * are trusted input events, so this is the same code path a user hits. Requests are answered
  * from recorded fixtures, so there is no network.
  */
-import { Component, type ReactNode } from "react";
+import { Component, createRef, type ReactNode } from "react";
 import { describe, expect, test } from "vitest";
 import { type Locator, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
@@ -114,6 +114,12 @@ async function enter(field: Locator, text: string) {
   await field.click();
   await field.fill(text);
 }
+
+/** Sized by the anchor alone: no padding, border or margin from the popover UA styles. */
+const popupStyle = { width: "var(--anchor-width)", padding: 0, border: 0, margin: 0 };
+
+/** Left edge and width in whole pixels, so a failure shows both boxes. */
+const edges = (rect: DOMRect) => ({ left: Math.round(rect.left), width: Math.round(rect.width) });
 
 const caret = (field: Locator) => (field.element() as HTMLInputElement).selectionStart;
 
@@ -241,6 +247,65 @@ describe("AddressInput", () => {
     await expect.poll(() => screen.getByRole("option").elements()).toHaveLength(33);
     await screen.getByRole("button", { name: "Clear" }).click();
     await expect.element(input).toHaveValue("");
+  });
+
+  test("the popup lines up with Control, not the input inside it", async () => {
+    const controlRef = createRef<HTMLDivElement>();
+    const screen = await render(
+      <AddressInput
+        client={createClient({ fetch: fixtureFetch("search-vesterbrog") })}
+        debounceMs={0}
+      >
+        <AddressInput.Label>Address</AddressInput.Label>
+        <AddressInput.Control
+          ref={controlRef}
+          data-testid="control"
+          // Away from the viewport edge, which the popup keeps a few pixels from.
+          style={{ display: "flex", gap: 8, padding: "0 12px", marginLeft: 40, width: "24rem" }}
+        >
+          <span aria-hidden="true" style={{ width: 16 }} />
+          <AddressInput.Input style={{ flex: 1, minWidth: 0 }} />
+          <AddressInput.Clear>Clear</AddressInput.Clear>
+        </AddressInput.Control>
+        <AddressInput.Popup data-testid="popup" style={popupStyle}>
+          <AddressInput.List />
+        </AddressInput.Popup>
+      </AddressInput>,
+    );
+    const input = screen.getByRole("combobox", { name: "Address" });
+    await enter(input, "Vesterbrog");
+    await expect.poll(() => screen.getByRole("option").elements()).toHaveLength(33);
+
+    const control = screen.getByTestId("control").element();
+    expect(controlRef.current).toBe(control);
+    const box = control.getBoundingClientRect();
+    // The input starts after the padding and the icon, so lining up with it would be visible.
+    expect(input.element().getBoundingClientRect().left - box.left).toBeGreaterThan(20);
+    const popup = () => screen.getByTestId("popup").element().getBoundingClientRect();
+    await expect.poll(() => edges(popup())).toEqual(edges(box));
+  });
+
+  test("without Control, the popup lines up with the input", async () => {
+    const screen = await render(
+      <AddressInput
+        client={createClient({ fetch: fixtureFetch("search-vesterbrog") })}
+        debounceMs={0}
+      >
+        <AddressInput.Label>Address</AddressInput.Label>
+        {/* Away from the viewport edge, which the popup keeps a few pixels from. */}
+        <AddressInput.Input style={{ marginLeft: 40, width: "20rem" }} />
+        <AddressInput.Popup data-testid="popup" style={popupStyle}>
+          <AddressInput.List />
+        </AddressInput.Popup>
+      </AddressInput>,
+    );
+    const input = screen.getByRole("combobox", { name: "Address" });
+    await enter(input, "Vesterbrog");
+    await expect.poll(() => screen.getByRole("option").elements()).toHaveLength(33);
+
+    const box = input.element().getBoundingClientRect();
+    const popup = () => screen.getByTestId("popup").element().getBoundingClientRect();
+    await expect.poll(() => edges(popup())).toEqual(edges(box));
   });
 
   // A moment after a pick, ui-sdk checks that onOpenChange either let the popup close or
