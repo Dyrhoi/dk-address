@@ -11,7 +11,7 @@
  *   bun scripts/release.ts publish [dir]     publish the tarballs in dir, then tag them
  *
  * Flags:
- *   --no-tag    skip `changeset tag` after publishing (for the first publish, which isn't a release)
+ *   --no-tag    skip `changeset git-tag` after publishing (for the first publish, which isn't a release)
  *
  * `dir` defaults to `.release`. Build first: `bun run build --filter="@dk-address/*"`.
  *
@@ -166,7 +166,7 @@ async function publish(dir: string, { tag }: { tag: boolean }) {
 
   // Tags every package version that has no tag yet. Run by the release workflow, this also writes
   // the tags to CHANGESETS_OUTPUT, which changesets/action reads to push them and create releases.
-  if (tag) await $`bun x changeset tag`.cwd(ROOT);
+  if (tag) await $`bun x changeset git-tag`.cwd(ROOT);
 }
 
 const args = process.argv.slice(2);
