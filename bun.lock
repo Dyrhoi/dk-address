@@ -105,7 +105,7 @@
     },
     "packages/client": {
       "name": "@dk-address/client",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "devDependencies": {
         "@repo/kds-fixtures": "workspace:*",
         "@repo/oxlint-config": "workspace:*",
@@ -116,7 +116,7 @@
     },
     "packages/core": {
       "name": "@dk-address/core",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "dependencies": {
         "@dk-address/client": "workspace:*",
       },
@@ -143,7 +143,7 @@
     },
     "packages/react": {
       "name": "@dk-address/react",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "dependencies": {
         "@dk-address/client": "workspace:*",
         "@dk-address/core": "workspace:*",

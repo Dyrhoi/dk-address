@@ -1,5 +1,14 @@
 # @dk-address/react
 
+## 0.1.1
+
+### Patch Changes
+
+- [#10](https://github.com/Dyrhoi/dk-address/pull/10) [`eb7acda`](https://github.com/Dyrhoi/dk-address/commit/eb7acdac3e7127a4d14e388ba6312d26683702d3) Thanks [@Dyrhoi](https://github.com/Dyrhoi)! - Render `AddressInput` and its parts from a React Server Component, like a page in the Next.js App Router. The modules that use React state now start with `"use client"`, so importing the package from the server no longer fails with `createContext is not a function`, and `<AddressInput.Label>` and the other parts work through the dot there too. Functions such as `onSelect` still can't be passed from a Server Component: put those fields in your own client component.
+- Updated dependencies []:
+  - @dk-address/client@0.1.1
+  - @dk-address/core@0.1.1
+
 ## 0.1.0
 
 ### Minor Changes
