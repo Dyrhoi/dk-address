@@ -7,6 +7,7 @@
     "dev": "vite dev",
     "build": "bun scripts/copy-blocks.ts && vite build",
     "start": "vite preview",
+    "icons": "bun scripts/icons.ts",
     "lint": "bun lint --deny-warnings",
     "typecheck": "bun check"
   },

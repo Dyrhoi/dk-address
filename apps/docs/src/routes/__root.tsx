@@ -2,6 +2,8 @@ import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-r
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import * as React from "react";
+import { logoVariant } from "@/components/brand/logo";
+import { logoSvg } from "@/components/brand/pixel-logo";
 import { appDescription, pageTitle } from "@/lib/shared";
 import appCss from "@/styles/app.css?url";
 import { RootProvider } from "fumadocs-ui/provider/tanstack";
@@ -27,10 +29,21 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      // The .ico is for browsers without SVG favicons; the SVG follows the light/dark scheme.
-      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      ...(logoVariant === "muted"
+        ? // Local development: the muted mark, drawn from the same module as the logo.
+          [
+            {
+              rel: "icon",
+              href: `data:image/svg+xml,${encodeURIComponent(logoSvg("muted"))}`,
+              type: "image/svg+xml",
+            },
+          ]
+        : // The .ico is for browsers without SVG favicons. `bun run icons` draws all three.
+          [
+            { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+            { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+            { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+          ]),
     ],
   }),
   component: RootComponent,

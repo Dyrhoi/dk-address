@@ -28,10 +28,6 @@
   --color-fd-popover: hsl(45, 40%, 99%);
   --color-fd-popover-foreground: hsl(30, 12%, 12%);
 
-  /* The logo, favicon and landing map gradient. public/favicon.svg repeats these as hex. */
-  --color-brand-from: hsl(24, 72%, 56%);
-  --color-brand-to: hsl(14, 62%, 38%);
-
   /* Strong ease-out: the pin starts moving at once and settles without a bounce. */
   --animate-pin-drop: pin-drop 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
 
@@ -64,8 +60,17 @@
   --color-fd-card-foreground: hsl(40, 22%, 91%);
   --color-fd-popover: hsl(30, 8%, 9%);
   --color-fd-popover-foreground: hsl(40, 22%, 91%);
-  --color-brand-from: hsl(28, 88%, 74%);
-  --color-brand-to: hsl(16, 72%, 58%);
+}
+
+/* The landing map sits on dot paper, like a blueprint. */
+.landing-dot-grid {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--color-fd-muted-foreground) 40%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 14px 14px;
+  background-position: center;
 }
 
 /*
