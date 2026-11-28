@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Autocomplete,
   AutocompleteClear,
@@ -328,32 +330,17 @@ Empty.displayName = "AddressInput.Empty";
 List.displayName = "AddressInput.List";
 Item.displayName = "AddressInput.Item";
 
-/**
- * Headless address autosuggest for KDS Adressevælger. Every part takes `className` and
- * `style` (plain, or a function of the part's state) and its element's props.
- *
- * ```tsx
- * <AddressInput onSelect={(selection) => save(selection.details)}>
- *   <AddressInput.Label>Address</AddressInput.Label>
- *   <AddressInput.Control>
- *     <AddressInput.Input />
- *     <AddressInput.Clear>×</AddressInput.Clear>
- *   </AddressInput.Control>
- *   <AddressInput.Popup>
- *     <AddressInput.Empty>No addresses found.</AddressInput.Empty>
- *     <AddressInput.List />
- *   </AddressInput.Popup>
- * </AddressInput>
- * ```
- */
-export const AddressInput = Object.assign(AddressInputRoot, {
-  Label,
-  Control,
-  Input,
-  Clear,
-  Popup,
-  Status,
-  Empty,
-  List,
-  Item,
-});
+// One export per part, so a Server Component gets a client reference for each.
+// `index.ts` puts them together as `AddressInput`.
+export {
+  AddressInputRoot,
+  Label as AddressInputLabel,
+  Control as AddressInputControl,
+  Input as AddressInputInput,
+  Clear as AddressInputClear,
+  Popup as AddressInputPopup,
+  Status as AddressInputStatus,
+  Empty as AddressInputEmpty,
+  List as AddressInputList,
+  Item as AddressInputItem,
+};
