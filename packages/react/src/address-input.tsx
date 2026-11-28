@@ -116,6 +116,12 @@ function AddressInputRoot({
             store.clear();
             return;
           }
+          if (details.reason === "escape-key") {
+            // ui-sdk puts back the text last typed, which is stale once a pick rewrote it.
+            // Escape only closes the list here.
+            details.cancel();
+            return;
+          }
           store.setInput(next);
         }}
         onOpenChange={(next, details) => {
