@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { fixtures, type FixtureName } from "./fixtures.ts";
 
 /** A response recorded with `bun scripts/probe.ts … --save`. */
 export interface Fixture {
@@ -8,9 +8,8 @@ export interface Fixture {
   note?: string;
 }
 
-export function loadFixture(name: string): Fixture {
-  const path = new URL(`./fixtures/${name}.json`, import.meta.url);
-  return JSON.parse(readFileSync(path, "utf8")) as Fixture;
+export function loadFixture(name: FixtureName): Fixture {
+  return fixtures[name] as Fixture;
 }
 
 export function fixtureResponse(fixture: Fixture): Response {
@@ -39,7 +38,7 @@ export function requestKey(url: string): string {
 export type FakeFetch = typeof fetch & { calls: string[] };
 
 /** A fetch that answers from fixtures by URL and records every requested URL. */
-export function fixtureFetch(...names: string[]): FakeFetch {
+export function fixtureFetch(...names: FixtureName[]): FakeFetch {
   const byKey = new Map(
     names.map((name) => {
       const fixture = loadFixture(name);

@@ -1,0 +1,53 @@
+// Recorded KDS responses, imported statically so they load in bun test and in the browser test page.
+// Add a fixture: bun scripts/probe.ts … --save packages/adressevaelger/test/fixtures/<name>.json, then list it here.
+import accessAddressUnits from "./fixtures/access-address-units.json";
+import accessAddress from "./fixtures/access-address.json";
+import accessAddressesMulti from "./fixtures/access-addresses-multi.json";
+import address from "./fixtures/address.json";
+import addressesMulti from "./fixtures/addresses-multi.json";
+import errorInvalidUuid from "./fixtures/error-invalid-uuid.json";
+import errorLimit from "./fixtures/error-limit.json";
+import errorNotFound from "./fixtures/error-not-found.json";
+import errorToken from "./fixtures/error-token.json";
+import searchAccessVesterbrogade28 from "./fixtures/search-access-vesterbrogade-28.json";
+import searchAccessVesterbrogadeStreet from "./fixtures/search-access-vesterbrogade-street.json";
+import searchChristian8 from "./fixtures/search-christian-8.json";
+import searchHumlum from "./fixtures/search-humlum.json";
+import searchLaerke from "./fixtures/search-laerke.json";
+import searchVesterbrogKommune0101 from "./fixtures/search-vesterbrog-kommune-0101.json";
+import searchVesterbrog from "./fixtures/search-vesterbrog.json";
+import searchVesterbrogade2 from "./fixtures/search-vesterbrogade-2.json";
+import searchVesterbrogade28St from "./fixtures/search-vesterbrogade-28-st.json";
+import searchVesterbrogade28Units from "./fixtures/search-vesterbrogade-28-units.json";
+import searchVesterbrogade28 from "./fixtures/search-vesterbrogade-28.json";
+import searchVesterbrogadeStreet from "./fixtures/search-vesterbrogade-street.json";
+import streetHouseNumbers from "./fixtures/street-house-numbers.json";
+import street from "./fixtures/street.json";
+
+export const fixtures = {
+  "access-address-units": accessAddressUnits,
+  "access-address": accessAddress,
+  "access-addresses-multi": accessAddressesMulti,
+  address: address,
+  "addresses-multi": addressesMulti,
+  "error-invalid-uuid": errorInvalidUuid,
+  "error-limit": errorLimit,
+  "error-not-found": errorNotFound,
+  "error-token": errorToken,
+  "search-access-vesterbrogade-28": searchAccessVesterbrogade28,
+  "search-access-vesterbrogade-street": searchAccessVesterbrogadeStreet,
+  "search-christian-8": searchChristian8,
+  "search-humlum": searchHumlum,
+  "search-laerke": searchLaerke,
+  "search-vesterbrog-kommune-0101": searchVesterbrogKommune0101,
+  "search-vesterbrog": searchVesterbrog,
+  "search-vesterbrogade-2": searchVesterbrogade2,
+  "search-vesterbrogade-28-st": searchVesterbrogade28St,
+  "search-vesterbrogade-28-units": searchVesterbrogade28Units,
+  "search-vesterbrogade-28": searchVesterbrogade28,
+  "search-vesterbrogade-street": searchVesterbrogadeStreet,
+  "street-house-numbers": streetHouseNumbers,
+  street: street,
+};
+
+export type FixtureName = keyof typeof fixtures;

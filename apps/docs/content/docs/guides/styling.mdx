@@ -153,11 +153,12 @@ Pass a `client` with a fake `fetch` so tests never hit KDS:
 
 ```tsx
 import { createClient } from "@repo/adressevaelger/client";
-import { render, screen } from "@testing-library/react";
 
 const client = createClient({ fetch: fakeFetch });
-render(<AddressField label="Delivery address" client={client} debounceMs={0} />);
-const input = screen.getByRole("combobox", { name: "Delivery address" });
+
+<AddressField label="Delivery address" client={client} debounceMs={0} />;
 ```
 
 Record a few real KDS responses once (the [KDS API notes](/docs/kds-api) list the endpoints) and have `fakeFetch` serve them by URL, so tests are fast and don't change when KDS's data does.
+
+Run these tests in a real browser (Playwright, Vitest browser mode or Bun.WebView) rather than a DOM shim like jsdom. Caret placement, focus and the popup depend on real input events and layout, which a shim only approximates. Find the field by its role and name (`combobox`, "Delivery address"), as a screen reader would.

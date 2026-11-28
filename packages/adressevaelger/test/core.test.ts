@@ -14,6 +14,7 @@ import {
   readSlot,
   type Selection,
 } from "../src/core/index.ts";
+import type { FixtureName } from "./fixtures.ts";
 import { fixtureFetch } from "./helpers.ts";
 
 const vesterbrogade: StreetSuggestion = {
@@ -210,7 +211,7 @@ describe("house-number prefix", () => {
 });
 
 describe("createAddressAutosuggest", () => {
-  const flowFixtures = [
+  const flowFixtures: FixtureName[] = [
     "search-vesterbrog",
     "search-vesterbrogade-street",
     "street-house-numbers",

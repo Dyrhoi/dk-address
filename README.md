@@ -7,12 +7,14 @@ A headless, English-first address autosuggest for [KDS Adressevælger](https://c
 | [`packages/adressevaelger`](packages/adressevaelger)           | `@repo/adressevaelger`: `/client` (typed KDS client), `/core` (framework-free state machine with caret placement), `/react` (unstyled `<AddressInput>` compound components and `useAddressAutosuggest()` for other UI libraries) |
 | [`blocks/antd`](blocks/antd), [`blocks/shadcn`](blocks/shadcn) | Copy-paste Ant Design and shadcn/ui blocks, each tested with its own dependencies; the docs iframe their demos                                                                                                                   |
 | [`apps/docs`](apps/docs)                                       | Fumadocs + TanStack Start docs with live stories against the real API (`bun run dev` from the root starts the docs and the block demos, then open http://localhost:3000/docs)                                                    |
+| [`packages/browser-test`](packages/browser-test)               | `@repo/browser-test`: helpers for testing React in real Chrome with Bun.WebView                                                                                                                                                  |
 | [`scripts/probe.ts`](scripts/probe.ts)                         | CLI for poking the raw KDS API and recording test fixtures                                                                                                                                                                       |
 
 ## Requirements
 
 - Bun 1.4.6-canary.1 or newer. `bun lint` is not in a stable release yet (1.4.5 has only `bun check` and `bun fmt`). Install it with `bun upgrade --canary`.
 - Node.js 24+
+- Google Chrome or Chromium, for the browser tests. Bun finds an installed Chrome; set `BUN_CHROME_PATH` to use another binary.
 
 ## Getting started
 
@@ -35,6 +37,20 @@ bun run test   # all tests run against recorded KDS responses; no network needed
 | `bun run dev`          | `turbo run dev`                                            |
 
 The `oxlint` and `oxfmt` packages are installed only so editor extensions match. Scripts and CI go through Bun (`bun lint` and `bun fmt`), which follows oxlint 1.87 and oxfmt 0.72.
+
+CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs format check, lint, typecheck, test and build on Bun canary, with Chrome pinned to version 158 for the browser tests.
+
+## Tests
+
+Logic (`/client`, `/core`) is tested with plain `bun test`. Anything that renders React runs in real, headless Chrome through [Bun.WebView](https://bun.com/docs/runtime/webview), with trusted clicks and key presses. There is no jsdom, happy-dom or Testing Library: caret placement, focus, popups and virtualized lists only behave for real in a browser.
+
+A package with browser tests has:
+
+- `test/browser/index.html`: the test page. Bun bundles it (and its CSS, Tailwind included) through an HTML import.
+- `test/browser/scenarios.tsx`: named scenarios, mounted with `mountScenarios()` from `@repo/browser-test/page`. Each page load renders the one named in `?scenario=`.
+- `test/*.test.ts`: serves the page with `serveTestPage()` and opens a fresh tab per test with `openScenario()`, then drives it with `click`, `type` and `press` and asserts with `waitFor`, `waitForCount`, `waitForValue` or `evaluate`.
+
+Every test answers KDS requests from recorded fixtures (`fixtureFetch()` in `packages/adressevaelger/test/helpers.ts`), in Bun and in the browser alike, so nothing touches the network.
 
 ## Shared configs
 
@@ -106,4 +122,4 @@ bun scripts/probe.ts get address 0a3f50a1-919f-32b8-e044-0003ba298018 --shape
 bun scripts/probe.ts get street 60c6e9dd-9655-4d19-8df8-648ad40c1baf --house-numbers --save packages/adressevaelger/test/fixtures/street-house-numbers.json
 ```
 
-Flags: `--kind`, `--param key=value`, `--raw`, `--shape`, `--save <file>`, `--n <rows>` and `--token`. The file's header has the full usage. What we've learned so far is on the docs site's "KDS API notes" page ([`apps/docs/content/docs/kds-api.mdx`](apps/docs/content/docs/kds-api.mdx)).
+Flags: `--kind`, `--param key=value`, `--raw`, `--shape`, `--save <file>`, `--n <rows>` and `--token`. The file's header has the full usage. After saving a fixture, add it to [`packages/adressevaelger/test/fixtures.ts`](packages/adressevaelger/test/fixtures.ts) so tests (including the browser bundle) can load it by name. What we've learned so far is on the docs site's "KDS API notes" page ([`apps/docs/content/docs/kds-api.mdx`](apps/docs/content/docs/kds-api.mdx)).
