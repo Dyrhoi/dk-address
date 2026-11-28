@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import { AdressevaelgerError, createClient, sanitizeQuery } from "../src/client/index.ts";
 import { fixtureFetch, staticFetch } from "./helpers.ts";
 

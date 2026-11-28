@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # vite (docs build) runs on Node; everything else runs on Bun.
+      # vite (docs build) and vitest (tests) run on Node; everything else runs on Bun.
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -28,8 +28,8 @@ jobs:
         with:
           bun-version: canary
 
-      # The browser tests run in real Chrome via Bun.WebView. Pin it so a runner image
-      # update can't change the browser under the tests; Bun finds it via BUN_CHROME_PATH.
+      # The browser tests run in real Chrome, through Playwright. Pin it so a runner image update
+      # can't change the browser under the tests; @repo/vitest-config finds it via CHROME_PATH.
       - uses: browser-actions/setup-chrome@v2
         id: chrome
         with:
@@ -46,5 +46,5 @@ jobs:
       - run: bun run typecheck
       - run: bun run test
         env:
-          BUN_CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
       - run: bun run build

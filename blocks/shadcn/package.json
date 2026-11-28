@@ -8,7 +8,7 @@
     "build": "rm -rf dist && bun build.ts",
     "lint": "bun lint --deny-warnings",
     "typecheck": "bun check",
-    "test": "bun test"
+    "test": "vitest run"
   },
   "dependencies": {
     "@repo/adressevaelger": "workspace:*",
@@ -19,13 +19,19 @@
     "tailwind-merge": "3.7.1"
   },
   "devDependencies": {
-    "@repo/browser-test": "workspace:*",
     "@repo/oxlint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
+    "@repo/vitest-config": "workspace:*",
+    "@tailwindcss/vite": "catalog:",
     "@types/bun": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
     "bun-plugin-tailwind": "0.1.2",
-    "tailwindcss": "catalog:"
+    "playwright": "catalog:",
+    "tailwindcss": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "vitest-browser-react": "catalog:"
   }
 }

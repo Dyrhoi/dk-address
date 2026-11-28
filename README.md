@@ -7,14 +7,14 @@ A headless, English-first address autosuggest for [KDS Adressevælger](https://c
 | [`packages/adressevaelger`](packages/adressevaelger)           | `@repo/adressevaelger`: `/client` (typed KDS client), `/core` (framework-free state machine with caret placement), `/react` (unstyled `<AddressInput>` compound components and `useAddressAutosuggest()` for other UI libraries) |
 | [`blocks/antd`](blocks/antd), [`blocks/shadcn`](blocks/shadcn) | Copy-paste Ant Design and shadcn/ui blocks, each tested with its own dependencies; the docs iframe their demos                                                                                                                   |
 | [`apps/docs`](apps/docs)                                       | Fumadocs + TanStack Start docs with live stories against the real API (`bun run dev` from the root starts the docs and the block demos, then open http://localhost:3000/docs)                                                    |
-| [`packages/browser-test`](packages/browser-test)               | `@repo/browser-test`: helpers for testing React in real Chrome with Bun.WebView                                                                                                                                                  |
+| [`packages/vitest-config`](packages/vitest-config)             | `@repo/vitest-config`: shared Vitest browser-mode settings for testing React in real Chrome                                                                                                                                      |
 | [`scripts/probe.ts`](scripts/probe.ts)                         | CLI for poking the raw KDS API and recording test fixtures                                                                                                                                                                       |
 
 ## Requirements
 
 - Bun 1.4.6-canary.1 or newer. `bun lint` is not in a stable release yet (1.4.5 has only `bun check` and `bun fmt`). Install it with `bun upgrade --canary`.
-- Node.js 24+
-- Google Chrome or Chromium, for the browser tests. Bun finds an installed Chrome; set `BUN_CHROME_PATH` to use another binary.
+- Node.js 24+, on `PATH`. The docs build and the Vitest tests run on it.
+- Google Chrome, for the browser tests. Playwright uses the installed Chrome; set `CHROME_PATH` to use another binary.
 
 ## Getting started
 
@@ -30,7 +30,7 @@ bun run test   # all tests run against recorded KDS responses; no network needed
 | ---------------------- | ---------------------------------------------------------- |
 | `bun run typecheck`    | `bun check` (TypeScript 7) in every package, through turbo |
 | `bun run lint`         | `bun lint` (oxlint rules) in every package, through turbo  |
-| `bun run test`         | `bun test` in every package, through turbo                 |
+| `bun run test`         | Vitest in every package, through turbo                     |
 | `bun run format`       | `bun fmt` (oxfmt style) over the whole repo                |
 | `bun run format:check` | `bun fmt --check`, writes nothing, for CI                  |
 | `bun run build`        | `turbo run build`                                          |
@@ -42,17 +42,18 @@ CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs format check, l
 
 ## Tests
 
-Logic (`/client`, `/core`) is tested with plain `bun test`. Anything that renders React runs in real, headless Chrome through [Bun.WebView](https://bun.com/docs/runtime/webview), with trusted clicks and key presses. There is no jsdom, happy-dom or Testing Library: caret placement, focus, popups and virtualized lists only behave for real in a browser.
+Anything that renders React runs in real, headless Chrome, with trusted clicks and key presses. There is no jsdom, happy-dom or Testing Library: caret placement, focus, popups and virtualized lists only behave for real in a browser.
 
-A package with browser tests has:
+Every package tests with [Vitest](https://vitest.dev), on Node. React tests run in [browser mode](https://vitest.dev/guide/browser/), through Playwright. Each package has a `vitest.config.ts` that spreads `browserTest(playwright)` from [`@repo/vitest-config`](packages/vitest-config), which sets up Chrome, the timeouts and ui-sdk's strict mode. `packages/adressevaelger` adds a `unit` project for `/client` and `/core`, whose tests in `test/*.test.ts` run on Node without a browser. Its browser tests are in `test/browser/`.
 
-- `test/browser/index.html`: the test page. Bun bundles it (and its CSS, Tailwind included) through an HTML import.
-- `test/browser/scenarios.tsx`: named scenarios, mounted with `mountScenarios()` from `@repo/browser-test/page`. Each page load renders the one named in `?scenario=`.
-- `test/*.test.ts`: calls `testPage(page)` once, which bundles the page and starts Chrome in a `beforeAll` with its own 60 s budget, so a cold start never eats into a test's 5 s. Each test opens a fresh tab with `open("<scenario>")`, drives it with `click`, `type` and `press`, and asserts with `waitFor`, `waitForCount`, `waitForValue` or `evaluate`. Waits default to 3 s, so a stuck one fails with its own message (and the last value it saw) before the test times out.
+- Render with `render()` from `vitest-browser-react` and find elements by role and name (`getByRole("combobox", { name: "Address" })`). Enter text with `locator.fill()`, press keys with `userEvent.keyboard("{ArrowDown}")`, and wait with `expect.element()` or `expect.poll()`. A stuck wait fails with its own message before the 5 s test timeout.
+- When a test fails, Vitest prints a timeline of its steps and saves a screenshot to `.vitest/attachments/`. When an element can't be found, it prints the page's accessibility tree. Run `bun run test -- --browser.headless=false` in a package to watch the tests run.
+- `toMatchAriaInlineSnapshot()` compares the accessibility tree against a snapshot written into the test. Update snapshots with `bun run test -- --update`, then review the diff.
+- ui-sdk's strict mode is on, so a ui-sdk development warning fails the run.
 
-Run tests with `bun run test` (turbo), not a bare `bun test` at the root. Turbo runs each package's `bun test` from that package, so its `bunfig.toml` applies (the shadcn/ui block's Tailwind plugin, for one), and runs the packages in parallel.
+Run tests with `bun run test`, through turbo or inside a package. Vitest needs `node` on `PATH`: under Bun its worker pool doesn't start.
 
-Every test answers KDS requests from recorded fixtures (`fixtureFetch()` in `packages/adressevaelger/test/helpers.ts`), in Bun and in the browser alike, so nothing touches the network.
+Every test answers KDS requests from recorded fixtures (`fixtureFetch()` in `packages/adressevaelger/test/helpers.ts`), so nothing touches the network.
 
 ## Shared configs
 

@@ -6,5 +6,5 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "test", "build.ts"]
+  "include": ["src", "test", "build.ts", "vitest.config.ts"]
 }

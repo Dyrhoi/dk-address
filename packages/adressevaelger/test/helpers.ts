@@ -57,6 +57,8 @@ export function fixtureFetch(...names: FixtureName[]): FakeFetch {
   return Object.assign(fake, { calls }) as FakeFetch;
 }
 
+export const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
 /** A fetch that answers every request with the same JSON body and records URLs. */
 export function staticFetch(body: unknown, status = 200): FakeFetch {
   const calls: string[] = [];

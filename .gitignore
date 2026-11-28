@@ -15,6 +15,8 @@ build
 
 # Testing
 coverage
+# Vitest failure screenshots and screenshot diffs
+.vitest
 
 # Misc
 .DS_Store

@@ -1,0 +1,272 @@
+/**
+ * React tests in real Chrome, through Vitest browser mode and Playwright. Clicks and key presses
+ * are trusted input events, so this is the same code path a user hits. Requests are answered
+ * from recorded fixtures, so there is no network.
+ */
+import { Component, type ReactNode } from "react";
+import { describe, expect, test } from "vitest";
+import { type Locator, userEvent } from "vitest/browser";
+import { render } from "vitest-browser-react";
+import { createClient } from "../../src/client/index.ts";
+import {
+  AddressInput,
+  suggestionKey,
+  useAddressAutosuggest,
+  useAddressInput,
+  type AddressInputProps,
+} from "../../src/react/index.ts";
+import type { FixtureName } from "../fixtures.ts";
+import { fixtureFetch, sleep } from "../helpers.ts";
+
+const streetFlow: FixtureName[] = [
+  "search-vesterbrog",
+  "search-vesterbrogade-street",
+  "street-house-numbers",
+];
+
+function SelectionReadout() {
+  const { state } = useAddressInput();
+  return <output data-testid="selection">{state.selection?.details?.label ?? "none"}</output>;
+}
+
+function Field({
+  fixtures,
+  ...props
+}: Omit<AddressInputProps, "client"> & { fixtures: FixtureName[] }) {
+  return (
+    <AddressInput
+      client={createClient({ fetch: fixtureFetch(...fixtures) })}
+      debounceMs={0}
+      {...props}
+    >
+      <AddressInput.Label>Address</AddressInput.Label>
+      <AddressInput.Control data-testid="control">
+        <AddressInput.Input style={{ width: "20rem" }} />
+        <AddressInput.Clear>Clear</AddressInput.Clear>
+      </AddressInput.Control>
+      <AddressInput.Popup>
+        <AddressInput.Empty>No addresses found.</AddressInput.Empty>
+        <AddressInput.List>
+          {(suggestion) => (
+            <AddressInput.Item
+              suggestion={suggestion}
+              className={(state) => (state.highlighted ? "item is-highlighted" : "item")}
+            />
+          )}
+        </AddressInput.List>
+      </AddressInput.Popup>
+      <SelectionReadout />
+    </AddressInput>
+  );
+}
+
+function CustomUi() {
+  const { state, store, inputRef } = useAddressAutosuggest({
+    client: createClient({ fetch: fixtureFetch(...streetFlow) }),
+    debounceMs: 0,
+  });
+  return (
+    <div>
+      <input
+        aria-label="Address"
+        ref={inputRef}
+        value={state.value}
+        onChange={(event) => store.setInput(event.target.value)}
+      />
+      {state.suggestions.map((suggestion) => (
+        <button
+          key={suggestionKey(suggestion)}
+          type="button"
+          // Keep focus in the input, so the caret can move into the gap after the pick.
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={() => void store.select(suggestion)}
+        >
+          {suggestion.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Shows a render error as text, so a test can assert on the message. */
+class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+  override state: { error: Error | null } = { error: null };
+
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+
+  override render() {
+    return this.state.error ? (
+      <pre role="alert">{this.state.error.message}</pre>
+    ) : (
+      this.props.children
+    );
+  }
+}
+
+/** Focus `field`, then enter `text` as one `input` event (like a paste), without key events. */
+async function enter(field: Locator, text: string) {
+  await field.click();
+  await field.fill(text);
+}
+
+const caret = (field: Locator) => (field.element() as HTMLInputElement).selectionStart;
+
+describe("AddressInput", () => {
+  test("shows suggestions as options with their type", async () => {
+    const screen = await render(<Field fixtures={streetFlow} />);
+    // Finding it by name also checks that the label is wired to the input.
+    const input = screen.getByRole("combobox", { name: "Address" });
+    const options = screen.getByRole("option");
+    await enter(input, "Vesterbrog");
+    await expect.poll(() => options.elements()).toHaveLength(33);
+    await expect.element(options.first()).toHaveTextContent("Vesterbrogade 1620 København V");
+    await expect.element(options.first()).toHaveAttribute("data-type", "street");
+    await expect.element(input).toHaveAttribute("aria-expanded", "true");
+    await expect.element(screen.getByTestId("control")).toHaveAttribute("data-open");
+  });
+
+  test("picking a street keeps the list open with the caret in the house-number gap", async () => {
+    const screen = await render(<Field fixtures={streetFlow} />);
+    const input = screen.getByRole("combobox", { name: "Address" });
+    const options = screen.getByRole("option");
+    await enter(input, "Vesterbrog");
+    await expect.poll(() => options.elements()).toHaveLength(33);
+    await userEvent.keyboard("{ArrowDown}{Enter}");
+    await expect.element(input).toHaveValue("Vesterbrogade , 1620 København V");
+    await expect.poll(() => caret(input)).toBe(14);
+    await expect.poll(() => options.elements()).toHaveLength(100);
+  });
+
+  test("clicking a suggestion picks it and keeps focus in the input", async () => {
+    const screen = await render(<Field fixtures={streetFlow} />);
+    const input = screen.getByRole("combobox", { name: "Address" });
+    const options = screen.getByRole("option");
+    await enter(input, "Vesterbrog");
+    await expect.poll(() => options.elements()).toHaveLength(33);
+    await options.first().click();
+    await expect.element(input).toHaveValue("Vesterbrogade , 1620 København V");
+    await expect.element(input).toHaveFocus();
+  });
+
+  test("passes className and style through, with className as a function of state", async () => {
+    const screen = await render(<Field fixtures={streetFlow} />);
+    const input = screen.getByRole("combobox", { name: "Address" });
+    const options = screen.getByRole("option");
+    expect((input.element() as HTMLElement).style.width).toBe("20rem");
+    await enter(input, "Vesterbrog");
+    await expect.poll(() => options.elements()).toHaveLength(33);
+    await userEvent.keyboard("{ArrowDown}");
+    await expect.element(options.first()).toHaveClass("item is-highlighted", { exact: true });
+    await expect.element(options.nth(1)).toHaveClass("item", { exact: true });
+  });
+
+  test("renders one Item per suggestion when List has no children", async () => {
+    const screen = await render(
+      <AddressInput
+        client={createClient({ fetch: fixtureFetch("search-vesterbrog") })}
+        debounceMs={0}
+      >
+        <AddressInput.Label>Address</AddressInput.Label>
+        <AddressInput.Input />
+        <AddressInput.Popup>
+          <AddressInput.List />
+        </AddressInput.Popup>
+      </AddressInput>,
+    );
+    const options = screen.getByRole("option");
+    await enter(screen.getByRole("combobox", { name: "Address" }), "Vesterbrog");
+    await expect.poll(() => options.elements()).toHaveLength(33);
+    await expect.element(options.first()).toHaveTextContent("Vesterbrogade 1620 København V");
+  });
+
+  test("finishes on a house number when searching access addresses", async () => {
+    const screen = await render(
+      <Field
+        kind="accessAddress"
+        fixtures={["search-access-vesterbrogade-28", "access-address"]}
+      />,
+    );
+    const input = screen.getByRole("combobox", { name: "Address" });
+    await enter(input, "Vesterbrogade 28, 1620 København V");
+    await expect.poll(() => screen.getByRole("option").elements()).toHaveLength(1);
+    await userEvent.keyboard("{ArrowDown}{Enter}");
+    await expect
+      .element(screen.getByTestId("selection"))
+      .toHaveTextContent("Vesterbrogade 28, 1620 København V");
+    await expect.element(input).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("Clear empties the field", async () => {
+    const screen = await render(<Field fixtures={streetFlow} />);
+    const input = screen.getByRole("combobox", { name: "Address" });
+    await enter(input, "Vesterbrog");
+    await expect.poll(() => screen.getByRole("option").elements()).toHaveLength(33);
+    await screen.getByRole("button", { name: "Clear" }).click();
+    await expect.element(input).toHaveValue("");
+  });
+
+  // A moment after a pick, ui-sdk checks that onOpenChange either let the popup close or
+  // cancelled the close. In strict mode a failed check throws outside the test, so catch it here.
+  test("a street pick raises no ui-sdk warning", async () => {
+    const errors: string[] = [];
+    const onError = (event: ErrorEvent) => errors.push(event.message);
+    window.addEventListener("error", onError);
+    try {
+      const screen = await render(<Field fixtures={streetFlow} />);
+      const input = screen.getByRole("combobox", { name: "Address" });
+      await enter(input, "Vesterbrog");
+      await expect.poll(() => screen.getByRole("option").elements()).toHaveLength(33);
+      await userEvent.keyboard("{ArrowDown}{Enter}");
+      await expect.element(input).toHaveValue("Vesterbrogade , 1620 København V");
+      // ui-sdk checks the open state shortly after the press.
+      await sleep(1000);
+      expect(errors).toEqual([]);
+    } finally {
+      window.removeEventListener("error", onError);
+    }
+  });
+
+  test("parts outside AddressInput explain what is wrong", async () => {
+    const screen = await render(
+      <ErrorBoundary>
+        <AddressInput.Input />
+      </ErrorBoundary>,
+    );
+    await expect
+      .element(screen.getByRole("alert"))
+      .toHaveTextContent("<AddressInput.Input> must be inside <AddressInput>");
+  });
+
+  test("the open list's accessibility tree", async () => {
+    const screen = await render(
+      <Field
+        kind="accessAddress"
+        fixtures={["search-access-vesterbrogade-28", "access-address"]}
+      />,
+    );
+    await enter(
+      screen.getByRole("combobox", { name: "Address" }),
+      "Vesterbrogade 28, 1620 København V",
+    );
+    await expect.element(screen.getByRole("listbox")).toMatchAriaInlineSnapshot(`
+      - listbox "Address":
+        - option "Vesterbrogade 28, 1620 København V"
+    `);
+  });
+});
+
+describe("useAddressAutosuggest", () => {
+  test("drives any input and moves its caret after a pick", async () => {
+    const screen = await render(<CustomUi />);
+    const textbox = screen.getByRole("textbox", { name: "Address" });
+    const first = screen.getByRole("button").first();
+    await enter(textbox, "Vesterbrog");
+    await expect.element(first).toHaveTextContent("Vesterbrogade 1620 København V");
+    await first.click();
+    await expect.element(textbox).toHaveValue("Vesterbrogade , 1620 København V");
+    await expect.poll(() => caret(textbox)).toBe(14);
+    await expect.element(textbox).toHaveFocus();
+  });
+});

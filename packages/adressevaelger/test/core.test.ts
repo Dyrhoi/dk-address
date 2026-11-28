@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import {
   createClient,
   type AccessAddressSuggestion,
@@ -15,7 +15,7 @@ import {
   type Selection,
 } from "../src/core/index.ts";
 import type { FixtureName } from "./fixtures.ts";
-import { fixtureFetch } from "./helpers.ts";
+import { fixtureFetch, sleep } from "./helpers.ts";
 
 const vesterbrogade: StreetSuggestion = {
   type: "street",
@@ -39,7 +39,7 @@ async function waitFor(check: () => boolean, timeoutMs = 2000): Promise<void> {
   const started = Date.now();
   while (!check()) {
     if (Date.now() - started > timeoutMs) throw new Error("waitFor timed out");
-    await Bun.sleep(5);
+    await sleep(5);
   }
 }
 
@@ -313,7 +313,7 @@ describe("createAddressAutosuggest", () => {
     pending.get("Vesterbro")!(label("new"));
     await waitFor(() => store.getState().status === "success");
     pending.get("Vester")!(label("old"));
-    await Bun.sleep(10);
+    await sleep(10);
     expect(store.getState().suggestions.map((s) => s.label)).toEqual(["new"]);
   });
 
@@ -329,7 +329,7 @@ describe("createAddressAutosuggest", () => {
     store.setInput("V");
     store.setInput("Ve");
     store.setInput("Ves");
-    await Bun.sleep(60);
+    await sleep(60);
     expect(searched).toEqual(["Ves"]);
   });
 

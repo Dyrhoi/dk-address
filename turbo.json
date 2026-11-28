@@ -22,7 +22,7 @@
     },
     "test": {
       "dependsOn": ["transit"],
-      "passThroughEnv": ["BUN_CHROME_PATH"]
+      "passThroughEnv": ["CHROME_PATH", "PLAYWRIGHT_*"]
     }
   }
 }

@@ -1,11 +1,10 @@
 {
-  "name": "@repo/browser-test",
+  "name": "@repo/vitest-config",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
-    "./page": "./src/page.tsx"
+    ".": "./src/index.ts"
   },
   "scripts": {
     "lint": "bun lint --deny-warnings",
@@ -15,13 +14,7 @@
     "@repo/oxlint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@types/bun": "catalog:",
-    "@types/react": "catalog:",
-    "@types/react-dom": "catalog:",
-    "react": "catalog:",
-    "react-dom": "catalog:"
-  },
-  "peerDependencies": {
-    "react": ">=19",
-    "react-dom": ">=19"
+    "@vitest/browser-playwright": "catalog:",
+    "vitest": "catalog:"
   }
 }

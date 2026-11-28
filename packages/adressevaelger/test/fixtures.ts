@@ -1,4 +1,4 @@
-// Recorded KDS responses, imported statically so they load in bun test and in the browser test page.
+// Recorded KDS responses, imported statically so they load in the unit tests and in the browser.
 // Add a fixture: bun scripts/probe.ts … --save packages/adressevaelger/test/fixtures/<name>.json, then list it here.
 import accessAddressUnits from "./fixtures/access-address-units.json";
 import accessAddress from "./fixtures/access-address.json";
