@@ -22,10 +22,17 @@
 
 import { $, Glob } from "bun";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dir, "..");
 const MANIFEST = "release.json";
+
+/**
+ * Where we run npm. Inside the repo, npm reads the root `devEngines`, which asks for Bun, and warns
+ * on every command. Our npm calls take absolute paths, so they don't need the repo as cwd.
+ */
+const NPM_CWD = os.tmpdir();
 
 /** `publishConfig` fields that replace the top-level field of the same name when packing. */
 const OVERRIDABLE = [
@@ -93,8 +100,23 @@ async function applyPublishConfig(dir: string): Promise<string> {
 }
 
 async function isPublished(name: string, version: string): Promise<boolean> {
-  const result = await $`npm view ${`${name}@${version}`} version`.cwd(ROOT).nothrow().quiet();
+  const result = await $`npm view ${`${name}@${version}`} version`.cwd(NPM_CWD).nothrow().quiet();
   return result.exitCode === 0 && result.stdout.toString().trim() === version;
+}
+
+/**
+ * npm gets this process's terminal, so when you publish from your machine it can ask for 2FA. Bun
+ * Shell (`$`) doesn't pass stdin through, so npm couldn't prompt there.
+ */
+async function npmPublish(release: Release, dir: string) {
+  const tarball = path.join(dir, release.tarball);
+  const args = ["publish", tarball, "--access", release.access, "--tag", release.tag];
+  const npm = Bun.spawn(["npm", ...args], {
+    cwd: NPM_CWD,
+    stdio: ["inherit", "inherit", "inherit"],
+  });
+  const code = await npm.exited;
+  if (code !== 0) throw new Error(`npm publish ${release.tarball} exited with code ${code}.`);
 }
 
 async function pack(dir: string) {
@@ -138,8 +160,7 @@ async function publish(dir: string, { tag }: { tag: boolean }) {
       console.log(`Skipped ${id}: it's on npm already.`);
       continue;
     }
-    const tarball = path.join(dir, release.tarball);
-    await $`npm publish ${tarball} --access ${release.access} --tag ${release.tag}`.cwd(ROOT);
+    await npmPublish(release, dir);
     console.log(`Published ${id}`);
   }
 
