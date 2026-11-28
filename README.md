@@ -149,7 +149,7 @@ bun scripts/release.ts pack
 bun scripts/release.ts publish --no-tag
 ```
 
-This publishes every package version that isn't on npm yet, without tagging it as a release. Then, on npmjs.com, open each new package's settings and add a trusted publisher: GitHub Actions, owner `Dyrhoi`, repository `dk-address`, workflow `release.yml`, with `npm publish` ticked under allowed actions. The workflow has to publish through it within 2 days, or the configuration expires. Once it has, set the package's publishing access to "Require two-factor authentication and disallow tokens".
+This publishes every package version that isn't on npm yet, without tagging it as a release. npm may stage a brand-new package instead of publishing it. The package then shows only a `0.0.0-stage` placeholder until you approve the staged version under "Staged Packages" on npmjs.com. The placeholder is enough to add a trusted publisher. Then, on npmjs.com, open each new package's settings and add a trusted publisher: GitHub Actions, owner `Dyrhoi`, repository `dk-address`, workflow `release.yml`, with `npm publish` ticked under allowed actions. The workflow has to publish through it within 2 days, or the configuration expires. Once it has, set the package's publishing access to "Require two-factor authentication and disallow tokens".
 
 ## Exploring the KDS API
 
