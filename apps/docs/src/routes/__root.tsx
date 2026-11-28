@@ -1,4 +1,6 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import * as React from "react";
 import appCss from "@/styles/app.css?url";
 import { RootProvider } from "fumadocs-ui/provider/tanstack";
@@ -32,6 +34,9 @@ function RootComponent() {
         <RootProvider>
           <Outlet />
         </RootProvider>
+        {/* Vercel Web Analytics and Speed Insights. Both log to the console instead of sending in dev. */}
+        <Analytics />
+        <SpeedInsights />
         <Scripts />
       </body>
     </html>
