@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useLayoutEffect, useState, useSyncExternalStore, type RefObject } from "react";
 import {
   createAddressAutosuggest,

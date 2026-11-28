@@ -73,6 +73,50 @@ The popup lines up with `Control` when you render one, so an icon or padding ins
 
 To read the state or the selection from inside `<AddressInput>`, use [`useAddressInput()`](/docs/reference/hooks#useaddressinput).
 
+## Server Components
+
+`AddressInput` and its parts render from a React Server Component, like a page in the Next.js App Router. On its own there, the field submits the text under its `name`:
+
+```tsx title="app/page.tsx"
+import { AddressInput } from "@dk-address/react";
+
+export default function Page() {
+  return (
+    <form action="/order">
+      <AddressInput name="address" required>
+        <AddressInput.Label>Address</AddressInput.Label>
+        <AddressInput.Input />
+        <AddressInput.Popup>
+          <AddressInput.List />
+        </AddressInput.Popup>
+      </AddressInput>
+    </form>
+  );
+}
+```
+
+A Server Component can't pass functions to the field: `onSelect`, a custom `client`, a function as children, or `className` and `style` as functions of state. A field that needs one of them goes in your own component, in a file that starts with `"use client"`, and your page renders that component:
+
+```tsx title="app/address-field.tsx"
+"use client";
+
+import { AddressInput } from "@dk-address/react";
+
+export function AddressField() {
+  return (
+    <AddressInput onSelect={(selection) => console.log(selection.details)}>
+      <AddressInput.Label>Address</AddressInput.Label>
+      <AddressInput.Input />
+      <AddressInput.Popup>
+        <AddressInput.List />
+      </AddressInput.Popup>
+    </AddressInput>
+  );
+}
+```
+
+[`useAddressInput()`](/docs/reference/hooks#useaddressinput) and [`useAddressAutosuggest()`](/docs/reference/hooks#useaddressautosuggest) are hooks, so they also need a client component.
+
 ## Keyboard
 
 | Key                         | Does                                 |

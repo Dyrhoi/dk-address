@@ -1,5 +1,48 @@
+import {
+  AddressInputClear,
+  AddressInputControl,
+  AddressInputEmpty,
+  AddressInputInput,
+  AddressInputItem,
+  AddressInputLabel,
+  AddressInputList,
+  AddressInputPopup,
+  AddressInputRoot,
+  AddressInputStatus,
+} from "./address-input.tsx";
+
+// Put together outside the "use client" module: there, a Server Component would read
+// `AddressInput.Label` as undefined. Here, each part is a client reference of its own.
+/**
+ * Headless address autosuggest for KDS Adressevælger. Every part takes `className` and
+ * `style` (plain, or a function of the part's state) and its element's props.
+ *
+ * ```tsx
+ * <AddressInput onSelect={(selection) => save(selection.details)}>
+ *   <AddressInput.Label>Address</AddressInput.Label>
+ *   <AddressInput.Control>
+ *     <AddressInput.Input />
+ *     <AddressInput.Clear>×</AddressInput.Clear>
+ *   </AddressInput.Control>
+ *   <AddressInput.Popup>
+ *     <AddressInput.Empty>No addresses found.</AddressInput.Empty>
+ *     <AddressInput.List />
+ *   </AddressInput.Popup>
+ * </AddressInput>
+ * ```
+ */
+export const AddressInput = Object.assign(AddressInputRoot, {
+  Label: AddressInputLabel,
+  Control: AddressInputControl,
+  Input: AddressInputInput,
+  Clear: AddressInputClear,
+  Popup: AddressInputPopup,
+  Status: AddressInputStatus,
+  Empty: AddressInputEmpty,
+  List: AddressInputList,
+  Item: AddressInputItem,
+});
 export {
-  AddressInput,
   useAddressInput,
   type AddressInputClearProps,
   type AddressInputControlProps,
