@@ -66,8 +66,8 @@ function Hero() {
       <div className="mt-6 flex flex-col gap-6 lg:mt-8 lg:flex-row lg:items-end lg:justify-between">
         <p className="max-w-xl text-base text-pretty text-fd-muted-foreground sm:text-lg lg:max-w-md">
           KDS Adressevælger replaces DAWA&apos;s autocomplete.{" "}
-          <span className="whitespace-nowrap">dk-address</span> turns it into a
-          Danish address field for React, from street name to floor and door.
+          <span className="whitespace-nowrap">dk-address</span> turns it into a Danish address field
+          for React, from street name to floor and door.
         </p>
         <div className="flex flex-wrap items-center gap-3 lg:justify-end">
           <InstallCommand />
@@ -99,19 +99,14 @@ function Hero() {
   );
 }
 
-function AddressField({
-  onHighlight,
-}: {
-  onHighlight: (key: string | null) => void;
-}) {
+function AddressField({ onHighlight }: { onHighlight: (key: string | null) => void }) {
   // The highlighted suggestion isn't in the store, so read it from the items' data-highlighted.
   const trackHighlight = useCallback(
     (list: HTMLElement | null) => {
       if (!list) return;
       const read = () =>
         onHighlight(
-          list.querySelector<HTMLElement>("[data-highlighted]")?.dataset
-            .suggestionKey ?? null,
+          list.querySelector<HTMLElement>("[data-highlighted]")?.dataset.suggestionKey ?? null,
         );
       const observer = new MutationObserver(read);
       observer.observe(list, {
@@ -131,9 +126,7 @@ function AddressField({
 
   return (
     <div className="flex flex-col gap-2">
-      <AddressInput.Label className="text-sm font-medium">
-        Try an address
-      </AddressInput.Label>
+      <AddressInput.Label className="text-sm font-medium">Try an address</AddressInput.Label>
       {/* The popup lines up with the input, so the input is the visible box and the icon
           and clear button sit on top of it. */}
       <AddressInput.Control className="relative">
@@ -158,15 +151,11 @@ function AddressField({
         className="z-50 max-h-[min(20rem,var(--available-height))] w-(--anchor-width) overflow-auto rounded-lg border bg-fd-popover p-1 shadow-lg"
       >
         <AddressInput.Status className="sr-only">
-          {(status) =>
-            status.loading ? "Searching…" : `${status.count} suggestions`
-          }
+          {(status) => (status.loading ? "Searching…" : `${status.count} suggestions`)}
         </AddressInput.Status>
         <AddressInput.Empty className="px-2 py-1.5 text-sm text-fd-muted-foreground">
           {(empty) =>
-            empty.empty && !empty.loading
-              ? "No addresses match. Check the spelling."
-              : null
+            empty.empty && !empty.loading ? "No addresses match. Check the spelling." : null
           }
         </AddressInput.Empty>
         <AddressInput.List ref={trackHighlight}>
@@ -208,9 +197,7 @@ function GapHint() {
 function positionOf(selection: Selection | null): Position | null {
   const details = selection?.details;
   if (!details) return null;
-  return details.type === "address"
-    ? details.accessAddress.position
-    : details.position;
+  return details.type === "address" ? details.accessAddress.position : details.position;
 }
 
 /** 724352.4 → "724 352", with thin spaces. */
@@ -229,33 +216,22 @@ function SelectionReadout() {
   if (!selection) {
     body = (
       <Placeholder>
-        Pick a street, then a house number. The caret waits where each part
-        goes.
+        Pick a street, then a house number. The caret waits where each part goes.
       </Placeholder>
     );
   } else if (selection.status === "loading") {
     body = <Placeholder>Looking up {selection.suggestion.label}…</Placeholder>;
   } else if (selection.status === "error" || !selection.details) {
-    body = (
-      <Placeholder>
-        KDS didn&apos;t return this address. Pick it again to retry.
-      </Placeholder>
-    );
+    body = <Placeholder>KDS didn&apos;t return this address. Pick it again to retry.</Placeholder>;
   } else {
     const { details } = selection;
-    const building =
-      details.type === "address" ? details.accessAddress : details;
+    const building = details.type === "address" ? details.accessAddress : details;
     const position = positionOf(selection);
     const rows: [string, string | null][] = [
       ["id", details.id],
       ["postalCode", `${building.postalCode.code} ${building.postalCode.name}`],
       ["municipalityCode", building.municipalityCode],
-      [
-        "position",
-        position
-          ? `E ${metres(position.x)}, N ${metres(position.y)} (UTM 32N)`
-          : null,
-      ],
+      ["position", position ? `E ${metres(position.x)}, N ${metres(position.y)} (UTM 32N)` : null],
     ];
     body = (
       <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 font-mono text-xs">
@@ -271,9 +247,7 @@ function SelectionReadout() {
 
   return (
     <div className="mt-4 border-t pt-4">
-      <p className="mb-2 font-mono text-xs text-fd-muted-foreground">
-        onSelect(selection.details)
-      </p>
+      <p className="mb-2 font-mono text-xs text-fd-muted-foreground">onSelect(selection.details)</p>
       {/* Fixed height, so the card doesn't jump when an address is picked. */}
       <div aria-live="polite" className="h-20">
         {body}
@@ -341,11 +315,7 @@ function choosePackageManager(next: PackageManager) {
 
 /** The visitor's last pick, remembered in this browser only. The server renders npm. */
 function usePackageManager(): PackageManager {
-  return useSyncExternalStore(
-    subscribePackageManager,
-    readPackageManager,
-    () => "npm",
-  );
+  return useSyncExternalStore(subscribePackageManager, readPackageManager, () => "npm");
 }
 
 function InstallCommand() {
@@ -382,16 +352,12 @@ function InstallCommand() {
       </fieldset>
       <span aria-hidden="true" className="h-5 w-px bg-fd-border" />
       {/* Wide enough for the longest command, so switching doesn't shift the buttons. */}
-      <code className="min-w-[25ch] truncate text-fd-foreground">
-        {command}
-      </code>
+      <code className="min-w-[25ch] truncate text-fd-foreground">{command}</code>
       <button
         type="button"
         aria-label={copied ? "Copied" : `Copy ${command}`}
         onClick={() => {
-          void navigator.clipboard
-            .writeText(command)
-            .then(() => setCopied(true));
+          void navigator.clipboard.writeText(command).then(() => setCopied(true));
         }}
         className="grid size-8 place-items-center rounded-md transition-[transform,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-fd-accent hover:text-fd-accent-foreground focus-visible:outline-2 focus-visible:outline-fd-ring active:scale-[0.97]"
       >
@@ -408,10 +374,7 @@ function InstallCommand() {
 // ---- Positions for the suggestions on the map ----
 
 /** Suggestions KDS can place: they have an id to look up. Street names without a postal area can't. */
-type PlaceableSuggestion =
-  | AddressSuggestion
-  | AccessAddressSuggestion
-  | StreetSuggestion;
+type PlaceableSuggestion = AddressSuggestion | AccessAddressSuggestion | StreetSuggestion;
 
 const client = createClient();
 /** Keyed by suggestion key; `null` when KDS has no position. Shared across renders. */
@@ -424,14 +387,9 @@ function streetPosition(street: Street): Position | null {
   return middle ? { x: middle[0], y: middle[1], crs: "EPSG:25832" } : null;
 }
 
-async function lookUpPositions(
-  suggestions: PlaceableSuggestion[],
-  signal: AbortSignal,
-) {
+async function lookUpPositions(suggestions: PlaceableSuggestion[], signal: AbortSignal) {
   const ids = (type: PlaceableSuggestion["type"]) =>
-    suggestions
-      .filter((suggestion) => suggestion.type === type)
-      .map((suggestion) => suggestion.id);
+    suggestions.filter((suggestion) => suggestion.type === type).map((suggestion) => suggestion.id);
   // Addresses and buildings take one request per kind. Streets have no batch lookup in
   // KDS, so each takes its own (about 5 KB).
   const [addresses, accessAddresses, streets] = await Promise.all([
@@ -452,9 +410,7 @@ async function lookUpPositions(
   }
 }
 
-function isPlaceable(
-  suggestion: Suggestion,
-): suggestion is PlaceableSuggestion {
+function isPlaceable(suggestion: Suggestion): suggestion is PlaceableSuggestion {
   return (
     suggestion.type === "address" ||
     suggestion.type === "accessAddress" ||
@@ -469,15 +425,10 @@ function useSuggestionPoints(suggestions: readonly Suggestion[]): {
 } {
   // Bumped when the cache fills in, to render the new positions.
   const [, setLookups] = useState(0);
-  const placeable = useMemo(
-    () => suggestions.filter(isPlaceable).slice(0, LIMIT),
-    [suggestions],
-  );
+  const placeable = useMemo(() => suggestions.filter(isPlaceable).slice(0, LIMIT), [suggestions]);
 
   useEffect(() => {
-    const missing = placeable.filter(
-      (suggestion) => !positions.has(suggestionKey(suggestion)),
-    );
+    const missing = placeable.filter((suggestion) => !positions.has(suggestionKey(suggestion)));
     if (missing.length === 0) return;
     const controller = new AbortController();
     // Wait for typing to settle, so only the list someone stops on is looked up.
@@ -488,8 +439,7 @@ function useSuggestionPoints(suggestions: readonly Suggestion[]): {
           if (isAbortError(error)) return;
           console.warn("Could not look up suggestion positions", error);
           // Leave them off the map rather than retrying on every render.
-          for (const suggestion of missing)
-            positions.set(suggestionKey(suggestion), null);
+          for (const suggestion of missing) positions.set(suggestionKey(suggestion), null);
           setLookups((count) => count + 1);
         },
       );
@@ -506,9 +456,7 @@ function useSuggestionPoints(suggestions: readonly Suggestion[]): {
     return position ? [{ key, x: position.x, y: position.y }] : [];
   });
   // Every uncached suggestion has a lookup waiting or running.
-  const lookingUp = placeable.some(
-    (suggestion) => !positions.has(suggestionKey(suggestion)),
-  );
+  const lookingUp = placeable.some((suggestion) => !positions.has(suggestionKey(suggestion)));
 
   // Until a new list is placed, keep showing the last one, so the map doesn't blank out
   // between searches.
@@ -546,10 +494,7 @@ function SuggestionMap({
     caption = "The picked address.";
   } else if (points.length > 0) {
     const suggestions = `${points.length} ${points.length === 1 ? "suggestion" : "suggestions"}`;
-    caption =
-      places > 1
-        ? `${suggestions} in ${places} places`
-        : `${suggestions} in one place`;
+    caption = places > 1 ? `${suggestions} in ${places} places` : `${suggestions} in one place`;
   }
 
   return (
