@@ -1,37 +1,87 @@
 ---
 title: Introduction
-description: A headless, English-first address autosuggest for KDS Adressevælger, the replacement for DAWA's autocomplete.
+description: Danish address autocomplete for React, built on KDS Adressevælger, the replacement for DAWA's autocomplete.
 references:
   - title: KDS Adressevælger
     href: https://confluence.kds.dk/spaces/ADV/pages/234782998/Adressev%C3%A6lger+Adressevask
     icon: kds
 ---
 
-dk-address turns <Reference href="https://confluence.kds.dk/spaces/ADV/pages/234782998/Adressev%C3%A6lger+Adressevask" icon="kds">KDS Adressevælger</Reference>, Klimadatastyrelsen's replacement for DAWA's autocomplete, into an address field that guides people from a street name to a full address. New here? Start with the [Quickstart](/docs/quickstart).
+import { Blocks, Palette, Route, Rocket } from "lucide-react";
 
-## What you get
+dk-address is an address field for Danish addresses. People type a street name, pick a house number and a unit, and your app gets the full address with its id, postal code, municipality and position.
 
-- **Caret placement.** Picking a street leaves the caret where the house number goes (`Vesterbrogade |, 1620 København V`), and picking a building leaves it where floor and door go. KDS's own component does neither.
-- **House numbers by prefix.** KDS only matches whole house numbers, so typing `2` on the way to `28` finds nothing. After a street is picked, its house numbers are matched as you type.
-- **English, typed results.** One `Suggestion` union instead of five Danish hit shapes, and plain errors instead of Danish text bodies.
-- **Headless.** Every part takes your `className` and `style`, or skip our components and drive your component library's own autocomplete.
+<Cards>
+  <Card
+    icon={<ReferenceIcon icon="shadcn" />}
+    title="shadcn/ui"
+    href="/docs/blocks/shadcn"
+    description="A styled field you copy into components/ui and own."
+  />
+  <Card
+    icon={<ReferenceIcon icon="antd" />}
+    title="Ant Design"
+    href="/docs/blocks/antd"
+    description="An AutoComplete that works as a Form.Item control, with the address id as its value."
+  />
+  <Card
+    icon={<Palette />}
+    title="Tailwind or your own CSS"
+    href="/docs/guides/styling"
+    description="Style the unstyled parts and wrap them in your own field component."
+  />
+  <Card
+    icon={<Blocks />}
+    title="MUI, Mantine and others"
+    href="/docs/guides/component-libraries"
+    description="Drive your component library's own autocomplete with a hook."
+  />
+</Cards>
 
-## Choose your approach
+## Get started
 
-Everything specific to KDS lives in one store: the search, the caret gaps, house-number prefix matching and the details lookup. Only the UI around it changes, so pick the layer that matches what you already have:
+Install the package and render a field in two steps, then see what happens when someone picks a suggestion:
 
-| You have                                                                         | Use                                                 | Read                                                                                                  |
-| -------------------------------------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| You style everything yourself: shadcn/ui, Tailwind, CSS modules                  | `<AddressInput>` parts, styled with your classes    | [Styling AddressInput](/docs/guides/styling), or the [shadcn/ui block](/docs/blocks/shadcn)           |
-| A component library with its own autocomplete: Ant Design, MUI, Mantine, Chakra… | `useAddressAutosuggest()` driving that autocomplete | [Component libraries](/docs/guides/component-libraries), or the [Ant Design block](/docs/blocks/antd) |
-| No React                                                                         | `createAddressAutosuggest()`                        | [Core](/docs/reference/core)                                                                          |
+<Cards>
+  <Card
+    icon={<Rocket />}
+    title="Quickstart"
+    href="/docs/quickstart"
+    description="Install @dk-address/react and render a working address field."
+  />
+  <Card
+    icon={<Route />}
+    title="How it works"
+    href="/docs/how-it-works"
+    description="How the field takes people from a street name to a full address."
+  />
+</Cards>
+
+## What is KDS Adressevælger?
+
+KDS Adressevælger is the address search API from Klimadatastyrelsen (KDS), the Danish Agency for Climate Data. It searches Danmarks Adresseregister (DAR), the national address register, and replaces DAWA's autocomplete. New and changed addresses are searchable the day after they're registered.
+
+You don't need to sign up. Until KDS introduces user management, everyone uses the same shared token, and dk-address sends it for you.
+
+## What dk-address adds
+
+KDS returns suggestions, but turning them into a field people can fill in takes more than a list. dk-address handles:
+
+- **Caret placement**: picking a street leaves the caret where the house number goes (`Vesterbrogade |, 1620 København V`), and picking a building leaves it where floor and door go. KDS's own component does neither.
+- **House numbers by prefix**: KDS only matches whole house numbers, so `2` finds nothing on the way to `28`. Once a street is picked, dk-address matches its house numbers as you type.
+- **English, typed results**: one `Suggestion` type with English field names instead of KDS's five Danish result shapes, and errors you can catch instead of Danish text.
+- **Your UI**: unstyled parts that take your `className`, ready blocks for shadcn/ui and Ant Design, or a hook for any other autocomplete.
+
+KDS also publishes its own JavaScript component. [Compared with KDS's component](/docs/kds-component) puts the two side by side, from installing to what your code depends on.
 
 ## Packages
 
-| Package              | What it is                                                                                                      |
-| -------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `@dk-address/react`  | `<AddressInput>` compound components, `useAddressInput()`, and `useAddressAutosuggest()` for other UI libraries |
-| `@dk-address/core`   | Framework-free state machine: debounced search, caret, slots, selection                                         |
-| `@dk-address/client` | Typed client for the KDS endpoints, including two undocumented ones                                             |
+Most apps only install `@dk-address/react`. It brings the other two along:
 
-`@dk-address/react` brings `core` and `client` along. To import from one of those directly, such as `createClient()` to pass your own `fetch` in tests, add it to your dependencies too.
+| Package              | Use it to                                        |
+| -------------------- | ------------------------------------------------ |
+| `@dk-address/react`  | Render the address field in React                |
+| `@dk-address/core`   | Get the same behaviour without React             |
+| `@dk-address/client` | Call KDS yourself, with English types and errors |
+
+To import from `core` or `client` in a React app, for example `createClient()` in your tests, add that package to your dependencies too.

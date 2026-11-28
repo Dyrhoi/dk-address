@@ -3,9 +3,9 @@ title: Styling AddressInput
 description: For shadcn/ui, Tailwind, CSS modules or hand-written CSS. Style the headless parts and wrap them once in your own field component.
 ---
 
-If you style everything yourself, this is your path. `AddressInput` is in the spirit of shadcn/ui: unstyled parts that already handle the behaviour (ARIA, keyboard, focus, popup positioning, the caret gaps and the KDS search), in your own component that you style and own. It ships no styles, no icons and no copy.
+This guide is for apps that style everything themselves, with Tailwind, CSS modules or plain CSS. `AddressInput` is in the spirit of shadcn/ui: unstyled parts that already handle the behaviour (ARIA, keyboard, focus, popup positioning, the caret gaps and the KDS search), in your own component that you style and own. It ships no styles, no icons and no copy.
 
-This guide builds an `AddressField` like the one below. Using shadcn/ui? The [shadcn/ui block](/docs/blocks/shadcn) is a finished one, styled with your theme's tokens. Using a component library with its own autocomplete instead, like Ant Design? See [Component libraries](/docs/guides/component-libraries).
+You'll build an `AddressField` like the one below. If you use shadcn/ui, the [shadcn/ui block](/docs/blocks/shadcn) is a finished one, styled with your theme's tokens. If your component library has its own autocomplete, like Ant Design, see [Component libraries](/docs/guides/component-libraries) instead.
 
 <DemoPreview name="design-system">
 
@@ -17,9 +17,9 @@ Try both fields: pick an address, clear one and press **Save** to see the valida
 
 ## 1. Pick a shape
 
-There are two common ways to wrap it. Most teams want the first.
+There are two ways to wrap it. Start with the first unless product teams need to rearrange the parts.
 
-**A field component.** One `AddressField` with your props (`label`, `description`, `error`), and the parts composed inside. App code can't get the anatomy wrong, and the design system owns every detail. The story above is this shape. Forward `AddressInputProps` so `kind`, `onSelect`, `municipalityCodes` and the rest still work:
+**A field component.** One `AddressField` with your props (`label`, `description`, `error`), and the parts composed inside. App code can't get the anatomy wrong, and the design system owns every detail. The example above is this shape. Forward `AddressInputProps` so `kind`, `onSelect`, `municipalityCodes` and the rest still work:
 
 ```tsx
 export interface AddressFieldProps extends Omit<AddressInputProps, "children"> {
@@ -125,16 +125,16 @@ Every part takes `className` and `style` and forwards its element's props, so us
 
 Picking a street or a building doesn't finish the field: the text is rewritten and the caret moves into a gap (`Vesterbrogade |, 1620 København V`). Help people notice:
 
-- **Gap hints.** `useAddressInput().state.slot` says what the gap wants (`houseNumber` or `unit`) and what's typed so far. The story's `GapHint` shows a line of help while the gap is empty, in an `aria-live` region.
+- **Gap hints.** `useAddressInput().state.slot` says what the gap wants (`houseNumber` or `unit`) and what's typed so far. The example's `GapHint` shows a line of help while the gap is empty, in an `aria-live` region.
 - **Loading and empty states.** Put `Status` in the popup with a visually hidden class so screen readers hear "Searching…" and result counts, and `Empty` for "No addresses found". Their children can be functions of `{ loading, count }` and `{ empty, loading, query }`.
 - **Errors.** `state.status === "error"` and `state.error` cover KDS being down; show your design system's inline error.
 
 ## 5. Wire it into forms
 
 - **The text** submits under `name`, like any input.
-- **The id** is what you usually want to store. Render a hidden input from `useAddressInput()`, empty until an address is picked, as the story's `SelectedId` does. Editing the text afterwards clears the selection, so a stale id never submits.
+- **The id** is what you usually want to store. Render a hidden input from `useAddressInput()`, empty until an address is picked, as the example's `SelectedId` does. Editing the text afterwards clears the selection, so a stale id never submits.
 - **Requiring a real address.** Treat an empty id as invalid ("Pick an address from the list."), not an empty text field. Pass the message to your `error` prop and point `aria-describedby` at it.
-- **Edit forms.** Prefill from a stored id with `selectById(id)` from `useAddressInput()`; the story's `Prefill` does it in an effect. It fills the text without opening the list or moving focus.
+- **Edit forms.** Prefill from a stored id with `selectById(id)` from `useAddressInput()`; the example's `Prefill` does it in an effect. It fills the text without opening the list or moving focus.
 - **More than the label.** `onSelect` receives the full details once loaded: `id`, `floor`, `door`, `accessAddress.municipalityCode`, `postalCode`, `position` (EPSG:25832) and the untouched `raw` KDS object.
 - **Form libraries.** Call your library's `setValue` from `onSelect`, or render your library's controller around the hidden id input.
 
@@ -159,6 +159,6 @@ const client = createClient({ fetch: fakeFetch });
 <AddressField label="Delivery address" client={client} debounceMs={0} />;
 ```
 
-Record a few real KDS responses once (the [KDS API notes](/docs/kds-api) list the endpoints) and have `fakeFetch` serve them by URL, so tests are fast and don't change when KDS's data does.
+Record a few real KDS responses once (the [client reference](/docs/reference/client#methods) lists the endpoints) and have `fakeFetch` serve them by URL, so tests are fast and don't change when KDS's data does.
 
-Run these tests in a real browser (Playwright, Vitest browser mode or Bun.WebView) rather than a DOM shim like jsdom. Caret placement, focus and the popup depend on real input events and layout, which a shim only approximates. Find the field by its role and name (`combobox`, "Delivery address"), as a screen reader would.
+Run these tests in a real browser (Playwright or Vitest browser mode) rather than a DOM shim like jsdom. Caret placement, focus and the popup depend on real input events and layout, which a shim only approximates. Find the field by its role and name (`combobox`, "Delivery address"), as a screen reader would.

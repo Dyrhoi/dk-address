@@ -3,15 +3,21 @@ title: Quickstart
 description: Install the package and render a working address field.
 ---
 
-## Install
+This page gets an unstyled address field working in a React app. You need React 19 or newer. You don't need an API key: KDS's shared token is the default.
 
-```sh
-bun add @dk-address/react
+<Steps>
+<Step>
+
+### Install the package
+
+```npm
+npm i @dk-address/react
 ```
 
-The React components need React 19 or newer. No API key is needed: KDS's shared token is the default.
+</Step>
+<Step>
 
-## Render a field
+### Render a field
 
 ```tsx
 import { AddressInput } from "@dk-address/react";
@@ -29,14 +35,22 @@ export function AddressField() {
 }
 ```
 
-## Try it
+`AddressInput` searches KDS as people type, and `onSelect` runs once they pick a full address.
 
-Type `Vesterbrog`, pick the first street, type `28`, pick the house number, type `st` and pick a unit. `onSelect` then receives the full address: its id, floor, door, municipality, postal code and position. [How it works](/docs/how-it-works) explains each step.
+</Step>
+<Step>
 
-Nothing is styled yet. Give each part a `className` (plain CSS, CSS modules or Tailwind all work), or try the live story on the [AddressInput](/docs/reference/address-input) page first.
+### Try it
+
+Type `Vesterbrog`, pick the first street, type `28`, pick the house number, then type `st` and pick a unit. `onSelect` then receives the full address: its id, floor, door, municipality, postal code and position. [How it works](/docs/how-it-works) explains each step.
+
+</Step>
+</Steps>
+
+The field has no styles yet. Give each part a `className` (plain CSS, CSS modules and Tailwind all work), or try the styled field on the [AddressInput](/docs/reference/address-input) page first.
 
 ## Next steps
 
-- [Styling AddressInput](/docs/guides/styling): style the parts and wrap them in your own field component, or start from the [shadcn/ui block](/docs/blocks/shadcn).
-- [Component libraries](/docs/guides/component-libraries): use Ant Design, MUI or Mantine's autocomplete instead of ours.
-- [Forms](/docs/guides/styling#5-wire-it-into-forms): submit the address id, require a real pick, prefill from a stored id.
+- [Styling AddressInput](/docs/guides/styling): style the parts and wrap them in your own field component, or start from the [shadcn/ui block](/docs/blocks/shadcn)
+- [Component libraries](/docs/guides/component-libraries): use the autocomplete from Ant Design, MUI or Mantine instead
+- [Forms](/docs/guides/styling#5-wire-it-into-forms): submit the address id, require a real pick and prefill from a stored id

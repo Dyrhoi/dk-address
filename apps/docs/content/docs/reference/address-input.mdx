@@ -3,6 +3,8 @@ title: AddressInput
 description: Headless compound components for the address field. They render no styles; you style every part.
 ---
 
+`AddressInput` and its parts render the address field: the input, the popup and the suggestions. Try it below with either search kind, and watch the state change as you type and pick.
+
 <DemoPreview name="address-input">
 
 <include>../../../src/components/demos/address-input-demo.tsx</include>
@@ -79,6 +81,6 @@ To read the state or the selection from inside `<AddressInput>`, use [`useAddres
 | <kbd>Enter</kbd>            | Pick the highlighted suggestion      |
 | <kbd>Escape</kbd>           | Close the list                       |
 
-The combobox follows the [ARIA combobox pattern with list autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/). Behaviour, focus, positioning and ARIA come from [ui-sdk](https://ui-sdk.dev) under the hood; you never import it.
+The combobox follows the [ARIA combobox pattern with list autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/). Focus stays in the input while the highlight moves through the list.
 
-Using a component library with its own autocomplete, like Ant Design or MUI? Skip `AddressInput` and drive that autocomplete with [`useAddressAutosuggest()`](/docs/reference/hooks#useaddressautosuggest).
+If your component library has its own autocomplete, like Ant Design or MUI, skip `AddressInput` and drive that autocomplete with [`useAddressAutosuggest()`](/docs/reference/hooks#useaddressautosuggest).

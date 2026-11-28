@@ -1,7 +1,9 @@
 ---
 title: Core
-description: The framework-free state machine behind both bindings.
+description: The address field's behaviour without React, for vanilla JavaScript, Vue, Svelte or web components.
 ---
+
+`@dk-address/core` has the same search, caret handling and details lookup as the React components, without a framework. You connect it to your own input: send the text in, and render the state it gives back.
 
 ```ts
 import { createAddressAutosuggest } from "@dk-address/core";
@@ -11,19 +13,20 @@ const stop = store.subscribe(() => render(store.getState()));
 input.addEventListener("input", () => store.setInput(input.value));
 ```
 
-`select(suggestion)` either refines the text or completes the field, as [How it works](/docs/how-it-works) describes. After a refine, `state.caret` says where to put the caret, and `state.slot` is `{ start, end, kind: "houseNumber" | "unit", text }` until the user edits outside the gap.
+`select(suggestion)` either refines the text or completes the field, as [How it works](/docs/how-it-works) describes. After a refine, move the input's caret to `state.caret.position`. `state.slot` is `{ start, end, kind: "houseNumber" | "unit", text }` until the user edits outside the gap.
 
 ## State
 
-| Field         | Meaning                                                     |
-| ------------- | ----------------------------------------------------------- |
-| `value`       | The input text                                              |
-| `caret`       | `{ position, revision }` after a pick, `null` while typing  |
-| `slot`        | The gap being filled, or `null`                             |
-| `suggestions` | Normalized suggestions                                      |
-| `status`      | `idle`, `loading`, `success` or `error`                     |
-| `open`        | Whether the list should show                                |
-| `selection`   | `{ suggestion, status, details, error }` after a final pick |
+| Field         | Meaning                                                                                      |
+| ------------- | -------------------------------------------------------------------------------------------- |
+| `value`       | The input text                                                                               |
+| `caret`       | `{ position, revision }` after a pick, `null` while typing. `revision` changes on every move |
+| `slot`        | The gap being filled, or `null`                                                              |
+| `suggestions` | Suggestions for the current text                                                             |
+| `status`      | `idle`, `loading`, `success` or `error`                                                      |
+| `error`       | The search error while `status` is `error`                                                   |
+| `open`        | Whether the list should show                                                                 |
+| `selection`   | `{ suggestion, status, details, error }` after a final pick                                  |
 
 ## Options
 
@@ -39,4 +42,16 @@ input.addEventListener("input", () => store.setInput(input.value));
 | `fetchDetails`       | `true`           | Look up the full address after a final pick       |
 | `onSelect`           |                  | Called with the selection once details are loaded |
 
-Methods: `getState`, `subscribe`, `setInput`, `select`, `selectById` (prefill from a stored id), `setOpen`, `setOptions`, `clear`, `destroy` (cancels pending work; the store stays usable).
+## Methods
+
+| Method                | Does                                                                                                    |
+| --------------------- | ------------------------------------------------------------------------------------------------------- |
+| `getState()`          | Returns the current state                                                                               |
+| `subscribe(listener)` | Calls `listener` on every change; returns an unsubscribe function                                       |
+| `setInput(text)`      | Sets the text, as typing does                                                                           |
+| `select(suggestion)`  | Picks a suggestion                                                                                      |
+| `selectById(id)`      | Prefills from a stored address id                                                                       |
+| `setOpen(open)`       | Opens or closes the list                                                                                |
+| `setOptions(options)` | Changes options; searches again if `kind`, `limit`, `municipalityCodes` or `includeProvisional` changed |
+| `clear()`             | Empties the text and the selection                                                                      |
+| `destroy()`           | Cancels pending requests; the store stays usable                                                        |

@@ -25,10 +25,10 @@ const { width, height, mainland, bornholm } = denmarkMap;
 const PAD = 12;
 /** Points closer than this (km) count as one place. */
 const SAME_PLACE_KM = 4;
-/** Delay between markers popping in, in milliseconds. */
-const STAGGER_MS = 45;
-/** How long a marker takes to collapse. Matches `.landing-marker-out`. */
-const EXIT_MS = 260;
+/** Delay between markers fading in, in milliseconds. */
+const STAGGER_MS = 30;
+/** How long a marker takes to fade out. Matches `.landing-marker-out`. */
+const EXIT_MS = 150;
 
 function project(point: { x: number; y: number }): Xy {
   const area: MapArea = point.x >= bornholm.minE ? bornholm : mainland;
@@ -54,36 +54,6 @@ function groupPlaces(points: readonly MapPoint[]): Place[] {
 /** The points with the ones in the same place merged, in their original order. */
 export function distinctPlaces(points: readonly MapPoint[]): { x: number; y: number }[] {
   return groupPlaces(points);
-}
-
-/**
- * A route through every place, starting at the first suggestion and always going to the
- * nearest place left, drawn as gentle arcs. Empty for fewer than two places.
- */
-function routePath(places: readonly Place[]): string {
-  const rest = places.map(project);
-  if (rest.length < 2) return "";
-  const route = [rest.shift()!];
-  while (rest.length > 0) {
-    const [lx, ly] = route.at(-1)!;
-    const distance = ([x, y]: Xy) => Math.hypot(x - lx, y - ly);
-    let nearest = 0;
-    for (let i = 1; i < rest.length; i++) {
-      if (distance(rest[i]!) < distance(rest[nearest]!)) nearest = i;
-    }
-    route.push(rest.splice(nearest, 1)[0]!);
-  }
-  const r = (n: number) => Math.round(n * 10) / 10;
-  let d = `M${r(route[0]![0])} ${r(route[0]![1])}`;
-  for (let i = 1; i < route.length; i++) {
-    const [x0, y0] = route[i - 1]!;
-    const [x1, y1] = route[i]!;
-    // Bow each leg sideways by a fifth of its length.
-    const cx = (x0 + x1) / 2 - (y1 - y0) * 0.2;
-    const cy = (y0 + y1) / 2 + (x1 - x0) * 0.2;
-    d += ` Q${r(cx)} ${r(cy)} ${r(x1)} ${r(y1)}`;
-  }
-  return d;
 }
 
 export interface DenmarkMapProps {
@@ -147,7 +117,6 @@ function useStablePlaces(next: Place[]): { places: Place[]; leaving: Place[] } {
  */
 export function DenmarkMap({ points, highlighted, pin, className }: DenmarkMapProps) {
   const { places, leaving } = useStablePlaces(groupPlaces(points));
-  const route = routePath(places);
 
   return (
     <svg
@@ -166,20 +135,6 @@ export function DenmarkMap({ points, highlighted, pin, className }: DenmarkMapPr
         />
         <path d={bornholm.path} vectorEffect="non-scaling-stroke" />
       </g>
-
-      {route && (
-        <path
-          key={route}
-          d={route}
-          fill="none"
-          className="landing-route stroke-fd-primary/80"
-          style={{ "--delay": `${places.length * STAGGER_MS + 200}ms` } as CSSProperties}
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeDasharray="0.1 6"
-          vectorEffect="non-scaling-stroke"
-        />
-      )}
 
       {leaving.map((place) => (
         <Marker key={place.key} place={place} delay={0} active={false} leaving />
@@ -240,19 +195,11 @@ function Marker({
   );
 }
 
-/** The picked address: the marker's language, a size up, with a centre and one pulse. */
+/** The picked address: the marker's language, a size up, with a centre. */
 function Pin({ point }: { point: MapPoint }) {
   const [x, y] = project(point);
   return (
     <g transform={`translate(${x} ${y})`}>
-      <circle
-        data-anim=""
-        r="12"
-        fill="none"
-        className="stroke-fd-primary opacity-0 motion-safe:animate-pin-pulse"
-        strokeWidth="1"
-        vectorEffect="non-scaling-stroke"
-      />
       <g data-anim="" className="motion-safe:animate-pin-drop">
         <circle
           r="12"

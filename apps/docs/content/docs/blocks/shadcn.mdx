@@ -18,12 +18,17 @@ references:
 
 The same headless `AddressInput` as everywhere else, styled the way shadcn/ui styles its own inputs and comboboxes. It uses your theme's tokens (`bg-popover`, `text-muted-foreground`, `ring-ring`, `border-input`…), so it follows your colours, radius and dark mode.
 
-## Install
+## Install the block
 
-1. Install the package and the icons: `@dk-address/react` and `lucide-react` (already there in most shadcn/ui projects).
+1. Install the package and the icons. `lucide-react` is already there in most shadcn/ui projects.
+
+   ```npm
+   npm i @dk-address/react lucide-react
+   ```
+
 2. Copy the **Code** tab into `components/ui/address-input.tsx`. It imports `cn` from `@/lib/utils`, which shadcn/ui sets up for you.
 
-## Use
+## Use the parts
 
 ```tsx
 import { MapPinIcon } from "lucide-react";
@@ -60,7 +65,7 @@ export function DeliveryAddress() {
 }
 ```
 
-## Parts
+## What each part wraps
 
 | Part                  | Wraps               | Styled like                                                                         |
 | --------------------- | ------------------- | ----------------------------------------------------------------------------------- |
@@ -78,6 +83,6 @@ export function DeliveryAddress() {
 
 Every part merges your `className` over its own with `cn`, so `className="h-10"` replaces the default height instead of fighting it. The [AddressInput](/docs/reference/address-input) reference lists each part's props and state.
 
-## Forms
+## Validate it in a form
 
 Mark the field invalid with `aria-invalid` on `AddressInputInput`; the control turns red like shadcn/ui's `Input`. To submit the address id and require a real pick, see [Styling AddressInput → Wire it into forms](/docs/guides/styling#5-wire-it-into-forms).

@@ -10,6 +10,8 @@ references:
     icon: kds
 ---
 
+`@dk-address/client` calls KDS Adressevælger for you and returns English, typed results. Use it to search or look up addresses outside the field, or pass your own `fetch` to it in tests.
+
 ```ts
 import { createClient } from "@dk-address/client";
 
@@ -26,9 +28,11 @@ const address = await kds.getAddress("0a3f50a1-919f-32b8-e044-0003ba298018");
 | `getAddress(id)` / `getAddresses(ids)`                                         | `/adresser/{id}`, `/adresser?id_lokalids=`                        |
 | `getAccessAddress(id)` / `getAccessAddresses(ids)`                             | `/husnumre/{id}`, `/husnumre?id_lokalids=`                        |
 | `getAccessAddressUnits(id)`                                                    | `/husnumre/{id}/adresser`                                         |
-| `getStreet(id)` / `getStreetAccessAddresses(id)`                               | `/navngivenvejpostnumre/{id}`, `…/husnumre` (undocumented)        |
+| `getStreet(id)` / `getStreetAccessAddresses(id)`                               | `/navngivenvejpostnumre/{id}`, `…/husnumre`                       |
 
 Lookups return `null` for an unknown id, and multi-id lookups return results in the order you asked for. Every result carries `raw`, the untouched KDS object.
+
+KDS doesn't document the two street endpoints. Its own component uses the first, and the field uses the second for house-number prefix matching, falling back to KDS's own matches if it fails.
 
 ## Suggestions
 
@@ -44,6 +48,6 @@ Use `suggestionKey(suggestion)` as a React key; two types have no id.
 
 ## Text and errors
 
-- `search` cleans the text first: characters other than letters, digits, spaces and `.,'-` become spaces (KDS returns nothing for `&` or HTML), and it is capped at KDS's 73 characters. Empty text sends no request.
+- `search` cleans the text first: characters other than letters, digits, spaces and `.,'-` become spaces (KDS returns nothing for `&` or HTML), and it's capped at KDS's 73 characters. Empty text sends no request.
 - Failed requests throw `AdressevaelgerError` with `status`, KDS's Danish `message` and the `url` with the token redacted.
 - Coordinates are ETRS89 / UTM 32N (`EPSG:25832`), the only system KDS returns.

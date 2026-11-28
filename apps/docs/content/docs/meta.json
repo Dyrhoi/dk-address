@@ -4,6 +4,7 @@
     "index",
     "quickstart",
     "how-it-works",
+    "kds-component",
     "---[BookOpen]Guides---",
     "guides/styling",
     "guides/component-libraries",
@@ -15,7 +16,7 @@
     "reference/hooks",
     "reference/core",
     "reference/client",
-    "---[Library]Background---",
+    "---[Library]About KDS---",
     "kds-api"
   ]
 }
