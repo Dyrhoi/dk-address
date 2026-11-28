@@ -15,6 +15,12 @@ This block is written and re-added by `turbo` before repository-scoped commands 
 
 `@dk-address/client`, `@dk-address/core` and `@dk-address/react` (`packages/client`, `packages/core`, `packages/react`) are the packages we publish; `react` depends on `core`, which depends on `client`. Everything else is private and named `@repo/*`. `client` and `core` stay framework-free: React and ui-sdk code goes in `@dk-address/react`.
 
+## Releases
+
+A PR that changes what `@dk-address/client`, `core` or `react` ship (their `src`, dependencies or exports) adds a changeset in `.changeset/`. Run `bun run changeset`, or write the file by hand. The three share one version (`fixed` in `.changeset/config.json`), so naming one package is enough. We're in 0.x: `patch` for fixes and features, `minor` for breaking changes, never `major`. Changes to docs, blocks or tests don't need one. "Releasing" in `README.md` covers the rest.
+
+In the repo, a published package's `exports` points at `src`; `publishConfig.exports` points at `dist`, and `scripts/release.ts` swaps them when packing. Add new entry points to both.
+
 ## Dependencies
 
 A dependency used by more than one workspace gets an exact version (no `^` or `~`) in the root `package.json` catalog (`workspaces.catalog`), and each workspace lists it as `"catalog:"`. Move a dependency there as soon as a second workspace adds it. Keep `tailwindcss` and `@tailwindcss/vite` on the same version. `peerDependencies` keep their ranges. After editing a manifest, run `bun install` and commit `bun.lock`.

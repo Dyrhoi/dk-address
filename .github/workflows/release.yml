@@ -1,0 +1,116 @@
+# Versions and publishes the @dk-address packages with Changesets.
+#
+# - Changesets on main: open or update the "Version Packages" PR.
+# - No changesets, and a package version that isn't on npm yet (the Version Packages PR was merged):
+#   build, pack and publish it, then push its tags and create its GitHub releases.
+#
+# npm trusts this file by name for trusted publishing, so renaming it means updating the trusted
+# publisher of each package on npmjs.com.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+# Each job asks for what it needs.
+permissions: {}
+
+# One run at a time, and never cancel a publish halfway: a newer push waits.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  select-mode:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      mode: ${{ steps.select-mode.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - id: select-mode
+        uses: changesets/action/select-mode@v2
+
+  version:
+    needs: select-mode
+    if: needs.select-mode.outputs.mode == 'version'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # commit the version bump
+      pull-requests: write # open or update the Version Packages PR
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: changesets/action/version@v2
+        with:
+          # Also refreshes bun.lock (it records each workspace's version) and formats the result,
+          # so the PR passes CI's frozen install and format check.
+          script: bun run version-packages
+
+  pack:
+    needs: select-mode
+    if: needs.select-mode.outputs.mode == 'publish'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: bun run build --filter="@dk-address/*"
+      - run: bun scripts/release.ts pack "$RUNNER_TEMP/release"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: ${{ runner.temp }}/release
+          if-no-files-found: error
+          retention-days: 7
+
+  # The only job that can publish to npm: it publishes the tarballs the pack job built, and builds
+  # nothing itself.
+  publish:
+    needs: pack
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # push tags and create GitHub releases
+      id-token: write # npm trusted publishing
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+        with:
+          ignore-scripts: "true"
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+          path: ${{ runner.temp }}/release
+      - id: publish
+        uses: changesets/action/publish@v2
+        with:
+          script: bun scripts/release.ts publish ${{ runner.temp }}/release
+
+      - name: Link each GitHub release to its npm version
+        if: steps.publish.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PUBLISHED: ${{ steps.publish.outputs.published-packages }}
+        run: |
+          jq -c '.[]' <<<"$PUBLISHED" | while read -r pkg; do
+            name=$(jq -r .name <<<"$pkg")
+            version=$(jq -r .version <<<"$pkg")
+            tag="$name@$version"
+            url="https://www.npmjs.com/package/$name/v/$version"
+            body=$(gh release view "$tag" --json body --jq .body)
+            if grep -qF "$url" <<<"$body"; then continue; fi
+            printf '%s\n\n[%s on npm](%s)\n' "$body" "$tag" "$url" | gh release edit "$tag" --notes-file -
+          done

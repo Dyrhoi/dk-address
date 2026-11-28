@@ -1,12 +1,46 @@
 {
   "name": "@dk-address/client",
   "version": "0.0.0",
-  "private": true,
+  "description": "Typed client for KDS Adressevælger, the Danish address search that replaces DAWA's autocomplete.",
+  "keywords": [
+    "address",
+    "adressevaelger",
+    "autocomplete",
+    "danish",
+    "dar",
+    "dawa",
+    "denmark",
+    "kds"
+  ],
+  "homepage": "https://dk-address.dyrhoi.com/docs",
+  "bugs": "https://github.com/Dyrhoi/dk-address/issues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dyrhoi/dk-address.git",
+    "directory": "packages/client"
+  },
+  "files": [
+    "dist"
+  ],
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": "./src/index.ts"
   },
+  "publishConfig": {
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "access": "public"
+  },
   "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "lint": "bun lint --deny-warnings",
     "typecheck": "bun check",
     "test": "vitest run"
