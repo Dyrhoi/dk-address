@@ -38,10 +38,10 @@ import { AddressInput } from "@dk-address/react";
 | -------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `AddressInput` | nothing  | Takes every [core option](/docs/reference/core#options) plus `name`, `required`, `disabled`, `readOnly`, `autoHighlight` and `loop` |
 | `.Label`       | `label`  | Names the input                                                                                                                     |
-| `.Control`     | `div`    | Optional box around the input and clear button; `data-open`, `data-loading`                                                         |
+| `.Control`     | `div`    | Optional box around the input and clear button, which the popup lines up with; `data-open`, `data-loading`                          |
 | `.Input`       | `input`  | The combobox; `data-open`                                                                                                           |
 | `.Clear`       | `button` | Empties the field and keeps focus in it                                                                                             |
-| `.Popup`       | `div`    | Positioned against the input with `side`, `align`, `sideOffset`, `alignOffset`, `collisionPadding`                                  |
+| `.Popup`       | `div`    | Positioned against `Control`, or the input without one; `side`, `align`, `sideOffset`, `alignOffset`, `collisionPadding`, `anchor`  |
 | `.Status`      | `div`    | Announces loading and counts; children can be a function of `{ loading, count }`                                                    |
 | `.Empty`       | `div`    | Shows when nothing matched; children can be a function of `{ empty, loading, query }`                                               |
 | `.List`        | `div`    | The listbox; children can be a function of each suggestion, and with no children it renders one `Item` per suggestion               |
@@ -69,7 +69,7 @@ Nothing is styled. Every part takes `className` and `style`, plus its element's 
 | `Popup`   | `{ open, status }`                       | `data-open`, `data-side`, `data-align`, `data-starting-style`, `data-ending-style` |
 | `Item`    | `{ highlighted, disabled }`              | `data-highlighted`, `data-disabled`, `data-type`                                   |
 
-The popup sets `--anchor-width` (the input's width) and `--available-height` (room to the viewport edge), e.g. `w-(--anchor-width) max-h-(--available-height)`. Animate it with `data-starting-style` and `data-ending-style`; it waits for your transition before unmounting. The [Styling AddressInput](/docs/guides/styling) guide shows full Tailwind and CSS examples, and the [shadcn/ui block](/docs/blocks/shadcn) is a complete styled version.
+The popup lines up with `Control` when you render one, so an icon or padding inside the box doesn't shift it, and with the input otherwise. Pass `anchor` (an element or a CSS selector) to line it up with something else. It sets `--anchor-width` (the width of what it lines up with) and `--available-height` (room to the viewport edge), e.g. `w-(--anchor-width) max-h-(--available-height)`. Animate it with `data-starting-style` and `data-ending-style`; it waits for your transition before unmounting. The [Styling AddressInput](/docs/guides/styling) guide shows full Tailwind and CSS examples, and the [shadcn/ui block](/docs/blocks/shadcn) is a complete styled version.
 
 To read the state or the selection from inside `<AddressInput>`, use [`useAddressInput()`](/docs/reference/hooks#useaddressinput).
 

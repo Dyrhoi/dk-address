@@ -16,6 +16,7 @@ import {
   useCallback,
   useMemo,
   useRef,
+  useState,
   type ComponentProps,
   type ReactNode,
   type RefObject,
@@ -36,6 +37,9 @@ interface AddressInputContextValue {
   store: AddressAutosuggest;
   state: AutosuggestState;
   inputRef: RefObject<HTMLInputElement | null>;
+  /** The rendered `Control`, which the popup lines up with instead of the bare input. */
+  control: HTMLElement | null;
+  setControl: (control: HTMLElement | null) => void;
 }
 
 const AddressInputContext = createContext<AddressInputContextValue | null>(null);
@@ -79,7 +83,11 @@ function AddressInputRoot({
     () => new Map(state.suggestions.map((suggestion) => [suggestionKey(suggestion), suggestion])),
     [state.suggestions],
   );
-  const context = useMemo(() => ({ store, state, inputRef }), [store, state, inputRef]);
+  const [control, setControl] = useState<HTMLElement | null>(null);
+  const context = useMemo(
+    () => ({ store, state, inputRef, control, setControl }),
+    [store, state, inputRef, control],
+  );
 
   const highlightedRef = useRef<string | null>(null);
   const pickHandledRef = useRef(false);
@@ -157,16 +165,37 @@ function Label(props: AddressInputLabelProps) {
 export type AddressInputControlProps = ComponentProps<"div">;
 
 /**
- * Optional box around the input and clear button, for styling them as one field.
+ * Optional box around the input and clear button, for styling them as one field. The popup
+ * lines up with it, and `--anchor-width` is its width.
  * Has `data-open` while suggestions show and `data-loading` while searching.
  */
-function Control(props: AddressInputControlProps) {
-  const { state } = useAddressInputContext("Control");
+function Control({ ref, ...props }: AddressInputControlProps) {
+  const { state, setControl } = useAddressInputContext("Control");
+  const setRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      setControl(node);
+      if (typeof ref === "function") {
+        const cleanup = ref(node);
+        // React calls a returned cleanup instead of calling the ref with null.
+        if (typeof cleanup === "function") {
+          return () => {
+            setControl(null);
+            cleanup();
+          };
+        }
+      } else if (ref) {
+        ref.current = node;
+      }
+      return undefined;
+    },
+    [ref, setControl],
+  );
   return (
     <div
       data-open={isListShown(state) ? "" : undefined}
       data-loading={state.status === "loading" ? "" : undefined}
       {...props}
+      ref={setRef}
     />
   );
 }
@@ -199,12 +228,18 @@ function Clear(props: AddressInputClearProps) {
 export type AddressInputPopupProps = ComponentProps<typeof AutocompleteContent>;
 
 /**
- * The suggestions popup, positioned against the input. Use `side`, `align` and the
- * offsets to place it; `--anchor-width` and `--available-height` help size it.
+ * The suggestions popup, positioned against `Control` when there is one, otherwise against
+ * the input. Use `side`, `align` and the offsets to place it, or `anchor` to line it up with
+ * another element; `--anchor-width` and `--available-height` help size it.
  */
-function Popup(props: AddressInputPopupProps) {
-  useAddressInputContext("Popup");
-  return <AutocompleteContent {...props} />;
+function Popup({ anchor, ...props }: AddressInputPopupProps) {
+  const { control } = useAddressInputContext("Popup");
+  return (
+    <AutocompleteContent
+      {...props}
+      anchor={anchor !== undefined ? anchor : (control ?? undefined)}
+    />
+  );
 }
 
 export type AddressInputStatusProps = ComponentProps<typeof AutocompleteStatus>;
