@@ -7,7 +7,7 @@ export function baseOptions(): BaseLayoutProps {
     nav: {
       title: (
         <>
-          <Logo className="h-5 w-auto" />
+          <Logo className="size-6" />
           {appName}
         </>
       ),

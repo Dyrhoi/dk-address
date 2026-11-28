@@ -91,7 +91,8 @@ function Hero() {
           <AddressField onHighlight={setHighlighted} />
           <SelectionReadout />
         </div>
-        <div className="border-t bg-fd-background/50 p-5 md:border-t-0 md:border-l">
+        <div className="relative isolate border-t bg-fd-background/50 p-5 md:border-t-0 md:border-l">
+          <div aria-hidden="true" className="landing-dot-grid absolute inset-0 -z-10" />
           <SuggestionMap points={points} highlighted={highlighted} />
         </div>
       </div>
