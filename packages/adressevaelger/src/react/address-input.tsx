@@ -128,7 +128,8 @@ function AddressInputRoot({
               if (!pickHandledRef.current) pick(highlighted);
               pickHandledRef.current = false;
             });
-            // After a pick the store keeps the list open to refine, or closes it when done.
+            // The store decides: it keeps the list open to refine, or closes it when done.
+            details.cancel();
             return;
           }
           store.setOpen(next);
