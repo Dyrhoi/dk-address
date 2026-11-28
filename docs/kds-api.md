@@ -1,0 +1,43 @@
+# KDS API notes
+
+What the Adressevælger API actually does, found by probing it with [`scripts/probe.ts`](../scripts/probe.ts). These notes are for working on `@dk-address/client` and `@dk-address/core`. Behaviour that people notice while typing is also on the docs site's "How KDS searches" page ([`apps/docs/content/docs/kds-api.mdx`](../apps/docs/content/docs/kds-api.mdx)); update both when a quirk changes what users see.
+
+KDS's own documentation (in Danish) describes the parameters: [search](https://confluence.kds.dk/spaces/ADV/pages/244318431/Adressev%C3%A6lger+-+Fonetisk+s%C3%B8gning) and [lookup by id](https://confluence.kds.dk/spaces/ADV/pages/246743156/Adressev%C3%A6lger+-+Opslag+med+ID). These notes cover what it leaves out. They were recorded in November 2026; check with the probe CLI before relying on one.
+
+## Requests
+
+- Base URL `https://adressevaelger.dk`. `token` is required; any string of 10 or more characters works, and KDS asks everyone to use `adressevaelger123` until user management arrives (expected around 2027).
+- CORS is `*` everywhere, responses are `Cache-Control: public, max-age=86400`, and searches take about 60 to 110 ms.
+- Query parameter names are case-insensitive (`kommunekode` and `kommuneKode` both work).
+- `tekst` must be 1 to 73 characters. `maksimum` defaults to 100 and must be at most 200. There is no paging.
+
+## Search behaviour
+
+- **The level depends on uniqueness, not on the text.** `Vesterbrog` returns streets, but with `kommunekode=0101` there is only one Vesterbrogade, so it returns its house numbers and addresses straight away.
+- **House numbers match exactly.** `Vesterbrogade 2 1620` returns nothing: the street has `2A` to `2Z` and `20` to `29H` but no plain `2`. Floors and doors match by prefix: `28, st,` gives the five ground-floor units and `28, 2. t,` gives `2. tv` and `2. th`.
+- **A district name in free text is ignored.** `Vesterbrogade 28 København V` returns 28s from all over the country. Only the 4-digit postcode narrows it.
+- **Stray commas and spaces are fine.** `Vesterbrogade , 1620 København V` and `Vesterbrogade 28, , 1620 København V` work, which is what makes the caret gaps possible.
+- **In address search, a house number with a single unit comes back as an `adresse`**, while one with several stays a `husnummer`.
+- **Supplementary town names** appear in address titles (`Vesterbrogade 2, Humlum, 7600 Struer`) but not in street titles.
+- **Phonetic matching is modest.** `Sanct Keld` finds Sankt Kjelds Plads; `vesterbrougade` finds nothing.
+- **Some characters change results.** `&` and HTML return nothing and `%` returns fewer hits, so the client cleans text first.
+
+## Response quirks
+
+- `vejnavn` and `vejnavnhusnummer` hits have no `id` and use `vejNavn` / `husNummer`, while the other types use `vejnavn` / `husnummer`.
+- Errors are plain Danish text with `content-type: text/html`, e.g. `maksimum skal være <= 200 (500)` or `Ugyldigt token (short)`. An unknown id is a 404 with an empty body.
+- `id_lokalids` lookups (comma-separated) return results in a different order than requested.
+- Coordinates are only `EPSG:25832`.
+- `antal_husnumre` on a street can differ slightly from the number of house numbers its list returns (343 against 341 for Vesterbrogade 1620).
+
+## Undocumented endpoints
+
+| Endpoint                               | Returns                                                                           |
+| -------------------------------------- | --------------------------------------------------------------------------------- |
+| `/navngivenvejpostnumre/{id}`          | The street in one postal area, with its geometry                                  |
+| `/navngivenvejpostnumre/{id}/husnumre` | Every house number on it (about 650 KB raw, 22 KB gzipped for Vesterbrogade 1620) |
+| `/husnumre?id_lokalids=a,b`            | Several house numbers at once                                                     |
+
+KDS's own GUI component uses `/navngivenvejpostnumre/{id}`, so the first is at least relied upon. The store uses the second for house-number prefix matching and falls back to KDS's exact matches when it fails.
+
+Streets have no batch lookup: `/navngivenvejpostnumre?id_lokalids=a,b` returns 404, so several streets take one request each.

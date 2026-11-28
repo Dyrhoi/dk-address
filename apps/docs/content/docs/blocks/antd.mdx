@@ -18,13 +18,18 @@ references:
 
 Both fields are real Ant Design `Form.Item`s: the first is required, the second starts filled in from `initialValues`. Press **Save** to see the submitted address ids.
 
-## Install
+## Install the block
 
-1. Install the dependencies: `antd@6`, `@ant-design/icons@6` and `@dk-address/react`.
+1. Install the dependencies:
+
+   ```npm
+   npm i antd@6 @ant-design/icons@6 @dk-address/react
+   ```
+
 2. Copy `address-auto-complete.tsx` (the **Code** tab) into your app.
 3. Recommended: Ant Design's Select, and so `AutoComplete`, renders `autocomplete="new-password"` by default, which makes password managers offer to generate a password for the address field. Turn it off app-wide with `<ConfigProvider select={{ autoComplete: "off" }}>`, as the demo does.
 
-## Use
+## Use it in a form
 
 ```tsx
 import { Form } from "antd";
@@ -46,12 +51,13 @@ import { AddressAutoComplete } from "./address-auto-complete";
 - **Details** come as the second argument of `onChange(id, details)`: floor, door, municipality, postal code and the position.
 - **Props:** every core option (`kind`, `municipalityCodes`, `limit`, `includeProvisional`, `debounceMs`, `client`) plus `placeholder`, `disabled`, `status`, `className`, `style` and `id`. `Form.Item` sets `id` and `status`, so its label and error state work like any Ant Design control.
 
-## How it works
+## Change your copy
 
-The block is [`useAddressAutosuggest()`](/docs/reference/hooks#useaddressautosuggest) wired to Ant Design's `AutoComplete`:
+The block is [`useAddressAutosuggest()`](/docs/reference/hooks#useaddressautosuggest) connected to Ant Design's `AutoComplete`. Keep these connections when you edit it, or the caret and the popup stop working:
 
-- Typing goes through `showSearch.onSearch`, and picks through `onSelect`. `onChange` is not used, because Ant Design calls it with the picked option's key.
-- `showSearch.filterOption` is `false`, since KDS already filtered.
-- `open` is controlled by the store. Ant Design asks to close the popup a render after every pick, so close requests within 500 ms of a pick are ignored; the store closes the popup itself when an address is final.
-- The `ref` gives Ant Design's root element; the block hands its `<input>` to `inputRef`, so the caret lands in the gap after a pick.
-- `popupRender` adds the gap hint ("Type the house number") above the options, and each option shows an icon and a hint for its type.
+- **Typing and picking stay apart**: typing goes through `showSearch.onSearch` and picks through `onSelect`. Ant Design calls `onChange` with the picked option's key, so the block doesn't use it.
+- **Filtering stays off**: `showSearch.filterOption` is `false`, since KDS already filtered the results.
+- **The store controls `open`**: Ant Design asks to close the popup after every pick. The block ignores that request, so the list stays open while the address is refined.
+- **The real `<input>` goes to `inputRef`**: that's how the caret moves into the gap after a pick.
+
+To change how the popup looks, edit `popupRender`, which adds the gap hint above the options, and the option labels, which show an icon and a hint for each type.

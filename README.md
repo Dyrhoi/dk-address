@@ -1,6 +1,6 @@
 # dk-address
 
-A headless, English-first address autosuggest for [KDS Adressevælger](https://confluence.kds.dk/spaces/ADV/pages/234782998), the replacement for DAWA's autocomplete. Bun + Turborepo monorepo.
+Danish address autocomplete for React, built on [KDS Adressevælger](https://confluence.kds.dk/spaces/ADV/pages/234782998), the replacement for DAWA's autocomplete. Bun + Turborepo monorepo.
 
 | Path                                                           | What it is                                                                                                                                                                    |
 | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -130,4 +130,4 @@ bun scripts/probe.ts get address 0a3f50a1-919f-32b8-e044-0003ba298018 --shape
 bun scripts/probe.ts get street 60c6e9dd-9655-4d19-8df8-648ad40c1baf --house-numbers --save packages/kds-fixtures/src/fixtures/street-house-numbers.json
 ```
 
-Flags: `--kind`, `--param key=value`, `--raw`, `--shape`, `--save <file>`, `--n <rows>` and `--token`. The file's header has the full usage. After saving a fixture, add it to [`packages/kds-fixtures/src/fixtures.ts`](packages/kds-fixtures/src/fixtures.ts) so tests (including the browser bundle) can load it by name. What we've learned so far is on the docs site's "KDS API notes" page ([`apps/docs/content/docs/kds-api.mdx`](apps/docs/content/docs/kds-api.mdx)).
+Flags: `--kind`, `--param key=value`, `--raw`, `--shape`, `--save <file>`, `--n <rows>` and `--token`. The file's header has the full usage. After saving a fixture, add it to [`packages/kds-fixtures/src/fixtures.ts`](packages/kds-fixtures/src/fixtures.ts) so tests (including the browser bundle) can load it by name. What we've learned so far is in [`docs/kds-api.md`](docs/kds-api.md). The parts users notice while typing are also on the docs site's "How KDS searches" page ([`apps/docs/content/docs/kds-api.mdx`](apps/docs/content/docs/kds-api.mdx)).
