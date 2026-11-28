@@ -1,26 +1,29 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { HomeLayout } from "fumadocs-ui/layouts/home";
+import { LandingHero } from "@/components/landing/landing-hero";
 import { baseOptions } from "@/lib/layout.shared";
+import { appDescription, appName, pageTitle } from "@/lib/shared";
 
 export const Route = createFileRoute("/")({
   component: Home,
+  head: () => {
+    const title = pageTitle("Danish address autosuggest for React");
+    return {
+      meta: [
+        { title },
+        { name: "description", content: appDescription },
+        { property: "og:title", content: title },
+        { property: "og:description", content: appDescription },
+        { property: "og:site_name", content: appName },
+      ],
+    };
+  },
 });
 
 function Home() {
   return (
-    <HomeLayout {...baseOptions()}>
-      <div className="flex flex-col flex-1 justify-center px-4 py-8 text-center">
-        <h1 className="font-medium text-xl mb-4">KDS Adressevælger autosuggest</h1>
-        <Link
-          to="/docs/$"
-          params={{
-            _splat: "",
-          }}
-          className="px-3 py-2 rounded-lg bg-fd-primary text-fd-primary-foreground font-medium text-sm mx-auto"
-        >
-          Open Docs
-        </Link>
-      </div>
+    <HomeLayout {...baseOptions()} links={[{ text: "Documentation", url: "/docs" }]}>
+      <LandingHero />
     </HomeLayout>
   );
 }

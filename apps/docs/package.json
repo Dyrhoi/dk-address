@@ -11,6 +11,7 @@
     "typecheck": "bun check"
   },
   "dependencies": {
+    "@dk-address/client": "workspace:*",
     "@dk-address/react": "workspace:*",
     "@tanstack/react-router": "1.170.46",
     "@tanstack/react-router-devtools": "1.167.3",

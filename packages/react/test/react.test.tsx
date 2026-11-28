@@ -25,7 +25,12 @@ const streetFlow: FixtureName[] = [
 
 function SelectionReadout() {
   const { state } = useAddressInput();
-  return <output data-testid="selection">{state.selection?.details?.label ?? "none"}</output>;
+  return (
+    <>
+      <output data-testid="selection">{state.selection?.details?.label ?? "none"}</output>
+      <output data-testid="selection-label">{state.selection?.suggestion.label ?? "none"}</output>
+    </>
+  );
 }
 
 function Field({
@@ -195,6 +200,38 @@ describe("AddressInput", () => {
       .element(screen.getByTestId("selection"))
       .toHaveTextContent("Vesterbrogade 28, 1620 København V");
     await expect.element(input).toHaveAttribute("aria-expanded", "false");
+  });
+
+  // ui-sdk would put back the text typed before the pick, "Vesterbrogade 28, 1620 København V".
+  test("Escape after reopening the list keeps the picked address", async () => {
+    const errors: string[] = [];
+    const onError = (event: ErrorEvent) => errors.push(event.message);
+    window.addEventListener("error", onError);
+    try {
+      const screen = await render(
+        <Field fixtures={["search-vesterbrogade-28"]} fetchDetails={false} />,
+      );
+      const input = screen.getByRole("combobox", { name: "Address" });
+      const options = screen.getByRole("option");
+      const picked = "Vesterbrogade 28, st. 1, 1620 København V";
+      await enter(input, "Vesterbrogade 28, 1620 København V");
+      await expect.element(options.nth(1)).toHaveTextContent(picked);
+      await userEvent.keyboard("{ArrowDown}{ArrowDown}{Enter}");
+      await expect.element(input).toHaveValue(picked);
+      await expect.element(input).toHaveAttribute("aria-expanded", "false");
+
+      await userEvent.keyboard("{ArrowDown}");
+      await expect.element(input).toHaveAttribute("aria-expanded", "true");
+      await userEvent.keyboard("{Escape}");
+      await expect.element(input).toHaveAttribute("aria-expanded", "false");
+      await expect.element(input).toHaveValue(picked);
+      await expect.element(screen.getByTestId("selection-label")).toHaveTextContent(picked);
+      // ui-sdk checks a cancelled change shortly after the key press.
+      await sleep(1000);
+      expect(errors).toEqual([]);
+    } finally {
+      window.removeEventListener("error", onError);
+    }
   });
 
   test("Clear empties the field", async () => {
