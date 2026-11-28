@@ -2,32 +2,81 @@
  * Browser tests for React components, in real Chrome via Bun.WebView.
  *
  * A package keeps a test page (`test/browser/index.html` + a scenarios module) that mounts
- * one named scenario per page load. Tests serve that page with `serveTestPage`, open a
- * scenario with `openScenario`, and drive it with real (trusted) clicks and key presses.
+ * one named scenario per page load. A test file calls `testPage(page)` once, then opens a
+ * scenario per test with `open()` and drives it with real (trusted) clicks and key presses.
  *
  * Chrome: Bun finds an installed Chrome, or set BUN_CHROME_PATH (CI does).
  */
+import { afterAll, beforeAll } from "bun:test";
 import type { HTMLBundle, Server } from "bun";
 
-export interface TestPage extends AsyncDisposable {
-  readonly url: URL;
-  stop(): Promise<void>;
-}
-
-/** Serve a package's test page (an HTML import). Bun bundles its scripts on the first request. */
-export function serveTestPage(page: HTMLBundle): TestPage {
-  const server: Server<undefined> = Bun.serve({
-    port: 0,
-    development: false,
-    routes: { "/": page },
-  });
-  const stop = () => server.stop(true);
-  return { url: server.url, stop, [Symbol.asyncDispose]: stop };
-}
+/** Default for every wait. Below bun test's 5 s per-test timeout, so a stuck wait fails with its own message. */
+const WAIT_TIMEOUT = 3000;
 
 export interface WaitOptions {
-  /** @default 5000 */
+  /** @default 3000 */
   timeout?: number;
+}
+
+export interface TestPageOptions {
+  /**
+   * Time for the one-off setup: bundling the page and starting Chrome. Kept out of the
+   * tests' own timeouts, since a cold start (first run after boot, a busy CI runner) can
+   * take several seconds.
+   * @default 60_000
+   */
+  setupTimeout?: number;
+}
+
+export interface TestPage {
+  /** Open `scenario` in a fresh tab. Call it inside a test, with `await using`. */
+  open(scenario: string, params?: Record<string, string>): Promise<BrowserPage>;
+}
+
+// url: false always spawns a fresh headless Chrome, instead of attaching to a Chrome you
+// have open with remote debugging on. The binary is auto-detected, or BUN_CHROME_PATH.
+const newView = () =>
+  new Bun.WebView({ backend: { type: "chrome", url: false }, width: 1000, height: 700 });
+
+/**
+ * Serve a package's test page (an HTML import) for the tests in this file. Registers
+ * `beforeAll`, which bundles the page and starts Chrome, and `afterAll`, which stops both.
+ */
+export function testPage(
+  page: HTMLBundle,
+  { setupTimeout = 60_000 }: TestPageOptions = {},
+): TestPage {
+  let server: Server<undefined> | undefined;
+  let warm: Bun.WebView | undefined;
+
+  beforeAll(
+    async () => {
+      server = Bun.serve({ port: 0, development: false, routes: { "/": page } });
+      // Bun bundles the page on its first request; do that here rather than in the first test.
+      const response = await fetch(server.url);
+      if (!response.ok) throw new Error(`Test page failed to build: ${await response.text()}`);
+      // Chrome starts with the first view and lives as long as one is open. Keep this one
+      // open so every test only opens a tab.
+      warm = newView();
+      await warm.navigate("about:blank");
+    },
+    { timeout: setupTimeout },
+  );
+
+  afterAll(async () => {
+    warm?.close();
+    await server?.stop(true);
+  });
+
+  return {
+    open(scenario, params = {}) {
+      if (!server) throw new Error("testPage(): open() ran before setup. Call it inside a test.");
+      const url = new URL(server.url);
+      url.searchParams.set("scenario", scenario);
+      for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value);
+      return openScenario(url);
+    },
+  };
 }
 
 export interface BrowserPage extends AsyncDisposable {
@@ -58,23 +107,8 @@ export interface BrowserPage extends AsyncDisposable {
 
 const query = (selector: string) => `document.querySelector(${JSON.stringify(selector)})`;
 
-/** Open `scenario` from the served test page in a fresh Chrome tab. */
-export async function openScenario(
-  testPage: TestPage,
-  scenario: string,
-  params: Record<string, string> = {},
-): Promise<BrowserPage> {
-  // url: false always spawns a fresh headless Chrome, instead of attaching to a Chrome you
-  // have open with remote debugging on. The binary is auto-detected, or BUN_CHROME_PATH.
-  const view = new Bun.WebView({
-    backend: { type: "chrome", url: false },
-    width: 1000,
-    height: 700,
-  });
-  const url = new URL(testPage.url);
-  url.searchParams.set("scenario", scenario);
-  for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value);
-
+async function openScenario(url: URL): Promise<BrowserPage> {
+  const view = newView();
   const evaluate = <T>(expression: string) => view.evaluate<T>(expression);
 
   /** Poll `expression` until `done(value)`; on timeout, report the last value it had. */
@@ -82,7 +116,7 @@ export async function openScenario(
     expression: string,
     done: (value: unknown) => boolean,
     waitingFor: string,
-    { timeout = 5000 }: WaitOptions = {},
+    { timeout = WAIT_TIMEOUT }: WaitOptions = {},
   ): Promise<void> {
     const started = Date.now();
     let last: unknown;
@@ -117,7 +151,7 @@ export async function openScenario(
         `${selector} value ${JSON.stringify(value)}`,
         options,
       ),
-    click: (selector) => view.click(selector, { timeout: 5000 }),
+    click: (selector) => view.click(selector, { timeout: WAIT_TIMEOUT }),
     type: (text) => view.type(text),
     press: (key) => view.press(key),
     value: (selector) => evaluate(`${query(selector)}?.value ?? null`),
@@ -130,13 +164,15 @@ export async function openScenario(
     [Symbol.asyncDispose]: async () => view.close(),
   };
 
-  await view.navigate(url.href);
-  // mountScenarios sets __scenarioReady once React has committed, or __scenarioError.
-  await waitFor("window.__scenarioReady === true || window.__scenarioError", { timeout: 15_000 });
-  const error = await evaluate<string | undefined>("window.__scenarioError");
-  if (error) {
+  try {
+    await view.navigate(url.href);
+    // mountScenarios sets __scenarioReady once React has committed, or __scenarioError.
+    await waitFor("window.__scenarioReady === true || window.__scenarioError");
+    const error = await evaluate<string | undefined>("window.__scenarioError");
+    if (error) throw new Error(error);
+  } catch (error) {
     view.close();
-    throw new Error(error);
+    throw error;
   }
   return page;
 }

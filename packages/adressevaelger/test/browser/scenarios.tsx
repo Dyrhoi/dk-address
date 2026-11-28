@@ -73,6 +73,8 @@ function CustomUi() {
         <button
           key={suggestionKey(suggestion)}
           type="button"
+          // Keep focus in the input, so the caret can move into the gap after the pick.
+          onMouseDown={(event) => event.preventDefault()}
           onClick={() => void store.select(suggestion)}
         >
           {suggestion.label}

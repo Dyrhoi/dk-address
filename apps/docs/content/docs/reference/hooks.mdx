@@ -56,6 +56,8 @@ function MyAddressField() {
         <button
           key={suggestionKey(suggestion)}
           type="button"
+          // Keep focus in the input, so the caret can move into the gap after the pick.
+          onMouseDown={(event) => event.preventDefault()}
           onClick={() => store.select(suggestion)}
         >
           {suggestion.label}
@@ -68,11 +70,11 @@ function MyAddressField() {
 
 It takes the same [options](/docs/reference/core#options) as `<AddressInput>` and returns:
 
-| Field      |                                                                                                                                             |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `state`    | The [store state](/docs/reference/core#state)                                                                                               |
-| `store`    | The [store](/docs/reference/core): `setInput(text)` on typing, `select(suggestion)` on a pick, `setOpen(open)`, `selectById(id)`, `clear()` |
-| `inputRef` | Attach it to the real `<input>`, so the caret moves into the gap after a pick                                                               |
+| Field      |                                                                                                                                                                          |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `state`    | The [store state](/docs/reference/core#state)                                                                                                                            |
+| `store`    | The [store](/docs/reference/core): `setInput(text)` on typing, `select(suggestion)` on a pick, `setOpen(open)`, `selectById(id)`, `clear()`                              |
+| `inputRef` | Attach it to the real `<input>`, so the caret moves into the gap after a pick. It only moves while the input has focus, so keep focus there when a suggestion is clicked |
 
 It adds no ARIA, keyboard handling or popup: your component provides those. That makes it the hook for wiring another library's autocomplete; the [Component libraries](/docs/guides/component-libraries) guide maps the store onto typical autocomplete props, and the [Ant Design block](/docs/blocks/antd) is a complete example. For the bare `<input>` above, add the combobox ARIA yourself, or use `<AddressInput>`.
 

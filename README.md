@@ -48,7 +48,9 @@ A package with browser tests has:
 
 - `test/browser/index.html`: the test page. Bun bundles it (and its CSS, Tailwind included) through an HTML import.
 - `test/browser/scenarios.tsx`: named scenarios, mounted with `mountScenarios()` from `@repo/browser-test/page`. Each page load renders the one named in `?scenario=`.
-- `test/*.test.ts`: serves the page with `serveTestPage()` and opens a fresh tab per test with `openScenario()`, then drives it with `click`, `type` and `press` and asserts with `waitFor`, `waitForCount`, `waitForValue` or `evaluate`.
+- `test/*.test.ts`: calls `testPage(page)` once, which bundles the page and starts Chrome in a `beforeAll` with its own 60 s budget, so a cold start never eats into a test's 5 s. Each test opens a fresh tab with `open("<scenario>")`, drives it with `click`, `type` and `press`, and asserts with `waitFor`, `waitForCount`, `waitForValue` or `evaluate`. Waits default to 3 s, so a stuck one fails with its own message (and the last value it saw) before the test times out.
+
+Run tests with `bun run test` (turbo), not a bare `bun test` at the root. Turbo runs each package's `bun test` from that package, so its `bunfig.toml` applies (the shadcn/ui block's Tailwind plugin, for one), and runs the packages in parallel.
 
 Every test answers KDS requests from recorded fixtures (`fixtureFetch()` in `packages/adressevaelger/test/helpers.ts`), in Bun and in the browser alike, so nothing touches the network.
 
