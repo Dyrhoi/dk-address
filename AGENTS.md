@@ -11,6 +11,10 @@ This block is written and re-added by `turbo` before repository-scoped commands 
 
 # Project notes
 
+## Dependencies
+
+A dependency used by more than one workspace gets an exact version (no `^` or `~`) in the root `package.json` catalog (`workspaces.catalog`), and each workspace lists it as `"catalog:"`. Move a dependency there as soon as a second workspace adds it. Keep `tailwindcss` and `@tailwindcss/vite` on the same version. `peerDependencies` keep their ranges. After editing a manifest, run `bun install` and commit `bun.lock`.
+
 ## KDS Adressevælger API
 
 Before relying on how the KDS API behaves, check it with the probe CLI. It calls `https://adressevaelger.dk` directly, without our wrapper:

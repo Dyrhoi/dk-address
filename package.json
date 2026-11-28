@@ -1,11 +1,23 @@
 {
   "name": "kds-address",
   "private": true,
-  "workspaces": [
-    "apps/*",
-    "packages/*",
-    "blocks/*"
-  ],
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*",
+      "blocks/*"
+    ],
+    "catalog": {
+      "@tailwindcss/vite": "4.3.5",
+      "@types/bun": "1.4.5",
+      "@types/react": "19.3.1",
+      "@types/react-dom": "19.3.0",
+      "lucide-react": "1.79.0",
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "tailwindcss": "4.3.5"
+    }
+  },
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",

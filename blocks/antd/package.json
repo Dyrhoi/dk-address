@@ -14,15 +14,15 @@
     "@ant-design/icons": "6.3.4",
     "@repo/adressevaelger": "workspace:*",
     "antd": "6.7.2",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react": "catalog:",
+    "react-dom": "catalog:"
   },
   "devDependencies": {
     "@repo/browser-test": "workspace:*",
     "@repo/oxlint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
-    "@types/bun": "1.4.5",
-    "@types/react": "19.3.1",
-    "@types/react-dom": "19.3.0"
+    "@types/bun": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:"
   }
 }
