@@ -12,6 +12,9 @@ concurrency:
 
 jobs:
   review:
+    # Skip the Version Packages PR: it only bumps versions and changelogs, and github-actions[bot]
+    # opens it, which the action refuses to run for.
+    if: ${{ !startsWith(github.head_ref, 'changeset-release/') }}
     runs-on: ubuntu-24.04
     # Comments are posted as the Claude GitHub App, so GITHUB_TOKEN only needs to read.
     permissions:
