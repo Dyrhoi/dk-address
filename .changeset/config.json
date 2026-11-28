@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@4.0.1/schema.json",
+  "changelog": ["@changesets/changelog-github", { "repo": "Dyrhoi/dk-address" }],
+  "commit": false,
+  "fixed": [["@dk-address/*"]],
+  "linked": [],
+  "access": "public",
+  "baseBranch": "main",
+  "format": "oxfmt",
+  "updateInternalDependencies": "patch",
+  "ignore": []
+}

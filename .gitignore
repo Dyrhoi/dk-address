@@ -13,6 +13,9 @@ node_modules
 dist
 build
 
+# Tarballs packed by scripts/release.ts
+.release
+
 # Testing
 coverage
 # Vitest failure screenshots and screenshot diffs

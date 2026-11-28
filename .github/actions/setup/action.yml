@@ -1,0 +1,23 @@
+name: Set up Node, Bun and dependencies
+description: Node 24 for the Changesets CLI and npm, Bun canary for everything else, then a frozen install.
+
+inputs:
+  ignore-scripts:
+    description: Skip lifecycle scripts while installing. The publish job sets it, so nothing it installs runs with its npm credentials.
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24
+        package-manager-cache: false
+
+    # Canary until `bun lint` and `bun fmt` reach a stable release.
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: canary
+
+    - shell: bash
+      run: bun install --frozen-lockfile ${{ inputs.ignore-scripts == 'true' && '--ignore-scripts' || '' }}

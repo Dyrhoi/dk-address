@@ -13,7 +13,7 @@ Danish address autocomplete for React, built on [KDS Adressevælger](https://con
 | [`packages/vitest-config`](packages/vitest-config)             | `@repo/vitest-config`: shared Vitest browser-mode settings for testing React in real Chrome                                                                                   |
 | [`scripts/probe.ts`](scripts/probe.ts)                         | CLI for poking the raw KDS API and recording test fixtures                                                                                                                    |
 
-`@dk-address/*` are the packages we will publish to npm (they stay `private` until they have a build step). Everything named `@repo/*` stays inside this repo.
+`@dk-address/*` are the packages we publish to npm (see [Releasing](#releasing)). Everything named `@repo/*` stays inside this repo.
 
 ## Requirements
 
@@ -40,10 +40,11 @@ bun run test   # all tests run against recorded KDS responses; no network needed
 | `bun run format:check` | `bun fmt --check`, writes nothing, for CI                  |
 | `bun run build`        | `turbo run build`                                          |
 | `bun run dev`          | `turbo run dev`                                            |
+| `bun run changeset`    | Add a changeset for the PR you're working on               |
 
 The `oxlint` and `oxfmt` packages are installed only so editor extensions match. Scripts and CI go through Bun (`bun lint` and `bun fmt`), which follows oxlint 1.87 and oxfmt 0.72.
 
-CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs format check, lint, typecheck, test and build on Bun canary, with Chrome pinned to version 158 for the browser tests.
+CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs format check, lint, typecheck, test and build on Bun canary, with Chrome pinned to version 158 for the browser tests. Two more workflows handle releases: [`changeset-status.yml`](.github/workflows/changeset-status.yml) comments on PRs, and [`release.yml`](.github/workflows/release.yml) versions and publishes.
 
 ## Tests
 
@@ -118,6 +119,37 @@ Swap `react-library` for `base` or `react` as needed. Apps go in `apps/`.
 The docs never depend on a block or its library. They show the block's source with `<include>` and embed its demo in an iframe: the block's dev server while developing, and in the build a static copy that [`apps/docs/scripts/copy-blocks.ts`](apps/docs/scripts/copy-blocks.ts) puts in `public/blocks/<name>/`.
 
 To add a block, copy `blocks/antd`, swap the library and give its dev server a free port. Then register it in [`block-preview.tsx`](apps/docs/src/components/blocks/block-preview.tsx), `copy-blocks.ts` and [`apps/docs/turbo.json`](apps/docs/turbo.json) (so the docs build waits for the block's build).
+
+## Releasing
+
+`@dk-address/client`, `@dk-address/core` and `@dk-address/react` are released with [Changesets](https://changesets.dev). They always share one version: a release of one is a release of all three.
+
+1. A PR that changes a published package adds a changeset: run `bun run changeset`, pick the bump and write a line for the changelog. The [changeset status](.github/workflows/changeset-status.yml) comment on the PR says whether it has one, with a link to add it. It's a reminder, not a check: a PR without a changeset still merges, and changes only to the docs, blocks or tests don't need one.
+2. Merging to `main` opens or updates one "Version Packages" PR. It bumps the versions in each `package.json`, writes the `CHANGELOG.md` entries and refreshes `bun.lock`. Every changeset merged since the last release goes into it, and the largest bump wins.
+3. Merging the Version Packages PR publishes to npm, with provenance, through [trusted publishing](https://docs.npmjs.com/trusted-publishers). It then pushes a tag per package (`@dk-address/react@0.2.0`) and creates its GitHub release, linked to the version on npm.
+
+We're in 0.x: use `patch` for fixes and new features, and `minor` for breaking changes. Don't pick `major` until we mean 1.0.0.
+
+### How publishing works
+
+Changesets publishes a Bun workspace with plain `npm publish`, which would leave `workspace:*` and `catalog:` in the published `package.json`. So [`scripts/release.ts`](scripts/release.ts) packs each package with `bun pm pack`, which resolves both, and publishes the tarball with npm. The release workflow packs in a job without npm access and publishes in a job that builds nothing.
+
+In the repo, `exports` points at `src`, so the workspace runs on source without a build. The packed `package.json` takes `exports`, `main` and `types` from `publishConfig` instead, which point at the `dist` that `tsc -p tsconfig.build.json` writes.
+
+Changesets calls npm from the repo root, so `devEngines.packageManager` in the root `package.json` has `"onFail": "warn"`. Otherwise npm refuses to run in a repo that asks for Bun.
+
+### Publishing a new package
+
+npm sets up trusted publishing per package, and only once the package exists. To publish a new `@dk-address/*` package, publish its first version from your machine, then add the trusted publisher:
+
+```sh
+npm login
+bun run build --filter="@dk-address/*"
+bun scripts/release.ts pack
+bun scripts/release.ts publish --no-tag
+```
+
+This publishes every package version that isn't on npm yet, without tagging it as a release. Then, on npmjs.com, open each new package's settings and add a trusted publisher: GitHub Actions, owner `Dyrhoi`, repository `dk-address`, workflow `release.yml`, with `npm publish` ticked under allowed actions. The workflow has to publish through it within 2 days, or the configuration expires. Once it has, set the package's publishing access to "Require two-factor authentication and disallow tokens".
 
 ## Exploring the KDS API
 

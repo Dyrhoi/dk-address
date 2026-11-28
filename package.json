@@ -30,9 +30,13 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "format": "bun fmt",
-    "format:check": "bun fmt --check"
+    "format:check": "bun fmt --check",
+    "changeset": "changeset",
+    "version-packages": "changeset version && bun install && bun fmt"
   },
   "devDependencies": {
+    "@changesets/changelog-github": "1.0.1",
+    "@changesets/cli": "3.0.3",
     "oxfmt": "0.72.0",
     "oxlint": "1.87.0",
     "turbo": "2.11.13",
@@ -41,7 +45,8 @@
   "devEngines": {
     "packageManager": {
       "name": "bun",
-      "version": "1.4.6-canary.1"
+      "version": "1.4.6-canary.1",
+      "onFail": "warn"
     }
   },
   "engines": {
