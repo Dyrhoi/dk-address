@@ -14,6 +14,7 @@ import { Suspense, use } from "react";
 import { useMDXComponents } from "@/components/mdx";
 import { ReferenceButtons } from "@/components/references";
 import { baseOptions } from "@/lib/layout.shared";
+import { appName, pageTitle } from "@/lib/shared";
 import { docs, source } from "@/lib/source";
 
 export const Route = createFileRoute("/docs/$")({
@@ -23,6 +24,24 @@ export const Route = createFileRoute("/docs/$")({
     const data = await serverLoader({ data: slugs });
     await docs.getPage(data.path)?.preload();
     return data;
+  },
+  head: ({ loaderData }) => {
+    if (!loaderData) return {};
+    const title = pageTitle(loaderData.title);
+    const { description } = loaderData;
+    return {
+      meta: [
+        { title },
+        { property: "og:title", content: title },
+        { property: "og:site_name", content: appName },
+        ...(description
+          ? [
+              { name: "description", content: description },
+              { property: "og:description", content: description },
+            ]
+          : []),
+      ],
+    };
   },
 });
 
@@ -36,6 +55,8 @@ const serverLoader = createServerFn({
 
     return {
       path: page.path,
+      title: page.data.title,
+      description: page.data.description,
       markdownUrl: `${page.url}.md`,
       pageTree: await source.serializePageTree(source.getPageTree()),
     };

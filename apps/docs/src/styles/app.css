@@ -27,6 +27,35 @@
   --color-fd-card-foreground: hsl(30, 12%, 12%);
   --color-fd-popover: hsl(45, 40%, 99%);
   --color-fd-popover-foreground: hsl(30, 12%, 12%);
+
+  /* The logo, favicon and landing map gradient. public/favicon.svg repeats these as hex. */
+  --color-brand-from: hsl(24, 72%, 56%);
+  --color-brand-to: hsl(14, 62%, 38%);
+
+  --animate-pin-drop: pin-drop 520ms cubic-bezier(0.22, 1.4, 0.36, 1) both;
+  --animate-pin-pulse: pin-pulse 1.6s cubic-bezier(0.2, 0.6, 0.4, 1) 2 both;
+
+  @keyframes pin-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes pin-pulse {
+    from {
+      opacity: 0.8;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(3.4);
+    }
+  }
 }
 
 .dark {
@@ -46,6 +75,152 @@
   --color-fd-card-foreground: hsl(40, 22%, 91%);
   --color-fd-popover: hsl(30, 8%, 9%);
   --color-fd-popover-foreground: hsl(40, 22%, 91%);
+  --color-brand-from: hsl(28, 88%, 74%);
+  --color-brand-to: hsl(16, 72%, 58%);
+}
+
+/*
+ * Landing page backdrop: a clay glow behind the map and a vignette that darkens the edges
+ * towards fd-card, the colour of the frame around the docs pages.
+ */
+.landing-glow {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--color-brand-from) 16%, transparent),
+    color-mix(in oklab, var(--color-brand-from) 5%, transparent) 55%,
+    transparent
+  );
+}
+
+.dark .landing-glow {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--color-brand-to) 16%, transparent),
+    color-mix(in oklab, var(--color-brand-to) 4%, transparent) 55%,
+    transparent
+  );
+}
+
+.landing-vignette {
+  background:
+    linear-gradient(to bottom, var(--color-fd-card), transparent 22%),
+    radial-gradient(ellipse 80% 70% at 55% 45%, transparent 45%, var(--color-fd-card) 100%);
+}
+
+.landing-map [data-anim] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/*
+ * The search moment: a light runs around the field while KDS searches and places the
+ * suggestions, markers pop in where they belong, and a dotted route between them fades in
+ * and flows. Places a narrower search drops collapse into themselves. --delay staggers them.
+ */
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.landing-beam {
+  position: relative;
+}
+
+.landing-beam::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg 220deg,
+    color-mix(in oklab, var(--color-brand-from) 60%, transparent) 280deg,
+    var(--color-fd-primary) 340deg,
+    transparent 360deg
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+  pointer-events: none;
+}
+
+.landing-beam[data-beam]::before {
+  opacity: 1;
+}
+
+/* Without motion, a leaving marker just goes. */
+.landing-marker-out {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-beam::before {
+    animation: beam-spin 1s linear infinite;
+  }
+
+  .landing-marker-in {
+    animation: marker-in 420ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0ms) both;
+  }
+
+  .landing-marker-out {
+    animation: marker-out 260ms cubic-bezier(0.5, 0, 0.75, 0) both;
+  }
+
+  .landing-route {
+    animation:
+      route-in 500ms ease-out var(--delay, 0ms) both,
+      dash-flow 0.9s linear infinite;
+  }
+}
+
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+@keyframes marker-in {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A reverse pop: a small swell, then it folds into its centre. */
+@keyframes marker-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+@keyframes route-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* One dash and gap of the route's dasharray, so the loop is seamless. */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -6.1;
+  }
 }
 
 html {

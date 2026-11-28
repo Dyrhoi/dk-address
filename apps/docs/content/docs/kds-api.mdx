@@ -47,3 +47,5 @@ KDS's own documentation (in Danish, linked above) describes the parameters. Thes
 | `/husnumre?id_lokalids=a,b`            | Several house numbers at once                                                     |
 
 KDS's own GUI component uses `/navngivenvejpostnumre/{id}`, so the first is at least relied upon.
+
+Streets have no batch lookup: `/navngivenvejpostnumre?id_lokalids=a,b` returns 404, so several streets take one request each.
