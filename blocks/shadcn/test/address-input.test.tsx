@@ -28,7 +28,7 @@ function Field({ inputClassName }: { inputClassName?: string }) {
   return (
     <div style={{ width: "24rem", padding: "1rem" }}>
       <AddressInput client={client} debounceMs={0}>
-        <AddressInputLabel>Address</AddressInputLabel>
+        <AddressInputLabel>Adresse</AddressInputLabel>
         <AddressInputControl>
           <AddressInputInput className={inputClassName} />
           <AddressInputClear />
@@ -56,7 +56,7 @@ describe("shadcn/ui AddressInput", () => {
   test("renders styled suggestions with an icon per type", async () => {
     const screen = await render(<Field />);
     const options = screen.getByRole("option");
-    await enter(screen.getByRole("combobox", { name: "Address" }), "Vesterbrog");
+    await enter(screen.getByRole("combobox", { name: "Adresse" }), "Vesterbrog");
     await expect.poll(() => options.elements()).toHaveLength(33);
     const first = options.first();
     await expect.element(first).toHaveTextContent("Vesterbrogade 1620 København V");
@@ -70,26 +70,26 @@ describe("shadcn/ui AddressInput", () => {
 
   test("picking a street moves the caret into the gap and shows the hint", async () => {
     const screen = await render(<Field />);
-    const input = screen.getByRole("combobox", { name: "Address" });
+    const input = screen.getByRole("combobox", { name: "Adresse" });
     await enter(input, "Vesterbrog");
     await expect.poll(() => screen.getByRole("option").elements()).toHaveLength(33);
     await userEvent.keyboard("{ArrowDown}{Enter}");
     await expect.element(input).toHaveValue("Vesterbrogade , 1620 København V");
     await expect.poll(() => caret(input)).toBe(14);
-    await expect.element(screen.getByText("Type the house number.")).toBeVisible();
+    await expect.element(screen.getByText("Skriv husnummeret.")).toBeVisible();
   });
 
   test("merges your className over the defaults", async () => {
     const screen = await render(<Field inputClassName="text-lg" />);
-    const input = screen.getByRole("combobox", { name: "Address" });
+    const input = screen.getByRole("combobox", { name: "Adresse" });
     await expect.element(input).toHaveClass("text-lg");
     await expect.element(input).not.toHaveClass("text-base");
   });
 
   test("shows a named clear button once there is text", async () => {
     const screen = await render(<Field />);
-    const input = screen.getByRole("combobox", { name: "Address" });
-    const clear = screen.getByRole("button", { name: "Clear" });
+    const input = screen.getByRole("combobox", { name: "Adresse" });
+    const clear = screen.getByRole("button", { name: "Ryd" });
     await expect.element(clear).not.toBeInTheDocument();
     await enter(input, "Vesterbrog");
     await expect.element(clear).toBeVisible();

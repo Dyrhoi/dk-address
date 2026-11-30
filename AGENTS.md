@@ -33,11 +33,13 @@ Before relying on how the KDS API behaves, check it with the probe CLI. It calls
 - `bun scripts/probe.ts get <address|accessAddress|street> <id> [--units|--house-numbers] [--shape]`
 - `--save <file>` records a response as a test fixture in `packages/kds-fixtures/src/fixtures/`. Then add it to `packages/kds-fixtures/src/fixtures.ts` (static imports, so the browser bundle has it too).
 
-Known quirks are in `docs/kds-api.md`. Add new ones there. When a quirk changes what people see while typing, also update the docs site's "How KDS searches" page (`apps/docs/content/docs/kds-api.mdx`), which is written for users of the packages.
+Known quirks are in `docs/kds-api.md`. Add new ones there. When a quirk changes what people see while typing, also update the docs site's "Sådan søger KDS" page (`apps/docs/content/docs/kds-api.mdx`), which is written for users of the packages.
 
 ## Docs site
 
 `apps/docs` is for people using the packages, not for contributors. Keep repo layout, internal dependencies (ui-sdk), test setup and how a block was built out of it; those go in `README.md` or `docs/`.
+
+The docs site, landing page included, is in Danish: the people who search for the packages are Danish developers, many of them replacing DAWA. Code stays in English: API names, identifiers, code comments and URL slugs. So do the package READMEs and npm metadata, and everything for contributors (`README.md`, `docs/`, this file). Text that people see in the docs demos is Danish. Fumadocs' own UI text is translated in `apps/docs/src/lib/translations.ts`, and search uses Orama's Danish tokenizer (`apps/docs/src/routes/api/search.ts`).
 
 ## ui-sdk
 

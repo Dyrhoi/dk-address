@@ -35,7 +35,7 @@ export function Demo() {
     <div className="p-4 pb-80">
       <div className="grid max-w-md gap-2">
         <AddressInput onSelect={setSelection}>
-          <AddressInputLabel>Delivery address</AddressInputLabel>
+          <AddressInputLabel>Leveringsadresse</AddressInputLabel>
           <AddressInputControl>
             <MapPinIcon />
             <AddressInputInput placeholder="Vesterbrogade 28, st. 1" />

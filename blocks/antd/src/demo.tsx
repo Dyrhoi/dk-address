@@ -2,7 +2,7 @@ import { Button, ConfigProvider, Form, theme } from "antd";
 import { useEffect, useState } from "react";
 import { AddressAutoComplete } from "./address-auto-complete";
 
-const required = [{ required: true, message: "Pick an address from the list" }];
+const required = [{ required: true, message: "Vælg en adresse fra listen" }];
 
 function DemoForm() {
   const [submitted, setSubmitted] = useState<Record<string, unknown> | null>(null);
@@ -15,23 +15,23 @@ function DemoForm() {
       style={{ maxWidth: 520 }}
     >
       <Form.Item
-        label="Delivery address"
+        label="Leveringsadresse"
         name="deliveryAddressId"
         rules={required}
-        extra="Start with the street name."
+        extra="Start med vejnavnet."
       >
         <AddressAutoComplete placeholder="Vesterbrogade 28, st. 1" />
       </Form.Item>
       <Form.Item
-        label="Billing address"
+        label="Faktureringsadresse"
         name="billingAddressId"
         rules={required}
-        extra="Prefilled from initialValues."
+        extra="Udfyldt fra initialValues."
       >
         <AddressAutoComplete />
       </Form.Item>
       <Button type="primary" htmlType="submit">
-        Save
+        Gem
       </Button>
       {submitted && <pre style={{ fontSize: 12 }}>{JSON.stringify(submitted, null, 2)}</pre>}
     </Form>

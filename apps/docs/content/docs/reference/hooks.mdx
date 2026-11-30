@@ -1,14 +1,14 @@
 ---
 title: Hooks
-description: Read the address field's state, or run the address search under your own UI.
+description: Læs adressefeltets tilstand, eller kør adressesøgningen under din egen brugerflade.
 ---
 
-| Hook                                                | Use it to                                                                     | Renders                                   |
-| --------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------- |
-| [`useAddressInput()`](#useaddressinput)             | Read and act on the state of an `<AddressInput>` from inside it               | Nothing; needs `<AddressInput>` around it |
-| [`useAddressAutosuggest()`](#useaddressautosuggest) | Run the address search with your own input, or another library's autocomplete | Nothing; works on its own                 |
+| Hook                                                | Brug den til                                                                       | Viser                                    |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------- |
+| [`useAddressInput()`](#useaddressinput)             | At læse og ændre tilstanden i en `<AddressInput>` indefra                          | Intet; kræver en `<AddressInput>` udenom |
+| [`useAddressAutosuggest()`](#useaddressautosuggest) | At køre adressesøgningen med dit eget input eller et andet biblioteks autocomplete | Intet; virker alene                      |
 
-Both come from `@dk-address/react`.
+Begge kommer fra `@dk-address/react`.
 
 ## useAddressInput
 
@@ -22,21 +22,21 @@ function SelectedAddress() {
 }
 
 <AddressInput>
-  {/* …parts… */}
+  {/* …delene… */}
   <SelectedAddress />
 </AddressInput>;
 ```
 
-Call it in any component inside `<AddressInput>`; outside, it throws. It returns:
+Kald den i en hvilken som helst komponent inde i `<AddressInput>`; udenfor kaster den en fejl. Den returnerer:
 
-| Field                |                                                                                                  |
-| -------------------- | ------------------------------------------------------------------------------------------------ |
-| `state`              | The [store state](/docs/reference/core#state): text, caret, slot, suggestions, status, selection |
-| `select(suggestion)` | Pick a suggestion, as if it was clicked                                                          |
-| `selectById(id)`     | Prefill from a stored address id; fills the text without opening the list or taking focus        |
-| `clear()`            | Empty the field and the selection                                                                |
+| Felt                 |                                                                                               |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| `state`              | [Lagerets tilstand](/docs/reference/core#tilstand): tekst, markør, hul, forslag, status, valg |
+| `select(suggestion)` | Vælger et forslag, som om der blev klikket på det                                             |
+| `selectById(id)`     | Udfylder fra et gemt adresse-id; udfylder teksten uden at åbne listen eller tage fokus        |
+| `clear()`            | Tømmer feltet og valget                                                                       |
 
-Typical uses are a hidden form input with the selected id, a hint while a [gap](/docs/how-it-works#filling-a-gap) is empty, and prefilling an edit form. The [Styling AddressInput](/docs/guides/styling#5-wire-it-into-forms) guide shows each.
+Typiske eksempler er et skjult input i formularen med det valgte id, et hint, mens et [hul](/docs/how-it-works#når-et-hul-udfyldes) er tomt, og udfyldning af en redigeringsformular. Guiden [Style AddressInput](/docs/guides/styling#5-forbind-den-med-en-formular) viser dem alle.
 
 ## useAddressAutosuggest
 
@@ -56,7 +56,7 @@ function MyAddressField() {
         <button
           key={suggestionKey(suggestion)}
           type="button"
-          // Keep focus in the input, so the caret can move into the gap after the pick.
+          // Behold fokus i inputtet, så markøren kan flytte ind i hullet efter valget.
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => store.select(suggestion)}
         >
@@ -68,14 +68,14 @@ function MyAddressField() {
 }
 ```
 
-It takes the same [options](/docs/reference/core#options) as `<AddressInput>` and returns:
+Den tager de samme [indstillinger](/docs/reference/core#indstillinger) som `<AddressInput>` og returnerer:
 
-| Field      |                                                                                                                                                                          |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `state`    | The [store state](/docs/reference/core#state)                                                                                                                            |
-| `store`    | The [store](/docs/reference/core): `setInput(text)` on typing, `select(suggestion)` on a pick, `setOpen(open)`, `selectById(id)`, `clear()`                              |
-| `inputRef` | Attach it to the real `<input>`, so the caret moves into the gap after a pick. It only moves while the input has focus, so keep focus there when a suggestion is clicked |
+| Felt       |                                                                                                                                                                                |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `state`    | [Lagerets tilstand](/docs/reference/core#tilstand)                                                                                                                             |
+| `store`    | [Lageret](/docs/reference/core): `setInput(text)`, når der skrives, `select(suggestion)` ved et valg, `setOpen(open)`, `selectById(id)`, `clear()`                             |
+| `inputRef` | Sæt den på det rigtige `<input>`, så markøren flytter ind i hullet efter et valg. Den flytter kun, mens inputtet har fokus, så behold fokus dér, når der klikkes på et forslag |
 
-It adds no ARIA, keyboard handling or popup: your component provides those. That makes it the hook for wiring another library's autocomplete; the [Component libraries](/docs/guides/component-libraries) guide maps the store onto typical autocomplete props, and the [Ant Design block](/docs/blocks/antd) is a complete example. For the bare `<input>` above, add the combobox ARIA yourself, or use `<AddressInput>`.
+Den tilføjer ingen ARIA, tastaturhåndtering eller popup: det sørger din komponent for. Derfor er det hooken til at koble et andet biblioteks autocomplete på; guiden [Komponentbiblioteker](/docs/guides/component-libraries) viser, hvordan lageret passer til typiske props, og [Ant Design-blokken](/docs/blocks/antd) er et helt eksempel. Til det rå `<input>` ovenfor skal du selv tilføje ARIA til comboboxen, eller bruge `<AddressInput>`.
 
-A new `client` option is used from the next search on; changing it doesn't search again, so creating the client inline is safe.
+En ny `client`-indstilling bruges fra næste søgning; den udløser ikke selv en ny søgning, så det er sikkert at lave klienten inline.

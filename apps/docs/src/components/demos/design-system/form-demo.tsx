@@ -18,15 +18,15 @@ export function DesignSystemDemo() {
         event.preventDefault();
         const data = Object.fromEntries(new FormData(event.currentTarget));
         const next: Record<string, string> = {};
-        if (!data.deliveryId) next.delivery = "Pick an address from the list.";
-        if (!data.billingId) next.billing = "Pick an address from the list.";
+        if (!data.deliveryId) next.delivery = "Vælg en adresse fra listen.";
+        if (!data.billingId) next.billing = "Vælg en adresse fra listen.";
         setErrors(next);
         setSubmitted(Object.keys(next).length === 0 ? data : null);
       }}
     >
       <AddressField
-        label="Delivery address"
-        description="Start with the street name."
+        label="Leveringsadresse"
+        description="Start med vejnavnet."
         placeholder="Vesterbrogade 28, st. 1"
         name="delivery"
         idName="deliveryId"
@@ -34,8 +34,8 @@ export function DesignSystemDemo() {
         onSelect={() => clearError("delivery")}
       />
       <AddressField
-        label="Billing address"
-        description="Prefilled from a stored id."
+        label="Faktureringsadresse"
+        description="Udfyldt fra et gemt id."
         name="billing"
         idName="billingId"
         defaultAddressId="0a3f50a1-919f-32b8-e044-0003ba298018"
@@ -46,7 +46,7 @@ export function DesignSystemDemo() {
         type="submit"
         className="self-start rounded-lg bg-fd-primary px-3 py-1.5 text-sm font-medium text-fd-primary-foreground"
       >
-        Save
+        Gem
       </button>
       {submitted && (
         <pre className="rounded-lg border bg-fd-muted p-3 text-xs">

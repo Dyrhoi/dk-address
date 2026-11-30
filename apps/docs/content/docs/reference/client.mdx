@@ -1,53 +1,53 @@
 ---
 title: Client
-description: A typed, English wrapper around the KDS Adressevælger endpoints.
+description: En typet klient med engelske navne til KDS Adressevælgers endpoints.
 references:
-  - title: KDS search API
+  - title: KDS' søge-API
     href: https://confluence.kds.dk/spaces/ADV/pages/244318431/Adressev%C3%A6lger+-+Fonetisk+s%C3%B8gning
     icon: kds
-  - title: KDS lookup API
+  - title: KDS' opslags-API
     href: https://confluence.kds.dk/spaces/ADV/pages/246743156/Adressev%C3%A6lger+-+Opslag+med+ID
     icon: kds
 ---
 
-`@dk-address/client` calls KDS Adressevælger for you and returns English, typed results. Use it to search or look up addresses outside the field, or pass your own `fetch` to it in tests.
+`@dk-address/client` kalder KDS Adressevælger for dig og returnerer typede resultater med engelske navne. Brug den til at søge eller slå adresser op uden for feltet, også på serveren, eller giv den din egen `fetch` i tests.
 
 ```ts
 import { createClient } from "@dk-address/client";
 
-const kds = createClient(); // token defaults to KDS's shared "adressevaelger123"
+const kds = createClient(); // token er som standard KDS' fælles "adressevaelger123"
 const suggestions = await kds.search("Vesterbrogade 28 1620", { kind: "address", limit: 20 });
 const address = await kds.getAddress("0a3f50a1-919f-32b8-e044-0003ba298018");
 ```
 
-## Methods
+## Metoder
 
-| Method                                                                         | KDS endpoint                                                      |
-| ------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
-| `search(text, { kind, limit, municipalityCodes, includeProvisional, signal })` | `/adresser/soeg`, or `/husnumre/soeg` for `kind: "accessAddress"` |
-| `getAddress(id)` / `getAddresses(ids)`                                         | `/adresser/{id}`, `/adresser?id_lokalids=`                        |
-| `getAccessAddress(id)` / `getAccessAddresses(ids)`                             | `/husnumre/{id}`, `/husnumre?id_lokalids=`                        |
-| `getAccessAddressUnits(id)`                                                    | `/husnumre/{id}/adresser`                                         |
-| `getStreet(id)` / `getStreetAccessAddresses(id)`                               | `/navngivenvejpostnumre/{id}`, `…/husnumre`                       |
+| Metode                                                                         | Endpoint hos KDS                                                     |
+| ------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| `search(text, { kind, limit, municipalityCodes, includeProvisional, signal })` | `/adresser/soeg`, eller `/husnumre/soeg` for `kind: "accessAddress"` |
+| `getAddress(id)` / `getAddresses(ids)`                                         | `/adresser/{id}`, `/adresser?id_lokalids=`                           |
+| `getAccessAddress(id)` / `getAccessAddresses(ids)`                             | `/husnumre/{id}`, `/husnumre?id_lokalids=`                           |
+| `getAccessAddressUnits(id)`                                                    | `/husnumre/{id}/adresser`                                            |
+| `getStreet(id)` / `getStreetAccessAddresses(id)`                               | `/navngivenvejpostnumre/{id}`, `…/husnumre`                          |
 
-Lookups return `null` for an unknown id, and multi-id lookups return results in the order you asked for. Every result carries `raw`, the untouched KDS object.
+Opslag giver `null` for et ukendt id, og opslag på flere id'er returnerer resultaterne i den rækkefølge, du bad om. Hvert resultat har `raw`, KDS' objekt, som det kom.
 
-KDS doesn't document the two street endpoints. Its own component uses the first, and the field uses the second for house-number prefix matching, falling back to KDS's own matches if it fails.
+KDS dokumenterer ikke de to endpoints til veje. KDS' egen komponent bruger det første, og feltet bruger det andet til at matche husnumre på begyndelsen; fejler det, bruger feltet KDS' egne match.
 
-## Suggestions
+## Forslag
 
-| `type`             | KDS type                 | Fields                                                                            |
+| `type`             | Type hos KDS             | Felter                                                                            |
 | ------------------ | ------------------------ | --------------------------------------------------------------------------------- |
-| `streetName`       | `vejnavn`                | `label`, `streetName` (no id)                                                     |
-| `streetNameNumber` | `vejnavnhusnummer`       | `label`, `streetName`, `houseNumber` (no id)                                      |
+| `streetName`       | `vejnavn`                | `label`, `streetName` (intet id)                                                  |
+| `streetNameNumber` | `vejnavnhusnummer`       | `label`, `streetName`, `houseNumber` (intet id)                                   |
 | `street`           | `navngivenvejpostnummer` | `id`, `label`, `streetName`, `postalCode`, `postalDistrict`, `accessAddressCount` |
 | `accessAddress`    | `husnummer`              | `id`, `label`, `streetName`, `houseNumber`                                        |
 | `address`          | `adresse`                | `id`, `label`, `accessAddressId`                                                  |
 
-Use `suggestionKey(suggestion)` as a React key; two types have no id.
+Brug `suggestionKey(suggestion)` som React-nøgle; to af typerne har intet id.
 
-## Text and errors
+## Tekst og fejl
 
-- `search` cleans the text first: characters other than letters, digits, spaces and `.,'-` become spaces (KDS returns nothing for `&` or HTML), and it's capped at KDS's 73 characters. Empty text sends no request.
-- Failed requests throw `AdressevaelgerError` with `status`, KDS's Danish `message` and the `url` with the token redacted.
-- Coordinates are ETRS89 / UTM 32N (`EPSG:25832`), the only system KDS returns.
+- `search` renser teksten først: andre tegn end bogstaver, tal, mellemrum og `.,'-` bliver til mellemrum (KDS giver intet for `&` eller HTML), og teksten afkortes til KDS' 73 tegn. Tom tekst sender intet kald.
+- Mislykkede kald kaster en `AdressevaelgerError` med `status`, KDS' danske `message` og `url` med token skjult.
+- Koordinater er i ETRS89 / UTM 32N (`EPSG:25832`), det eneste system, KDS sender.

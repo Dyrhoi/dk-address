@@ -1,14 +1,16 @@
 {
+  "title": "Dokumentation",
   "pages": [
-    "---[Rocket]Get started---",
+    "---[Rocket]Kom i gang---",
     "index",
     "quickstart",
     "how-it-works",
     "kds-component",
     "---[BookOpen]Guides---",
+    "guides/dawa",
     "guides/styling",
     "guides/component-libraries",
-    "---[Blocks]Blocks---",
+    "---[Blocks]Blokke---",
     "blocks/shadcn",
     "blocks/antd",
     "---[Code]Reference---",
@@ -16,7 +18,7 @@
     "reference/hooks",
     "reference/core",
     "reference/client",
-    "---[Library]About KDS---",
+    "---[Library]Om KDS---",
     "kds-api"
   ]
 }

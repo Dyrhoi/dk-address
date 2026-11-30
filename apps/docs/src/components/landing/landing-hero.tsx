@@ -33,11 +33,11 @@ const LIMIT = 8;
 const PACKAGE = "@dk-address/react";
 
 const typeLabels: Record<SuggestionType, string> = {
-  streetName: "Street",
-  streetNameNumber: "Street and number",
-  street: "Street",
-  accessAddress: "Building",
-  address: "Address",
+  streetName: "Vej",
+  streetNameNumber: "Vej og nummer",
+  street: "Vej",
+  accessAddress: "Husnummer",
+  address: "Adresse",
 };
 
 /** Press feedback for the call-to-action links: a strong ease-out, subtle scale. */
@@ -60,14 +60,22 @@ function Hero() {
   return (
     <section className="mx-auto w-full max-w-6xl px-4 pt-16 pb-12 sm:px-6 lg:pt-28 lg:pb-16">
       {/* A wide headline, then the subline on the left and the actions on the right. */}
+      <Link
+        to="/docs/$"
+        params={{ _splat: "guides/dawa" }}
+        className="mb-6 inline-flex items-center gap-1.5 rounded-full border bg-fd-card px-3 py-1 text-sm text-fd-muted-foreground transition-colors duration-150 hover:text-fd-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fd-ring"
+      >
+        DAWA er lukket. Sådan skifter du
+        <ArrowRight aria-hidden="true" className="size-3.5" />
+      </Link>
       <h1 className="max-w-4xl text-[2.75rem] leading-[1.05] font-semibold tracking-[-0.03em] text-balance sm:text-6xl lg:text-[3.5rem]">
-        Address autocomplete for KDS Adressevælger
+        Adresse-autocomplete til KDS Adressevælger
       </h1>
       <div className="mt-6 flex flex-col gap-6 lg:mt-8 lg:flex-row lg:items-end lg:justify-between">
         <p className="max-w-xl text-base text-pretty text-fd-muted-foreground sm:text-lg lg:max-w-md">
-          KDS Adressevælger replaces DAWA&apos;s autocomplete.{" "}
-          <span className="whitespace-nowrap">dk-address</span> turns it into a Danish address field
-          for React, from street name to floor and door.
+          KDS Adressevælger har afløst DAWA&apos;s autocomplete.{" "}
+          <span className="whitespace-nowrap">dk-address</span> gør den til et dansk adressefelt i
+          React, fra vejnavn til etage og dør.
         </p>
         <div className="flex flex-wrap items-center gap-3 lg:justify-end">
           <InstallCommand />
@@ -79,7 +87,7 @@ function Hero() {
               "bg-fd-primary text-fd-primary-foreground hover:bg-fd-primary/90",
             )}
           >
-            Get started
+            Kom i gang
             <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
@@ -127,7 +135,7 @@ function AddressField({ onHighlight }: { onHighlight: (key: string | null) => vo
 
   return (
     <div className="flex flex-col gap-2">
-      <AddressInput.Label className="text-sm font-medium">Try an address</AddressInput.Label>
+      <AddressInput.Label className="text-sm font-medium">Prøv en adresse</AddressInput.Label>
       {/* The popup lines up with the input, so the input is the visible box and the icon
           and clear button sit on top of it. */}
       <AddressInput.Control className="relative">
@@ -137,11 +145,11 @@ function AddressField({ onHighlight }: { onHighlight: (key: string | null) => vo
         />
         {/* 16px text keeps iOS from zooming the page when the input gets focus. */}
         <AddressInput.Input
-          placeholder="Start with a street, e.g. Vesterbrog"
+          placeholder="Start med et vejnavn, fx Vesterbrog"
           className="h-11 w-full rounded-lg border bg-fd-background pr-10 pl-9 text-base transition-shadow duration-150 outline-none placeholder:text-fd-muted-foreground focus:ring-2 focus:ring-fd-ring/40"
         />
         <AddressInput.Clear
-          aria-label="Clear address"
+          aria-label="Ryd adressen"
           className="absolute top-1/2 right-2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-fd-muted-foreground hover:bg-fd-accent hover:text-fd-accent-foreground"
         >
           <X aria-hidden="true" className="size-4" />
@@ -152,11 +160,11 @@ function AddressField({ onHighlight }: { onHighlight: (key: string | null) => vo
         className="z-50 max-h-[min(20rem,var(--available-height))] w-(--anchor-width) overflow-auto rounded-lg border bg-fd-popover p-1 shadow-lg"
       >
         <AddressInput.Status className="sr-only">
-          {(status) => (status.loading ? "Searching…" : `${status.count} suggestions`)}
+          {(status) => (status.loading ? "Søger…" : `${status.count} forslag`)}
         </AddressInput.Status>
         <AddressInput.Empty className="px-2 py-1.5 text-sm text-fd-muted-foreground">
           {(empty) =>
-            empty.empty && !empty.loading ? "No addresses match. Check the spelling." : null
+            empty.empty && !empty.loading ? "Ingen adresser passer. Tjek stavningen." : null
           }
         </AddressInput.Empty>
         <AddressInput.List ref={trackHighlight}>
@@ -185,8 +193,8 @@ function GapHint() {
   const text =
     state.slot && !state.slot.text
       ? state.slot.kind === "houseNumber"
-        ? "Now type the house number."
-        : "Now type floor and door, or pick one below."
+        ? "Skriv nu husnummeret."
+        : "Skriv nu etage og dør, eller vælg herunder."
       : "";
   return (
     <p aria-live="polite" className="min-h-5 text-sm text-fd-muted-foreground">
@@ -217,13 +225,13 @@ function SelectionReadout() {
   if (!selection) {
     body = (
       <Placeholder>
-        Pick a street, then a house number. The caret waits where each part goes.
+        Vælg en vej og derefter et husnummer. Markøren venter, hvor hver del skal stå.
       </Placeholder>
     );
   } else if (selection.status === "loading") {
-    body = <Placeholder>Looking up {selection.suggestion.label}…</Placeholder>;
+    body = <Placeholder>Slår {selection.suggestion.label} op…</Placeholder>;
   } else if (selection.status === "error" || !selection.details) {
-    body = <Placeholder>KDS didn&apos;t return this address. Pick it again to retry.</Placeholder>;
+    body = <Placeholder>KDS sendte ikke adressen. Vælg den igen for at prøve igen.</Placeholder>;
   } else {
     const { details } = selection;
     const building = details.type === "address" ? details.accessAddress : details;
@@ -333,7 +341,7 @@ function InstallCommand() {
     <div className="inline-flex h-10 max-w-full items-center gap-2 rounded-lg border bg-fd-card ps-1 pe-1 font-mono text-[0.8125rem] text-fd-muted-foreground">
       {/* Real radio buttons: arrow keys move between them, and only the checked one is a tab stop. */}
       <fieldset className="flex items-center">
-        <legend className="sr-only">Package manager</legend>
+        <legend className="sr-only">Pakkemanager</legend>
         {(Object.keys(packageManagers) as PackageManager[]).map((name) => (
           <label
             key={name}
@@ -356,7 +364,7 @@ function InstallCommand() {
       <code className="min-w-[25ch] truncate text-fd-foreground">{command}</code>
       <button
         type="button"
-        aria-label={copied ? "Copied" : `Copy ${command}`}
+        aria-label={copied ? "Kopieret" : `Kopiér ${command}`}
         onClick={() => {
           void navigator.clipboard.writeText(command).then(() => setCopied(true));
         }}

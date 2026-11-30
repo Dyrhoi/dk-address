@@ -1,9 +1,9 @@
 ---
 title: Core
-description: The address field's behaviour without React, for vanilla JavaScript, Vue, Svelte or web components.
+description: Adressefeltets opførsel uden React, til ren JavaScript, Vue, Svelte eller web components.
 ---
 
-`@dk-address/core` has the same search, caret handling and details lookup as the React components, without a framework. You connect it to your own input: send the text in, and render the state it gives back.
+`@dk-address/core` har den samme søgning, markørhåndtering og hentning af detaljer som React-komponenterne, uden et framework. Du kobler den til dit eget input: send teksten ind, og vis den tilstand, du får tilbage.
 
 ```ts
 import { createAddressAutosuggest } from "@dk-address/core";
@@ -13,45 +13,45 @@ const stop = store.subscribe(() => render(store.getState()));
 input.addEventListener("input", () => store.setInput(input.value));
 ```
 
-`select(suggestion)` either refines the text or completes the field, as [How it works](/docs/how-it-works) describes. After a refine, move the input's caret to `state.caret.position`. `state.slot` is `{ start, end, kind: "houseNumber" | "unit", text }` until the user edits outside the gap.
+`select(suggestion)` forfiner enten teksten eller afslutter feltet, som [Sådan virker det](/docs/how-it-works) beskriver. Efter en forfining flytter du inputtets markør til `state.caret.position`. `state.slot` er `{ start, end, kind: "houseNumber" | "unit", text }`, indtil brugeren retter uden for hullet.
 
-## State
+## Tilstand
 
-| Field         | Meaning                                                                                      |
-| ------------- | -------------------------------------------------------------------------------------------- |
-| `value`       | The input text                                                                               |
-| `caret`       | `{ position, revision }` after a pick, `null` while typing. `revision` changes on every move |
-| `slot`        | The gap being filled, or `null`                                                              |
-| `suggestions` | Suggestions for the current text                                                             |
-| `status`      | `idle`, `loading`, `success` or `error`                                                      |
-| `error`       | The search error while `status` is `error`                                                   |
-| `open`        | Whether the list should show                                                                 |
-| `selection`   | `{ suggestion, status, details, error }` after a final pick                                  |
+| Felt          | Betydning                                                                                             |
+| ------------- | ----------------------------------------------------------------------------------------------------- |
+| `value`       | Teksten i inputtet                                                                                    |
+| `caret`       | `{ position, revision }` efter et valg, `null` mens der skrives. `revision` skifter ved hver flytning |
+| `slot`        | Hullet, der udfyldes, eller `null`                                                                    |
+| `suggestions` | Forslag til den nuværende tekst                                                                       |
+| `status`      | `idle`, `loading`, `success` eller `error`                                                            |
+| `error`       | Søgefejlen, mens `status` er `error`                                                                  |
+| `open`        | Om listen skal vises                                                                                  |
+| `selection`   | `{ suggestion, status, details, error }` efter et afsluttende valg                                    |
 
-## Options
+## Indstillinger
 
-| Option               | Default          |                                                   |
-| -------------------- | ---------------- | ------------------------------------------------- |
-| `client`             | `createClient()` | See [client](/docs/reference/client)              |
-| `kind`               | `"address"`      | `"accessAddress"` stops at house numbers          |
-| `debounceMs`         | `100`            | Picks search immediately                          |
-| `limit`              | KDS's 100        | Up to 200                                         |
-| `municipalityCodes`  |                  | e.g. `["0101"]`                                   |
-| `includeProvisional` | `false`          | Provisional (foreløbige) addresses                |
-| `houseNumberPrefix`  | `true`           | Prefix-match house numbers after a street pick    |
-| `fetchDetails`       | `true`           | Look up the full address after a final pick       |
-| `onSelect`           |                  | Called with the selection once details are loaded |
+| Indstilling          | Standard         |                                                    |
+| -------------------- | ---------------- | -------------------------------------------------- |
+| `client`             | `createClient()` | Se [client](/docs/reference/client)                |
+| `kind`               | `"address"`      | `"accessAddress"` stopper ved husnumre             |
+| `debounceMs`         | `100`            | Valg søger med det samme                           |
+| `limit`              | KDS' 100         | Op til 200                                         |
+| `municipalityCodes`  |                  | fx `["0101"]`                                      |
+| `includeProvisional` | `false`          | Foreløbige adresser                                |
+| `houseNumberPrefix`  | `true`           | Match husnumre på begyndelsen, når en vej er valgt |
+| `fetchDetails`       | `true`           | Hent hele adressen efter et afsluttende valg       |
+| `onSelect`           |                  | Kaldes med valget, når detaljerne er hentet        |
 
-## Methods
+## Metoder
 
-| Method                | Does                                                                                                    |
-| --------------------- | ------------------------------------------------------------------------------------------------------- |
-| `getState()`          | Returns the current state                                                                               |
-| `subscribe(listener)` | Calls `listener` on every change; returns an unsubscribe function                                       |
-| `setInput(text)`      | Sets the text, as typing does                                                                           |
-| `select(suggestion)`  | Picks a suggestion                                                                                      |
-| `selectById(id)`      | Prefills from a stored address id                                                                       |
-| `setOpen(open)`       | Opens or closes the list                                                                                |
-| `setOptions(options)` | Changes options; searches again if `kind`, `limit`, `municipalityCodes` or `includeProvisional` changed |
-| `clear()`             | Empties the text and the selection                                                                      |
-| `destroy()`           | Cancels pending requests; the store stays usable                                                        |
+| Metode                | Gør                                                                                                                |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `getState()`          | Returnerer den nuværende tilstand                                                                                  |
+| `subscribe(listener)` | Kalder `listener` ved hver ændring; returnerer en funktion, der afmelder                                           |
+| `setInput(text)`      | Sætter teksten, som når der skrives                                                                                |
+| `select(suggestion)`  | Vælger et forslag                                                                                                  |
+| `selectById(id)`      | Udfylder fra et gemt adresse-id                                                                                    |
+| `setOpen(open)`       | Åbner eller lukker listen                                                                                          |
+| `setOptions(options)` | Ændrer indstillinger; søger igen, hvis `kind`, `limit`, `municipalityCodes` eller `includeProvisional` ændrede sig |
+| `clear()`             | Tømmer teksten og valget                                                                                           |
+| `destroy()`           | Annullerer ventende kald; lageret kan stadig bruges                                                                |

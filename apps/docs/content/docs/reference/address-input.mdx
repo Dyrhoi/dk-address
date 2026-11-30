@@ -1,9 +1,9 @@
 ---
 title: AddressInput
-description: Headless compound components for the address field. They render no styles; you style every part.
+description: Ustylede sammensatte komponenter til adressefeltet. De kommer uden styles; du styler hver del.
 ---
 
-`AddressInput` and its parts render the address field: the input, the popup and the suggestions. Try it below with either search kind, and watch the state change as you type and pick.
+`AddressInput` og dens dele viser adressefeltet: inputtet, popuppen og forslagene. Prøv den herunder med begge slags søgning, og se tilstanden ændre sig, mens du skriver og vælger.
 
 <DemoPreview name="address-input">
 
@@ -11,21 +11,21 @@ description: Headless compound components for the address field. They render no 
 
 </DemoPreview>
 
-## Anatomy
+## Opbygning
 
 ```tsx
 import { AddressInput } from "@dk-address/react";
 
 <AddressInput onSelect={(selection) => save(selection.details)}>
-  <AddressInput.Label>Address</AddressInput.Label>
+  <AddressInput.Label>Adresse</AddressInput.Label>
   <AddressInput.Control>
     <AddressInput.Input placeholder="Vesterbrogade 28…" />
-    <AddressInput.Clear aria-label="Clear">×</AddressInput.Clear>
+    <AddressInput.Clear aria-label="Ryd">×</AddressInput.Clear>
   </AddressInput.Control>
   <AddressInput.Popup>
-    <AddressInput.Status>{(status) => (status.loading ? "Searching…" : null)}</AddressInput.Status>
+    <AddressInput.Status>{(status) => (status.loading ? "Søger…" : null)}</AddressInput.Status>
     <AddressInput.Empty>
-      {(empty) => (empty.empty && !empty.loading ? "No matches" : null)}
+      {(empty) => (empty.empty && !empty.loading ? "Ingen resultater" : null)}
     </AddressInput.Empty>
     <AddressInput.List>
       {(suggestion) => <AddressInput.Item suggestion={suggestion} />}
@@ -34,22 +34,22 @@ import { AddressInput } from "@dk-address/react";
 </AddressInput>;
 ```
 
-| Part           | Renders  | Notes                                                                                                                               |
-| -------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `AddressInput` | nothing  | Takes every [core option](/docs/reference/core#options) plus `name`, `required`, `disabled`, `readOnly`, `autoHighlight` and `loop` |
-| `.Label`       | `label`  | Names the input                                                                                                                     |
-| `.Control`     | `div`    | Optional box around the input and clear button, which the popup lines up with; `data-open`, `data-loading`                          |
-| `.Input`       | `input`  | The combobox; `data-open`                                                                                                           |
-| `.Clear`       | `button` | Empties the field and keeps focus in it                                                                                             |
-| `.Popup`       | `div`    | Positioned against `Control`, or the input without one; `side`, `align`, `sideOffset`, `alignOffset`, `collisionPadding`, `anchor`  |
-| `.Status`      | `div`    | Announces loading and counts; children can be a function of `{ loading, count }`                                                    |
-| `.Empty`       | `div`    | Shows when nothing matched; children can be a function of `{ empty, loading, query }`                                               |
-| `.List`        | `div`    | The listbox; children can be a function of each suggestion, and with no children it renders one `Item` per suggestion               |
-| `.Item`        | `div`    | One suggestion; shows its label unless given children; `data-type`, `data-highlighted`                                              |
+| Del            | Viser    | Noter                                                                                                                                          |
+| -------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AddressInput` | intet    | Tager alle [core-indstillinger](/docs/reference/core#indstillinger) samt `name`, `required`, `disabled`, `readOnly`, `autoHighlight` og `loop` |
+| `.Label`       | `label`  | Navngiver inputtet                                                                                                                             |
+| `.Control`     | `div`    | Valgfri boks omkring inputtet og ryd-knappen, som popuppen flugter med; `data-open`, `data-loading`                                            |
+| `.Input`       | `input`  | Comboboxen; `data-open`                                                                                                                        |
+| `.Clear`       | `button` | Tømmer feltet og beholder fokus i det                                                                                                          |
+| `.Popup`       | `div`    | Placeres ved `Control` eller ved inputtet, hvis der ikke er nogen; `side`, `align`, `sideOffset`, `alignOffset`, `collisionPadding`, `anchor`  |
+| `.Status`      | `div`    | Annoncerer indlæsning og antal; children kan være en funktion af `{ loading, count }`                                                          |
+| `.Empty`       | `div`    | Vises, når intet passede; children kan være en funktion af `{ empty, loading, query }`                                                         |
+| `.List`        | `div`    | Listboxen; children kan være en funktion af hvert forslag, og uden children viser den ét `Item` pr. forslag                                    |
+| `.Item`        | `div`    | Ét forslag; viser dets tekst, medmindre det får children; `data-type`, `data-highlighted`                                                      |
 
 ## Styling
 
-Nothing is styled. Every part takes `className` and `style`, plus its element's props, so plain CSS, CSS modules, inline styles and Tailwind all work:
+Intet er stylet. Hver del tager `className` og `style` samt sit elements props, så almindelig CSS, CSS-moduler, inline styles og Tailwind virker alle sammen:
 
 ```tsx
 <AddressInput.Item
@@ -59,23 +59,23 @@ Nothing is styled. Every part takes `className` and `style`, plus its element's 
 />
 ```
 
-`className` and `style` can be functions of the part's state, and the same state shows as attributes for CSS:
+`className` og `style` kan være funktioner af delens tilstand, og den samme tilstand findes som attributter til CSS:
 
-| Part      | `className` / `style` function gets      | Attributes                                                                         |
+| Del       | Funktionen i `className` / `style` får   | Attributter                                                                        |
 | --------- | ---------------------------------------- | ---------------------------------------------------------------------------------- |
-| `Control` | (plain `div`)                            | `data-open`, `data-loading`                                                        |
+| `Control` | (almindelig `div`)                       | `data-open`, `data-loading`                                                        |
 | `Input`   | `{ open, disabled, readOnly, required }` | `data-open`, `data-disabled`                                                       |
 | `Clear`   | `{ disabled }`                           | `data-disabled`                                                                    |
 | `Popup`   | `{ open, status }`                       | `data-open`, `data-side`, `data-align`, `data-starting-style`, `data-ending-style` |
 | `Item`    | `{ highlighted, disabled }`              | `data-highlighted`, `data-disabled`, `data-type`                                   |
 
-The popup lines up with `Control` when you render one, so an icon or padding inside the box doesn't shift it, and with the input otherwise. Pass `anchor` (an element or a CSS selector) to line it up with something else. It sets `--anchor-width` (the width of what it lines up with) and `--available-height` (room to the viewport edge), e.g. `w-(--anchor-width) max-h-(--available-height)`. Animate it with `data-starting-style` and `data-ending-style`; it waits for your transition before unmounting. The [Styling AddressInput](/docs/guides/styling) guide shows full Tailwind and CSS examples, and the [shadcn/ui block](/docs/blocks/shadcn) is a complete styled version.
+Popuppen flugter med `Control`, når du viser en, så et ikon eller padding inde i boksen ikke flytter den, og ellers med inputtet. Giv den `anchor` (et element eller en CSS-selector) for at flugte med noget andet. Den sætter `--anchor-width` (bredden af det, den flugter med) og `--available-height` (pladsen til kanten af viewporten), fx `w-(--anchor-width) max-h-(--available-height)`. Animér den med `data-starting-style` og `data-ending-style`; den venter på din transition, før den fjernes. Guiden [Style AddressInput](/docs/guides/styling) viser hele eksempler med Tailwind og CSS, og [shadcn/ui-blokken](/docs/blocks/shadcn) er en færdig, stylet udgave.
 
-To read the state or the selection from inside `<AddressInput>`, use [`useAddressInput()`](/docs/reference/hooks#useaddressinput).
+Vil du læse tilstanden eller valget inde fra `<AddressInput>`, så brug [`useAddressInput()`](/docs/reference/hooks#useaddressinput).
 
 ## Server Components
 
-`AddressInput` and its parts render from a React Server Component, like a page in the Next.js App Router. On its own there, the field submits the text under its `name`:
+`AddressInput` og dens dele kan vises fra en React Server Component, som en side i Next.js' App Router. Alene dér indsender feltet teksten under sit `name`:
 
 ```tsx title="app/page.tsx"
 import { AddressInput } from "@dk-address/react";
@@ -84,7 +84,7 @@ export default function Page() {
   return (
     <form action="/order">
       <AddressInput name="address" required>
-        <AddressInput.Label>Address</AddressInput.Label>
+        <AddressInput.Label>Adresse</AddressInput.Label>
         <AddressInput.Input />
         <AddressInput.Popup>
           <AddressInput.List />
@@ -95,7 +95,7 @@ export default function Page() {
 }
 ```
 
-A Server Component can't pass functions to the field: `onSelect`, a custom `client`, a function as children, or `className` and `style` as functions of state. A field that needs one of them goes in your own component, in a file that starts with `"use client"`, and your page renders that component:
+En Server Component kan ikke sende funktioner til feltet: `onSelect`, en egen `client`, en funktion som children eller `className` og `style` som funktioner af tilstanden. Et felt, der skal bruge en af dem, skal i din egen komponent i en fil, der starter med `"use client"`, og din side viser så den komponent:
 
 ```tsx title="app/address-field.tsx"
 "use client";
@@ -105,7 +105,7 @@ import { AddressInput } from "@dk-address/react";
 export function AddressField() {
   return (
     <AddressInput onSelect={(selection) => console.log(selection.details)}>
-      <AddressInput.Label>Address</AddressInput.Label>
+      <AddressInput.Label>Adresse</AddressInput.Label>
       <AddressInput.Input />
       <AddressInput.Popup>
         <AddressInput.List />
@@ -115,16 +115,16 @@ export function AddressField() {
 }
 ```
 
-[`useAddressInput()`](/docs/reference/hooks#useaddressinput) and [`useAddressAutosuggest()`](/docs/reference/hooks#useaddressautosuggest) are hooks, so they also need a client component.
+[`useAddressInput()`](/docs/reference/hooks#useaddressinput) og [`useAddressAutosuggest()`](/docs/reference/hooks#useaddressautosuggest) er hooks, så de kræver også en klientkomponent.
 
-## Keyboard
+## Tastatur
 
-| Key                         | Does                                 |
-| --------------------------- | ------------------------------------ |
-| <kbd>↓</kbd> / <kbd>↑</kbd> | Open the list and move the highlight |
-| <kbd>Enter</kbd>            | Pick the highlighted suggestion      |
-| <kbd>Escape</kbd>           | Close the list                       |
+| Tast                        | Gør                                 |
+| --------------------------- | ----------------------------------- |
+| <kbd>↓</kbd> / <kbd>↑</kbd> | Åbner listen og flytter markeringen |
+| <kbd>Enter</kbd>            | Vælger det markerede forslag        |
+| <kbd>Escape</kbd>           | Lukker listen                       |
 
-The combobox follows the [ARIA combobox pattern with list autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/). Focus stays in the input while the highlight moves through the list.
+Comboboxen følger [ARIA-mønstret for en combobox med autocomplete i en liste](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/). Fokus bliver i inputtet, mens markeringen flytter sig gennem listen.
 
-If your component library has its own autocomplete, like Ant Design or MUI, skip `AddressInput` and drive that autocomplete with [`useAddressAutosuggest()`](/docs/reference/hooks#useaddressautosuggest).
+Har dit komponentbibliotek sin egen autocomplete, som Ant Design eller MUI, så spring `AddressInput` over, og styr den autocomplete med [`useAddressAutosuggest()`](/docs/reference/hooks#useaddressautosuggest).

@@ -9,7 +9,7 @@ export function KindToggle({
 }) {
   return (
     <fieldset className="flex gap-4 text-sm">
-      <legend className="sr-only">Search for</legend>
+      <legend className="sr-only">Søg efter</legend>
       {(["address", "accessAddress"] as const).map((kind) => (
         <label key={kind} className="flex items-center gap-1.5">
           <input
@@ -18,7 +18,7 @@ export function KindToggle({
             checked={value === kind}
             onChange={() => onChange(kind)}
           />
-          {kind === "address" ? "Address (adresse)" : "Access address (husnummer)"}
+          {kind === "address" ? "Adresser (address)" : "Adgangsadresser (accessAddress)"}
         </label>
       ))}
     </fieldset>

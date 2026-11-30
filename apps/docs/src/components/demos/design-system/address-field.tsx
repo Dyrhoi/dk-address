@@ -29,13 +29,13 @@ const icons: Record<Suggestion["type"], ReactNode> = {
 function hint(suggestion: Suggestion): string | null {
   switch (suggestion.type) {
     case "streetName":
-      return "Road";
+      return "Vej";
     case "streetNameNumber":
-      return "Road and number";
+      return "Vej og nummer";
     case "street":
-      return `${suggestion.accessAddressCount} numbers`;
+      return `${suggestion.accessAddressCount} numre`;
     case "accessAddress":
-      return "Building";
+      return "Husnummer";
     case "address":
       return null;
   }
@@ -71,7 +71,7 @@ export function AddressField({
             className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-fd-muted-foreground"
           />
           <AddressInput.Clear
-            aria-label={`Clear ${label.toLowerCase()}`}
+            aria-label={`Ryd ${label.toLowerCase()}`}
             className="rounded p-0.5 text-fd-muted-foreground hover:text-fd-foreground"
           >
             <X aria-hidden className="size-4" />
@@ -95,10 +95,10 @@ export function AddressField({
         className="z-50 max-h-[min(20rem,var(--available-height))] w-(--anchor-width) overflow-auto rounded-lg border bg-fd-popover p-1 shadow-lg"
       >
         <AddressInput.Status className="sr-only">
-          {(status) => (status.loading ? "Searching…" : `${status.count} suggestions`)}
+          {(status) => (status.loading ? "Søger…" : `${status.count} forslag`)}
         </AddressInput.Status>
         <AddressInput.Empty className="px-2 py-1.5 text-sm text-fd-muted-foreground">
-          {(empty) => (empty.empty && !empty.loading ? "No addresses found." : null)}
+          {(empty) => (empty.empty && !empty.loading ? "Ingen adresser fundet." : null)}
         </AddressInput.Empty>
         <AddressInput.List>
           {(suggestion) => (
@@ -132,8 +132,8 @@ function GapHint() {
   const text =
     state.slot && !state.slot.text
       ? state.slot.kind === "houseNumber"
-        ? "Now type the house number."
-        : "Now type floor and door, or pick one below."
+        ? "Skriv nu husnummeret."
+        : "Skriv nu etage og dør, eller vælg herunder."
       : "";
   return (
     <p aria-live="polite" className="min-h-4 text-xs text-fd-muted-foreground">

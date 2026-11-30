@@ -1,38 +1,38 @@
 ---
-title: How KDS searches
-description: What KDS Adressevælger returns for different text, so you can explain results that look wrong.
+title: Sådan søger KDS
+description: Hvad KDS Adressevælger svarer på forskellig tekst, så du kan forklare resultater, der ser forkerte ud.
 references:
-  - title: KDS search API
+  - title: KDS' søge-API
     href: https://confluence.kds.dk/spaces/ADV/pages/244318431/Adressev%C3%A6lger+-+Fonetisk+s%C3%B8gning
     icon: kds
-  - title: KDS lookup API
+  - title: KDS' opslags-API
     href: https://confluence.kds.dk/spaces/ADV/pages/246743156/Adressev%C3%A6lger+-+Opslag+med+ID
     icon: kds
 ---
 
-When a search returns something unexpected, the cause is usually how KDS Adressevælger searches, not the field. This page lists the behaviour people notice while typing, checked against the live API in November 2026. KDS's own documentation (in Danish, linked above) describes the parameters.
+Når en søgning giver noget uventet, skyldes det som regel den måde, KDS Adressevælger søger på, og ikke feltet. Denne side samler det, folk lægger mærke til, mens de skriver, tjekket mod det rigtige API i november 2026. KDS' egen dokumentation (linket ovenfor) beskriver parametrene.
 
-## What narrows a search
+## Det indsnævrer en søgning
 
-- **The level depends on uniqueness, not on the text.** `Vesterbrog` returns streets, but with `municipalityCodes: ["0101"]` there's only one Vesterbrogade, so KDS returns its house numbers and addresses straight away.
-- **Only the postcode narrows the place.** KDS ignores district names in the text, so `Vesterbrogade 28 København V` returns 28s from all over the country, while `Vesterbrogade 28 1620` finds the right one.
+- **Niveauet afhænger af, om resultatet er entydigt, ikke af teksten.** `Vesterbrog` giver veje, men med `municipalityCodes: ["0101"]` er der kun én Vesterbrogade, så KDS sender dens husnumre og adresser med det samme.
+- **Kun postnummeret indsnævrer stedet.** KDS ignorerer bydele i teksten, så `Vesterbrogade 28 København V` giver nummer 28 fra hele landet, mens `Vesterbrogade 28 1620` finder den rigtige.
 
-## How text matches
+## Sådan matcher teksten
 
-- **House numbers match whole.** `Vesterbrogade 2 1620` returns nothing: the street has `2A` to `2Z` and `20` to `29H` but no plain `2`. The field adds prefix matching once a street is picked; see [Filling a gap](/docs/how-it-works#filling-a-gap).
-- **Floors and doors match by prefix.** `28, st,` gives the five ground-floor units and `28, 2. t,` gives `2. tv` and `2. th`.
-- **Phonetic matching is modest.** `Sanct Keld` finds Sankt Kjelds Plads, but `vesterbrougade` finds nothing.
-- **Some characters change results.** KDS returns nothing for `&` or HTML and fewer hits for `%`, so the client removes them before searching.
+- **Husnumre skal matche helt.** `Vesterbrogade 2 1620` giver intet: vejen har `2A` til `2Z` og `20` til `29H`, men intet `2`. Feltet matcher på begyndelsen, når en vej er valgt; se [Når et hul udfyldes](/docs/how-it-works#når-et-hul-udfyldes).
+- **Etager og døre matcher på begyndelsen.** `28, st,` giver de fem lejligheder i stueetagen, og `28, 2. t,` giver `2. tv` og `2. th`.
+- **Den fonetiske søgning er beskeden.** `Sanct Keld` finder Sankt Kjelds Plads, men `vesterbrougade` finder intet.
+- **Nogle tegn ændrer resultatet.** KDS giver intet for `&` eller HTML og færre resultater for `%`, så klienten fjerner dem, før den søger.
 
-## What comes back
+## Det kommer tilbage
 
-- **A building with one unit comes back as an address.** In address search, a house number with a single unit is returned as an `address`, so picking it completes the field straight away. One with several units stays an `accessAddress`.
-- **Supplementary town names** appear in address labels (`Vesterbrogade 2, Humlum, 7600 Struer`) but not in street labels.
-- **Positions are in ETRS89 / UTM zone 32N** (`EPSG:25832`), the only coordinate system KDS returns. Convert them, for example with proj4, if your map uses latitude and longitude.
-- **New addresses appear the next day.** KDS makes new and changed addresses searchable the day after they're registered in Danmarks Adresseregister (DAR).
+- **Et husnummer med én bolig kommer som en adresse.** I adressesøgning sendes et husnummer med kun én enhed som en `address`, så et valg af det afslutter feltet med det samme. Et husnummer med flere enheder forbliver en `accessAddress`.
+- **Supplerende bynavne** står i adressernes tekst (`Vesterbrogade 2, Humlum, 7600 Struer`), men ikke i vejenes.
+- **Positioner er i ETRS89 / UTM zone 32N** (`EPSG:25832`), det eneste koordinatsystem, KDS sender. Omregn dem, fx med proj4, hvis dit kort bruger længde- og breddegrad. [Skift fra DAWA](/docs/guides/dawa#kort-og-koordinater) viser hvordan.
+- **Nye adresser kommer dagen efter.** KDS gør nye og ændrede adresser søgbare dagen efter, de er registreret i Danmarks Adresseregister (DAR).
 
-## Limits
+## Grænser
 
-- Up to 200 results per search, 100 by default, with no paging
-- Search text up to 73 characters; the client cuts longer text
-- No sign-up: KDS asks everyone to use the shared token `adressevaelger123` until user management arrives, expected around 2027, and the client sends it by default
+- Op til 200 resultater pr. søgning, 100 som standard, uden sider
+- Søgetekst på op til 73 tegn; klienten afkorter længere tekst
+- Ingen oprettelse: KDS beder alle bruge den fælles token `adressevaelger123`, indtil der kommer brugerstyring, ventet omkring 2027, og klienten sender den som standard
