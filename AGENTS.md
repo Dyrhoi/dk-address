@@ -17,7 +17,7 @@ This block is written and re-added by `turbo` before repository-scoped commands 
 
 ## Releases
 
-A PR that changes what `@dk-address/client`, `core` or `react` ship (their `src`, dependencies or exports) adds a changeset in `.changeset/`. Run `bun run changeset`, or write the file by hand. The three share one version (`fixed` in `.changeset/config.json`), so naming one package is enough. We're in 0.x: `patch` for fixes and features, `minor` for breaking changes, never `major`. Changes to docs, blocks or tests don't need one. "Releasing" in `README.md` covers the rest.
+A PR that changes what `@dk-address/client`, `core` or `react` ship (their `src`, dependencies or exports) adds a changeset in `.changeset/`. Run `bun run changeset`, or write the file by hand. The three share one version (`fixed` in `.changeset/config.json`), so naming one package is enough. We're in 0.x: `patch` for fixes and features, `minor` for breaking changes, never `major`. Changes to docs, blocks or tests don't need one. "Releasing" in `CONTRIBUTING.md` covers the rest.
 
 In the repo, a published package's `exports` points at `src`; `publishConfig.exports` points at `dist`, and `scripts/release.ts` swaps them when packing. Add new entry points to both.
 
@@ -37,7 +37,7 @@ Known quirks are in `docs/kds-api.md`. Add new ones there. When a quirk changes 
 
 ## Docs site
 
-`apps/docs` is for people using the packages, not for contributors. Keep repo layout, internal dependencies (ui-sdk), test setup and how a block was built out of it; those go in `README.md` or `docs/`.
+`apps/docs` is for people using the packages, not for contributors. Keep repo layout, internal dependencies (ui-sdk), test setup and how a block was built out of it; those go in `CONTRIBUTING.md` or `docs/`.
 
 The docs site, landing page included, is in Danish: the people who search for the packages are Danish developers, many of them replacing DAWA. Code stays in English: API names, identifiers, code comments and URL slugs. So do the package READMEs and npm metadata, and everything for contributors (`README.md`, `docs/`, this file). Text that people see in the docs demos is Danish. Fumadocs' own UI text is translated in `apps/docs/src/lib/translations.ts`, and search uses Orama's Danish tokenizer (`apps/docs/src/routes/api/search.ts`).
 

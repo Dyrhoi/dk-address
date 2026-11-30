@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 /**
  * Pack and publish the @dk-address packages. The release workflow runs this; you only run it
- * yourself for the one-off first publish (see "Releasing" in README.md).
+ * yourself for the one-off first publish (see "Releasing" in CONTRIBUTING.md).
  *
  * Changesets 3 publishes a Bun workspace with plain `npm publish`, which would leave `workspace:*`
  * and `catalog:` in the published package.json. So we pack with `bun pm pack`, which resolves both,
