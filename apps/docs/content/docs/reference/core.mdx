@@ -55,3 +55,35 @@ input.addEventListener("input", () => store.setInput(input.value));
 | `setOptions(options)` | Ændrer indstillinger; søger igen, hvis `kind`, `limit`, `municipalityCodes` eller `includeProvisional` ændrede sig |
 | `clear()`             | Tømmer teksten og valget                                                                                           |
 | `destroy()`           | Annullerer ventende kald; lageret kan stadig bruges                                                                |
+
+## Del adressen op i felter
+
+`addressFields()` beskriver de felter, din formular har. Hvert felt får et navn og et sammenhængende stykke af adressens dele, i den rækkefølge KDS skriver dem: `street houseNumber floor door supplementaryTownName postalCode city`. Dele, du ikke har brug for, springer du over.
+
+```ts
+import { addressFields } from "@dk-address/core";
+
+const delivery = addressFields()
+  .field("line1", "street houseNumber")
+  .field("floor", "floor")
+  .field("door", "door")
+  .field("postal", "postalCode city");
+
+delivery.format(selection.details);
+// { line1: "Vesterbrogade 28", floor: "st", door: "1", postal: "1620 København V" }
+```
+
+| Del                     | I DAR                  | Fx            |
+| ----------------------- | ---------------------- | ------------- |
+| `street`                | Vejnavn                | Vesterbrogade |
+| `houseNumber`           | Husnummer, med bogstav | 2A            |
+| `floor`                 | Etage                  | kl            |
+| `door`                  | Dør                    | 2             |
+| `supplementaryTownName` | Supplerende bynavn     | Humlum        |
+| `postalCode`            | Postnummer             | 1620          |
+| `city`                  | Postdistrikt           | København V   |
+
+- Et felt med flere dele skrives, som KDS skriver det stykke af adressen: `Vesterbrogade 28, st. 1`. Et felt med én del får DAR's værdi: `st`.
+- Dele, adressen ikke har, udelades, så et felt kan være tomt (`""`).
+- TypeScript tjekker felterne, mens du skriver dem. Editoren foreslår kun de dele, der kan komme som det næste felt, og en del i forkert rækkefølge, et hul i et felt eller en del i to felter giver en fejl, der siger, hvad du skal rette.
+- `delivery.fields` er felterne i den rækkefølge, du tilføjede dem, som `{ name, parts }`.

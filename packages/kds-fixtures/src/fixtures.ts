@@ -3,6 +3,8 @@
 import accessAddressUnits from "./fixtures/access-address-units.json";
 import accessAddress from "./fixtures/access-address.json";
 import accessAddressesMulti from "./fixtures/access-addresses-multi.json";
+import addressHumlum from "./fixtures/address-humlum.json";
+import addressVesterbrogade2aKl from "./fixtures/address-vesterbrogade-2a-kl.json";
 import address from "./fixtures/address.json";
 import addressesMulti from "./fixtures/addresses-multi.json";
 import errorInvalidUuid from "./fixtures/error-invalid-uuid.json";
@@ -28,6 +30,8 @@ export const fixtures = {
   "access-address-units": accessAddressUnits,
   "access-address": accessAddress,
   "access-addresses-multi": accessAddressesMulti,
+  "address-humlum": addressHumlum,
+  "address-vesterbrogade-2a-kl": addressVesterbrogade2aKl,
   address: address,
   "addresses-multi": addressesMulti,
   "error-invalid-uuid": errorInvalidUuid,
