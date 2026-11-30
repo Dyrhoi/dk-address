@@ -67,19 +67,19 @@ export function BlockPreview({
   const ready = src !== null && readySrc === src;
 
   return (
-    <Tabs items={["Preview", "Code"]}>
-      <Tab value="Preview">
+    <Tabs items={["Forhåndsvisning", "Kode"]}>
+      <Tab value="Forhåndsvisning">
         <div className="relative" style={{ height }}>
           {!ready && (
             <output className="absolute inset-0 flex items-center justify-center gap-2 text-sm text-fd-muted-foreground">
               <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
-              Loading demo…
+              Henter demo…
             </output>
           )}
           {src && (
             <iframe
               ref={iframeRef}
-              title={`${name} block demo`}
+              title={`Demo af ${name}-blokken`}
               src={src}
               onLoad={(event) => {
                 const loaded = event.currentTarget.getAttribute("src");
@@ -95,7 +95,7 @@ export function BlockPreview({
           )}
         </div>
       </Tab>
-      <Tab value="Code">{children}</Tab>
+      <Tab value="Kode">{children}</Tab>
     </Tabs>
   );
 }

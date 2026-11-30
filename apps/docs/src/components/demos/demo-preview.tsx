@@ -21,11 +21,11 @@ export function DemoPreview({
 }) {
   const Demo = demos[name];
   return (
-    <Tabs items={["Preview", "Code"]}>
-      <Tab value="Preview">
+    <Tabs items={["Forhåndsvisning", "Kode"]}>
+      <Tab value="Forhåndsvisning">
         <Demo />
       </Tab>
-      <Tab value="Code">{children}</Tab>
+      <Tab value="Kode">{children}</Tab>
     </Tabs>
   );
 }

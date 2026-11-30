@@ -78,7 +78,7 @@ function AddressInputInput({ className, ...props }: AddressInputInputProps) {
 function AddressInputClear({ className, children, ...props }: AddressInputClearProps) {
   return (
     <AddressInputPrimitive.Clear
-      aria-label="Clear"
+      aria-label="Ryd"
       className={withClassName(
         "text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 rounded-xs outline-none focus-visible:ring-[3px]",
         className,
@@ -148,7 +148,7 @@ function AddressInputEmpty({ className, children, ...props }: AddressInputEmptyP
       )}
       {...props}
     >
-      {children ?? ((state) => (state.empty && !state.loading ? "No addresses found." : null))}
+      {children ?? ((state) => (state.empty && !state.loading ? "Ingen adresser fundet." : null))}
     </AddressInputPrimitive.Empty>
   );
 }
@@ -156,7 +156,7 @@ function AddressInputEmpty({ className, children, ...props }: AddressInputEmptyP
 function AddressInputStatus({ className, children, ...props }: AddressInputStatusProps) {
   return (
     <AddressInputPrimitive.Status className={withClassName("sr-only", className)} {...props}>
-      {children ?? ((state) => (state.loading ? "Searching…" : `${state.count} addresses`))}
+      {children ?? ((state) => (state.loading ? "Søger…" : `${state.count} adresser`))}
     </AddressInputPrimitive.Status>
   );
 }
@@ -164,8 +164,8 @@ function AddressInputStatus({ className, children, ...props }: AddressInputStatu
 /** Tells people what to type into the gap the caret was moved to after a pick. */
 function AddressInputHint({
   className,
-  houseNumber = "Type the house number.",
-  unit = "Type floor and door, or pick one.",
+  houseNumber = "Skriv husnummeret.",
+  unit = "Skriv etage og dør, eller vælg en.",
   ...props
 }: Omit<ComponentProps<"p">, "children"> & { houseNumber?: ReactNode; unit?: ReactNode }) {
   const { state } = useAddressInput();

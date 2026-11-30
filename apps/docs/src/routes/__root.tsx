@@ -5,6 +5,7 @@ import * as React from "react";
 import { logoVariant } from "@/components/brand/logo";
 import { logoSvg } from "@/components/brand/pixel-logo";
 import { appDescription, pageTitle } from "@/lib/shared";
+import { translations } from "@/lib/translations";
 import appCss from "@/styles/app.css?url";
 import { RootProvider } from "fumadocs-ui/provider/tanstack";
 
@@ -51,12 +52,13 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   return (
-    <html lang="en" suppressHydrationWarning>
+    // The site is in Danish; code, API names and the package READMEs stay in English.
+    <html lang="da" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body className="flex flex-col min-h-screen">
-        <RootProvider>
+        <RootProvider i18n={{ locale: "da", translations }}>
           <Outlet />
         </RootProvider>
         {/* Vercel Web Analytics and Speed Insights. Both log to the console instead of sending in dev. */}

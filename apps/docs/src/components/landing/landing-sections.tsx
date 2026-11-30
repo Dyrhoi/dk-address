@@ -7,56 +7,56 @@ import { ReferenceIcon } from "@/components/references";
 const features: { icon: ReactNode; title: string; body: ReactNode }[] = [
   {
     icon: <TextCursorInput />,
-    title: "The caret moves to the next part",
-    body: "Picking a street leaves the caret where the house number goes. Picking a building leaves it where floor and door go.",
+    title: "Markøren flytter til næste del",
+    body: "Vælger man en vej, står markøren dér, hvor husnummeret skal stå. Vælger man et husnummer, står den dér, hvor etage og dør skal stå.",
   },
   {
     icon: <ListOrdered />,
-    title: "House numbers match as you type",
+    title: "Husnumre matcher, mens man skriver",
     body: (
       <>
-        KDS only matches whole house numbers. dk-address matches a street&apos;s numbers by prefix,
-        so <code>2</code> already finds <code>28</code>.
+        KDS finder kun hele husnumre. dk-address matcher vejens husnumre på begyndelsen, så{" "}
+        <code>2</code> allerede finder <code>28</code>.
       </>
     ),
   },
   {
     icon: <Palette />,
-    title: "Your styles or your library",
-    body: "Unstyled parts that take your classes, ready blocks for shadcn/ui and Ant Design, or a hook for any other autocomplete.",
+    title: "Din styling eller dit komponentbibliotek",
+    body: "Ustylede dele, der tager dine klasser, færdige blokke til shadcn/ui og Ant Design eller en hook til ethvert andet autocomplete-felt.",
   },
 ];
 
 const comparison: { topic: string; kds: ReactNode; ours: ReactNode }[] = [
   {
-    topic: "Install",
-    kds: "Copy files from GitHub, again for every update",
+    topic: "Installation",
+    kds: "Kopiér filer fra GitHub, igen ved hver opdatering",
     ours: <code>npm i @dk-address/react</code>,
   },
-  { topic: "Types", kds: "None: plain JavaScript", ours: "TypeScript, with English names" },
+  { topic: "Typer", kds: "Ingen: ren JavaScript", ours: "TypeScript, med engelske navne" },
   {
-    topic: "Your code reads",
-    kds: "KDS's response format, so KDS's API changes reach your code",
-    ours: "dk-address's types, so API changes are handled in an update",
+    topic: "Din kode læser",
+    kds: "Svarformatet fra KDS, så ændringer i API'et rammer din kode",
+    ours: "Typerne fra dk-address, så ændringer i API'et klares i en opdatering",
   },
   {
-    topic: "After picking a street",
-    kds: "The text is replaced; the caret isn't placed",
-    ours: "The caret goes where the house number goes",
+    topic: "Efter valg af vej",
+    kds: "Teksten erstattes, men markøren flyttes ikke",
+    ours: "Markøren står dér, hvor husnummeret skal stå",
   },
   {
-    topic: "House numbers",
+    topic: "Husnumre",
     kds: (
       <>
-        Whole numbers only: <code>2</code> doesn&apos;t find <code>28</code>
+        Kun hele numre: <code>2</code> finder ikke <code>28</code>
       </>
     ),
-    ours: "Matched by prefix as you type",
+    ours: "Matcher på begyndelsen, mens man skriver",
   },
   {
     topic: "Styling",
-    kds: "Global CSS classes",
-    ours: "Your classes on each part, or shadcn/ui and Ant Design blocks",
+    kds: "Globale CSS-klasser",
+    ours: "Dine klasser på hver del eller blokke til shadcn/ui og Ant Design",
   },
 ];
 
@@ -70,7 +70,7 @@ export function LandingSections() {
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <section aria-labelledby="features" className="border-t py-12 lg:py-16">
           <h2 id="features" className="sr-only">
-            What dk-address adds to KDS Adressevælger
+            Hvad dk-address lægger oven på KDS Adressevælger
           </h2>
           <ul className="grid gap-8 sm:grid-cols-3">
             {features.map((feature) => (
@@ -89,21 +89,21 @@ export function LandingSections() {
 
         <section aria-labelledby="compare" className="border-t py-12 lg:py-16">
           <h2 id="compare" className="text-2xl font-semibold tracking-tight">
-            Compared with KDS&apos;s own component
+            Sammenlignet med komponenten fra KDS
           </h2>
           <p className="mt-2 text-fd-muted-foreground">
-            KDS publishes a JavaScript component on GitHub. Both find the same addresses;
-            here&apos;s what changes for your code and for the people filling in the field.
+            KDS udgiver en JavaScript-komponent på GitHub. Begge finder de samme adresser. Her er
+            forskellen for din kode og for dem, der udfylder feltet.
           </p>
           <div className="mt-6 overflow-x-auto rounded-xl border">
             <table className="w-full min-w-[36rem] text-left text-sm">
               <thead className="bg-fd-muted text-fd-muted-foreground">
                 <tr>
                   <th scope="col" className="w-1/4 px-4 py-2.5 font-medium">
-                    <span className="sr-only">Topic</span>
+                    <span className="sr-only">Emne</span>
                   </th>
                   <th scope="col" className="px-4 py-2.5 font-medium">
-                    KDS&apos;s component
+                    Komponenten fra KDS
                   </th>
                   <th scope="col" className="px-4 py-2.5 font-medium text-fd-foreground">
                     dk-address
@@ -128,46 +128,47 @@ export function LandingSections() {
             params={{ _splat: "kds-component" }}
             className={`mt-4 inline-flex items-center gap-1 text-sm ${linkClass}`}
           >
-            The full comparison
+            Hele sammenligningen
             <ArrowRight aria-hidden="true" className="size-3.5" />
           </Link>
         </section>
 
         <section aria-labelledby="start" className="border-t py-12 lg:py-16">
           <h2 id="start" className="text-2xl font-semibold tracking-tight">
-            Start from what you already use
+            Start med det, du allerede bruger
           </h2>
           <p className="mt-2 text-fd-muted-foreground">
-            Every path uses the same search and caret handling. Only the UI around it changes.
+            Alle veje bruger samme søgning og markørhåndtering. Kun brugerfladen omkring er
+            forskellig.
           </p>
           <Cards className="mt-6 lg:grid-cols-4">
             <Card
               icon={<ReferenceIcon icon="shadcn" />}
               title="shadcn/ui"
               href="/docs/blocks/shadcn"
-              description="A styled field you copy into components/ui and own."
+              description="Et stylet felt, du kopierer ind i components/ui og selv ejer."
             />
             <Card
               icon={<ReferenceIcon icon="antd" />}
               title="Ant Design"
               href="/docs/blocks/antd"
-              description="An AutoComplete that works as a Form.Item control."
+              description="En AutoComplete, der virker som kontrol i et Form.Item."
             />
             <Card
               icon={<Palette />}
-              title="Tailwind or your own CSS"
+              title="Tailwind eller din egen CSS"
               href="/docs/guides/styling"
-              description="Style the unstyled parts and wrap them in your own field."
+              description="Style de ustylede dele, og pak dem ind i dit eget felt."
             />
             <Card
               icon={<Blocks />}
-              title="MUI, Mantine and others"
+              title="MUI, Mantine og andre"
               href="/docs/guides/component-libraries"
-              description="Drive your library's own autocomplete with a hook."
+              description="Styr dit biblioteks egen autocomplete med en hook."
             />
           </Cards>
           <p className="mt-6 text-sm text-fd-muted-foreground">
-            For apps without React,{" "}
+            Til apps uden React har{" "}
             <Link
               to="/docs/$"
               params={{ _splat: "reference/core" }}
@@ -175,14 +176,14 @@ export function LandingSections() {
             >
               @dk-address/core
             </Link>{" "}
-            has the same behaviour without a framework.
+            samme opførsel uden et framework.
           </p>
         </section>
       </div>
 
       <footer className="border-t">
         <p className="mx-auto max-w-6xl px-4 py-6 text-sm text-fd-muted-foreground sm:px-6">
-          Address data from{" "}
+          Adressedata fra{" "}
           <a
             href="https://confluence.kds.dk/spaces/ADV/pages/234782998/Adressev%C3%A6lger+Adressevask"
             target="_blank"
@@ -191,7 +192,7 @@ export function LandingSections() {
           >
             KDS Adressevælger
           </a>{" "}
-          by Klimadatastyrelsen.
+          hos Klimadatastyrelsen.
         </p>
       </footer>
     </>

@@ -30,7 +30,7 @@ function InForm({
   useEffect(() => onForm(form), [form, onForm]);
   return (
     <Form form={form} initialValues={initialValues} style={{ maxWidth: 520, padding: 16 }}>
-      <Form.Item label="Address" name="addressId">
+      <Form.Item label="Adresse" name="addressId">
         <AddressAutoComplete
           client={createClient({ fetch: fixtureFetch(...fixtures) })}
           debounceMs={0}
@@ -54,8 +54,8 @@ async function renderInForm(props: InFormProps) {
   );
   return {
     screen,
-    // Ant Design adds the label's colon with CSS, so the accessible name is "Address :".
-    input: screen.getByRole("combobox", { name: /^Address\b/ }),
+    // Ant Design adds the label's colon with CSS, so the accessible name is "Adresse :".
+    input: screen.getByRole("combobox", { name: /^Adresse\b/ }),
     addressId: (): unknown => form?.getFieldValue("addressId") ?? null,
     form: () => {
       if (!form) throw new Error("The form hasn't rendered yet.");
@@ -88,7 +88,7 @@ describe("AddressAutoComplete (Ant Design)", () => {
     await expect.element(input).toHaveValue("Vesterbrogade , 1620 København V");
     await expect.poll(() => caret(input)).toBe(14);
     await expect.poll(() => options()[0]?.textContent).toContain("Vesterbrogade 1A");
-    await expect.element(screen.getByText("Type the house number")).toBeVisible();
+    await expect.element(screen.getByText("Skriv husnummeret")).toBeVisible();
     await expect.element(input).toHaveFocus();
   });
 

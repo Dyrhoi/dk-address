@@ -43,13 +43,13 @@ const icons: Record<Suggestion["type"], ReactNode> = {
 function hint(suggestion: Suggestion): string | null {
   switch (suggestion.type) {
     case "streetName":
-      return "Road";
+      return "Vej";
     case "streetNameNumber":
-      return "Road and number";
+      return "Vej og nummer";
     case "street":
-      return `${suggestion.accessAddressCount} numbers`;
+      return `${suggestion.accessAddressCount} numre`;
     case "accessAddress":
-      return "Building";
+      return "Husnummer";
     case "address":
       return null;
   }
@@ -59,7 +59,7 @@ export function AddressAutoComplete({
   value,
   onChange,
   id,
-  placeholder = "Search for an address",
+  placeholder = "Søg efter en adresse",
   disabled,
   status,
   className,
@@ -100,8 +100,8 @@ export function AddressAutoComplete({
   const gapHint =
     state.slot && !state.slot.text
       ? state.slot.kind === "houseNumber"
-        ? "Type the house number"
-        : "Type floor and door, or pick one"
+        ? "Skriv husnummeret"
+        : "Skriv etage og dør, eller vælg en"
       : null;
 
   return (
@@ -147,7 +147,7 @@ export function AddressAutoComplete({
         state.status === "loading" ? (
           <Spin size="small" />
         ) : state.value ? (
-          "No addresses found"
+          "Ingen adresser fundet"
         ) : null
       }
       popupRender={(menu) => (
