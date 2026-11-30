@@ -27,6 +27,8 @@ input.addEventListener("input", () => store.setInput(input.value));
 | `error`       | Søgefejlen, mens `status` er `error`                                                                  |
 | `open`        | Om listen skal vises                                                                                  |
 | `selection`   | `{ suggestion, status, details, error }` efter et afsluttende valg                                    |
+| `fields`      | Teksten i hvert felt med `fields`, ellers `{}`                                                        |
+| `expanded`    | Om felterne skal vises                                                                                |
 
 ## Indstillinger
 
@@ -41,20 +43,24 @@ input.addEventListener("input", () => store.setInput(input.value));
 | `houseNumberPrefix`  | `true`           | Match husnumre på begyndelsen, når en vej er valgt |
 | `fetchDetails`       | `true`           | Hent hele adressen efter et afsluttende valg       |
 | `onSelect`           |                  | Kaldes med valget, når detaljerne er hentet        |
+| `fields`             |                  | Del adressen op i felter; se nedenfor              |
+| `searchField`        |                  | Feltet, inputtet bliver til efter et valg          |
 
 ## Metoder
 
-| Metode                | Gør                                                                                                                |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `getState()`          | Returnerer den nuværende tilstand                                                                                  |
-| `subscribe(listener)` | Kalder `listener` ved hver ændring; returnerer en funktion, der afmelder                                           |
-| `setInput(text)`      | Sætter teksten, som når der skrives                                                                                |
-| `select(suggestion)`  | Vælger et forslag                                                                                                  |
-| `selectById(id)`      | Udfylder fra et gemt adresse-id                                                                                    |
-| `setOpen(open)`       | Åbner eller lukker listen                                                                                          |
-| `setOptions(options)` | Ændrer indstillinger; søger igen, hvis `kind`, `limit`, `municipalityCodes` eller `includeProvisional` ændrede sig |
-| `clear()`             | Tømmer teksten og valget                                                                                           |
-| `destroy()`           | Annullerer ventende kald; lageret kan stadig bruges                                                                |
+| Metode                 | Gør                                                                                                                |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `getState()`           | Returnerer den nuværende tilstand                                                                                  |
+| `subscribe(listener)`  | Kalder `listener` ved hver ændring; returnerer en funktion, der afmelder                                           |
+| `setInput(text)`       | Sætter teksten, som når der skrives                                                                                |
+| `select(suggestion)`   | Vælger et forslag                                                                                                  |
+| `selectById(id)`       | Udfylder fra et gemt adresse-id                                                                                    |
+| `setOpen(open)`        | Åbner eller lukker listen                                                                                          |
+| `setOptions(options)`  | Ændrer indstillinger; søger igen, hvis `kind`, `limit`, `municipalityCodes` eller `includeProvisional` ændrede sig |
+| `setField(name, text)` | Sætter teksten i et felt, som når der skrives i det                                                                |
+| `expand()`             | Viser felterne uden et valg, så adressen kan skrives i hånden                                                      |
+| `clear()`              | Tømmer teksten, valget og felterne                                                                                 |
+| `destroy()`            | Annullerer ventende kald; lageret kan stadig bruges                                                                |
 
 ## Del adressen op i felter
 
@@ -87,3 +93,18 @@ delivery.format(selection.details);
 - Dele, adressen ikke har, udelades, så et felt kan være tomt (`""`).
 - TypeScript tjekker felterne, mens du skriver dem. Editoren foreslår kun de dele, der kan komme som det næste felt, og en del i forkert rækkefølge, et hul i et felt eller en del i to felter giver en fejl, der siger, hvad du skal rette.
 - `delivery.fields` er felterne i den rækkefølge, du tilføjede dem, som `{ name, parts }`.
+
+### Med lageret
+
+Giv lageret felterne, så udfylder det dem selv:
+
+```ts
+const store = createAddressAutosuggest({ fields: delivery, searchField: "line1" });
+```
+
+- Et afsluttende valg udfylder alle felterne, når detaljerne er hentet, og sætter `expanded`. Med `searchField` bliver inputtet til det felt, så der står `Vesterbrogade 28` i stedet for hele adressen. `searchField` skal være feltet med `street`.
+- Uden `searchField` beholder inputtet hele adressen og fungerer som en søgning over felterne.
+- Fejler søgningen eller opslaget, sætter lageret også `expanded`, så adressen kan skrives i hånden. Det, der allerede står i inputtet, bliver stående.
+- `selection` gælder kun, så længe felterne er, som valget udfyldte dem. Retter man et felt, bliver `selection` `null`, for så passer adressens id ikke længere.
+- Søger man igen fra inputtet efter et valg, tilføjer lageret valgets postnummer, så længe postnummerfeltet er uændret. `Vesterbrogade 28, st. 2` bliver så i 1620 og finder ikke alle Vesterbrogade 28 i landet.
+- `fetchDetails: false` kan ikke bruges med `fields`, for felterne udfyldes fra detaljerne. TypeScript giver en fejl.

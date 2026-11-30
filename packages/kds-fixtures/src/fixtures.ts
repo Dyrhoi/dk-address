@@ -19,6 +19,7 @@ import searchLaerke from "./fixtures/search-laerke.json";
 import searchVesterbrogKommune0101 from "./fixtures/search-vesterbrog-kommune-0101.json";
 import searchVesterbrog from "./fixtures/search-vesterbrog.json";
 import searchVesterbrogade2 from "./fixtures/search-vesterbrogade-2.json";
+import searchVesterbrogade28St2With1620 from "./fixtures/search-vesterbrogade-28-st-2-1620.json";
 import searchVesterbrogade28St from "./fixtures/search-vesterbrogade-28-st.json";
 import searchVesterbrogade28Units from "./fixtures/search-vesterbrogade-28-units.json";
 import searchVesterbrogade28 from "./fixtures/search-vesterbrogade-28.json";
@@ -46,6 +47,7 @@ export const fixtures = {
   "search-vesterbrog-kommune-0101": searchVesterbrogKommune0101,
   "search-vesterbrog": searchVesterbrog,
   "search-vesterbrogade-2": searchVesterbrogade2,
+  "search-vesterbrogade-28-st-2-1620": searchVesterbrogade28St2With1620,
   "search-vesterbrogade-28-st": searchVesterbrogade28St,
   "search-vesterbrogade-28-units": searchVesterbrogade28Units,
   "search-vesterbrogade-28": searchVesterbrogade28,

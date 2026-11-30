@@ -16,6 +16,7 @@ export {
   type AddressFields,
   type AddressFieldsBuilder,
   type AddressPart,
+  type AddressStreetField,
 } from "./fields.ts";
 export { matchHouseNumbers, mergeSuggestions } from "./house-numbers.ts";
 export { planSelection, type SelectionPlan, type SlotKind, type SlotTemplate } from "./refine.ts";

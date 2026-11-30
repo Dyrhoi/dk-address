@@ -16,9 +16,12 @@ const parts = [
 export type AddressPart = (typeof parts)[number];
 
 /** One field of a definition: its name and the parts it holds, in KDS order. */
-export interface AddressField {
-  name: string;
-  parts: readonly AddressPart[];
+export interface AddressField<
+  Name extends string = string,
+  Parts extends readonly AddressPart[] = readonly AddressPart[],
+> {
+  name: Name;
+  parts: Parts;
 }
 
 // The types below check a definition while it's written: each field holds an unbroken stretch
@@ -133,16 +136,29 @@ type Check<Rest extends AddressPart[], Defined, S extends string> =
       ? Explain<Rest, Defined, S>
       : Stretches<Rest>;
 
-/** How an address is split into fields. Make one with `addressFields()`. */
-export interface AddressFields<Values extends Record<string, string> = Record<string, string>> {
+/** Each field's name and parts, typed from what a definition maps names to. */
+type Entries<Defined extends Record<string, string>> = string extends keyof Defined
+  ? AddressField
+  : {
+      [K in keyof Defined & string]: AddressField<
+        K,
+        Split<Defined[K]> extends infer P extends AddressPart[] ? P : readonly AddressPart[]
+      >;
+    }[keyof Defined & string];
+
+/**
+ * How an address is split into fields. Make one with `addressFields()`. `Defined` maps each
+ * field's name to its parts, e.g. `{ line1: "street houseNumber" }`.
+ */
+export interface AddressFields<Defined extends Record<string, string> = Record<string, string>> {
   /** The fields, in the order they were added. */
-  readonly fields: readonly AddressField[];
+  readonly fields: readonly Entries<Defined>[];
   /**
    * One string per field. A field with several parts reads like that stretch of KDS's label
    * (`"Vesterbrogade 28, st. 1"`, `"1620 København V"`); a field with one part has DAR's value
    * for it (`"st"`). Parts the address doesn't have are left out, so such a field can be `""`.
    */
-  format(details: Address | AccessAddress): Values;
+  format(details: Address | AccessAddress): { [K in keyof Defined]: string };
 }
 
 /**
@@ -152,7 +168,7 @@ export interface AddressFields<Values extends Record<string, string> = Record<st
 export interface AddressFieldsBuilder<
   Rest extends AddressPart[],
   Defined extends Record<string, string>,
-> extends AddressFields<{ [K in keyof Defined]: string }> {
+> extends AddressFields<Defined> {
   /**
    * Add a field holding an unbroken stretch of the parts, after the fields before it, as one
    * space-separated string: `"street houseNumber"`. Editors suggest only the valid ones.
@@ -165,6 +181,40 @@ export interface AddressFieldsBuilder<
 
 /** The values a definition's `format` returns. */
 export type AddressFieldValues<Fields extends AddressFields> = ReturnType<Fields["format"]>;
+
+// `Fields` stays on the left of `extends` in the conditional types below. On the right, TypeScript
+// would treat a type using them as contravariant in `Fields`, and a store or options typed for one
+// definition would no longer fit the general types.
+
+type NameOf<Field> = Field extends { name: infer Name } ? Name : never;
+
+type StreetName<Field> = Field extends {
+  name: infer Name extends string;
+  parts: readonly ["street", ...unknown[]];
+}
+  ? Name
+  : never;
+
+/**
+ * The name of the field that holds `street`, which a search box can turn into after a pick.
+ * `never` when no field holds it.
+ */
+export type AddressStreetField<Fields extends AddressFields> = Fields extends {
+  fields: readonly (infer Field)[];
+}
+  ? string extends NameOf<Field>
+    ? string
+    : StreetName<Field>
+  : never;
+
+/** `true` for a definition made with `addressFields()`, `false` for the general `AddressFields`. */
+export type IsAddressFieldsDefinition<Fields extends AddressFields> = Fields extends {
+  fields: readonly (infer Field)[];
+}
+  ? string extends NameOf<Field>
+    ? false
+    : true
+  : false;
 
 type Values = Record<AddressPart, string | null>;
 

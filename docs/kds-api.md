@@ -15,7 +15,7 @@ KDS's own documentation (in Danish) describes the parameters: [search](https://c
 
 - **The level depends on uniqueness, not on the text.** `Vesterbrog` returns streets, but with `kommunekode=0101` there is only one Vesterbrogade, so it returns its house numbers and addresses straight away.
 - **House numbers match exactly.** `Vesterbrogade 2 1620` returns nothing: the street has `2A` to `2Z` and `20` to `29H` but no plain `2`. Floors and doors match by prefix: `28, st,` gives the five ground-floor units and `28, 2. t,` gives `2. tv` and `2. th`.
-- **A district name in free text is ignored.** `Vesterbrogade 28 København V` returns 28s from all over the country. Only the 4-digit postcode narrows it.
+- **A district name in free text is ignored.** `Vesterbrogade 28 København V` returns 28s from all over the country. Only the 4-digit postcode narrows it, wherever it is in the text: `Vesterbrogade 28, st. 2, 1620` finds the one address. With `fields`, the store adds the picked postcode like that when someone searches again after a pick.
 - **Stray commas and spaces are fine.** `Vesterbrogade , 1620 København V` and `Vesterbrogade 28, , 1620 København V` work, which is what makes the caret gaps possible.
 - **In address search, a house number with a single unit comes back as an `adresse`**, while one with several stays a `husnummer`.
 - **Supplementary town names** appear in address titles (`Vesterbrogade 2, Humlum, 7600 Struer`) but not in street titles.
