@@ -26,6 +26,9 @@ import {
 import { suggestionKey, type Suggestion } from "@dk-address/client";
 import type {
   AddressAutosuggest,
+  AddressFields,
+  AddressFieldValues,
+  AddressPart,
   AutosuggestOptions,
   AutosuggestState,
   Selection,
@@ -56,9 +59,11 @@ function isListShown(state: AutosuggestState): boolean {
   return state.open && state.status !== "idle";
 }
 
-export interface AddressInputProps extends AutosuggestOptions {
+export interface AddressInputProps<
+  Fields extends AddressFields = AddressFields,
+> extends AutosuggestOptions<Fields> {
   children?: ReactNode;
-  /** The name the text submits under in a form. */
+  /** The name the text submits under in a form. Defaults to `searchField`. */
   name?: string;
   required?: boolean;
   disabled?: boolean;
@@ -69,7 +74,7 @@ export interface AddressInputProps extends AutosuggestOptions {
   loop?: boolean;
 }
 
-function AddressInputRoot({
+function AddressInputRoot<Fields extends AddressFields = AddressFields>({
   children,
   name,
   required,
@@ -78,7 +83,7 @@ function AddressInputRoot({
   autoHighlight,
   loop,
   ...options
-}: AddressInputProps) {
+}: AddressInputProps<Fields>) {
   const { store, state, inputRef } = useAddressAutosuggest(options);
 
   const byKey = useMemo(
@@ -105,7 +110,7 @@ function AddressInputRoot({
         open={isListShown(state)}
         filter={false}
         status={state.status === "success" ? "idle" : state.status}
-        name={name}
+        name={name ?? (options.fields ? options.searchField : undefined)}
         required={required}
         disabled={disabled}
         readOnly={readOnly}
@@ -310,13 +315,79 @@ export interface UseAddressInputResult {
   select(suggestion: Suggestion): Promise<void>;
   /** Prefill from a stored id. */
   selectById(id: string): Promise<Selection | null>;
+  /** Show the `fields` without a pick, so the address can be typed by hand. */
+  expand(): void;
   clear(): void;
 }
 
 /** Read the state and act on it from anywhere inside `<AddressInput>`. */
 export function useAddressInput(): UseAddressInputResult {
   const { store, state } = useAddressInputContext("useAddressInput");
-  return { state, select: store.select, selectById: store.selectById, clear: store.clear };
+  return {
+    state,
+    select: store.select,
+    selectById: store.selectById,
+    expand: store.expand,
+    clear: store.clear,
+  };
+}
+
+/** Props for an input that edits one field. Spread them, then override what you need. */
+export interface AddressFieldProps {
+  name: string;
+  value: string;
+  onChange: (event: { target: { value: string } }) => void;
+  autoComplete?: string;
+}
+
+export interface UseAddressFieldsResult<Values extends Record<string, string>> {
+  /** Whether to show the fields: after a pick, a failed search or lookup, or `expand()`. */
+  expanded: boolean;
+  values: Values;
+  /** Props for the input that edits `name`: its `name`, `value`, `onChange` and `autoComplete`. */
+  field(name: keyof Values & string): AddressFieldProps;
+  /** Show the fields without a pick, so the address can be typed by hand. */
+  expand(): void;
+}
+
+// HTML has tokens for an address line, a postal code and a city, but none for a lone street
+// name, house number, floor or door, or for a postal code and city together.
+function autoCompleteFor(parts: readonly AddressPart[]): string | undefined {
+  const [first] = parts;
+  const postal = parts.includes("postalCode") || parts.includes("city");
+  if (first === "street") return postal ? undefined : "address-line1";
+  if (first === "floor" && parts.includes("door")) return postal ? undefined : "address-line2";
+  if (parts.length === 1 && first === "postalCode") return "postal-code";
+  if (parts.length === 1 && first === "city") return "address-level2";
+  return undefined;
+}
+
+/**
+ * The fields of `<AddressInput fields={…}>`, for your own inputs. Pass the same definition,
+ * so `field()` only takes its names.
+ *
+ * ```tsx
+ * const { expanded, field } = useAddressFields(delivery);
+ * if (expanded) return <input {...field("floor")} />;
+ * ```
+ */
+export function useAddressFields<Fields extends AddressFields>(
+  fields: Fields,
+): UseAddressFieldsResult<AddressFieldValues<Fields>> {
+  const { store, state } = useAddressInputContext("useAddressFields");
+  return {
+    expanded: state.expanded,
+    values: state.fields as AddressFieldValues<Fields>,
+    field: (name) => ({
+      name,
+      value: state.fields[name] ?? "",
+      onChange: (event) => store.setField(name, event.target.value),
+      autoComplete: autoCompleteFor(
+        fields.fields.find((field) => field.name === name)?.parts ?? [],
+      ),
+    }),
+    expand: store.expand,
+  };
 }
 
 AddressInputRoot.displayName = "AddressInput";

@@ -47,6 +47,67 @@ import { AddressInput } from "@dk-address/react";
 | `.List`        | `div`    | Listboxen; children kan være en funktion af hvert forslag, og uden children viser den ét `Item` pr. forslag                                    |
 | `.Item`        | `div`    | Ét forslag; viser dets tekst, medmindre det får children; `data-type`, `data-highlighted`                                                      |
 
+## Felter
+
+Med `fields` deler `AddressInput` den valgte adresse op i felterne fra en [`addressFields()`-definition](/docs/reference/core#del-adressen-op-i-felter), og `searchField` gør inputtet til feltet med vejen. [`useAddressFields()`](/docs/reference/hooks#useaddressfields) giver dine egne inputs props til resten:
+
+```tsx
+"use client";
+
+import { AddressInput, addressFields, useAddressFields } from "@dk-address/react";
+
+const delivery = addressFields()
+  .field("line1", "street houseNumber")
+  .field("floor", "floor")
+  .field("door", "door")
+  .field("postal", "postalCode city");
+
+function DeliveryFields() {
+  const { expanded, field, expand } = useAddressFields(delivery);
+  if (!expanded) {
+    return (
+      <button type="button" onClick={expand}>
+        Kan du ikke finde adressen?
+      </button>
+    );
+  }
+  return (
+    <>
+      <label>
+        Etage <input {...field("floor")} />
+      </label>
+      <label>
+        Dør <input {...field("door")} />
+      </label>
+      <label>
+        Postnr. og by <input {...field("postal")} />
+      </label>
+    </>
+  );
+}
+
+export function DeliveryAddress() {
+  return (
+    <AddressInput fields={delivery} searchField="line1">
+      <AddressInput.Label>Vej og husnummer</AddressInput.Label>
+      <AddressInput.Control>
+        <AddressInput.Input />
+      </AddressInput.Control>
+      <AddressInput.Popup>
+        <AddressInput.List />
+      </AddressInput.Popup>
+      <DeliveryFields />
+    </AddressInput>
+  );
+}
+```
+
+- Efter et valg står der `Vesterbrogade 28` i inputtet, og felterne er udfyldt. Fejler søgningen eller opslaget, vises felterne, så adressen kan skrives i hånden.
+- Inputtet indsender under `searchField`, medmindre du giver det et andet `name`, og hvert felt under sit eget navn. En almindelig formular får altså `line1`, `floor`, `door` og `postal`.
+- Retter man et felt, er det ikke længere den valgte adresse, og `state.selection` bliver `null`.
+- TypeScript tjekker navnene: `searchField` skal være feltet med `street`, og `field()` tager kun definitionens navne.
+- Definitionen har funktioner, så komponenten med `fields` skal være en klientkomponent; se [Server Components](#server-components).
+
 ## Styling
 
 Intet er stylet. Hver del tager `className` og `style` samt sit elements props, så almindelig CSS, CSS-moduler, inline styles og Tailwind virker alle sammen:
@@ -95,7 +156,7 @@ export default function Page() {
 }
 ```
 
-En Server Component kan ikke sende funktioner til feltet: `onSelect`, en egen `client`, en funktion som children eller `className` og `style` som funktioner af tilstanden. Et felt, der skal bruge en af dem, skal i din egen komponent i en fil, der starter med `"use client"`, og din side viser så den komponent:
+En Server Component kan ikke sende funktioner til feltet: `onSelect`, en egen `client`, `fields`, en funktion som children eller `className` og `style` som funktioner af tilstanden. Et felt, der skal bruge en af dem, skal i din egen komponent i en fil, der starter med `"use client"`, og din side viser så den komponent:
 
 ```tsx title="app/address-field.tsx"
 "use client";

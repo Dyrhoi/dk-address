@@ -43,7 +43,9 @@ export const AddressInput = Object.assign(AddressInputRoot, {
   Item: AddressInputItem,
 });
 export {
+  useAddressFields,
   useAddressInput,
+  type AddressFieldProps,
   type AddressInputClearProps,
   type AddressInputControlProps,
   type AddressInputEmptyProps,
@@ -54,6 +56,7 @@ export {
   type AddressInputPopupProps,
   type AddressInputProps,
   type AddressInputStatusProps,
+  type UseAddressFieldsResult,
   type UseAddressInputResult,
 } from "./address-input.tsx";
 export {
@@ -68,8 +71,15 @@ export type {
   Suggestion,
   SuggestionType,
 } from "@dk-address/client";
+export { addressFields } from "@dk-address/core";
 export type {
   AddressAutosuggest,
+  AddressField,
+  AddressFields,
+  AddressFieldsBuilder,
+  AddressFieldValues,
+  AddressPart,
+  AddressStreetField,
   AutosuggestOptions,
   AutosuggestState,
   Selection,

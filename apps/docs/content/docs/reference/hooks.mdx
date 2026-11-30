@@ -6,9 +6,10 @@ description: Læs adressefeltets tilstand, eller kør adressesøgningen under di
 | Hook                                                | Brug den til                                                                       | Viser                                    |
 | --------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------- |
 | [`useAddressInput()`](#useaddressinput)             | At læse og ændre tilstanden i en `<AddressInput>` indefra                          | Intet; kræver en `<AddressInput>` udenom |
+| [`useAddressFields()`](#useaddressfields)           | At vise felterne fra `fields` med dine egne inputs                                 | Intet; kræver en `<AddressInput>` udenom |
 | [`useAddressAutosuggest()`](#useaddressautosuggest) | At køre adressesøgningen med dit eget input eller et andet biblioteks autocomplete | Intet; virker alene                      |
 
-Begge kommer fra `@dk-address/react`.
+Alle tre kommer fra `@dk-address/react`.
 
 ## useAddressInput
 
@@ -34,9 +35,33 @@ Kald den i en hvilken som helst komponent inde i `<AddressInput>`; udenfor kaste
 | `state`              | [Lagerets tilstand](/docs/reference/core#tilstand): tekst, markør, hul, forslag, status, valg |
 | `select(suggestion)` | Vælger et forslag, som om der blev klikket på det                                             |
 | `selectById(id)`     | Udfylder fra et gemt adresse-id; udfylder teksten uden at åbne listen eller tage fokus        |
-| `clear()`            | Tømmer feltet og valget                                                                       |
+| `expand()`           | Viser felterne fra `fields` uden et valg, så adressen kan skrives i hånden                    |
+| `clear()`            | Tømmer feltet, valget og felterne                                                             |
 
 Typiske eksempler er et skjult input i formularen med det valgte id, et hint, mens et [hul](/docs/how-it-works#når-et-hul-udfyldes) er tomt, og udfyldning af en redigeringsformular. Guiden [Style AddressInput](/docs/guides/styling#5-forbind-den-med-en-formular) viser dem alle.
+
+## useAddressFields
+
+```tsx
+import { useAddressFields } from "@dk-address/react";
+
+function DeliveryFields() {
+  const { expanded, field } = useAddressFields(delivery);
+  if (!expanded) return null;
+  return <input aria-label="Etage" {...field("floor")} />;
+}
+```
+
+Giv den den samme definition som `<AddressInput fields={delivery}>`, så `field()` kun tager dens navne. [Felter](/docs/reference/address-input#felter) viser et helt eksempel. Den returnerer:
+
+| Felt          |                                                                                                    |
+| ------------- | -------------------------------------------------------------------------------------------------- |
+| `expanded`    | Om felterne skal vises: efter et valg, når søgningen eller opslaget fejler, eller efter `expand()` |
+| `values`      | Teksten i hvert felt                                                                               |
+| `field(name)` | Props til feltets input: `name`, `value`, `onChange` og `autoComplete`                             |
+| `expand()`    | Viser felterne uden et valg                                                                        |
+
+Props fra `field()` passer på et almindeligt `<input>`, shadcn/ui's `Input` og Ant Designs `Input`. Læg dine egne props efter dem for at ændre noget, fx et andet `name`. `autoComplete` sættes, hvor HTML har et token: `address-line1` til feltet med vejen, `address-line2` til et felt med etage og dør, og `postal-code` og `address-level2` til postnummer og by hver for sig.
 
 ## useAddressAutosuggest
 
@@ -77,5 +102,7 @@ Den tager de samme [indstillinger](/docs/reference/core#indstillinger) som `<Add
 | `inputRef` | Sæt den på det rigtige `<input>`, så markøren flytter ind i hullet efter et valg. Den flytter kun, mens inputtet har fokus, så behold fokus dér, når der klikkes på et forslag |
 
 Den tilføjer ingen ARIA, tastaturhåndtering eller popup: det sørger din komponent for. Derfor er det hooken til at koble et andet biblioteks autocomplete på; guiden [Komponentbiblioteker](/docs/guides/component-libraries) viser, hvordan lageret passer til typiske props, og [Ant Design-blokken](/docs/blocks/antd) er et helt eksempel. Til det rå `<input>` ovenfor skal du selv tilføje ARIA til comboboxen, eller bruge `<AddressInput>`.
+
+Med `fields` udfylder lageret også `state.fields`, og `store.setField(name, text)` retter et felt.
 
 En ny `client`-indstilling bruges fra næste søgning; den udløser ikke selv en ny søgning, så det er sikkert at lave klienten inline.
