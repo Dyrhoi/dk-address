@@ -4,6 +4,7 @@ export const appDescription =
 export const docsRoute = "/docs";
 /** Where the site is deployed, for canonical links, the sitemap and social cards. */
 export const siteUrl = "https://dk-address.dyrhoi.com";
+export const githubUrl = "https://github.com/Dyrhoi/dk-address";
 
 /** `Kom i gang | dk-address`, or just the app name for the home page. */
 export function pageTitle(title?: string): string {
