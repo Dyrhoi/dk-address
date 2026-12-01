@@ -57,7 +57,7 @@ The three packages share one version.
 
 ## Moving from DAWA
 
-DAWA has shut down. [Skift fra DAWA til KDS Adressevælger](https://dk-address.dyrhoi.com/blog/skift-fra-dawa), a blog post in Danish, shows how to move a field that used DAWA's autocomplete.
+DAWA has shut down. [DAWA er lukket: sådan flytter du dit adressefelt til KDS Adressevælger](https://dk-address.dyrhoi.com/blog/skift-fra-dawa), a blog post in Danish, shows how to move a field that used DAWA's autocomplete.
 
 ## Contributing
 

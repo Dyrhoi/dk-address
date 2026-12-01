@@ -3,32 +3,24 @@ import { pageSchema } from "fumadocs-core/source/schema";
 import { z } from "zod";
 
 export const blogPageSchema = pageSchema.extend({
-  /** publish date, posts are sorted by it */
+  /** Publish date. Posts are sorted by it, and the newest is featured on `/blog`. */
   date: z.iso.date().or(z.date()).optional(),
-  tags: z.array(z.string()).optional(),
-  /** keys of the authors passed to `getPosts()` */
+  /** Minutes it takes to read, shown next to the date. An estimate, written by hand. */
+  readingTime: z.number().int().positive().optional(),
+  /** Keys in `blogAuthors`. */
   authors: z.array(z.string()).optional(),
-  /** cover image URL */
+  /** Cover image URL. Without one, the featured post shows the map of Denmark. */
   image: z.string().optional(),
 });
 
 export interface BlogAuthor {
   name: string;
-  /** role or job title */
+  /** Role, shown under the name on the post. */
   title?: string;
-  /** link to profile or website */
+  /** Profile link. */
   url?: string;
-  /** avatar URL */
+  /** Avatar URL. */
   image?: string;
-}
-
-export interface BlogTag {
-  /** as written in the first post using it */
-  name: string;
-  /** URL segment, see `tagSlug()` */
-  slug: string;
-  /** URL of the tag page */
-  url: string;
 }
 
 export interface BlogPost {
@@ -36,67 +28,52 @@ export interface BlogPost {
   title: string;
   description?: string;
   date?: Date;
-  /** cover image URL */
+  readingTime?: number;
+  /** Cover image URL. */
   image?: string;
-  tags: BlogTag[];
   authors: BlogAuthor[];
 }
 
 interface BlogPage {
   url: string;
-  locale?: string;
   data: z.output<typeof blogPageSchema>;
+}
+
+/** A GitHub user as an author, with their GitHub avatar. */
+function githubAuthor(login: string, title?: string): BlogAuthor {
+  return {
+    name: login,
+    title,
+    url: `https://github.com/${login}`,
+    image: `https://github.com/${login}.png?size=96`,
+  };
 }
 
 /** The authors a post's `authors` frontmatter can name. */
 export const blogAuthors: Record<string, BlogAuthor> = {
-  dyrhoi: { name: "Dyrhoi", url: "https://github.com/Dyrhoi" },
+  dyrhoi: githubAuthor("Dyrhoi", "Vedligeholder"),
 };
 
-/**
- * URL of blog routes, like `getBlogUrl(['tags'], locale)` for the tags page.
- *
- * With i18n, pass your config to it: `createGetUrl('/blog', i18n)`.
- */
+/** URL of a blog route, like `getBlogUrl(["skift-fra-dawa"])`. */
 export const getBlogUrl = createGetUrl("/blog");
 
-/** lowercase, whitespace replaced by `-` */
-export function tagSlug(tag: string): string {
-  return tag.toLowerCase().replace(/\s+/g, "-");
-}
-
-/**
- * Posts of blog pages, newest first, undated posts on top.
- *
- * @param authors - authors by their keys in frontmatter, unknown keys are shown as names
- */
+/** The posts, newest first, undated posts on top. Unknown author keys show as names. */
 export function getPosts(pages: BlogPage[], authors: Record<string, BlogAuthor> = {}): BlogPost[] {
-  const posts: BlogPost[] = [];
-
-  for (const { url, locale, data } of pages) {
-    const post: BlogPost = {
-      url,
-      title: data.title,
-      description: data.description,
-      date: data.date === undefined ? undefined : new Date(data.date),
-      image: data.image,
-      tags: [],
-      authors: [],
-    };
-
-    for (const name of data.tags ?? []) {
-      const slug = tagSlug(name);
-      post.tags.push({ name, slug, url: getBlogUrl(["tags", slug], locale) });
-    }
-    for (const id of data.authors ?? []) post.authors.push(authors[id] ?? { name: id });
-    posts.push(post);
-  }
+  const posts = pages.map(({ url, data }): BlogPost => ({
+    url,
+    title: data.title,
+    description: data.description,
+    date: data.date === undefined ? undefined : new Date(data.date),
+    readingTime: data.readingTime,
+    image: data.image,
+    authors: (data.authors ?? []).map((id) => authors[id] ?? { name: id }),
+  }));
 
   const now = Date.now();
   return posts.sort((a, b) => (b.date?.getTime() ?? now) - (a.date?.getTime() ?? now));
 }
 
-/** the post of `url`, and the posts published right after (`newer`) and before (`older`) it */
+/** The post at `url`, and the posts published right after (`newer`) and before (`older`) it. */
 export function findPost(
   posts: BlogPost[],
   url: string,
@@ -106,45 +83,4 @@ export function findPost(
   if (!post) return;
 
   return { post, newer: posts[index - 1], older: posts[index + 1] };
-}
-
-/** tags of posts with their number of posts, most used first */
-export function getTags(posts: BlogPost[]): (BlogTag & { count: number })[] {
-  const tags = new Map<string, BlogTag & { count: number }>();
-
-  for (const post of posts) {
-    for (const tag of post.tags) {
-      const info = tags.get(tag.slug);
-      if (info) info.count++;
-      else tags.set(tag.slug, { ...tag, count: 1 });
-    }
-  }
-
-  return Array.from(tags.values()).sort((a, b) => b.count - a.count);
-}
-
-/** a tag and its posts, `undefined` when no post has it */
-export function getTagPosts(posts: BlogPost[], slug: string) {
-  const key = decode(slug);
-  let tag: BlogTag | undefined;
-  const tagged: BlogPost[] = [];
-
-  for (const post of posts) {
-    const match = post.tags.find((item) => item.slug === key);
-    if (!match) continue;
-
-    tag ??= match;
-    tagged.push(post);
-  }
-
-  if (tag) return { tag, posts: tagged };
-}
-
-/** routers may pass the slug URI encoded */
-function decode(slug: string) {
-  try {
-    return decodeURIComponent(slug);
-  } catch {
-    return slug;
-  }
 }

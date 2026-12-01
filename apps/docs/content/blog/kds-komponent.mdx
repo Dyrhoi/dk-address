@@ -1,7 +1,8 @@
 ---
-title: dk-address og KDS' egen komponent
-description: KDS udgiver sit eget adressefelt på GitHub. Sådan adskiller det sig fra dk-address, fra installation til det, din kode afhænger af.
-date: 2026-12-01
+title: "To måder at bruge KDS Adressevælger: KDS' egen komponent eller en React-pakke"
+description: KDS udgiver sit eget adressefelt på GitHub. Vi sammenligner det med vores React-pakke, fra installation til det, din kode afhænger af.
+date: 2026-11-24
+readingTime: 4
 authors: [dyrhoi]
 references:
   - title: KDS' komponent på GitHub
@@ -9,16 +10,16 @@ references:
     icon: kds
 ---
 
-KDS udgiver sit eget adressefelt: en JavaScript-komponent på GitHub. Den og dk-address søger i det samme API og finder de samme adresser. Forskellen ligger i, hvordan du installerer dem, hvordan feltet opfører sig, mens folk udfylder det, og hvad din kode afhænger af. Sammenligningen gælder version 5.0.1 af KDS' komponent, den nyeste i november 2026.
+KDS udgiver sit eget adressefelt: en JavaScript-komponent på GitHub. Vores React-pakke søger i det samme API og finder de samme adresser. Forskellen ligger i, hvordan du installerer dem, hvordan feltet opfører sig, mens folk udfylder det, og hvad din kode afhænger af. Sammenligningen gælder version 5.0.1 af KDS' komponent, den nyeste i november 2026.
 
 ## Overblik
 
-|                                  | KDS' komponent                                          | dk-address                                                            |
+|                                  | KDS' komponent                                          | `@dk-address/react`                                                   |
 | -------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------- |
 | Installation                     | Kopiér filerne fra GitHub, også ved hver ny version     | `npm i @dk-address/react`                                             |
 | Typer                            | Ingen, det er ren JavaScript                            | TypeScript-typer på hver indstilling, hvert forslag og hver adresse   |
 | Navne på indstillinger og felter | Danske, som KDS sender dem                              | Engelske                                                              |
-| Din kode læser                   | KDS' svarformat                                         | dk-address' typer, med KDS' objekt i `raw`                            |
+| Din kode læser                   | KDS' svarformat                                         | Pakkens typer, med KDS' objekt i `raw`                                |
 | Efter valg af en vej             | Teksten skiftes ud, men markøren bliver ikke flyttet    | Markøren står, hvor husnummeret skal skrives                          |
 | Husnumre                         | Kun hele numre: `2` finder ikke `28`                    | Matcher begyndelsen af nummeret, mens man skriver                     |
 | Ventetid før søgning             | 500 ms (300 ms i web component-udgaven)                 | 100 ms, og ingen ventetid efter et valg                               |
@@ -29,13 +30,13 @@ KDS udgiver sit eget adressefelt: en JavaScript-komponent på GitHub. Den og dk-
 
 ## Installation og opdatering
 
-KDS udgiver kun komponenten på GitHub. Du kopierer `adressevaelger.iife.js` eller `adressevaelger.esm.js` og stylesheetet ind i dit projekt, og det gør du igen ved hver ny version. dk-address er npm-pakker, så opdateringer kommer gennem din package manager og din lockfil.
+KDS udgiver kun komponenten på GitHub. Du kopierer `adressevaelger.iife.js` eller `adressevaelger.esm.js` og stylesheetet ind i dit projekt, og det gør du igen ved hver ny version. Vores pakker ligger på npm, så opdateringer kommer gennem din package manager og din lockfil.
 
 ## Typer og navne
 
-KDS' komponent er ren JavaScript uden typedefinitioner. Indstillingerne har KDS' danske parameternavne, og `select` får KDS' svarobjekt, som det er. dk-address har typer på hver indstilling og hvert resultat, med engelske navne:
+KDS' komponent er ren JavaScript uden typedefinitioner. Indstillingerne har KDS' danske parameternavne, og `select` får KDS' svarobjekt, som det er. Vores pakke har typer på hver indstilling og hvert resultat, med engelske navne:
 
-| KDS' komponent                  | dk-address                                                    |
+| KDS' komponent                  | `@dk-address/react`                                           |
 | ------------------------------- | ------------------------------------------------------------- |
 | `kommuneKode: "0101"`           | `municipalityCodes: ["0101"]`                                 |
 | `maksimum: 20`                  | `limit: 20`                                                   |
@@ -47,26 +48,26 @@ KDS' komponent er ren JavaScript uden typedefinitioner. Indstillingerne har KDS'
 
 Da KDS afløste DAWA, skiftede svarformatet. Apps, der læste DAWA's felter, skulle rettes alle de steder, de læste en adresse. Med KDS' komponent læser din kode KDS' svar direkte, så næste ændring hos KDS rammer de samme steder igen.
 
-Med dk-address læser din kode dk-address' typer. Ændrer KDS noget, opdaterer du dk-address i stedet for hver komponent, der læser en adresse. Mangler du et felt, ligger KDS' objekt uændret i `raw`.
+Med vores pakke læser din kode pakkens typer. Ændrer KDS noget, opdaterer du pakken i stedet for hver komponent, der læser en adresse. Mangler du et felt, ligger KDS' objekt uændret i `raw`.
 
 ## Når en adresse udfyldes
 
 Begge søger videre inden for en vej, når den er valgt. Forskellen er, hvad der sker bagefter:
 
-- **Markøren.** KDS' komponent skifter teksten ud med vejen, og markøren står, hvor browseren sætter den. dk-address sætter markøren, hvor husnummeret skal skrives (`Vesterbrogade |, 1620 København V`), og efter et husnummer, hvor etage og dør skal skrives.
-- **Husnumre.** KDS finder kun hele husnumre. Med KDS' komponent finder `Vesterbrogade 2, 1620` derfor intet, mens man er på vej til at skrive 28. dk-address henter vejens husnumre og matcher også begyndelsen af dem.
-- **Hints.** dk-address fortæller din brugerflade, hvilken del markøren står i (`houseNumber` eller `unit`), så du kan vise et hint som "Skriv husnummeret".
+- **Markøren.** KDS' komponent skifter teksten ud med vejen, og markøren står, hvor browseren sætter den. Vores felt sætter markøren, hvor husnummeret skal skrives (`Vesterbrogade |, 1620 København V`), og efter et husnummer, hvor etage og dør skal skrives.
+- **Husnumre.** KDS finder kun hele husnumre. Med KDS' komponent finder `Vesterbrogade 2, 1620` derfor intet, mens man er på vej til at skrive 28. Vores felt henter vejens husnumre og matcher også begyndelsen af dem.
+- **Hints.** Feltet fortæller din brugerflade, hvilken del markøren står i (`houseNumber` eller `unit`), så du kan vise et hint som "Skriv husnummeret".
 
 [How it works](/docs/how-it-works) gennemgår hvert trin.
 
 ## Styling, React og tastatur
 
-KDS' komponent viser sin egen liste. Den styles med globale CSS-klasser (`.adressevaelger-suggestions`, `.dawa-selected`) og skal ligge i en `div`, du selv tilføjer. dk-address består af ustylede dele, der tager din `className`. Listen placeres ved inputtet og vender om, når der ikke er plads under det. Bruger du et komponentbibliotek, kan du i stedet styre dets egen autocomplete.
+KDS' komponent viser sin egen liste. Den styles med globale CSS-klasser (`.adressevaelger-suggestions`, `.dawa-selected`) og skal ligge i en `div`, du selv tilføjer. Vores felt består af ustylede dele, der tager din `className`. Listen placeres ved inputtet og vender om, når der ikke er plads under det. Bruger du et komponentbibliotek, kan du i stedet styre dets egen autocomplete.
 
-DOM-udgaven af KDS' komponent lytter efter klik på hele dokumentet og har ingen metode til at fjerne den igen. Det betyder noget i React, hvor feltet mountes og unmountes. dk-address' komponenter og hooks afbryder ventende kald og rydder op, når de unmountes.
+DOM-udgaven af KDS' komponent lytter efter klik på hele dokumentet og har ingen metode til at fjerne den igen. Det betyder noget i React, hvor feltet mountes og unmountes. Vores komponenter og hooks afbryder ventende kald og rydder op, når de unmountes.
 
-I KDS' komponent flytter piletasterne fokus ud af inputtet og ned i listen. dk-address beholder fokus i inputtet, som [ARIA-mønstret for combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) beskriver, så man kan skrive videre, mens man bladrer i forslagene.
+I KDS' komponent flytter piletasterne fokus ud af inputtet og ned i listen. Vores felt beholder fokus i inputtet, som [ARIA-mønstret for combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) beskriver, så man kan skrive videre, mens man bladrer i forslagene.
 
 ## Når KDS' komponent passer bedre
 
-KDS' komponent kræver intet build-trin: ét script-tag og ét stylesheet, så virker feltet. På en side uden npm eller bundler er det mindre opsætning end dk-address.
+KDS' komponent kræver intet build-trin: ét script-tag og ét stylesheet, så virker feltet. På en side uden npm eller bundler er det mindre opsætning end vores pakker.

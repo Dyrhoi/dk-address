@@ -1,75 +1,161 @@
-import Link from "fumadocs-core/link";
 import { Image } from "fumadocs-core/framework";
+import Link from "fumadocs-core/link";
 import type { TOCItemType } from "fumadocs-core/toc";
-import { TOCProvider } from "../toc";
-import { ChevronLeftIcon, ChevronRightIcon, CornerLeftUpIcon, TagIcon } from "lucide-react";
+import { ChevronLeftIcon, ChevronRightIcon, CornerLeftUpIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
-import { cn } from "../../lib/cn";
-import type { BlogAuthor, BlogPost, BlogTag } from "../../lib/blog";
+import { DenmarkMap } from "@/components/landing/denmark-map";
+import type { BlogAuthor, BlogPost } from "@/lib/blog";
+import { cn } from "@/lib/cn";
+import { TOCProvider } from "../toc";
 import { BlogPanel } from "./panel";
 
 const dateFormat = new Intl.DateTimeFormat("da-DK", { dateStyle: "medium", timeZone: "UTC" });
 
-export function BlogCards({
-  posts,
-  className,
-  ...props
-}: ComponentProps<"div"> & { posts: BlogPost[] }) {
-  return (
-    <div
-      {...props}
-      className={cn("grid grid-cols-1 gap-2 md:grid-cols-3 xl:grid-cols-4", className)}
-    >
-      {posts.map((post) => (
-        <BlogCard key={post.url} post={post} />
-      ))}
-    </div>
-  );
-}
+/** Vesterbrogade 28, 1620 København V, the address in every example, in UTM 32N. */
+const coverPin = { key: "vesterbrogade-28", x: 723695, y: 6175405 };
 
-export function BlogCard({ post }: { post: BlogPost }) {
+/** The newest post, large, with its cover next to it. */
+export function BlogFeatured({ post }: { post: BlogPost }) {
   return (
-    <Link
-      href={post.url}
-      className="group flex flex-col overflow-hidden rounded-2xl border bg-fd-card shadow-sm transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
-    >
-      {post.image && (
-        <Image
-          src={post.image}
-          alt=""
-          width={1200}
-          height={630}
-          sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 100vw"
-          className="aspect-video w-full object-cover"
-        />
-      )}
-      <div className="flex flex-1 flex-col p-4">
-        <p className="font-medium">{post.title}</p>
-        <p className="text-sm text-fd-muted-foreground empty:hidden">{post.description}</p>
-        <div className="mt-auto flex flex-row items-center pt-4">
-          {post.authors.map(
-            (author) =>
-              author.image && (
-                <Image
-                  key={author.name}
-                  src={author.image}
-                  alt={author.name}
-                  title={author.name}
-                  width={24}
-                  height={24}
-                  className="-ms-2 size-6 rounded-full border-2 border-fd-card first:ms-0 group-hover:border-fd-accent"
-                />
-              ),
+    <Link href={post.url} className="group grid items-center gap-6 md:grid-cols-2 md:gap-12">
+      <BlogCover post={post} className="transition-colors group-hover:border-fd-primary/40" />
+      <div className="flex flex-col gap-4">
+        <h2 className="text-3xl leading-tight font-semibold tracking-tight text-balance md:text-4xl">
+          {post.title}
+        </h2>
+        {post.description && (
+          <p className="text-lg text-pretty text-fd-muted-foreground">{post.description}</p>
+        )}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-fd-muted-foreground">
+          {post.authors.length > 0 && (
+            <span className="inline-flex items-center gap-2">
+              <AuthorAvatars authors={post.authors} decorative />
+              {authorNames(post.authors)}
+            </span>
           )}
-          {post.date && <BlogDate date={post.date} className="ms-auto text-xs text-fd-primary" />}
+          <BlogMeta post={post} />
         </div>
       </div>
     </Link>
   );
 }
 
+/** The other posts, one row each: title, authors and date. */
+export function BlogList({ posts }: { posts: BlogPost[] }) {
+  return (
+    <ul className="flex flex-col">
+      {posts.map((post) => (
+        <li key={post.url}>
+          <Link
+            href={post.url}
+            className="-mx-3 grid gap-x-8 gap-y-1 rounded-lg px-3 py-4 transition-colors hover:bg-fd-accent/60 md:grid-cols-[1fr_auto_7rem] md:items-center"
+          >
+            <h3 className="font-medium text-pretty">{post.title}</h3>
+            <AuthorAvatars authors={post.authors} className="max-md:hidden" />
+            {post.date && (
+              <BlogDate
+                date={post.date}
+                className="text-sm text-fd-muted-foreground md:text-right"
+              />
+            )}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The post's cover image, or the map of Denmark with a pin on Vesterbrogade 28. */
+function BlogCover({ post, className }: { post: BlogPost; className?: string }) {
+  return (
+    <div
+      className={cn(
+        "relative aspect-[16/10] overflow-hidden rounded-xl border bg-fd-card",
+        className,
+      )}
+    >
+      {post.image ? (
+        <Image
+          src={post.image}
+          alt=""
+          width={1200}
+          height={750}
+          className="size-full object-cover"
+        />
+      ) : (
+        <>
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "radial-gradient(color-mix(in oklab, var(--color-fd-muted-foreground) 35%, transparent) 1px, transparent 1px)",
+              backgroundSize: "16px 16px",
+              maskImage: "radial-gradient(ellipse at center, black 35%, transparent 85%)",
+            }}
+          />
+          <DenmarkMap
+            points={[]}
+            pin={coverPin}
+            className="absolute inset-0 m-auto h-[85%] w-auto"
+          />
+        </>
+      )}
+    </div>
+  );
+}
+
+/** "1. dec. 2026 · 6 min. læsetid" */
+export function BlogMeta({ post, className }: { post: BlogPost; className?: string }) {
+  if (!post.date && !post.readingTime) return null;
+  return (
+    <span className={cn("inline-flex flex-wrap items-center gap-x-2", className)}>
+      {post.date && <BlogDate date={post.date} />}
+      {post.date && post.readingTime && <span aria-hidden="true">·</span>}
+      {post.readingTime && <span>{post.readingTime} min. læsetid</span>}
+    </span>
+  );
+}
+
+/** Overlapping avatars. `decorative` when the names are shown next to them. */
+function AuthorAvatars({
+  authors,
+  decorative = false,
+  className,
+}: {
+  authors: BlogAuthor[];
+  decorative?: boolean;
+  className?: string;
+}) {
+  return (
+    <span className={cn("flex flex-row -space-x-2", className)}>
+      {authors.map(
+        (author) =>
+          author.image && (
+            <Image
+              key={author.name}
+              src={author.image}
+              alt={decorative ? "" : author.name}
+              title={author.name}
+              width={28}
+              height={28}
+              className="size-7 rounded-full border-2 border-fd-background bg-fd-muted"
+            />
+          ),
+      )}
+    </span>
+  );
+}
+
+/** "Dyrhoi", or "Dyrhoi, +2 andre". */
+function authorNames(authors: BlogAuthor[]): string {
+  const [first, ...rest] = authors;
+  if (!first) return "";
+  return rest.length > 0 ? `${first.name}, +${rest.length} andre` : first.name;
+}
+
 export interface BlogPageProps extends ComponentProps<"article"> {
-  /** shows a floating panel with the table of contents */
+  /** Shows a floating panel with the table of contents. */
   toc?: TOCItemType[];
 }
 
@@ -78,8 +164,8 @@ export function BlogPage({ toc, className, ...props }: BlogPageProps) {
     <article
       {...props}
       className={cn(
-        "mx-auto flex w-full max-w-[900px] flex-col gap-6 px-4 py-8",
-        // room for the panel
+        "mx-auto flex w-full max-w-[760px] flex-col gap-8 px-4 py-12",
+        // Room for the panel.
         toc && "pb-24",
         className,
       )}
@@ -92,19 +178,6 @@ export function BlogPage({ toc, className, ...props }: BlogPageProps) {
       {article}
       <BlogPanel />
     </TOCProvider>
-  );
-}
-
-/** the card on top of blog pages */
-export function BlogHeader(props: ComponentProps<"div">) {
-  return (
-    <div
-      {...props}
-      className={cn(
-        "flex flex-col items-start gap-4 border-y bg-fd-card px-4 pt-3.5 pb-6 text-fd-card-foreground shadow-inner max-sm:-mx-4 sm:rounded-xl sm:border",
-        props.className,
-      )}
-    />
   );
 }
 
@@ -128,23 +201,26 @@ export function BlogBackLink({
 
 export function BlogTitle({ children, className, ...props }: ComponentProps<"h1">) {
   return (
-    <h1 {...props} className={cn("text-2xl font-semibold", className)}>
+    <h1
+      {...props}
+      className={cn(
+        "text-3xl leading-tight font-semibold tracking-tight text-balance md:text-4xl",
+        className,
+      )}
+    >
       {children}
     </h1>
   );
 }
 
-export function BlogDescription(props: ComponentProps<"p">) {
-  return <p {...props} className={cn("text-fd-muted-foreground empty:hidden", props.className)} />;
-}
-
+/** Each author with their avatar, name and role. */
 export function BlogAuthors({
   authors,
   className,
   ...props
 }: ComponentProps<"div"> & { authors: BlogAuthor[] }) {
   return (
-    <div {...props} className={cn("flex flex-row flex-wrap gap-x-6 gap-y-2", className)}>
+    <div {...props} className={cn("flex flex-row flex-wrap gap-x-8 gap-y-3", className)}>
       {authors.map((author) => {
         const content = (
           <>
@@ -152,15 +228,15 @@ export function BlogAuthors({
               <Image
                 src={author.image}
                 alt=""
-                width={28}
-                height={28}
-                className="size-7 rounded-full"
+                width={40}
+                height={40}
+                className="size-10 rounded-full border bg-fd-muted"
               />
             )}
             <span className="flex flex-col leading-tight">
               <span className="font-medium">{author.name}</span>
               {author.title && (
-                <span className="text-xs text-fd-muted-foreground">{author.title}</span>
+                <span className="text-sm text-fd-muted-foreground">{author.title}</span>
               )}
             </span>
           </>
@@ -170,39 +246,16 @@ export function BlogAuthors({
           <a
             key={author.name}
             href={author.url}
-            className="inline-flex items-center gap-2 text-sm transition-colors hover:text-fd-primary"
+            className="inline-flex items-center gap-3 transition-colors hover:text-fd-primary"
           >
             {content}
           </a>
         ) : (
-          <span key={author.name} className="inline-flex items-center gap-2 text-sm">
+          <span key={author.name} className="inline-flex items-center gap-3">
             {content}
           </span>
         );
       })}
-    </div>
-  );
-}
-
-export function BlogTags({
-  tags,
-  className,
-  ...props
-}: ComponentProps<"div"> & { tags: BlogTag[] }) {
-  if (tags.length === 0) return;
-
-  return (
-    <div {...props} className={cn("flex flex-row flex-wrap items-center gap-2", className)}>
-      <TagIcon className="size-4 text-fd-muted-foreground" />
-      {tags.map((tag) => (
-        <Link
-          key={tag.slug}
-          href={tag.url}
-          className="rounded-lg bg-fd-primary px-1.5 py-0.5 font-mono text-sm text-fd-primary-foreground"
-        >
-          {tag.name}
-        </Link>
-      ))}
     </div>
   );
 }
@@ -220,12 +273,12 @@ export function BlogDate({
   );
 }
 
-/** adds typography styles */
+/** Adds typography styles. */
 export function BlogBody(props: ComponentProps<"div">) {
   return <div {...props} className={cn("prose min-w-0", props.className)} />;
 }
 
-/** links to the newer and older posts */
+/** Links to the newer and older posts. */
 export function BlogPostNav({
   newer,
   older,
@@ -274,34 +327,5 @@ function PostLink({
       </span>
       <span className="font-medium">{post.title}</span>
     </Link>
-  );
-}
-
-/** tags with their number of posts, see `getTags()` */
-export function BlogTagCards({
-  tags,
-  className,
-  ...props
-}: ComponentProps<"div"> & { tags: (BlogTag & { count: number })[] }) {
-  return (
-    <div
-      {...props}
-      className={cn(
-        "grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6",
-        className,
-      )}
-    >
-      {tags.map((tag) => (
-        <Link
-          key={tag.slug}
-          href={tag.url}
-          className="flex flex-row items-center gap-2 rounded-lg border bg-fd-card px-2 py-1 font-mono text-fd-card-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
-        >
-          <TagIcon className="size-3.5 shrink-0 text-fd-muted-foreground" />
-          <span className="font-medium">{tag.name}</span>
-          <span className="ms-auto text-sm text-fd-muted-foreground">{tag.count}</span>
-        </Link>
-      ))}
-    </div>
   );
 }

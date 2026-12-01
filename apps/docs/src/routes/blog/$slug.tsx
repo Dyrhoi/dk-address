@@ -6,9 +6,7 @@ import {
   BlogAuthors,
   BlogBackLink,
   BlogBody,
-  BlogDate,
-  BlogDescription,
-  BlogHeader,
+  BlogMeta,
   BlogPage,
   BlogPostNav,
   BlogTitle,
@@ -57,20 +55,17 @@ function Content() {
 
   return (
     <BlogPage toc={toc}>
-      <BlogHeader>
+      <header className="flex flex-col items-start gap-5 border-b pb-8">
         <BlogBackLink href="/blog">Alle indlæg</BlogBackLink>
         <BlogTitle>{post.title}</BlogTitle>
-        <BlogDescription>{post.description}</BlogDescription>
-        <div className="flex flex-row flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-          <BlogAuthors authors={post.authors} />
-          {post.date && <BlogDate date={post.date} className="text-fd-muted-foreground" />}
-        </div>
+        <BlogMeta post={post} className="text-sm text-fd-muted-foreground" />
+        <BlogAuthors authors={post.authors} />
         {references.length > 0 && (
           <div className="flex flex-row flex-wrap gap-2">
             <ReferenceButtons references={references} />
           </div>
         )}
-      </BlogHeader>
+      </header>
       <BlogBody>
         <MDX components={useMDXComponents()} />
       </BlogBody>

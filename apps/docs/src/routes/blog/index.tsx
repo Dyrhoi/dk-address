@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { HomeLayout } from "fumadocs-ui/layouts/home";
-import { BlogCards } from "@/components/blog";
+import { BlogFeatured, BlogList } from "@/components/blog";
 import { blogAuthors, getPosts } from "@/lib/blog";
 import { baseOptions, danishLinks } from "@/lib/layout.shared";
 import { pageHead, pageTitle } from "@/lib/shared";
@@ -22,15 +22,20 @@ const loadPosts = createServerFn({ method: "GET" }).handler(() =>
 );
 
 function Page() {
-  const posts = Route.useLoaderData();
+  const [featured, ...rest] = Route.useLoaderData();
   return (
     <HomeLayout {...baseOptions()} links={danishLinks}>
-      <main className="mx-auto flex w-full max-w-[1100px] flex-col gap-6 px-4 py-12">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-3xl font-semibold">{title}</h1>
-          <p className="text-fd-muted-foreground">{description}</p>
-        </div>
-        <BlogCards posts={posts} />
+      <main className="mx-auto flex w-full max-w-[1100px] flex-col gap-16 px-4 py-12 md:py-20">
+        <h1 className="sr-only">{title}</h1>
+        {featured && <BlogFeatured post={featured} />}
+        {rest.length > 0 && (
+          <section aria-labelledby="more-posts">
+            <h2 id="more-posts" className="sr-only">
+              Flere indlæg
+            </h2>
+            <BlogList posts={rest} />
+          </section>
+        )}
       </main>
     </HomeLayout>
   );
