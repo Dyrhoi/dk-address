@@ -61,8 +61,8 @@ function Hero() {
     <section className="mx-auto w-full max-w-6xl px-4 pt-16 pb-12 sm:px-6 lg:pt-28 lg:pb-16">
       {/* A wide headline, then the subline on the left and the actions on the right. */}
       <Link
-        to="/docs/$"
-        params={{ _splat: "guides/dawa" }}
+        to="/blog/$slug"
+        params={{ slug: "skift-fra-dawa" }}
         className="mb-6 inline-flex items-center gap-1.5 rounded-full border bg-fd-card px-3 py-1 text-sm text-fd-muted-foreground transition-colors duration-150 hover:text-fd-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fd-ring"
       >
         DAWA er lukket. Sådan skifter du
@@ -495,15 +495,15 @@ function SuggestionMap({
         }
       : null;
   const label = pin
-    ? `Map of Denmark marking ${state.selection?.details?.label ?? "the picked address"}`
-    : "Map of Denmark showing where the suggestions are";
+    ? `Danmarkskort med ${state.selection?.details?.label ?? "den valgte adresse"}`
+    : "Danmarkskort, der viser, hvor forslagene ligger";
   const places = distinctPlaces(points).length;
-  let caption = "Suggestions show on the map as you type.";
+  let caption = "Forslagene vises på kortet, mens du skriver.";
   if (pin) {
-    caption = "The picked address.";
+    caption = "Den valgte adresse.";
   } else if (points.length > 0) {
-    const suggestions = `${points.length} ${points.length === 1 ? "suggestion" : "suggestions"}`;
-    caption = places > 1 ? `${suggestions} in ${places} places` : `${suggestions} in one place`;
+    const suggestions = `${points.length} forslag`;
+    caption = places > 1 ? `${suggestions} på ${places} steder` : `${suggestions} på ét sted`;
   }
 
   return (

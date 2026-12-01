@@ -1,16 +1,16 @@
 ---
-title: Kald KDS direkte
-description: Søg og slå adresser op hos KDS Adressevælger uden feltet, fx på serveren eller i tests.
+title: Call KDS directly
+description: Search and look up addresses on KDS Adressevælger without the field, for example on the server or in tests.
 references:
-  - title: KDS' søge-API
+  - title: KDS search API
     href: https://confluence.kds.dk/spaces/ADV/pages/244318431/Adressev%C3%A6lger+-+Fonetisk+s%C3%B8gning
     icon: kds
-  - title: KDS' opslags-API
+  - title: KDS lookup API
     href: https://confluence.kds.dk/spaces/ADV/pages/246743156/Adressev%C3%A6lger+-+Opslag+med+ID
     icon: kds
 ---
 
-`@dk-address/client` kalder KDS Adressevælger for dig og returnerer typede resultater med engelske navne. Brug den til at søge eller slå adresser op uden for feltet, også på serveren, eller giv feltet din egen klient i tests.
+`@dk-address/client` calls KDS Adressevælger for you and returns typed results with English names. Use it to search or look up addresses outside the field, on the server too, or give the field your own client in tests.
 
 ```ts
 import { createClient } from "@dk-address/client";
@@ -20,18 +20,18 @@ const suggestions = await kds.search("Vesterbrogade 28 1620", { limit: 20 });
 const address = await kds.getAddress("0a3f50a1-919f-32b8-e044-0003ba298018");
 ```
 
-Du skal ikke oprette dig: klienten sender KDS' fælles token, indtil KDS indfører brugerstyring.
+There's no sign-up: the client sends KDS' shared token until KDS adds user management.
 
-## Forslag og opslag
+## Suggestions and lookups
 
-`search` giver forslag af fem typer, som `type` skiller ad. To af dem har intet id, så brug `suggestionKey(suggestion)` som nøgle i en liste. Opslag giver `null` for et ukendt id, og opslag på flere id'er returnerer resultaterne i den rækkefølge, du bad om. Hvert resultat har `raw`, KDS' objekt, som det kom.
+`search` returns suggestions of five types, told apart by `type`. Two of them have no id, so use `suggestionKey(suggestion)` as the key in a list. A lookup returns `null` for an unknown id, and a lookup of several ids returns the results in the order you asked for. Every result has `raw`, KDS' object as it came.
 
-## Fejl
+## Errors
 
-Et mislykket kald kaster en `AdressevaelgerError` med HTTP-`status`, KDS' danske fejltekst som `message` og `url` med token skjult. Afbryd et kald med `signal` fra en `AbortController`.
+A failed call throws an `AdressevaelgerError` with the HTTP `status`, KDS' Danish error text as `message`, and the `url` with the token hidden. Cancel a call with a `signal` from an `AbortController`.
 
-## I tests
+## In tests
 
-Giv klienten en `fetch`, der svarer med optagede svar, så testene aldrig kalder KDS. Giv så feltet klienten med `client`. [Style feltet](/docs/guides/styling#6-test-din-wrapper) viser hvordan.
+Give the client a `fetch` that answers with recorded responses, so tests never call KDS. Then pass the client to the field as `client`. [Style the field](/docs/guides/styling#6-test-your-wrapper) shows how.
 
-[Client-referencen](/docs/reference/client) har alle metoder og typer, og [Sådan søger KDS](/docs/kds-api) forklarer, hvad KDS svarer på forskellig tekst.
+The [Client reference](/docs/reference/client) has every method and type, and [How KDS searches](/docs/kds-api) explains what KDS returns for different text.

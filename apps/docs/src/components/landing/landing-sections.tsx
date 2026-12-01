@@ -124,8 +124,8 @@ export function LandingSections() {
             </table>
           </div>
           <Link
-            to="/docs/$"
-            params={{ _splat: "kds-component" }}
+            to="/blog/$slug"
+            params={{ slug: "kds-komponent" }}
             className={`mt-4 inline-flex items-center gap-1 text-sm ${linkClass}`}
           >
             Hele sammenligningen

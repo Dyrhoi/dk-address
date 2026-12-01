@@ -2,9 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { source } from "@/lib/source";
 import { createFromSource } from "fumadocs-core/search/server";
 
+// Searches the English docs only; the Danish blog isn't in `source`.
 const server = createFromSource(source, {
   // https://docs.orama.com/docs/orama-js/supported-languages
-  language: "danish",
+  language: "english",
 });
 
 export const Route = createFileRoute("/api/search")({

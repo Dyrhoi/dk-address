@@ -1,15 +1,15 @@
 ---
-title: Brug feltet uden React
-description: Kobl adressefeltets opførsel til dit eget input i ren JavaScript, Vue, Svelte eller web components.
+title: Use it without React
+description: Connect the address field's behaviour to your own input in plain JavaScript, Vue, Svelte or web components.
 ---
 
-`@dk-address/core` har den samme søgning, markørhåndtering og hentning af detaljer som React-komponenterne, uden et framework. Du kobler den til dit eget input: send teksten ind, og vis den tilstand, du får tilbage.
+`@dk-address/core` has the same search, caret handling and details lookup as the React components, without a framework. You connect it to your own input: send the text in, and render the state you get back.
 
 ```npm
 npm i @dk-address/core
 ```
 
-## Kobl lageret til et input
+## Connect the store to an input
 
 ```ts
 import { createAddressAutosuggest } from "@dk-address/core";
@@ -19,22 +19,22 @@ const stop = store.subscribe(() => render(store.getState()));
 input.addEventListener("input", () => store.setInput(input.value));
 ```
 
-Din `render` viser `state.value` i inputtet og `state.suggestions` i din liste, mens `state.open` er sand. Kald `store.select(suggestion)`, når der klikkes på et forslag, og `stop()` og `store.destroy()`, når inputtet fjernes. Listen, tastaturet og ARIA er dine: lageret har ingen brugerflade.
+Your `render` shows `state.value` in the input, and `state.suggestions` in your list while `state.open` is true. Call `store.select(suggestion)` when a suggestion is clicked, and `stop()` and `store.destroy()` when the input goes away. The list, the keyboard and ARIA are yours: the store has no UI.
 
-## Flyt markøren efter et valg
+## Move the caret after a pick
 
-`select(suggestion)` forfiner enten teksten eller afslutter feltet, som [Sådan virker det](/docs/how-it-works) beskriver. Efter en forfining flytter du inputtets markør til `state.caret.position`, mens inputtet har fokus. `state.caret.revision` skifter ved hver flytning, også til samme sted, så du ved, hvornår den skal flyttes. `state.slot` fortæller, hvilket hul der udfyldes, indtil brugeren retter uden for det.
+`select(suggestion)` either refines the text or finishes the field, as [How it works](/docs/how-it-works) describes. After a refinement, move the input's caret to `state.caret.position` while the input has focus. `state.caret.revision` changes on every move, even to the same position, so you know when to move it. `state.slot` says which gap is being filled, until someone edits outside it.
 
-## Del adressen op i felter
+## Split the address into fields
 
-Giv lageret en [`addressFields()`](/docs/guides/fields)-definition, så udfylder det felterne selv:
+Give the store an [`addressFields()`](/docs/guides/fields) definition, and it fills the fields itself:
 
 ```ts
-const store = createAddressAutosuggest({ fields: delivery, searchField: "line1" });
+const store = createAddressAutosuggest({ fields: delivery, searchField: "street" });
 ```
 
-- `state.fields` har teksten i hvert felt, og `state.expanded` fortæller, om felterne skal vises.
-- Kald `store.setField(name, text)`, når der skrives i et felt, og `store.expand()` for at vise felterne uden et valg.
-- Resten virker som i React: [Del adressen op i felter](/docs/guides/fields) beskriver, hvad der sker efter et valg, når KDS ikke svarer, og når felterne rettes.
+- `state.fields` holds the text in each field, and `state.expanded` says whether to show them.
+- Call `store.setField(name, text)` when someone types in a field, and `store.expand()` to show the fields without a pick.
+- The rest works as in React: [Split the address into fields](/docs/guides/fields) describes what happens after a pick, when KDS doesn't answer, and when the fields are edited.
 
-[Core-referencen](/docs/reference/core) har alle typerne.
+The [Core reference](/docs/reference/core) has all the types.

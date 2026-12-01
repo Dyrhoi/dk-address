@@ -1,6 +1,6 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
 import { Logo } from "@/components/brand/logo";
-import { appName, githubUrl } from "./shared";
+import { appName, docsRoute, githubUrl } from "./shared";
 
 export function baseOptions(): BaseLayoutProps {
   return {
@@ -16,3 +16,9 @@ export function baseOptions(): BaseLayoutProps {
     },
   };
 }
+
+/** The nav links on the Danish pages: the landing page and the blog. */
+export const danishLinks = [
+  { text: "Dokumentation", url: docsRoute },
+  { text: "Blog", url: "/blog" },
+];

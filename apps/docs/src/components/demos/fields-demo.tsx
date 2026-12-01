@@ -27,9 +27,9 @@ const clients: Record<Connection, AdressevaelgerClient> = {
 };
 
 const connections: { value: Connection; label: string }[] = [
-  { value: "online", label: "KDS svarer" },
-  { value: "offline", label: "Ingen forbindelse" },
-  { value: "lookup", label: "Opslaget fejler" },
+  { value: "online", label: "KDS responds" },
+  { value: "offline", label: "No connection" },
+  { value: "lookup", label: "Lookup fails" },
 ];
 
 const inputClass =
@@ -44,7 +44,7 @@ function ConnectionToggle({
 }) {
   return (
     <fieldset className="flex flex-wrap gap-4 text-sm">
-      <legend className="sr-only">Forbindelse til KDS</legend>
+      <legend className="sr-only">Connection to KDS</legend>
       {connections.map((connection) => (
         <label key={connection.value} className="flex items-center gap-1.5">
           <input

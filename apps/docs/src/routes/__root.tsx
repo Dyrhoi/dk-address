@@ -6,6 +6,7 @@ import { logoVariant } from "@/components/brand/logo";
 import { logoSvg } from "@/components/brand/pixel-logo";
 import { appDescription, pageTitle } from "@/lib/shared";
 import { translations } from "@/lib/translations";
+import { useLocale } from "@/lib/use-locale";
 import appCss from "@/styles/app.css?url";
 import { RootProvider } from "fumadocs-ui/provider/tanstack";
 
@@ -51,14 +52,15 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
+  // The docs are in English; the landing page and the blog are in Danish, Fumadocs' own text too.
+  const locale = useLocale();
   return (
-    // The site is in Danish; code, API names and the package READMEs stay in English.
-    <html lang="da" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body className="flex flex-col min-h-screen">
-        <RootProvider i18n={{ locale: "da", translations }}>
+        <RootProvider i18n={locale === "da" ? { locale, translations } : undefined}>
           <Outlet />
         </RootProvider>
         {/* Vercel Web Analytics and Speed Insights. Both log to the console instead of sending in dev. */}

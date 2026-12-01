@@ -1,6 +1,6 @@
 ---
 title: shadcn/ui
-description: AddressInput stylet med dit shadcn/ui-tema, som en komponent du kopierer ind i components/ui og selv ejer.
+description: AddressInput styled with your shadcn/ui theme, as a component you copy into components/ui and own.
 references:
   - title: shadcn/ui
     href: https://ui.shadcn.com/docs
@@ -10,25 +10,29 @@ references:
     icon: shadcn
 ---
 
-<BlockPreview name="shadcn" minHeight={440}>
+<BlockPreview
+  name="shadcn"
+  minHeight={440}
+  caption="Pick a street, a house number and a flat. The line under the field says what goes in each gap, and the picked address's id appears below."
+>
 
 <include>../../../../../blocks/shadcn/src/components/ui/address-input.tsx</include>
 
 </BlockPreview>
 
-Den samme [ustylede `AddressInput`](/docs/guides/address-input) som alle andre steder, stylet sådan som shadcn/ui styler sine egne inputs og comboboxes. Den bruger dit temas tokens (`bg-popover`, `text-muted-foreground`, `ring-ring`, `border-input`…), så den følger dine farver, din radius og dit mørke tema.
+The same [unstyled `AddressInput`](/docs/address-input) as everywhere else, styled the way shadcn/ui styles its own inputs and comboboxes. It uses your theme's tokens (`bg-popover`, `text-muted-foreground`, `ring-ring`, `border-input`…), so it follows your colours, radius and dark mode.
 
-## Installér blokken
+## Install the block
 
-1. Installér pakken og ikonerne. `lucide-react` er der allerede i de fleste shadcn/ui-projekter.
+1. Install the package and the icons. Most shadcn/ui projects already have `lucide-react`.
 
    ```npm
    npm i @dk-address/react lucide-react
    ```
 
-2. Kopiér fanen **Kode** ind i `components/ui/address-input.tsx`. Den importerer `cn` fra `@/lib/utils`, som shadcn/ui sætter op for dig.
+2. Copy the **Code** tab into `components/ui/address-input.tsx`. It imports `cn` from `@/lib/utils`, which shadcn/ui sets up for you.
 
-## Brug delene
+## Use the parts
 
 ```tsx
 import { MapPinIcon } from "lucide-react";
@@ -65,38 +69,43 @@ export function DeliveryAddress() {
 }
 ```
 
-## Det pakker hver del ind
+## What each part wraps
 
-| Del                   | Pakker ind          | Stylet som                                                                                   |
-| --------------------- | ------------------- | -------------------------------------------------------------------------------------------- |
-| `AddressInput`        | `AddressInput`      | (viser intet)                                                                                |
-| `AddressInputLabel`   | `.Label`            | `Label`                                                                                      |
-| `AddressInputControl` | `.Control`          | `Input`: kant, fokusring og `aria-invalid`; ikoner indeni er dæmpede og har fast størrelse   |
-| `AddressInputInput`   | `.Input`            | Teksten inde i `Input`                                                                       |
-| `AddressInputClear`   | `.Clear`            | En dæmpet ikonknap; viser et `X`, medmindre den får children                                 |
-| `AddressInputHint`    | `useAddressInput()` | Dæmpet hjælpetekst: hvad der skal skrives i [hullet](/docs/how-it-works#når-et-hul-udfyldes) |
-| `AddressInputContent` | `.Popup`            | `PopoverContent`, lige så bred som kontrollen, med animation ind og ud                       |
-| `AddressInputStatus`  | `.Status`           | Søgestatus, kun for skærmlæsere                                                              |
-| `AddressInputEmpty`   | `.Empty`            | `CommandEmpty`                                                                               |
-| `AddressInputList`    | `.List`             | Viser en `AddressInputItem` pr. forslag, medmindre den får children                          |
-| `AddressInputItem`    | `.Item`             | `CommandItem`, med et ikon pr. forslagstype                                                  |
+| Part                  | Wraps               | Styled like                                                                              |
+| --------------------- | ------------------- | ---------------------------------------------------------------------------------------- |
+| `AddressInput`        | `AddressInput`      | (renders nothing)                                                                        |
+| `AddressInputLabel`   | `.Label`            | `Label`                                                                                  |
+| `AddressInputControl` | `.Control`          | `Input`: border, focus ring and `aria-invalid`; icons inside are muted and fixed in size |
+| `AddressInputInput`   | `.Input`            | The text inside `Input`                                                                  |
+| `AddressInputClear`   | `.Clear`            | A muted icon button; shows an `X` unless it has children                                 |
+| `AddressInputHint`    | `useAddressInput()` | Muted help text: what to type in the [gap](/docs/how-it-works#filling-a-gap)             |
+| `AddressInputContent` | `.Popup`            | `PopoverContent`, as wide as the control, animated in and out                            |
+| `AddressInputStatus`  | `.Status`           | The search status, for screen readers only                                               |
+| `AddressInputEmpty`   | `.Empty`            | `CommandEmpty`                                                                           |
+| `AddressInputList`    | `.List`             | Renders an `AddressInputItem` per suggestion, unless it has children                     |
+| `AddressInputItem`    | `.Item`             | `CommandItem`, with an icon per suggestion type                                          |
 
-Hver del lægger din `className` oven på sin egen med `cn`, så `className="h-10"` erstatter standardhøjden i stedet for at kæmpe med den. Referencen for [AddressInput](/docs/reference/address-input) viser hver dels props og tilstand.
+Each part merges your `className` over its own with `cn`, so `className="h-10"` replaces the default height instead of fighting it. The [AddressInput API reference](/docs/address-input#api-reference) lists each part's props and state.
 
-## Del adressen op i felter
+## Split the address into fields
 
-<BlockPreview name="shadcn" demo="fields" minHeight={520}>
+<BlockPreview
+  name="shadcn"
+  demo="fields"
+  minHeight={520}
+  caption="Pick an address to fill the inputs, then press Gem to see what the form submits. Edit an input first, and addressId is empty."
+>
 
 <include>../../../../../blocks/shadcn/src/delivery-address.tsx</include>
 
 </BlockPreview>
 
-Med [`fields`](/docs/guides/fields) deles adressen op, når man vælger den: vej og husnummer bliver stående i søgefeltet, og etage, dør, postnummer og by får hver sit `Input`. Eksemplet bruger blokken sammen med shadcn/ui's `Input` og `Label`. Kopiér fanen **Kode** ind i fx `components/delivery-address.tsx`, og ret felterne til din formular.
+With [`fields`](/docs/guides/fields), the address is split when it's picked: street and house number stay in the search input, and floor, door, postcode and city each get an `Input`. The example uses the block with shadcn/ui's `Input` and `Label`. Copy the **Code** tab into a file such as `components/delivery-address.tsx`, and change the fields to suit your form.
 
-- Felterne vises efter et valg. Fejler søgningen, eller finder man ikke adressen, viser knappen dem, så adressen kan skrives i hånden.
-- Formularen indsender hvert felt under sit navn og adressens id som `addressId`, så længe felterne er, som valget udfyldte dem. Retter man et felt, bliver `addressId` tomt.
-- Opdelingen vælger du selv med [`addressFields()`](/docs/reference/core#addressfields), fx `.field("addressLine", "street houseNumber floor door")` til én adresselinje.
+- The fields show after a pick. When the search fails, or the address can't be found, the button shows them so the address can be typed by hand.
+- The form submits each field under its name, and the address id as `addressId` as long as the fields are as the pick filled them. Editing a field empties `addressId`.
+- You choose the split with [`addressFields()`](/docs/reference/core#addressfields), for example `.field("addressLine", "street houseNumber floor door")` for a single address line.
 
-## Validér den i en formular
+## Validate it in a form
 
-Markér feltet som ugyldigt med `aria-invalid` på `AddressInputInput`; kontrollen bliver rød som shadcn/ui's `Input`. Vil du indsende adressens id og kræve et rigtigt valg, så se [Brug feltet i en formular](/docs/guides/forms).
+Mark the field invalid with `aria-invalid` on `AddressInputInput`, and the control turns red like shadcn/ui's `Input`. To submit the address id and require a real pick, see [Use it in a form](/docs/guides/forms).

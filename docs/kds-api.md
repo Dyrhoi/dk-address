@@ -1,6 +1,6 @@
 # KDS API notes
 
-What the Adressevælger API actually does, found by probing it with [`scripts/probe.ts`](../scripts/probe.ts). These notes are for working on `@dk-address/client` and `@dk-address/core`. Behaviour that people notice while typing is also on the docs site's "Sådan søger KDS" page ([`apps/docs/content/docs/kds-api.mdx`](../apps/docs/content/docs/kds-api.mdx)); update both when a quirk changes what users see.
+What the Adressevælger API actually does, found by probing it with [`scripts/probe.ts`](../scripts/probe.ts). These notes are for working on `@dk-address/client` and `@dk-address/core`. Behaviour that people notice while typing is also on the docs site's "How KDS searches" page ([`apps/docs/content/docs/kds-api.mdx`](../apps/docs/content/docs/kds-api.mdx)); update both when a quirk changes what users see.
 
 KDS's own documentation (in Danish) describes the parameters: [search](https://confluence.kds.dk/spaces/ADV/pages/244318431/Adressev%C3%A6lger+-+Fonetisk+s%C3%B8gning) and [lookup by id](https://confluence.kds.dk/spaces/ADV/pages/246743156/Adressev%C3%A6lger+-+Opslag+med+ID). These notes cover what it leaves out. They were recorded in November 2026; check with the probe CLI before relying on one.
 

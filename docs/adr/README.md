@@ -43,4 +43,7 @@ For an accepted ADR, first ask whether it recorded the decision badly, or record
 
 ## All decisions
 
-None yet.
+| ADR                                      | Decision                                                     | Area |
+| ---------------------------------------- | ------------------------------------------------------------ | ---- |
+| [0001](0001-english-docs-danish-blog.md) | Write the docs in English, and keep a Danish blog for search | Docs |
+| [0002](0002-one-page-per-component.md)   | Give a component one docs page, with a demo for each feature | Docs |

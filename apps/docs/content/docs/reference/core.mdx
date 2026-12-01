@@ -1,7 +1,20 @@
 ---
 title: Core
-description: Typerne i @dk-address/core, adressefeltets opførsel uden React.
+description: The types in @dk-address/core, the address field's behaviour without React.
 ---
+
+| Export                                                  | What it is                                                                |
+| ------------------------------------------------------- | ------------------------------------------------------------------------- |
+| [`createAddressAutosuggest`](#createaddressautosuggest) | Creates the store: the search, caret handling and details lookup          |
+| [`AutosuggestOptions`](#autosuggestoptions)             | The options the store, `AddressInput` and the hooks take                  |
+| [`AddressAutosuggest`](#addressautosuggest)             | The store's methods                                                       |
+| [`AutosuggestState`](#autosuggeststate)                 | What the store holds: text, caret, gap, suggestions, status and selection |
+| [`Selection`](#selection)                               | A picked suggestion and the address fetched for it                        |
+| [`Caret`](#caret)                                       | Where the input's caret should go after a pick                            |
+| [`Slot`](#slot)                                         | The gap a pick left in the text, while someone fills it                   |
+| [`addressFields`](#addressfields)                       | Starts a definition for splitting the address into fields                 |
+| [`AddressFieldsBuilder`](#addressfieldsbuilder)         | Adds fields to that definition                                            |
+| [`AddressField`](#addressfield)                         | One field of a definition: its name and the parts it holds                |
 
 ## createAddressAutosuggest
 
