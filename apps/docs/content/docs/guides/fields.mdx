@@ -1,0 +1,114 @@
+---
+title: Del adressen op i felter
+description: Vis vej, etage, dør, postnummer og by i hver sit felt, udfyldt fra den valgte adresse og klar til at skrive i, når KDS ikke svarer.
+---
+
+Mange formularer vil have adressen i flere felter: vej og husnummer i ét, og etage, dør, postnummer og by i hver sit. Med `fields` deler `AddressInput` den valgte adresse op i de felter, du beskriver. Søgefeltet bliver til vejfeltet, og resten udfyldes. Svarer KDS ikke, vises felterne alligevel, så adressen kan skrives i hånden.
+
+Prøv de tre forbindelser herunder. Vælg en adresse, ret et felt, og se, hvad formularen ville få.
+
+<DemoPreview name="fields">
+
+<include>../../../src/components/demos/fields-demo.tsx</include>
+
+</DemoPreview>
+
+## 1. Beskriv felterne
+
+`addressFields()` beskriver felterne. Hvert felt får et navn og et sammenhængende stykke af adressens dele, i den rækkefølge KDS skriver dem: `street houseNumber floor door supplementaryTownName postalCode city`.
+
+```ts
+import { addressFields } from "@dk-address/react";
+
+const delivery = addressFields()
+  .field("street", "street houseNumber")
+  .field("floor", "floor")
+  .field("door", "door")
+  .field("postalCode", "postalCode")
+  .field("city", "city");
+```
+
+Navnene er dine, og de bliver felternes `name` i formularen. Editoren foreslår kun de dele, der kan komme som det næste felt, og TypeScript afviser dele i forkert rækkefølge, et hul i et felt og en del i to felter. Én adresselinje er `.field("addressLine", "street houseNumber floor door")`.
+
+Delene svarer til felterne i Danmarks Adresseregister (DAR):
+
+| Del                     | I DAR                  | Fx            |
+| ----------------------- | ---------------------- | ------------- |
+| `street`                | Vejnavn                | Vesterbrogade |
+| `houseNumber`           | Husnummer, med bogstav | 2A            |
+| `floor`                 | Etage                  | kl            |
+| `door`                  | Dør                    | 2             |
+| `supplementaryTownName` | Supplerende bynavn     | Humlum        |
+| `postalCode`            | Postnummer             | 1620          |
+| `city`                  | Postdistrikt           | København V   |
+
+Et felt med flere dele skrives, som KDS skriver det stykke af adressen: `Vesterbrogade 28, st. 1`. Et felt med én del får DAR's værdi: `st`. Dele, adressen ikke har, udelades, så et felt kan være tomt.
+
+## 2. Giv feltet definitionen
+
+```tsx
+<AddressInput fields={delivery} searchField="street">
+  {/* Label, Control, Input og Popup som altid */}
+  <DeliveryFields />
+</AddressInput>
+```
+
+`searchField` er det felt, søgefeltet bliver til efter et valg, og det skal være feltet med `street`. Efter et valg står der `Vesterbrogade 28` i søgefeltet i stedet for hele adressen. Uden `searchField` beholder søgefeltet hele adressen og fungerer som en søgning over felterne.
+
+Definitionen indeholder funktioner, så komponenten med `fields` skal være en klientkomponent: i Next.js' App Router en fil, der starter med `"use client"`.
+
+## 3. Vis felterne
+
+`useAddressFields(delivery)` giver props til dine egne inputs. Kald den i en komponent inde i `<AddressInput>`:
+
+```tsx
+function DeliveryFields() {
+  const { expanded, field, expand } = useAddressFields(delivery);
+  if (!expanded) {
+    return (
+      <button type="button" onClick={expand}>
+        Kan du ikke finde adressen?
+      </button>
+    );
+  }
+  return (
+    <>
+      <input aria-label="Etage" {...field("floor")} />
+      <input aria-label="Dør" {...field("door")} />
+      <input aria-label="Postnr." {...field("postalCode")} />
+      <input aria-label="By" {...field("city")} />
+    </>
+  );
+}
+```
+
+`field(name)` giver `name`, `value`, `onChange` og `autoComplete` og tager kun definitionens navne. `expanded` bliver sand efter et valg, når søgningen eller opslaget fejler, og når `expand()` kaldes. Vil du vise felterne hele tiden, så lad være med at læse `expanded`.
+
+## Når KDS ikke svarer
+
+Felterne er vejen videre, når søgningen ikke kan hjælpe:
+
+- **Ingen forbindelse**: fejler søgningen, vises felterne, og det, der er skrevet, bliver stående i vejfeltet.
+- **Opslaget fejler**: kan den valgte adresse ikke hentes, vises felterne tomme, og søgefeltet beholder hele adressen, så den kan rettes til.
+- **Adressen findes ikke endnu**: KDS finder først en ny adresse dagen efter, den er registreret. Giv folk en knap, der kalder `expand()`, så de kan skrive den selv.
+
+Vis en besked, når det sker. `state.status === "error"` betyder, at søgningen fejlede, og `state.selection?.status === "error"`, at opslaget fejlede; begge læses med [`useAddressInput()`](/docs/reference/hooks#useaddressinput).
+
+## Når felterne rettes
+
+En rettelse kan betyde, at felterne ikke længere er den valgte adresse:
+
+- **Valget slippes**: retter man et felt, bliver `state.selection` `null`, og adressens id forsvinder. Et skjult input med id'et bliver derfor tomt; [Brug feltet i en formular](/docs/guides/forms) viser det input.
+- **Søgningen holder sig til postnummeret**: søger man igen fra vejfeltet, sendes valgets postnummer med, så længe postnummerfeltet er uændret. `Vesterbrogade 30` finder så kun numre i 1620 og ikke alle Vesterbrogade 30 i landet.
+
+## Det indsender formularen
+
+Søgefeltet indsender under `searchField`, og hvert felt under sit navn. Felterne i demoen indsender altså `street`, `floor`, `door`, `postalCode` og `city`. Adressens id kommer med, når du lægger det i et skjult input.
+
+## Med et komponentbibliotek eller uden React
+
+Opdelingen virker også uden de ustylede dele:
+
+- **shadcn/ui**: [blokken](/docs/blocks/shadcn#del-adressen-op-i-felter) har et færdigt eksempel med `Input` og `Label`.
+- **Ant Design**: [blokken](/docs/blocks/antd#del-adressen-op-i-felter) udfylder formularens `Form.Item`s med de samme navne.
+- **Uden React**: giv `createAddressAutosuggest` de samme `fields`; [Brug feltet uden React](/docs/guides/vanilla#del-adressen-op-i-felter) viser hvordan.

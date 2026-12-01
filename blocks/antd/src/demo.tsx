@@ -1,6 +1,7 @@
 import { Button, ConfigProvider, Form, theme } from "antd";
 import { useEffect, useState } from "react";
 import { AddressAutoComplete } from "./address-auto-complete";
+import { DeliveryAddressForm, type DeliveryAddress } from "./delivery-address-form";
 
 const required = [{ required: true, message: "Vælg en adresse fra listen" }];
 
@@ -38,9 +39,24 @@ function DemoForm() {
   );
 }
 
-/** The docs embed this page in an iframe: `?theme=dark` follows their theme, and the height is posted up. */
+function FieldsDemo() {
+  const [submitted, setSubmitted] = useState<DeliveryAddress | null>(null);
+  return (
+    <>
+      <DeliveryAddressForm onFinish={setSubmitted} />
+      {submitted && <pre style={{ fontSize: 12 }}>{JSON.stringify(submitted, null, 2)}</pre>}
+    </>
+  );
+}
+
+/**
+ * The docs embed this page in an iframe: `?theme=dark` follows their theme, `?demo=fields` shows
+ * the address split into fields, and the height is posted up.
+ */
 export function Demo() {
-  const dark = new URLSearchParams(location.search).get("theme") === "dark";
+  const params = new URLSearchParams(location.search);
+  const dark = params.get("theme") === "dark";
+  const fields = params.get("demo") === "fields";
 
   useEffect(() => {
     const post = () =>
@@ -62,9 +78,7 @@ export function Demo() {
       select={{ autoComplete: "off" }}
     >
       {/* Room below the form for the suggestions popup, which can't leave the iframe. */}
-      <div style={{ padding: "16px 16px 320px" }}>
-        <DemoForm />
-      </div>
+      <div style={{ padding: "16px 16px 320px" }}>{fields ? <FieldsDemo /> : <DemoForm />}</div>
     </ConfigProvider>
   );
 }

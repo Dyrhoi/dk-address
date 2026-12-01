@@ -108,7 +108,10 @@ export function normalizeStreet(raw: RawNavngivenvejpostnummer): Street {
   };
 }
 
-/** A stable key for rendering lists. `streetName` and `streetNameNumber` suggestions have no id. */
+/**
+ * A stable key for a suggestion, e.g. as a React `key`. Use it instead of `id`: `streetName` and
+ * `streetNameNumber` suggestions have none.
+ */
 export function suggestionKey(suggestion: Suggestion): string {
   return "id" in suggestion
     ? `${suggestion.type}:${suggestion.id}`

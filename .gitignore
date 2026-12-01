@@ -9,6 +9,9 @@ node_modules
 # Turbo
 .turbo
 
+# Type tables generated for the docs by fumadocs-typescript
+.cache
+
 # Build outputs
 dist
 build

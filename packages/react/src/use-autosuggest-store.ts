@@ -4,15 +4,19 @@ import { useEffect, useLayoutEffect, useState, useSyncExternalStore, type RefObj
 import {
   createAddressAutosuggest,
   type AddressAutosuggest,
+  type AddressFields,
+  type AddressFieldValues,
   type AutosuggestOptions,
   type AutosuggestState,
   type Caret,
 } from "@dk-address/core";
 
 /** Create one store for the component's lifetime, keep its options in sync and subscribe to it. */
-export function useAutosuggestStore(options: AutosuggestOptions): {
-  store: AddressAutosuggest;
-  state: AutosuggestState;
+export function useAutosuggestStore<Fields extends AddressFields = AddressFields>(
+  options: AutosuggestOptions<Fields>,
+): {
+  store: AddressAutosuggest<Fields>;
+  state: AutosuggestState<AddressFieldValues<Fields>>;
 } {
   const {
     onSelect,
@@ -24,6 +28,8 @@ export function useAutosuggestStore(options: AutosuggestOptions): {
     includeProvisional,
     houseNumberPrefix,
     fetchDetails,
+    fields,
+    searchField,
   } = options;
 
   const [store] = useState(() => createAddressAutosuggest(options));
@@ -33,6 +39,7 @@ export function useAutosuggestStore(options: AutosuggestOptions): {
   }, [store, onSelect]);
 
   const municipalityKey = municipalityCodes?.join(",") ?? "";
+  // An inline `fields` definition is a new object every render; the store ignores an equal one.
   useEffect(() => {
     store.setOptions({
       client,
@@ -43,6 +50,8 @@ export function useAutosuggestStore(options: AutosuggestOptions): {
       includeProvisional,
       houseNumberPrefix,
       fetchDetails,
+      fields,
+      searchField,
     });
   }, [
     store,
@@ -54,6 +63,8 @@ export function useAutosuggestStore(options: AutosuggestOptions): {
     includeProvisional,
     houseNumberPrefix,
     fetchDetails,
+    fields,
+    searchField,
   ]);
 
   useEffect(() => () => store.destroy(), [store]);

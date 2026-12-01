@@ -1,5 +1,5 @@
 ---
-title: Style AddressInput
+title: Style feltet
 description: Til shadcn/ui, Tailwind, CSS-moduler eller håndskrevet CSS. Style de ustylede dele, og pak dem ind én gang i din egen feltkomponent.
 ---
 
@@ -63,7 +63,17 @@ export const AddressRoot = AddressInput;
 
 ## 2. Style med dine tokens
 
-Hver del tager `className` og `style` og sender sit elements props videre, så brug den måde at style på, dit designsystem allerede bruger. [AddressInput → Styling](/docs/reference/address-input#styling) viser den tilstand og de attributter, hver del giver dig.
+Hver del tager `className` og `style` og sender sit elements props videre, så brug den måde at style på, dit designsystem allerede bruger. Delene sætter attributter for deres tilstand, som du kan style efter:
+
+| Del       | Attributter                                                                        |
+| --------- | ---------------------------------------------------------------------------------- |
+| `Control` | `data-open`, `data-loading`                                                        |
+| `Input`   | `data-open`, `data-disabled`                                                       |
+| `Clear`   | `data-disabled`                                                                    |
+| `Popup`   | `data-open`, `data-side`, `data-align`, `data-starting-style`, `data-ending-style` |
+| `Item`    | `data-highlighted`, `data-disabled`, `data-type`                                   |
+
+`className` og `style` kan også være funktioner af delens tilstand, fx `className={(state) => (state.highlighted ? "item item--active" : "item")}`. [AddressInput-referencen](/docs/reference/address-input#state) viser tilstanden for hver del.
 
 **Tailwind**
 
@@ -96,7 +106,7 @@ Hver del tager `className` og `style` og sender sit elements props videre, så b
 }
 ```
 
-**Placering af popuppen.** `Popup` vender om, når der ikke er plads, og tager `side`, `align`, `sideOffset`, `alignOffset` og `collisionPadding`.
+**Placering af popuppen.** `Popup` flugter med `Control`, når du viser en, så et ikon eller padding inde i boksen ikke flytter den, og ellers med inputtet. Den vender om, når der ikke er plads, og tager `side`, `align`, `sideOffset`, `alignOffset`, `collisionPadding` og `anchor`. Den sætter `--anchor-width`, bredden af det, den flugter med, og `--available-height`, pladsen til kanten af viewporten. Animér den med `data-starting-style` og `data-ending-style`; den venter på din transition, før den fjernes.
 
 ## 3. Vis forslagene på din måde
 
@@ -129,16 +139,9 @@ Et valg af en vej eller et husnummer afslutter ikke feltet: teksten skrives om, 
 - **Indlæsning og ingen resultater.** Læg `Status` i popuppen med en klasse, der skjuler den visuelt, så skærmlæsere hører "Søger…" og antallet af resultater, og `Empty` til "Ingen adresser fundet". Deres children kan være funktioner af `{ loading, count }` og `{ empty, loading, query }`.
 - **Fejl.** `state.status === "error"` og `state.error` dækker, at KDS er nede; vis dit designsystems fejltekst ved feltet.
 
-## 5. Forbind den med en formular
+Formularen omkring feltet, med id, validering og udfyldning fra et gemt id, er beskrevet i [Brug feltet i en formular](/docs/guides/forms).
 
-- **Teksten** indsendes under `name` som ethvert andet input.
-- **Id'et** er som regel det, du vil gemme. Vis et skjult input fra `useAddressInput()`, tomt indtil der er valgt en adresse, som eksemplets `SelectedId` gør. Retter man teksten bagefter, nulstilles valget, så et forældet id aldrig bliver indsendt.
-- **Kræv en rigtig adresse.** Behandl et tomt id som ugyldigt ("Vælg en adresse fra listen."), ikke et tomt tekstfelt. Send beskeden til din `error`-prop, og peg `aria-describedby` på den.
-- **Redigeringsformularer.** Udfyld fra et gemt id med `selectById(id)` fra `useAddressInput()`; eksemplets `Prefill` gør det i en effect. Det udfylder teksten uden at åbne listen eller flytte fokus.
-- **Mere end teksten.** `onSelect` får alle detaljerne, når de er hentet: `id`, `floor`, `door`, `accessAddress.municipalityCode`, `postalCode`, `position` (EPSG:25832) og `raw`, KDS' objekt, som det kom.
-- **Formularbiblioteker.** Kald dit biblioteks `setValue` fra `onSelect`, eller læg dit biblioteks controller omkring det skjulte input med id'et.
-
-## 6. Tjekliste til tilgængelighed
+## 5. Tjekliste til tilgængelighed
 
 - Vis altid `Label`, eller giv `Input` en `aria-label`. Agenter og skærmlæsere finder feltet ved det navn.
 - Giv `Clear` et tilgængeligt navn, når den kun viser et ikon, fx `aria-label="Ryd leveringsadressen"`.
@@ -147,7 +150,7 @@ Et valg af en vej eller et husnummer afslutter ikke feltet: teksten skrives om, 
 - Tekst skal have en kontrast på 4,5:1, og markering, kanter og fokusring 3:1.
 - Tilføj ikke `role`-attributter: delene sætter allerede rollerne combobox, listbox og option.
 
-## 7. Test din wrapper
+## 6. Test din wrapper
 
 Giv den en `client` fra `@dk-address/client` med en falsk `fetch`, så testene aldrig kalder KDS:
 
@@ -159,6 +162,6 @@ const client = createClient({ fetch: fakeFetch });
 <AddressField label="Leveringsadresse" client={client} debounceMs={0} />;
 ```
 
-Optag et par rigtige svar fra KDS én gang ([client-referencen](/docs/reference/client#metoder) viser endpoints), og lad `fakeFetch` sende dem ud fra URL'en, så testene er hurtige og ikke ændrer sig, når KDS' data gør.
+Optag et par rigtige svar fra KDS én gang ([client-referencen](/docs/reference/client#adressevaelgerclient) viser endpoints), og lad `fakeFetch` sende dem ud fra URL'en, så testene er hurtige og ikke ændrer sig, når KDS' data gør.
 
 Kør testene i en rigtig browser (Playwright eller Vitest browser mode) frem for en DOM-efterligning som jsdom. Markørens placering, fokus og popuppen afhænger af rigtige input-events og layout, som en efterligning kun tilnærmer. Find feltet ved dets rolle og navn (`combobox`, "Leveringsadresse"), som en skærmlæser ville.

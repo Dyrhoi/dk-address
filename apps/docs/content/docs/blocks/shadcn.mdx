@@ -16,7 +16,7 @@ references:
 
 </BlockPreview>
 
-Den samme ustylede `AddressInput` som alle andre steder, stylet sådan som shadcn/ui styler sine egne inputs og comboboxes. Den bruger dit temas tokens (`bg-popover`, `text-muted-foreground`, `ring-ring`, `border-input`…), så den følger dine farver, din radius og dit mørke tema.
+Den samme [ustylede `AddressInput`](/docs/guides/address-input) som alle andre steder, stylet sådan som shadcn/ui styler sine egne inputs og comboboxes. Den bruger dit temas tokens (`bg-popover`, `text-muted-foreground`, `ring-ring`, `border-input`…), så den følger dine farver, din radius og dit mørke tema.
 
 ## Installér blokken
 
@@ -83,6 +83,20 @@ export function DeliveryAddress() {
 
 Hver del lægger din `className` oven på sin egen med `cn`, så `className="h-10"` erstatter standardhøjden i stedet for at kæmpe med den. Referencen for [AddressInput](/docs/reference/address-input) viser hver dels props og tilstand.
 
+## Del adressen op i felter
+
+<BlockPreview name="shadcn" demo="fields" minHeight={520}>
+
+<include>../../../../../blocks/shadcn/src/delivery-address.tsx</include>
+
+</BlockPreview>
+
+Med [`fields`](/docs/guides/fields) deles adressen op, når man vælger den: vej og husnummer bliver stående i søgefeltet, og etage, dør, postnummer og by får hver sit `Input`. Eksemplet bruger blokken sammen med shadcn/ui's `Input` og `Label`. Kopiér fanen **Kode** ind i fx `components/delivery-address.tsx`, og ret felterne til din formular.
+
+- Felterne vises efter et valg. Fejler søgningen, eller finder man ikke adressen, viser knappen dem, så adressen kan skrives i hånden.
+- Formularen indsender hvert felt under sit navn og adressens id som `addressId`, så længe felterne er, som valget udfyldte dem. Retter man et felt, bliver `addressId` tomt.
+- Opdelingen vælger du selv med [`addressFields()`](/docs/reference/core#addressfields), fx `.field("addressLine", "street houseNumber floor door")` til én adresselinje.
+
 ## Validér den i en formular
 
-Markér feltet som ugyldigt med `aria-invalid` på `AddressInputInput`; kontrollen bliver rød som shadcn/ui's `Input`. Vil du indsende adressens id og kræve et rigtigt valg, så se [Style AddressInput → Forbind den med en formular](/docs/guides/styling#5-forbind-den-med-en-formular).
+Markér feltet som ugyldigt med `aria-invalid` på `AddressInputInput`; kontrollen bliver rød som shadcn/ui's `Input`. Vil du indsende adressens id og kræve et rigtigt valg, så se [Brug feltet i en formular](/docs/guides/forms).

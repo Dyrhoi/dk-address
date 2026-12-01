@@ -21,47 +21,91 @@ export const DEFAULT_BASE_URL = "https://adressevaelger.dk";
 export const MAX_LIMIT = 200;
 
 export interface ClientOptions {
-  /** At least 10 characters. Defaults to KDS's shared token. */
+  /**
+   * At least 10 characters.
+   * @defaultValue `"adressevaelger123"`, the token KDS asks everyone to share until user management arrives
+   */
   token?: string;
+  /**
+   * Where KDS Adressevælger answers, e.g. a proxy of your own.
+   * @defaultValue `"https://adressevaelger.dk"`
+   */
   baseUrl?: string;
-  /** Custom fetch, e.g. for tests or a proxy. Defaults to `globalThis.fetch`. */
+  /**
+   * Custom fetch, e.g. for tests or a proxy.
+   * @defaultValue `globalThis.fetch`
+   */
   fetch?: typeof fetch;
 }
 
 export interface RequestOptions {
+  /** Cancels the request. The call then rejects with an `AbortError`. */
   signal?: AbortSignal;
 }
 
 export interface SearchOptions extends RequestOptions {
-  /** Defaults to `"address"`. */
+  /**
+   * `address` searches full addresses down to floor and door; `accessAddress` stops at house numbers.
+   * @defaultValue `"address"`
+   */
   kind?: SearchKind;
-  /** 1 to 200. KDS defaults to 100. */
+  /**
+   * The most suggestions, from 1 to 200.
+   * @defaultValue `100`, KDS's own default
+   */
   limit?: number;
-  /** Limit results to these municipalities, e.g. `["0101", "0147"]`. */
+  /** Limit results to these municipalities, e.g. `["0101", "0147"]`. `101` is padded to `"0101"`. */
   municipalityCodes?: readonly (string | number)[];
-  /** Include provisional (foreløbige) addresses. */
+  /**
+   * Include provisional (foreløbige) addresses.
+   * @defaultValue `false`
+   */
   includeProvisional?: boolean;
 }
 
 export interface AdressevaelgerClient {
-  /** Free-text phonetic search. Returns `[]` without a request when the cleaned text is empty. */
+  /**
+   * Free-text phonetic search on `/adresser/soeg`, or `/husnumre/soeg` for `kind: "accessAddress"`.
+   * The text is cleaned first: characters other than letters, digits, spaces and `.,'-` become
+   * spaces (KDS answers nothing for `&` or HTML), and it's cut to KDS's 73 characters. Returns
+   * `[]` without a request when nothing is left.
+   */
   search(text: string, options?: SearchOptions): Promise<Suggestion[]>;
-  /** `null` when KDS has no address with this id. */
+  /** One address from `/adresser/{id}`. `null` when KDS has no address with this id. */
   getAddress(id: string, options?: RequestOptions): Promise<Address | null>;
-  /** Results follow the order of `ids`. Unknown ids are left out. */
+  /** Several addresses from `/adresser?id_lokalids=`, in the order of `ids`. Unknown ids are left out. */
   getAddresses(ids: readonly string[], options?: RequestOptions): Promise<Address[]>;
+  /** One access address from `/husnumre/{id}`. `null` when KDS has no access address with this id. */
   getAccessAddress(id: string, options?: RequestOptions): Promise<AccessAddress | null>;
+  /** Several access addresses from `/husnumre?id_lokalids=`, in the order of `ids`. Unknown ids are left out. */
   getAccessAddresses(ids: readonly string[], options?: RequestOptions): Promise<AccessAddress[]>;
-  /** Every address (floor/door unit) of one access address. */
+  /** Every address (floor and door) of one access address, from `/husnumre/{id}/adresser`. */
   getAccessAddressUnits(id: string, options?: RequestOptions): Promise<Address[]>;
-  /** A road within one postal area. Uses an endpoint KDS does not document. */
+  /**
+   * A road within one postal area, from `/navngivenvejpostnumre/{id}`. KDS doesn't document this
+   * endpoint, but its own component uses it.
+   */
   getStreet(id: string, options?: RequestOptions): Promise<Street | null>;
-  /** Every access address on a road within one postal area. Uses an endpoint KDS does not document. */
+  /**
+   * Every access address on a road within one postal area, from
+   * `/navngivenvejpostnumre/{id}/husnumre`. KDS doesn't document this endpoint; the address field
+   * uses it to match house numbers by prefix, and falls back to KDS's own matches when it fails.
+   */
   getStreetAccessAddresses(id: string, options?: RequestOptions): Promise<AccessAddress[]>;
 }
 
 type Query = [key: string, value: string][];
 
+/**
+ * A typed client for KDS Adressevælger. Works in browsers and on servers. Failed requests reject
+ * with an `AdressevaelgerError`.
+ *
+ * ```ts
+ * const kds = createClient();
+ * const suggestions = await kds.search("Vesterbrogade 28 1620", { limit: 20 });
+ * const address = await kds.getAddress("0a3f50a1-919f-32b8-e044-0003ba298018");
+ * ```
+ */
 export function createClient(options: ClientOptions = {}): AdressevaelgerClient {
   const token = options.token ?? DEFAULT_TOKEN;
   const baseUrl = (options.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, "");

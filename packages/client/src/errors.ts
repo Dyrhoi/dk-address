@@ -3,7 +3,10 @@
  * (e.g. `maksimum skal være <= 200 (500)`), which is kept as `message`.
  */
 export class AdressevaelgerError extends Error {
+  /** Always `"AdressevaelgerError"`. */
   override readonly name = "AdressevaelgerError";
+  /** KDS's Danish error text, e.g. `maksimum skal være <= 200 (500)`. */
+  declare message: string;
   /** HTTP status. `200` when KDS answered `{ status: "fejl" }`. */
   readonly status: number;
   /** Request URL with the token redacted. */

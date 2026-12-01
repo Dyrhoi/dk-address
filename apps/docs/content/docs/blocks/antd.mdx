@@ -49,7 +49,22 @@ import { AddressAutoComplete } from "./address-auto-complete";
 - **Værdien er adressens id.** Et valg af en hel adresse sætter den; retter eller rydder man teksten, bliver den `undefined`, så `required` betyder "der er valgt en adresse", ikke "der er skrevet noget".
 - **Udfyldning og nulstilling går gennem formularen.** Et id fra `initialValues` eller `setFieldsValue` udfylder teksten, og en nulstilling rydder den.
 - **Detaljerne** kommer som andet argument til `onChange(id, details)`: etage, dør, kommune, postnummer og position.
-- **Props:** alle core-indstillinger (`kind`, `municipalityCodes`, `limit`, `includeProvisional`, `debounceMs`, `client`) samt `placeholder`, `disabled`, `status`, `className`, `style` og `id`. `Form.Item` sætter `id` og `status`, så label og fejltilstand virker som på enhver anden kontrol fra Ant Design.
+- **Props:** alle core-indstillinger (`kind`, `municipalityCodes`, `limit`, `includeProvisional`, `debounceMs`, `client`, `fields`, `searchField`) samt `placeholder`, `disabled`, `status`, `className`, `style` og `id`. `Form.Item` sætter `id` og `status`, så label og fejltilstand virker som på enhver anden kontrol fra Ant Design.
+
+## Del adressen op i felter
+
+<BlockPreview name="antd" demo="fields" minHeight={560}>
+
+<include>../../../../../blocks/antd/src/delivery-address-form.tsx</include>
+
+</BlockPreview>
+
+Giv `AddressAutoComplete` [`fields`](/docs/guides/fields) og `searchField`, så udfylder et valg formularens andre felter med de samme navne. De er almindelige `Form.Item`s med Ant Designs `Input`, så `rules`, `onFinish` og nulstilling virker som altid.
+
+- **Værdien er teksten.** Med `fields` er feltets værdi teksten i det, ligesom i et `Input`, og ikke adressens id. Id'et kommer som andet argument til `onChange(text, details)`, så længe felterne er, som valget udfyldte dem; eksemplet gemmer det i et skjult `addressId`.
+- **Retter man et felt**, kalder blokken `onChange` igen uden `details`, så `addressId` bliver tomt.
+- **Navnene skal passe.** Hvert `Form.Item` skal have det samme `name` som feltet i [`addressFields()`](/docs/reference/core#addressfields)-definitionen.
+- **Felterne vises hele tiden**, som i de fleste formularer med Ant Design. Påkrævede felter melder først fejl, når formularen indsendes.
 
 ## Tilpas din kopi
 
@@ -59,5 +74,6 @@ Blokken er [`useAddressAutosuggest()`](/docs/reference/hooks#useaddressautosugge
 - **Filtrering er slået fra**: `showSearch.filterOption` er `false`, da KDS allerede har filtreret resultaterne.
 - **Lageret styrer `open`**: Ant Design beder om at lukke popuppen efter hvert valg. Blokken ignorerer det, så listen bliver stående, mens adressen forfines.
 - **Det rigtige `<input>` går til `inputRef`**: det er sådan, markøren flytter ind i hullet efter et valg.
+- **Med `fields` holder `useFormFields` lageret og formularen i takt**: et valg skriver felterne ind i formularen, og en rettelse i formularen går tilbage til lageret, som så slipper den valgte adresse.
 
 Vil du ændre, hvordan popuppen ser ud, så ret `popupRender`, som viser hintet til hullet over forslagene, og forslagenes tekst, som viser et ikon og et hint for hver type.

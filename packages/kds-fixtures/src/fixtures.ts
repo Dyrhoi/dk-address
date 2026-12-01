@@ -3,6 +3,8 @@
 import accessAddressUnits from "./fixtures/access-address-units.json";
 import accessAddress from "./fixtures/access-address.json";
 import accessAddressesMulti from "./fixtures/access-addresses-multi.json";
+import addressHumlum from "./fixtures/address-humlum.json";
+import addressVesterbrogade2aKl from "./fixtures/address-vesterbrogade-2a-kl.json";
 import address from "./fixtures/address.json";
 import addressesMulti from "./fixtures/addresses-multi.json";
 import errorInvalidUuid from "./fixtures/error-invalid-uuid.json";
@@ -17,6 +19,7 @@ import searchLaerke from "./fixtures/search-laerke.json";
 import searchVesterbrogKommune0101 from "./fixtures/search-vesterbrog-kommune-0101.json";
 import searchVesterbrog from "./fixtures/search-vesterbrog.json";
 import searchVesterbrogade2 from "./fixtures/search-vesterbrogade-2.json";
+import searchVesterbrogade28St2With1620 from "./fixtures/search-vesterbrogade-28-st-2-1620.json";
 import searchVesterbrogade28St from "./fixtures/search-vesterbrogade-28-st.json";
 import searchVesterbrogade28Units from "./fixtures/search-vesterbrogade-28-units.json";
 import searchVesterbrogade28 from "./fixtures/search-vesterbrogade-28.json";
@@ -28,6 +31,8 @@ export const fixtures = {
   "access-address-units": accessAddressUnits,
   "access-address": accessAddress,
   "access-addresses-multi": accessAddressesMulti,
+  "address-humlum": addressHumlum,
+  "address-vesterbrogade-2a-kl": addressVesterbrogade2aKl,
   address: address,
   "addresses-multi": addressesMulti,
   "error-invalid-uuid": errorInvalidUuid,
@@ -42,6 +47,7 @@ export const fixtures = {
   "search-vesterbrog-kommune-0101": searchVesterbrogKommune0101,
   "search-vesterbrog": searchVesterbrog,
   "search-vesterbrogade-2": searchVesterbrogade2,
+  "search-vesterbrogade-28-st-2-1620": searchVesterbrogade28St2With1620,
   "search-vesterbrogade-28-st": searchVesterbrogade28St,
   "search-vesterbrogade-28-units": searchVesterbrogade28Units,
   "search-vesterbrogade-28": searchVesterbrogade28,

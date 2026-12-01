@@ -1,10 +1,12 @@
 import type { SlotKind, SlotTemplate } from "./refine.ts";
 
+/** The gap a refinement left in the input, e.g. for the house number in `Vesterbrogade |, 1620 København V`. */
 export interface Slot {
   /** Index in the input value where the slot starts. */
   start: number;
   /** Index in the input value where the slot ends. */
   end: number;
+  /** What the gap is waiting for: a `houseNumber`, or a `unit` (floor and door). */
   kind: SlotKind;
   /** What the user has typed into the slot so far. */
   text: string;

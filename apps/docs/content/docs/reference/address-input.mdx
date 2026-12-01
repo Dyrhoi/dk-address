@@ -1,130 +1,141 @@
 ---
 title: AddressInput
-description: Ustylede sammensatte komponenter til adressefeltet. De kommer uden styles; du styler hver del.
+description: Typerne for AddressInput og dens dele i @dk-address/react.
 ---
 
-`AddressInput` og dens dele viser adressefeltet: inputtet, popuppen og forslagene. Prøv den herunder med begge slags søgning, og se tilstanden ændre sig, mens du skriver og vælger.
+## AddressInput
 
-<DemoPreview name="address-input">
-
-<include>../../../src/components/demos/address-input-demo.tsx</include>
-
-</DemoPreview>
-
-## Opbygning
-
-```tsx
-import { AddressInput } from "@dk-address/react";
-
-<AddressInput onSelect={(selection) => save(selection.details)}>
-  <AddressInput.Label>Adresse</AddressInput.Label>
-  <AddressInput.Control>
-    <AddressInput.Input placeholder="Vesterbrogade 28…" />
-    <AddressInput.Clear aria-label="Ryd">×</AddressInput.Clear>
-  </AddressInput.Control>
-  <AddressInput.Popup>
-    <AddressInput.Status>{(status) => (status.loading ? "Søger…" : null)}</AddressInput.Status>
-    <AddressInput.Empty>
-      {(empty) => (empty.empty && !empty.loading ? "Ingen resultater" : null)}
-    </AddressInput.Empty>
-    <AddressInput.List>
-      {(suggestion) => <AddressInput.Item suggestion={suggestion} />}
-    </AddressInput.List>
-  </AddressInput.Popup>
-</AddressInput>;
-```
-
-| Del            | Viser    | Noter                                                                                                                                          |
-| -------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `AddressInput` | intet    | Tager alle [core-indstillinger](/docs/reference/core#indstillinger) samt `name`, `required`, `disabled`, `readOnly`, `autoHighlight` og `loop` |
-| `.Label`       | `label`  | Navngiver inputtet                                                                                                                             |
-| `.Control`     | `div`    | Valgfri boks omkring inputtet og ryd-knappen, som popuppen flugter med; `data-open`, `data-loading`                                            |
-| `.Input`       | `input`  | Comboboxen; `data-open`                                                                                                                        |
-| `.Clear`       | `button` | Tømmer feltet og beholder fokus i det                                                                                                          |
-| `.Popup`       | `div`    | Placeres ved `Control` eller ved inputtet, hvis der ikke er nogen; `side`, `align`, `sideOffset`, `alignOffset`, `collisionPadding`, `anchor`  |
-| `.Status`      | `div`    | Annoncerer indlæsning og antal; children kan være en funktion af `{ loading, count }`                                                          |
-| `.Empty`       | `div`    | Vises, når intet passede; children kan være en funktion af `{ empty, loading, query }`                                                         |
-| `.List`        | `div`    | Listboxen; children kan være en funktion af hvert forslag, og uden children viser den ét `Item` pr. forslag                                    |
-| `.Item`        | `div`    | Ét forslag; viser dets tekst, medmindre det får children; `data-type`, `data-highlighted`                                                      |
-
-## Styling
-
-Intet er stylet. Hver del tager `className` og `style` samt sit elements props, så almindelig CSS, CSS-moduler, inline styles og Tailwind virker alle sammen:
-
-```tsx
-<AddressInput.Item
-  suggestion={suggestion}
-  className={(state) => (state.highlighted ? "item item--active" : "item")}
-  style={{ padding: "0.25rem 0.5rem" }}
+<auto-type-table
+  path="../../../../../packages/react/src/address-input.tsx"
+  name="AddressInputProps"
 />
-```
 
-`className` og `style` kan være funktioner af delens tilstand, og den samme tilstand findes som attributter til CSS:
+## Parts
 
-| Del       | Funktionen i `className` / `style` får   | Attributter                                                                        |
-| --------- | ---------------------------------------- | ---------------------------------------------------------------------------------- |
-| `Control` | (almindelig `div`)                       | `data-open`, `data-loading`                                                        |
-| `Input`   | `{ open, disabled, readOnly, required }` | `data-open`, `data-disabled`                                                       |
-| `Clear`   | `{ disabled }`                           | `data-disabled`                                                                    |
-| `Popup`   | `{ open, status }`                       | `data-open`, `data-side`, `data-align`, `data-starting-style`, `data-ending-style` |
-| `Item`    | `{ highlighted, disabled }`              | `data-highlighted`, `data-disabled`, `data-type`                                   |
+{/* Written by hand: the parts' props come from ui-sdk, whose names stay out of these docs. */}
 
-Popuppen flugter med `Control`, når du viser en, så et ikon eller padding inde i boksen ikke flytter den, og ellers med inputtet. Giv den `anchor` (et element eller en CSS-selector) for at flugte med noget andet. Den sætter `--anchor-width` (bredden af det, den flugter med) og `--available-height` (pladsen til kanten af viewporten), fx `w-(--anchor-width) max-h-(--available-height)`. Animér den med `data-starting-style` og `data-ending-style`; den venter på din transition, før den fjernes. Guiden [Style AddressInput](/docs/guides/styling) viser hele eksempler med Tailwind og CSS, og [shadcn/ui-blokken](/docs/blocks/shadcn) er en færdig, stylet udgave.
+<TypeTable
+  type={{
+    "AddressInput.Label": {
+      type: "AddressInputLabelProps",
+      description: "Names the input. Renders a `label` and takes its props.",
+    },
+    "AddressInput.Control": {
+      type: "AddressInputControlProps",
+      description:
+        "Optional box around the input and clear button, for styling them as one field. The popup lines up with it, and `--anchor-width` is its width. Renders a `div`.",
+    },
+    "AddressInput.Input": {
+      type: "AddressInputInputProps",
+      description: "The text field, with the combobox role. Renders an `input`.",
+    },
+    "AddressInput.Clear": {
+      type: "AddressInputClearProps",
+      description: "Empties the field and keeps focus in it. Renders a `button`.",
+    },
+    "AddressInput.Popup": {
+      type: "AddressInputPopupProps",
+      description:
+        "The suggestions popup, positioned against `Control` when there is one, otherwise against the input. Renders a `div`.",
+    },
+    "AddressInput.Status": {
+      type: "AddressInputStatusProps",
+      description: "Announces loading and result counts to screen readers. Renders a `div`.",
+    },
+    "AddressInput.Empty": {
+      type: "AddressInputEmptyProps",
+      description: "Shows when a search finds nothing. Renders a `div`.",
+    },
+    "AddressInput.List": {
+      type: "AddressInputListProps",
+      description: "The listbox holding the suggestions. Renders a `div`.",
+    },
+    "AddressInput.Item": {
+      type: "AddressInputItemProps",
+      description: "One suggestion. Shows its label unless you pass children. Renders a `div`.",
+    },
+  }}
+/>
 
-Vil du læse tilstanden eller valget inde fra `<AddressInput>`, så brug [`useAddressInput()`](/docs/reference/hooks#useaddressinput).
+### AddressInput.Item
 
-## Server Components
+<auto-type-table
+  path="../../../../../packages/react/src/address-input.tsx"
+  type="Pick<AddressInputItemProps, 'suggestion'>"
+/>
 
-`AddressInput` og dens dele kan vises fra en React Server Component, som en side i Next.js' App Router. Alene dér indsender feltet teksten under sit `name`:
+### AddressInput.List
 
-```tsx title="app/page.tsx"
-import { AddressInput } from "@dk-address/react";
+<auto-type-table
+  path="../../../../../packages/react/src/address-input.tsx"
+  type="Pick<AddressInputListProps, 'children'>"
+/>
 
-export default function Page() {
-  return (
-    <form action="/order">
-      <AddressInput name="address" required>
-        <AddressInput.Label>Adresse</AddressInput.Label>
-        <AddressInput.Input />
-        <AddressInput.Popup>
-          <AddressInput.List />
-        </AddressInput.Popup>
-      </AddressInput>
-    </form>
-  );
-}
-```
+### AddressInput.Popup
 
-En Server Component kan ikke sende funktioner til feltet: `onSelect`, en egen `client`, en funktion som children eller `className` og `style` som funktioner af tilstanden. Et felt, der skal bruge en af dem, skal i din egen komponent i en fil, der starter med `"use client"`, og din side viser så den komponent:
+<TypeTable
+  type={{
+    side: {
+      type: '"top" | "bottom" | "left" | "right" | "start" | "end"',
+      description: "Which side of the field the suggestions open on. Flips when there isn't room.",
+      default: '"bottom"',
+    },
+    align: {
+      type: '"start" | "center" | "end"',
+      description:
+        "How the suggestions line up with the field along that side. `start` and `end` follow the reading direction.",
+      default: '"start"',
+    },
+    sideOffset: {
+      type: "number",
+      description: "Gap between the field and the suggestions, in pixels.",
+      default: "4",
+    },
+    alignOffset: { type: "number", description: "Shift along the field, in pixels.", default: "0" },
+    collisionPadding: {
+      type: "number",
+      description: "Space to keep from the viewport edges, in pixels.",
+      default: "8",
+    },
+    anchor: {
+      type: "HTMLElement | string | null",
+      description:
+        "Line up with this element or CSS selector instead of `Control` or the input. Pass `null` for the input itself.",
+    },
+  }}
+/>
 
-```tsx title="app/address-field.tsx"
-"use client";
+### State
 
-import { AddressInput } from "@dk-address/react";
+{/* `className` and `style` take a function of these, and `Status` and `Empty` children too. */}
 
-export function AddressField() {
-  return (
-    <AddressInput onSelect={(selection) => console.log(selection.details)}>
-      <AddressInput.Label>Adresse</AddressInput.Label>
-      <AddressInput.Input />
-      <AddressInput.Popup>
-        <AddressInput.List />
-      </AddressInput.Popup>
-    </AddressInput>
-  );
-}
-```
-
-[`useAddressInput()`](/docs/reference/hooks#useaddressinput) og [`useAddressAutosuggest()`](/docs/reference/hooks#useaddressautosuggest) er hooks, så de kræver også en klientkomponent.
-
-## Tastatur
-
-| Tast                        | Gør                                 |
-| --------------------------- | ----------------------------------- |
-| <kbd>↓</kbd> / <kbd>↑</kbd> | Åbner listen og flytter markeringen |
-| <kbd>Enter</kbd>            | Vælger det markerede forslag        |
-| <kbd>Escape</kbd>           | Lukker listen                       |
-
-Comboboxen følger [ARIA-mønstret for en combobox med autocomplete i en liste](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/). Fokus bliver i inputtet, mens markeringen flytter sig gennem listen.
-
-Har dit komponentbibliotek sin egen autocomplete, som Ant Design eller MUI, så spring `AddressInput` over, og styr den autocomplete med [`useAddressAutosuggest()`](/docs/reference/hooks#useaddressautosuggest).
+<TypeTable
+  type={{
+    Input: {
+      type: "{ open: boolean; disabled: boolean; readOnly: boolean; required: boolean }",
+      description: "What `className` and `style` functions on `Input` get.",
+    },
+    Clear: {
+      type: "{ disabled: boolean }",
+      description:
+        "What `className` and `style` functions on `Clear` get. `disabled` is also true while read-only.",
+    },
+    Popup: {
+      type: '{ open: boolean; status: "idle" | "loading" | "error" }',
+      description:
+        "What `className` and `style` functions on `Popup` and `List` get. `open` is false while it animates out.",
+    },
+    Item: {
+      type: "{ highlighted: boolean; disabled: boolean }",
+      description: "What `className` and `style` functions on `Item` get.",
+    },
+    Status: {
+      type: "{ loading: boolean; count: number }",
+      description: "What a function as `Status` children gets.",
+    },
+    Empty: {
+      type: "{ empty: boolean; loading: boolean; query: string }",
+      description: "What a function as `Empty` children gets.",
+    },
+  }}
+/>

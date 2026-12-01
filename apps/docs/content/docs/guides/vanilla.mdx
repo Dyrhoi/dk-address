@@ -1,0 +1,40 @@
+---
+title: Brug feltet uden React
+description: Kobl adressefeltets opførsel til dit eget input i ren JavaScript, Vue, Svelte eller web components.
+---
+
+`@dk-address/core` har den samme søgning, markørhåndtering og hentning af detaljer som React-komponenterne, uden et framework. Du kobler den til dit eget input: send teksten ind, og vis den tilstand, du får tilbage.
+
+```npm
+npm i @dk-address/core
+```
+
+## Kobl lageret til et input
+
+```ts
+import { createAddressAutosuggest } from "@dk-address/core";
+
+const store = createAddressAutosuggest({ onSelect: (selection) => save(selection.details) });
+const stop = store.subscribe(() => render(store.getState()));
+input.addEventListener("input", () => store.setInput(input.value));
+```
+
+Din `render` viser `state.value` i inputtet og `state.suggestions` i din liste, mens `state.open` er sand. Kald `store.select(suggestion)`, når der klikkes på et forslag, og `stop()` og `store.destroy()`, når inputtet fjernes. Listen, tastaturet og ARIA er dine: lageret har ingen brugerflade.
+
+## Flyt markøren efter et valg
+
+`select(suggestion)` forfiner enten teksten eller afslutter feltet, som [Sådan virker det](/docs/how-it-works) beskriver. Efter en forfining flytter du inputtets markør til `state.caret.position`, mens inputtet har fokus. `state.caret.revision` skifter ved hver flytning, også til samme sted, så du ved, hvornår den skal flyttes. `state.slot` fortæller, hvilket hul der udfyldes, indtil brugeren retter uden for det.
+
+## Del adressen op i felter
+
+Giv lageret en [`addressFields()`](/docs/guides/fields)-definition, så udfylder det felterne selv:
+
+```ts
+const store = createAddressAutosuggest({ fields: delivery, searchField: "line1" });
+```
+
+- `state.fields` har teksten i hvert felt, og `state.expanded` fortæller, om felterne skal vises.
+- Kald `store.setField(name, text)`, når der skrives i et felt, og `store.expand()` for at vise felterne uden et valg.
+- Resten virker som i React: [Del adressen op i felter](/docs/guides/fields) beskriver, hvad der sker efter et valg, når KDS ikke svarer, og når felterne rettes.
+
+[Core-referencen](/docs/reference/core) har alle typerne.

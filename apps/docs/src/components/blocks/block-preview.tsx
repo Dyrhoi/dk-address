@@ -22,10 +22,13 @@ const READY_FALLBACK_MS = 2000;
 
 export function BlockPreview({
   name,
+  demo,
   minHeight = 480,
   children,
 }: {
   name: BlockName;
+  /** Another demo in the same block, passed as `?demo=`. */
+  demo?: string;
   minHeight?: number;
   children?: ReactNode;
 }) {
@@ -63,7 +66,7 @@ export function BlockPreview({
   useEffect(() => () => window.clearTimeout(fallbackTimer.current), []);
 
   const base = import.meta.env.DEV ? blocks[name].devUrl : blocks[name].path;
-  const src = theme ? `${base}?theme=${theme}` : null;
+  const src = theme ? `${base}?${demo ? `demo=${demo}&` : ""}theme=${theme}` : null;
   const ready = src !== null && readySrc === src;
 
   return (
@@ -79,7 +82,7 @@ export function BlockPreview({
           {src && (
             <iframe
               ref={iframeRef}
-              title={`Demo af ${name}-blokken`}
+              title={demo ? `Demo af ${name}-blokken med felter` : `Demo af ${name}-blokken`}
               src={src}
               onLoad={(event) => {
                 const loaded = event.currentTarget.getAttribute("src");

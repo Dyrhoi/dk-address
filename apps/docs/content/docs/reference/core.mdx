@@ -1,57 +1,53 @@
 ---
 title: Core
-description: Adressefeltets opførsel uden React, til ren JavaScript, Vue, Svelte eller web components.
+description: Typerne i @dk-address/core, adressefeltets opførsel uden React.
 ---
 
-`@dk-address/core` har den samme søgning, markørhåndtering og hentning af detaljer som React-komponenterne, uden et framework. Du kobler den til dit eget input: send teksten ind, og vis den tilstand, du får tilbage.
+## createAddressAutosuggest
 
-```ts
-import { createAddressAutosuggest } from "@dk-address/core";
+<auto-type-table
+  path="../../../../../packages/core/src/store.ts"
+  type="Pick<typeof import('./store.ts'), 'createAddressAutosuggest'>"
+/>
 
-const store = createAddressAutosuggest({ kind: "address", onSelect: console.log });
-const stop = store.subscribe(() => render(store.getState()));
-input.addEventListener("input", () => store.setInput(input.value));
-```
+## AutosuggestOptions
 
-`select(suggestion)` forfiner enten teksten eller afslutter feltet, som [Sådan virker det](/docs/how-it-works) beskriver. Efter en forfining flytter du inputtets markør til `state.caret.position`. `state.slot` er `{ start, end, kind: "houseNumber" | "unit", text }`, indtil brugeren retter uden for hullet.
+<auto-type-table path="../../../../../packages/core/src/store.ts" name="AutosuggestOptions" />
 
-## Tilstand
+## AddressAutosuggest
 
-| Felt          | Betydning                                                                                             |
-| ------------- | ----------------------------------------------------------------------------------------------------- |
-| `value`       | Teksten i inputtet                                                                                    |
-| `caret`       | `{ position, revision }` efter et valg, `null` mens der skrives. `revision` skifter ved hver flytning |
-| `slot`        | Hullet, der udfyldes, eller `null`                                                                    |
-| `suggestions` | Forslag til den nuværende tekst                                                                       |
-| `status`      | `idle`, `loading`, `success` eller `error`                                                            |
-| `error`       | Søgefejlen, mens `status` er `error`                                                                  |
-| `open`        | Om listen skal vises                                                                                  |
-| `selection`   | `{ suggestion, status, details, error }` efter et afsluttende valg                                    |
+<auto-type-table path="../../../../../packages/core/src/store.ts" name="AddressAutosuggest" />
 
-## Indstillinger
+## AutosuggestState
 
-| Indstilling          | Standard         |                                                    |
-| -------------------- | ---------------- | -------------------------------------------------- |
-| `client`             | `createClient()` | Se [client](/docs/reference/client)                |
-| `kind`               | `"address"`      | `"accessAddress"` stopper ved husnumre             |
-| `debounceMs`         | `100`            | Valg søger med det samme                           |
-| `limit`              | KDS' 100         | Op til 200                                         |
-| `municipalityCodes`  |                  | fx `["0101"]`                                      |
-| `includeProvisional` | `false`          | Foreløbige adresser                                |
-| `houseNumberPrefix`  | `true`           | Match husnumre på begyndelsen, når en vej er valgt |
-| `fetchDetails`       | `true`           | Hent hele adressen efter et afsluttende valg       |
-| `onSelect`           |                  | Kaldes med valget, når detaljerne er hentet        |
+<auto-type-table path="../../../../../packages/core/src/store.ts" name="AutosuggestState" />
 
-## Metoder
+## Selection
 
-| Metode                | Gør                                                                                                                |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `getState()`          | Returnerer den nuværende tilstand                                                                                  |
-| `subscribe(listener)` | Kalder `listener` ved hver ændring; returnerer en funktion, der afmelder                                           |
-| `setInput(text)`      | Sætter teksten, som når der skrives                                                                                |
-| `select(suggestion)`  | Vælger et forslag                                                                                                  |
-| `selectById(id)`      | Udfylder fra et gemt adresse-id                                                                                    |
-| `setOpen(open)`       | Åbner eller lukker listen                                                                                          |
-| `setOptions(options)` | Ændrer indstillinger; søger igen, hvis `kind`, `limit`, `municipalityCodes` eller `includeProvisional` ændrede sig |
-| `clear()`             | Tømmer teksten og valget                                                                                           |
-| `destroy()`           | Annullerer ventende kald; lageret kan stadig bruges                                                                |
+<auto-type-table path="../../../../../packages/core/src/store.ts" name="Selection" />
+
+## Caret
+
+<auto-type-table path="../../../../../packages/core/src/store.ts" name="Caret" />
+
+## Slot
+
+<auto-type-table path="../../../../../packages/core/src/slot.ts" name="Slot" />
+
+## addressFields
+
+<auto-type-table
+  path="../../../../../packages/core/src/fields.ts"
+  type="Pick<typeof import('./fields.ts'), 'addressFields'>"
+/>
+
+## AddressFieldsBuilder
+
+<auto-type-table
+  path="../../../../../packages/core/src/fields.ts"
+  type="AddressFieldsBuilder<[], Record<string, string>>"
+/>
+
+## AddressField
+
+<auto-type-table path="../../../../../packages/core/src/fields.ts" name="AddressField" />
