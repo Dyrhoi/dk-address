@@ -165,3 +165,7 @@ bun scripts/probe.ts get street 60c6e9dd-9655-4d19-8df8-648ad40c1baf --house-num
 ```
 
 Flags: `--kind`, `--param key=value`, `--raw`, `--shape`, `--save <file>`, `--n <rows>` and `--token`. The file's header has the full usage. After saving a fixture, add it to [`packages/kds-fixtures/src/fixtures.ts`](packages/kds-fixtures/src/fixtures.ts) so tests (including the browser bundle) can load it by name. What we've learned so far is in [`docs/kds-api.md`](docs/kds-api.md). The parts users notice while typing are also on the docs site's "Sådan søger KDS" page ([`apps/docs/content/docs/kds-api.mdx`](apps/docs/content/docs/kds-api.mdx)).
+
+## Decisions
+
+Why the repo is the way it is lives in [`docs/adr/`](docs/adr/README.md), one architecture decision record (ADR) per decision. Read the one that covers a decision before reopening it, and add one when a PR settles something that's hard to reverse. The README there says when and how.
