@@ -1,5 +1,14 @@
 # @dk-address/react
 
+## 0.1.2
+
+### Patch Changes
+
+- [#14](https://github.com/Dyrhoi/dk-address/pull/14) [`26be097`](https://github.com/Dyrhoi/dk-address/commit/26be0975e0ef2b13761d4f12d54f31c5fba92dfc) Thanks [@Dyrhoi](https://github.com/Dyrhoi)! - `AddressInput` and `useAddressAutosuggest` take `fields` and `searchField`, and the new `useAddressFields(fields)` gives your own inputs the props for each field. `useAddressInput()` adds `expand()`, and `addressFields` is exported from `@dk-address/react` too. Without `fields`, nothing changes.
+- Updated dependencies [[`26be097`](https://github.com/Dyrhoi/dk-address/commit/26be0975e0ef2b13761d4f12d54f31c5fba92dfc)]:
+  - @dk-address/core@0.1.2
+  - @dk-address/client@0.1.2
+
 ## 0.1.1
 
 ### Patch Changes
