@@ -15,6 +15,15 @@ This block is written and re-added by `turbo` before repository-scoped commands 
 
 `@dk-address/client`, `@dk-address/core` and `@dk-address/react` (`packages/client`, `packages/core`, `packages/react`) are the packages we publish; `react` depends on `core`, which depends on `client`. Everything else is private and named `@repo/*`. `client` and `core` stay framework-free: React and ui-sdk code goes in `@dk-address/react`.
 
+## Decisions
+
+[`docs/adr/`](docs/adr/README.md) holds the architecture decision records (ADRs): one file per decision, with why we made it and what we turned down. Accepted ADRs are binding.
+
+- Before changing how something cross-cutting works, search `docs/adr/` and read the ADR that covers it.
+- If a request goes against an accepted ADR, say so and cite it by number before going ahead. If the decision should change, write a new ADR that supersedes it, in the same PR.
+- When a PR or a conversation settles a decision that fits "When to write one" in the ADR README, draft an ADR from `docs/adr/template.md` in the same PR. Until it's on `main` it's a draft: if the decision changes on the branch, rewrite it rather than adding a second ADR that supersedes it.
+- A rule in this file that comes from an ADR cites it, like `(ADR-0003)`. The rule stays here in a line and the reasons stay in the ADR. Don't copy one into the other.
+
 ## Releases
 
 A PR that changes what `@dk-address/client`, `core` or `react` ship (their `src`, dependencies or exports) adds a changeset in `.changeset/`. Run `bun run changeset`, or write the file by hand. The three share one version (`fixed` in `.changeset/config.json`), so naming one package is enough. We're in 0.x: `patch` for fixes and features, `minor` for breaking changes, never `major`. Changes to docs, blocks or tests don't need one. "Releasing" in `CONTRIBUTING.md` covers the rest.
