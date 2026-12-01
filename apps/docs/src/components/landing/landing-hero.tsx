@@ -495,15 +495,15 @@ function SuggestionMap({
         }
       : null;
   const label = pin
-    ? `Map of Denmark marking ${state.selection?.details?.label ?? "the picked address"}`
-    : "Map of Denmark showing where the suggestions are";
+    ? `Danmarkskort med ${state.selection?.details?.label ?? "den valgte adresse"}`
+    : "Danmarkskort, der viser, hvor forslagene ligger";
   const places = distinctPlaces(points).length;
-  let caption = "Suggestions show on the map as you type.";
+  let caption = "Forslagene vises på kortet, mens du skriver.";
   if (pin) {
-    caption = "The picked address.";
+    caption = "Den valgte adresse.";
   } else if (points.length > 0) {
-    const suggestions = `${points.length} ${points.length === 1 ? "suggestion" : "suggestions"}`;
-    caption = places > 1 ? `${suggestions} in ${places} places` : `${suggestions} in one place`;
+    const suggestions = `${points.length} forslag`;
+    caption = places > 1 ? `${suggestions} på ${places} steder` : `${suggestions} på ét sted`;
   }
 
   return (
