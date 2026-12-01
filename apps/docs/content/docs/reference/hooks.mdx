@@ -1,108 +1,53 @@
 ---
 title: Hooks
-description: Læs adressefeltets tilstand, eller kør adressesøgningen under din egen brugerflade.
+description: Typerne for hooks i @dk-address/react.
 ---
-
-| Hook                                                | Brug den til                                                                       | Viser                                    |
-| --------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------- |
-| [`useAddressInput()`](#useaddressinput)             | At læse og ændre tilstanden i en `<AddressInput>` indefra                          | Intet; kræver en `<AddressInput>` udenom |
-| [`useAddressFields()`](#useaddressfields)           | At vise felterne fra `fields` med dine egne inputs                                 | Intet; kræver en `<AddressInput>` udenom |
-| [`useAddressAutosuggest()`](#useaddressautosuggest) | At køre adressesøgningen med dit eget input eller et andet biblioteks autocomplete | Intet; virker alene                      |
-
-Alle tre kommer fra `@dk-address/react`.
 
 ## useAddressInput
 
-```tsx
-import { AddressInput, useAddressInput } from "@dk-address/react";
+<auto-type-table
+  path="../../../../../packages/react/src/address-input.tsx"
+  type="Pick<typeof import('./address-input.tsx'), 'useAddressInput'>"
+/>
 
-function SelectedAddress() {
-  const { state } = useAddressInput();
-  if (state.selection?.status !== "success") return null;
-  return <p>{state.selection.details?.label}</p>;
-}
+### UseAddressInputResult
 
-<AddressInput>
-  {/* …delene… */}
-  <SelectedAddress />
-</AddressInput>;
-```
-
-Kald den i en hvilken som helst komponent inde i `<AddressInput>`; udenfor kaster den en fejl. Den returnerer:
-
-| Felt                 |                                                                                               |
-| -------------------- | --------------------------------------------------------------------------------------------- |
-| `state`              | [Lagerets tilstand](/docs/reference/core#tilstand): tekst, markør, hul, forslag, status, valg |
-| `select(suggestion)` | Vælger et forslag, som om der blev klikket på det                                             |
-| `selectById(id)`     | Udfylder fra et gemt adresse-id; udfylder teksten uden at åbne listen eller tage fokus        |
-| `expand()`           | Viser felterne fra `fields` uden et valg, så adressen kan skrives i hånden                    |
-| `clear()`            | Tømmer feltet, valget og felterne                                                             |
-
-Typiske eksempler er et skjult input i formularen med det valgte id, et hint, mens et [hul](/docs/how-it-works#når-et-hul-udfyldes) er tomt, og udfyldning af en redigeringsformular. Guiden [Style AddressInput](/docs/guides/styling#5-forbind-den-med-en-formular) viser dem alle.
+<auto-type-table
+  path="../../../../../packages/react/src/address-input.tsx"
+  name="UseAddressInputResult"
+/>
 
 ## useAddressFields
 
-```tsx
-import { useAddressFields } from "@dk-address/react";
+<auto-type-table
+  path="../../../../../packages/react/src/address-input.tsx"
+  type="Pick<typeof import('./address-input.tsx'), 'useAddressFields'>"
+/>
 
-function DeliveryFields() {
-  const { expanded, field } = useAddressFields(delivery);
-  if (!expanded) return null;
-  return <input aria-label="Etage" {...field("floor")} />;
-}
-```
+### UseAddressFieldsResult
 
-Giv den den samme definition som `<AddressInput fields={delivery}>`, så `field()` kun tager dens navne. [Felter](/docs/reference/address-input#felter) viser et helt eksempel. Den returnerer:
+<auto-type-table
+  path="../../../../../packages/react/src/address-input.tsx"
+  type="UseAddressFieldsResult<Record<string, string>>"
+/>
 
-| Felt          |                                                                                                    |
-| ------------- | -------------------------------------------------------------------------------------------------- |
-| `expanded`    | Om felterne skal vises: efter et valg, når søgningen eller opslaget fejler, eller efter `expand()` |
-| `values`      | Teksten i hvert felt                                                                               |
-| `field(name)` | Props til feltets input: `name`, `value`, `onChange` og `autoComplete`                             |
-| `expand()`    | Viser felterne uden et valg                                                                        |
+### AddressFieldProps
 
-Props fra `field()` passer på et almindeligt `<input>`, shadcn/ui's `Input` og Ant Designs `Input`. Læg dine egne props efter dem for at ændre noget, fx et andet `name`. `autoComplete` sættes, hvor HTML har et token: `address-line1` til feltet med vejen, `address-line2` til et felt med etage og dør, og `postal-code` og `address-level2` til postnummer og by hver for sig.
+<auto-type-table
+  path="../../../../../packages/react/src/address-input.tsx"
+  name="AddressFieldProps"
+/>
 
 ## useAddressAutosuggest
 
-```tsx
-import { suggestionKey, useAddressAutosuggest } from "@dk-address/react";
+<auto-type-table
+  path="../../../../../packages/react/src/use-address-autosuggest.ts"
+  type="Pick<typeof import('./use-address-autosuggest.ts'), 'useAddressAutosuggest'>"
+/>
 
-function MyAddressField() {
-  const { state, store, inputRef } = useAddressAutosuggest({ kind: "address" });
-  return (
-    <>
-      <input
-        ref={inputRef}
-        value={state.value}
-        onChange={(event) => store.setInput(event.target.value)}
-      />
-      {state.suggestions.map((suggestion) => (
-        <button
-          key={suggestionKey(suggestion)}
-          type="button"
-          // Behold fokus i inputtet, så markøren kan flytte ind i hullet efter valget.
-          onMouseDown={(event) => event.preventDefault()}
-          onClick={() => store.select(suggestion)}
-        >
-          {suggestion.label}
-        </button>
-      ))}
-    </>
-  );
-}
-```
+### UseAddressAutosuggestResult
 
-Den tager de samme [indstillinger](/docs/reference/core#indstillinger) som `<AddressInput>` og returnerer:
-
-| Felt       |                                                                                                                                                                                |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `state`    | [Lagerets tilstand](/docs/reference/core#tilstand)                                                                                                                             |
-| `store`    | [Lageret](/docs/reference/core): `setInput(text)`, når der skrives, `select(suggestion)` ved et valg, `setOpen(open)`, `selectById(id)`, `clear()`                             |
-| `inputRef` | Sæt den på det rigtige `<input>`, så markøren flytter ind i hullet efter et valg. Den flytter kun, mens inputtet har fokus, så behold fokus dér, når der klikkes på et forslag |
-
-Den tilføjer ingen ARIA, tastaturhåndtering eller popup: det sørger din komponent for. Derfor er det hooken til at koble et andet biblioteks autocomplete på; guiden [Komponentbiblioteker](/docs/guides/component-libraries) viser, hvordan lageret passer til typiske props, og [Ant Design-blokken](/docs/blocks/antd) er et helt eksempel. Til det rå `<input>` ovenfor skal du selv tilføje ARIA til comboboxen, eller bruge `<AddressInput>`.
-
-Med `fields` udfylder lageret også `state.fields`, og `store.setField(name, text)` retter et felt.
-
-En ny `client`-indstilling bruges fra næste søgning; den udløser ikke selv en ny søgning, så det er sikkert at lave klienten inline.
+<auto-type-table
+  path="../../../../../packages/react/src/use-address-autosuggest.ts"
+  name="UseAddressAutosuggestResult"
+/>

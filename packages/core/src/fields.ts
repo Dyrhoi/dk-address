@@ -20,7 +20,13 @@ export interface AddressField<
   Name extends string = string,
   Parts extends readonly AddressPart[] = readonly AddressPart[],
 > {
+  /** The field's name, used as its key in the values and as its form `name`. */
   name: Name;
+  /**
+   * The parts it holds, in KDS order.
+   * @remarks `AddressPart[]`
+   * @fumadocsType `("street" | "houseNumber" | "floor" | "door" | "supplementaryTownName" | "postalCode" | "city")[]`
+   */
   parts: Parts;
 }
 
@@ -151,7 +157,11 @@ type Entries<Defined extends Record<string, string>> = string extends keyof Defi
  * field's name to its parts, e.g. `{ line1: "street houseNumber" }`.
  */
 export interface AddressFields<Defined extends Record<string, string> = Record<string, string>> {
-  /** The fields, in the order they were added. */
+  /**
+   * The fields, in the order they were added.
+   * @remarks `AddressField[]`
+   * @fumadocsType `AddressField[]`
+   */
   readonly fields: readonly Entries<Defined>[];
   /**
    * One string per field. A field with several parts reads like that stretch of KDS's label
@@ -171,7 +181,9 @@ export interface AddressFieldsBuilder<
 > extends AddressFields<Defined> {
   /**
    * Add a field holding an unbroken stretch of the parts, after the fields before it, as one
-   * space-separated string: `"street houseNumber"`. Editors suggest only the valid ones.
+   * space-separated string: `"street houseNumber"`. Editors suggest only the valid ones, and a
+   * mistake is a type error that says what to change.
+   * @fumadocsType `(name: string, parts: string) => AddressFieldsBuilder`
    */
   field<const Name extends string, const S extends Stretches<Rest> | (string & {})>(
     name: Name extends keyof Defined ? `"${Name}" is already a field` : Name,
@@ -294,6 +306,7 @@ function define(fields: readonly AddressField[]): Definition {
  * delivery.format(address);
  * // { line1: "Vesterbrogade 28", floor: "st", door: "1", postal: "1620 København V" }
  * ```
+ * @fumadocsType `() => AddressFieldsBuilder`
  */
 export function addressFields(): AddressFieldsBuilder<Parts, Record<never, never>> {
   return define([]) as unknown as AddressFieldsBuilder<Parts, Record<never, never>>;

@@ -37,23 +37,33 @@ export function AddressField() {
 
 `AddressInput` søger hos KDS, mens man skriver, og `onSelect` kaldes, når man har valgt en hel adresse.
 
-I Next.js' App Router skal filen starte med `"use client"`: `onSelect` er en funktion, og en Server Component kan ikke sende en videre. [Server Components](/docs/reference/address-input#server-components) viser, hvad der kan vises uden.
+I Next.js' App Router skal filen starte med `"use client"`: `onSelect` er en funktion, og en Server Component kan ikke sende en videre. [Server Components](/docs/guides/forms#server-components) viser, hvad der kan vises uden.
 
 </Step>
 <Step>
 
 ### Prøv det
 
-Skriv `Vesterbrog`, vælg den første vej, skriv `28`, vælg husnummeret, skriv så `st`, og vælg en lejlighed. `onSelect` får derefter hele adressen: id, etage, dør, kommune, postnummer og position. [Sådan virker det](/docs/how-it-works) forklarer hvert trin.
+Skriv `Vesterbrog`, vælg den første vej, skriv `28`, vælg husnummeret, skriv så `st`, og vælg en lejlighed. `onSelect` får derefter hele adressen: id, etage, dør, kommune, postnummer og position. Felterne herunder er det samme felt med lidt styling, så listen kan ses:
+
+<DemoPreview name="quickstart">
+
+<include>../../src/components/demos/quickstart-demo.tsx</include>
+
+</DemoPreview>
+
+[Sådan virker det](/docs/how-it-works) forklarer hvert trin.
 
 </Step>
 </Steps>
 
-Feltet har ingen styles endnu. Giv hver del en `className` (almindelig CSS, CSS-moduler og Tailwind virker alle sammen), eller prøv det stylede felt på siden [AddressInput](/docs/reference/address-input) først.
+Feltet har ingen styles endnu. Giv hver del en `className`; almindelig CSS, CSS-moduler og Tailwind virker alle sammen.
 
 ## Næste skridt
 
-- [Style AddressInput](/docs/guides/styling): style delene, og pak dem ind i din egen feltkomponent, eller start fra [shadcn/ui-blokken](/docs/blocks/shadcn)
-- [Komponentbiblioteker](/docs/guides/component-libraries): brug autocompleten fra Ant Design, MUI eller Mantine i stedet
-- [Formularer](/docs/guides/styling#5-forbind-den-med-en-formular): indsend adressens id, kræv et rigtigt valg, og udfyld fra et gemt id
+- [Sæt feltet sammen](/docs/guides/address-input): se alle delene i en demo, og læs feltets tilstand
+- [Style feltet](/docs/guides/styling): style delene, og pak dem ind i din egen feltkomponent, eller start fra [shadcn/ui-blokken](/docs/blocks/shadcn)
+- [Del adressen op i felter](/docs/guides/fields): vis etage, dør, postnummer og by i hver sit felt
+- [Brug feltet i en formular](/docs/guides/forms): indsend adressens id, kræv et rigtigt valg, og udfyld fra et gemt id
+- [Brug dit komponentbibliotek](/docs/guides/component-libraries): brug autocompleten fra Ant Design, MUI eller Mantine i stedet
 - [Skift fra DAWA](/docs/guides/dawa): flyt et felt, der brugte DAWA's autocomplete

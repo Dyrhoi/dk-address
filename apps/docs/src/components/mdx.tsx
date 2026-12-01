@@ -1,4 +1,5 @@
 import { Step, Steps } from "fumadocs-ui/components/steps";
+import { TypeTable } from "fumadocs-ui/components/type-table";
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { MDXComponents } from "mdx/types";
 import { BlockPreview } from "./blocks/block-preview";
@@ -14,6 +15,7 @@ export function getMDXComponents(components?: MDXComponents) {
     ReferenceIcon,
     Step,
     Steps,
+    TypeTable,
     ...components,
   } satisfies MDXComponents;
 }

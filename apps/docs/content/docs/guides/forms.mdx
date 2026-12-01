@@ -1,0 +1,76 @@
+---
+title: Brug feltet i en formular
+description: Indsend adressens id, kræv et rigtigt valg, udfyld fra et gemt id, og vis feltet fra en Server Component.
+---
+
+I en formular er det som regel adressens id, du vil gemme, og ikke kun teksten. Formularen skal også kunne udfyldes igen, når den redigeres. Demoen herunder har to felter: leveringsadressen skal vælges, og faktureringsadressen er udfyldt fra et gemt id. Tryk på **Gem** for at se valideringen og det, formularen indsender.
+
+<DemoPreview name="design-system">
+
+<include>../../../src/components/demos/design-system/form-demo.tsx</include>
+
+</DemoPreview>
+
+Feltet i demoen er `AddressField` fra [Style feltet](/docs/guides/styling), hvor `SelectedId` og `Prefill` herunder også findes.
+
+## Indsend adressens id
+
+Feltet indsender teksten, og din formular tilføjer id'et:
+
+- **Teksten** indsendes under `name` som ethvert andet input.
+- **Id'et** indsendes fra et skjult input, som du viser med [`useAddressInput()`](/docs/reference/hooks#useaddressinput). Det er tomt, indtil der er valgt en hel adresse, som eksemplets `SelectedId` gør. Retter man teksten bagefter, nulstilles valget, så et forældet id aldrig bliver indsendt.
+- **Kræv en rigtig adresse** ved at behandle et tomt id som ugyldigt ("Vælg en adresse fra listen."), ikke et tomt tekstfelt. Send beskeden til din `error`-prop, og peg `aria-describedby` på den.
+
+Skal adressen også gemmes i felter som etage, dør og postnummer, så se [Del adressen op i felter](/docs/guides/fields).
+
+## Udfyld en redigeringsformular
+
+Udfyld feltet fra et gemt id med `selectById(id)` fra `useAddressInput()`, som eksemplets `Prefill` gør i en effect. Det udfylder teksten uden at åbne listen eller flytte fokus.
+
+## Brug resten af adressen
+
+`onSelect` får alle detaljerne, når de er hentet: `id`, `floor`, `door`, `accessAddress.municipalityCode`, `postalCode`, `position` (EPSG:25832) og `raw`, KDS' objekt, som det kom. Bruger du et formularbibliotek, så kald dets `setValue` fra `onSelect`, eller læg dets controller omkring det skjulte input med id'et.
+
+## Server Components
+
+`AddressInput` og dens dele kan vises fra en React Server Component, som en side i Next.js' App Router. Alene dér indsender feltet teksten under sit `name`:
+
+```tsx title="app/page.tsx"
+import { AddressInput } from "@dk-address/react";
+
+export default function Page() {
+  return (
+    <form action="/order">
+      <AddressInput name="address" required>
+        <AddressInput.Label>Adresse</AddressInput.Label>
+        <AddressInput.Input />
+        <AddressInput.Popup>
+          <AddressInput.List />
+        </AddressInput.Popup>
+      </AddressInput>
+    </form>
+  );
+}
+```
+
+En Server Component kan ikke sende funktioner til feltet: `onSelect`, en egen `client`, `fields`, en funktion som children eller `className` og `style` som funktioner af tilstanden. Et felt, der skal bruge en af dem, skal i din egen komponent i en fil, der starter med `"use client"`, og din side viser så den komponent:
+
+```tsx title="app/address-field.tsx"
+"use client";
+
+import { AddressInput } from "@dk-address/react";
+
+export function AddressField() {
+  return (
+    <AddressInput onSelect={(selection) => console.log(selection.details)}>
+      <AddressInput.Label>Adresse</AddressInput.Label>
+      <AddressInput.Input />
+      <AddressInput.Popup>
+        <AddressInput.List />
+      </AddressInput.Popup>
+    </AddressInput>
+  );
+}
+```
+
+[`useAddressInput()`](/docs/reference/hooks#useaddressinput), [`useAddressFields()`](/docs/reference/hooks#useaddressfields) og [`useAddressAutosuggest()`](/docs/reference/hooks#useaddressautosuggest) er hooks, så de kræver også en klientkomponent.

@@ -26,28 +26,38 @@ export type AutosuggestStatus = "idle" | "loading" | "success" | "error";
 export type SelectedSuggestion = AddressSuggestion | AccessAddressSuggestion;
 export type SelectedDetails = Address | AccessAddress;
 
+/** A finished pick, and the full address once it's looked up. */
 export interface Selection {
+  /** The suggestion that was picked. */
   suggestion: SelectedSuggestion;
   /** `loading` while details are fetched. Always `success` when `fetchDetails` is off. */
   status: "loading" | "success" | "error";
+  /** The full address from KDS, or `null` until it's loaded, when it failed, or without `fetchDetails`. */
   details: SelectedDetails | null;
+  /** Why looking up the details failed, while `status` is `error`. */
   error: unknown;
 }
 
 /** Where the input's caret should go. `revision` changes every time the store moves it. */
 export interface Caret {
+  /** The index in the input's text. */
   position: number;
+  /** Changes every time the store moves the caret, even to the same position. */
   revision: number;
 }
 
 export interface AutosuggestState<Values extends Record<string, string> = Record<string, string>> {
+  /** The text in the input. */
   value: string;
   /** Set when the store wants the caret moved (after a pick). `null` while the user types. */
   caret: Caret | null;
   /** The gap a refinement left, while the user is filling it. */
   slot: Slot | null;
+  /** Suggestions for the current text. */
   suggestions: readonly Suggestion[];
+  /** The search's progress. `error` when KDS couldn't be reached or answered with an error. */
   status: AutosuggestStatus;
+  /** The search's error while `status` is `error`. */
   error: unknown;
   /** Whether the suggestion list should show. Bindings also hide it when it is empty. */
   open: boolean;
@@ -56,31 +66,57 @@ export interface AutosuggestState<Values extends Record<string, string> = Record
    * pick wrote: editing one clears it.
    */
   selection: Selection | null;
-  /** Each field's text when the store splits addresses into `fields`; `{}` without them. */
+  /**
+   * Each field's text when the store splits addresses into `fields`; `{}` without them.
+   * @remarks `Record<string, string>`
+   * @fumadocsType `Record<string, string>`
+   */
   fields: Values;
   /** Whether to show the fields: after a pick, a failed search or lookup, or `expand()`. */
   expanded: boolean;
 }
 
 export interface AutosuggestOptions<Fields extends AddressFields = AddressFields> {
-  /** Defaults to `createClient()`. */
+  /**
+   * The client that calls KDS. Pass your own for a custom `fetch`, a proxy or tests. A new client
+   * is used from the next search and doesn't search again itself, so it's safe to create inline.
+   * @defaultValue `createClient()`
+   */
   client?: AdressevaelgerClient;
-  /** Defaults to `"address"`. */
+  /**
+   * `address` leads down to floor and door; `accessAddress` stops at the house number.
+   * @defaultValue `"address"`
+   */
   kind?: SearchKind;
-  /** Delay before searching while typing. Defaults to 100. Picks search immediately. */
+  /**
+   * Delay in milliseconds before searching while typing. Picks search immediately.
+   * @defaultValue `100`
+   */
   debounceMs?: number;
-  /** 1 to 200. Defaults to KDS's 100. */
+  /**
+   * The most suggestions per search, from 1 to 200.
+   * @defaultValue `100`, KDS's own default
+   */
   limit?: number;
+  /** Only suggest addresses in these municipalities, e.g. `["0101", "0147"]`. */
   municipalityCodes?: readonly (string | number)[];
+  /**
+   * Include provisional addresses (DAR's "foreløbige").
+   * @defaultValue `false`
+   */
   includeProvisional?: boolean;
   /**
    * Fetch the street's house numbers after a street is picked and match them by prefix
-   * (KDS itself only matches whole house numbers). About 20 KB gzipped per street. Defaults to true.
+   * (KDS itself only matches whole house numbers). About 20 KB gzipped per street.
+   * @defaultValue `true`
    */
   houseNumberPrefix?: boolean;
   /**
-   * Look up the full address after a final pick. Defaults to true. `fields` are filled from it,
-   * so it can't be turned off with them.
+   * Look up the full address after a final pick. `fields` are filled from it, so it can't be
+   * turned off with them.
+   * @defaultValue `true`
+   * @remarks `boolean`
+   * @fumadocsType `boolean`
    */
   fetchDetails?: IsAddressFieldsDefinition<Fields> extends true ? true : boolean;
   /** Called after a final pick, once details are loaded (or straight away without `fetchDetails`). */
@@ -88,17 +124,23 @@ export interface AutosuggestOptions<Fields extends AddressFields = AddressFields
   /**
    * Split a picked address into these fields, made with `addressFields()`. A failed search or
    * lookup shows them empty, so the address can be typed by hand.
+   * @remarks `AddressFields`
+   * @fumadocsType `AddressFields`
    */
   fields?: Fields;
   /**
    * The field the input turns into after a pick: the one holding `street`. Without it the input
    * keeps the whole address and works as a search above the fields.
+   * @remarks `string`
+   * @fumadocsType `string`
    */
   searchField?: AddressStreetField<Fields>;
 }
 
 export interface AddressAutosuggest<Fields extends AddressFields = AddressFields> {
+  /** The current state. */
   getState(): AutosuggestState<AddressFieldValues<Fields>>;
+  /** Call `listener` on every change. Returns a function that unsubscribes. */
   subscribe(listener: () => void): () => void;
   /** Call on every input change. */
   setInput(value: string): void;
@@ -106,6 +148,7 @@ export interface AddressAutosuggest<Fields extends AddressFields = AddressFields
   select(suggestion: Suggestion): Promise<void>;
   /** Prefill from a stored id (an address id, or an access address id when `kind` is `accessAddress`). */
   selectById(id: string): Promise<Selection | null>;
+  /** Open or close the suggestion list. */
   setOpen(open: boolean): void;
   /** Change options. Changing `kind`, `limit`, `municipalityCodes` or `includeProvisional` searches again. */
   setOptions(options: AutosuggestOptions<Fields>): void;
@@ -155,6 +198,17 @@ interface Picked {
   postalCode: string;
 }
 
+/**
+ * The address field's behaviour without a framework: search, refining with the caret in a gap,
+ * and the details lookup. Connect it to your own input.
+ *
+ * ```ts
+ * const store = createAddressAutosuggest({ onSelect: (selection) => save(selection.details) });
+ * store.subscribe(() => render(store.getState()));
+ * input.addEventListener("input", () => store.setInput(input.value));
+ * ```
+ * @fumadocsType `(options?: AutosuggestOptions) => AddressAutosuggest`
+ */
 export function createAddressAutosuggest<Fields extends AddressFields = AddressFields>(
   initialOptions: AutosuggestOptions<Fields> = {},
 ): AddressAutosuggest<Fields> {

@@ -1,0 +1,37 @@
+---
+title: Kald KDS direkte
+description: Søg og slå adresser op hos KDS Adressevælger uden feltet, fx på serveren eller i tests.
+references:
+  - title: KDS' søge-API
+    href: https://confluence.kds.dk/spaces/ADV/pages/244318431/Adressev%C3%A6lger+-+Fonetisk+s%C3%B8gning
+    icon: kds
+  - title: KDS' opslags-API
+    href: https://confluence.kds.dk/spaces/ADV/pages/246743156/Adressev%C3%A6lger+-+Opslag+med+ID
+    icon: kds
+---
+
+`@dk-address/client` kalder KDS Adressevælger for dig og returnerer typede resultater med engelske navne. Brug den til at søge eller slå adresser op uden for feltet, også på serveren, eller giv feltet din egen klient i tests.
+
+```ts
+import { createClient } from "@dk-address/client";
+
+const kds = createClient();
+const suggestions = await kds.search("Vesterbrogade 28 1620", { limit: 20 });
+const address = await kds.getAddress("0a3f50a1-919f-32b8-e044-0003ba298018");
+```
+
+Du skal ikke oprette dig: klienten sender KDS' fælles token, indtil KDS indfører brugerstyring.
+
+## Forslag og opslag
+
+`search` giver forslag af fem typer, som `type` skiller ad. To af dem har intet id, så brug `suggestionKey(suggestion)` som nøgle i en liste. Opslag giver `null` for et ukendt id, og opslag på flere id'er returnerer resultaterne i den rækkefølge, du bad om. Hvert resultat har `raw`, KDS' objekt, som det kom.
+
+## Fejl
+
+Et mislykket kald kaster en `AdressevaelgerError` med HTTP-`status`, KDS' danske fejltekst som `message` og `url` med token skjult. Afbryd et kald med `signal` fra en `AbortController`.
+
+## I tests
+
+Giv klienten en `fetch`, der svarer med optagede svar, så testene aldrig kalder KDS. Giv så feltet klienten med `client`. [Style feltet](/docs/guides/styling#6-test-din-wrapper) viser hvordan.
+
+[Client-referencen](/docs/reference/client) har alle metoder og typer, og [Sådan søger KDS](/docs/kds-api) forklarer, hvad KDS svarer på forskellig tekst.

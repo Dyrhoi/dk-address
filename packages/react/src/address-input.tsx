@@ -62,15 +62,28 @@ function isListShown(state: AutosuggestState): boolean {
 export interface AddressInputProps<
   Fields extends AddressFields = AddressFields,
 > extends AutosuggestOptions<Fields> {
+  /** The parts: `Label`, `Control`, `Input`, `Popup` and the rest, and your own components. */
   children?: ReactNode;
-  /** The name the text submits under in a form. Defaults to `searchField`. */
+  /**
+   * The name the text submits under in a form.
+   * @defaultValue `searchField`, when there are `fields`
+   */
   name?: string;
+  /** The input must have text before the form submits. */
   required?: boolean;
+  /** The input can't be focused or edited. */
   disabled?: boolean;
+  /** The input can be focused but not edited. */
   readOnly?: boolean;
-  /** Highlight the first suggestion while typing, so Enter picks it. */
+  /**
+   * Highlight the first suggestion while typing, so Enter picks it.
+   * @defaultValue `false`
+   */
   autoHighlight?: boolean;
-  /** Arrow keys wrap from the last suggestion to the first. */
+  /**
+   * Arrow keys wrap from the last suggestion to the first.
+   * @defaultValue `false`
+   */
   loop?: boolean;
 }
 
@@ -289,6 +302,7 @@ export type AddressInputItemProps = Omit<
   ComponentProps<typeof AutocompleteItem>,
   "value" | "label"
 > & {
+  /** The suggestion this item shows and picks. */
   suggestion: Suggestion;
 };
 
@@ -311,12 +325,15 @@ function Item({ suggestion, children, ...props }: AddressInputItemProps) {
 }
 
 export interface UseAddressInputResult {
+  /** The store's state: the text, caret, gap, suggestions, status and selection. */
   state: AutosuggestState;
+  /** Pick a suggestion, as if it was clicked. */
   select(suggestion: Suggestion): Promise<void>;
-  /** Prefill from a stored id. */
+  /** Prefill from a stored id. Fills the text without opening the list or taking focus. */
   selectById(id: string): Promise<Selection | null>;
   /** Show the `fields` without a pick, so the address can be typed by hand. */
   expand(): void;
+  /** Empty the input, the selection and the fields. */
   clear(): void;
 }
 
@@ -334,15 +351,28 @@ export function useAddressInput(): UseAddressInputResult {
 
 /** Props for an input that edits one field. Spread them, then override what you need. */
 export interface AddressFieldProps {
+  /** The field's name, so a form submits it under that name. */
   name: string;
+  /** The field's text. */
   value: string;
+  /** Sets the field's text from an input's change event. */
   onChange: (event: { target: { value: string } }) => void;
+  /**
+   * Set where HTML has a token for the field: `address-line1` for the one holding the street,
+   * `address-line2` for floor and door together, `postal-code` and `address-level2` for the
+   * postal code and city on their own.
+   */
   autoComplete?: string;
 }
 
 export interface UseAddressFieldsResult<Values extends Record<string, string>> {
   /** Whether to show the fields: after a pick, a failed search or lookup, or `expand()`. */
   expanded: boolean;
+  /**
+   * Each field's text.
+   * @remarks `Record<string, string>`
+   * @fumadocsType `Record<string, string>`
+   */
   values: Values;
   /** Props for the input that edits `name`: its `name`, `value`, `onChange` and `autoComplete`. */
   field(name: keyof Values & string): AddressFieldProps;
@@ -370,6 +400,7 @@ function autoCompleteFor(parts: readonly AddressPart[]): string | undefined {
  * const { expanded, field } = useAddressFields(delivery);
  * if (expanded) return <input {...field("floor")} />;
  * ```
+ * @fumadocsType `(fields: AddressFields) => UseAddressFieldsResult`
  */
 export function useAddressFields<Fields extends AddressFields>(
   fields: Fields,

@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
+import { usePathname } from "fumadocs-core/framework";
 import { useFumadocsLoader } from "fumadocs-core/source/client";
 // The spacious layout puts the page in a raised card next to a flat sidebar.
 import { DocsLayout } from "fumadocs-ui/layouts/spacious";
@@ -10,6 +11,13 @@ import {
   DocsTitle,
   MarkdownCopyButton,
 } from "fumadocs-ui/layouts/spacious/page";
+import {
+  TOC,
+  TOCDropdown,
+  TOCPopover,
+  TOCProvider,
+  type TOCProviderProps,
+} from "fumadocs-ui/layouts/spacious/page/slots/toc";
 import { Suspense, use } from "react";
 import { useMDXComponents } from "@/components/mdx";
 import { ReferenceButtons } from "@/components/references";
@@ -53,6 +61,21 @@ const serverLoader = createServerFn({
     };
   });
 
+// DocsPage remounts its page panel when the pathname changes, but not the table of contents'
+// provider around it, which then keeps watching the replaced headings. After a client-side
+// navigation the pathname updates a render after the page, so remount the provider with the panel.
+function PathnameTOCProvider(props: TOCProviderProps) {
+  const pathname = usePathname();
+  return <TOCProvider key={pathname} {...props} />;
+}
+
+const tocSlots = {
+  provider: PathnameTOCProvider,
+  main: TOC,
+  popover: TOCPopover,
+  dropdown: TOCDropdown,
+};
+
 function Content({ path, markdownUrl }: { path: string; markdownUrl: string }) {
   const page = docs.getPage(path);
   if (!page) throw new Error(`unknown page: ${path}`);
@@ -61,7 +84,7 @@ function Content({ path, markdownUrl }: { path: string; markdownUrl: string }) {
   const MDX = page.body;
 
   return (
-    <DocsPage toc={toc}>
+    <DocsPage toc={toc} slots={{ toc: tocSlots }}>
       <DocsTitle>{page.title}</DocsTitle>
       <DocsDescription>{page.description}</DocsDescription>
       <div className="flex flex-row flex-wrap gap-2 items-center border-b -mt-4 pb-6">

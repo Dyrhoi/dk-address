@@ -5,11 +5,14 @@
     "index",
     "quickstart",
     "how-it-works",
-    "kds-component",
-    "---[BookOpen]Guides---",
     "guides/dawa",
+    "---[Hammer]Byg dit felt---",
+    "guides/address-input",
     "guides/styling",
+    "guides/fields",
+    "guides/forms",
     "guides/component-libraries",
+    "guides/vanilla",
     "---[Blocks]Blokke---",
     "blocks/shadcn",
     "blocks/antd",
@@ -19,6 +22,8 @@
     "reference/core",
     "reference/client",
     "---[Library]Om KDS---",
-    "kds-api"
+    "kds-api",
+    "guides/client",
+    "kds-component"
   ]
 }

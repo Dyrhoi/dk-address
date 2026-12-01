@@ -1,0 +1,89 @@
+---
+title: Sæt feltet sammen
+description: Byg adressefeltet af de ustylede dele, og se, hvad hver del gør.
+---
+
+`AddressInput` er adressefeltet uden styles. Delene klarer søgningen hos KDS, tastaturet, ARIA og markøren, og du bestemmer markup og udseende. Prøv feltet herunder med begge slags søgning, og se tilstanden ændre sig, mens du skriver og vælger.
+
+<DemoPreview name="address-input">
+
+<include>../../../src/components/demos/address-input-demo.tsx</include>
+
+</DemoPreview>
+
+## Delene
+
+Et felt består af en rod, et input og en popup med forslagene. Resten er valgfrit:
+
+```tsx
+import { AddressInput } from "@dk-address/react";
+
+<AddressInput onSelect={(selection) => save(selection.details)}>
+  <AddressInput.Label>Adresse</AddressInput.Label>
+  <AddressInput.Control>
+    <AddressInput.Input placeholder="Vesterbrogade 28…" />
+    <AddressInput.Clear aria-label="Ryd">×</AddressInput.Clear>
+  </AddressInput.Control>
+  <AddressInput.Popup>
+    <AddressInput.Status>{(status) => (status.loading ? "Søger…" : null)}</AddressInput.Status>
+    <AddressInput.Empty>
+      {(empty) => (empty.empty && !empty.loading ? "Ingen resultater" : null)}
+    </AddressInput.Empty>
+    <AddressInput.List />
+  </AddressInput.Popup>
+</AddressInput>;
+```
+
+Hver del har én opgave:
+
+- **`AddressInput`**: roden. Den viser intet selv og tager søgningens indstillinger, fx `kind` og `municipalityCodes`.
+- **`Label`**: navngiver inputtet, så skærmlæsere og agenter finder det.
+- **`Control`**: en valgfri boks om inputtet og ryd-knappen. Popuppen flugter med den, så et ikon inde i boksen ikke flytter listen.
+- **`Input`**: comboboxen, man skriver i.
+- **`Clear`**: tømmer feltet og beholder fokus i det.
+- **`Popup`**: listen under feltet. Den placerer sig selv og skifter side, når der ikke er plads.
+- **`Status`** og **`Empty`**: fortæller, at der søges, og at intet passede.
+- **`List`** og **`Item`**: forslagene. Uden children viser `List` ét `Item` pr. forslag; giv den en funktion for at vise dine egne.
+
+[AddressInput-referencen](/docs/reference/address-input) har hver dels props og tilstand.
+
+## Vælg, hvad der søges efter
+
+Som standard fører feltet folk helt ned til etage og dør. Med `kind="accessAddress"` stopper det ved husnummeret, fx til levering til en hel bygning. Skift i demoen ovenfor for at se forskellen; [Sådan virker det](/docs/how-it-works#søg-adgangsadresser-i-stedet) forklarer trinene.
+
+## Læs tilstanden
+
+Under demoen står lagerets tilstand: teksten, markøren, hullet, forslagene og valget. Den samme tilstand kan læses fra en komponent inde i `<AddressInput>` med [`useAddressInput()`](/docs/reference/hooks#useaddressinput), fx for at vise den valgte adresse eller et hint, mens et [hul](/docs/how-it-works#når-et-hul-udfyldes) er tomt:
+
+```tsx
+import { AddressInput, useAddressInput } from "@dk-address/react";
+
+function SelectedAddress() {
+  const { state } = useAddressInput();
+  if (state.selection?.status !== "success") return null;
+  return <p>{state.selection.details?.label}</p>;
+}
+
+<AddressInput>
+  {/* …delene… */}
+  <SelectedAddress />
+</AddressInput>;
+```
+
+Uden for `<AddressInput>` kaster hooken en fejl.
+
+## Tastatur
+
+Feltet følger [ARIA-mønstret for en combobox med autocomplete i en liste](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/). Fokus bliver i inputtet, mens markeringen flytter sig gennem listen:
+
+| Tast                        | Gør                                 |
+| --------------------------- | ----------------------------------- |
+| <kbd>↓</kbd> / <kbd>↑</kbd> | Åbner listen og flytter markeringen |
+| <kbd>Enter</kbd>            | Vælger det markerede forslag        |
+| <kbd>Escape</kbd>           | Lukker listen                       |
+
+## Næste skridt
+
+- [Style feltet](/docs/guides/styling): giv delene dit designsystems udseende, og pak dem ind i din egen komponent
+- [Del adressen op i felter](/docs/guides/fields): vis etage, dør, postnummer og by i hver sit felt
+- [Brug feltet i en formular](/docs/guides/forms): indsend adressens id, kræv et rigtigt valg, og udfyld fra et gemt id
