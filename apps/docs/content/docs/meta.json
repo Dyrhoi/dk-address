@@ -1,29 +1,26 @@
 {
-  "title": "Dokumentation",
+  "title": "Documentation",
   "pages": [
-    "---[Rocket]Kom i gang---",
+    "---[Rocket]Get started---",
     "index",
     "quickstart",
     "how-it-works",
-    "guides/dawa",
-    "---[Hammer]Byg dit felt---",
-    "guides/address-input",
+    "---[Hammer]Build your field---",
+    "address-input",
     "guides/styling",
     "guides/fields",
     "guides/forms",
     "guides/component-libraries",
     "guides/vanilla",
-    "---[Blocks]Blokke---",
+    "---[Blocks]Blocks---",
     "blocks/shadcn",
     "blocks/antd",
     "---[Code]Reference---",
-    "reference/address-input",
     "reference/hooks",
     "reference/core",
     "reference/client",
-    "---[Library]Om KDS---",
+    "---[Library]KDS---",
     "kds-api",
-    "guides/client",
-    "kds-component"
+    "guides/client"
   ]
 }

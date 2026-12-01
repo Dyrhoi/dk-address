@@ -22,4 +22,4 @@ export function AddressField() {
 }
 ```
 
-Read the [quickstart](https://dk-address.dyrhoi.com/docs/quickstart) and the [AddressInput reference](https://dk-address.dyrhoi.com/docs/reference/address-input) to style it, wire it into forms or use it from another component library.
+Read the [quickstart](https://dk-address.dyrhoi.com/docs/quickstart) and the [AddressInput page](https://dk-address.dyrhoi.com/docs/address-input) to style it, wire it into forms or use it from another component library.

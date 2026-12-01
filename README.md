@@ -7,7 +7,7 @@
 
 Danish address autocomplete for React, built on [KDS Adressevælger](https://confluence.kds.dk/spaces/ADV/pages/234782998), the replacement for DAWA's autocomplete. People type a street name, pick a house number, then a floor and door, and your app gets the whole address with its id, postcode, municipality and position. No API key needed.
 
-**[Documentation](https://dk-address.dyrhoi.com/docs)** (in Danish) · [Try it](https://dk-address.dyrhoi.com)
+**[Documentation](https://dk-address.dyrhoi.com/docs)** · [Try it](https://dk-address.dyrhoi.com)
 
 ## Getting started
 
@@ -33,7 +33,7 @@ export function AddressField() {
 }
 ```
 
-`AddressInput` searches KDS as people type, and calls `onSelect` once they've picked a whole address. To try it, type `Vesterbrog`, pick the first street, type `28` and pick the house number, then type `st` and pick an apartment.
+`AddressInput` searches KDS as people type, and calls `onSelect` once they've picked a whole address. To try it, type `Vesterbrog`, pick the first street, then type `28` and pick an apartment.
 
 In the Next.js App Router, start the file with `"use client"`: `onSelect` is a function, and a Server Component can't pass one on.
 
@@ -43,7 +43,7 @@ The field comes unstyled. Give each part a `className` (plain CSS, CSS modules a
 - [Ant Design](https://dk-address.dyrhoi.com/docs/blocks/antd): an `AutoComplete` that works as a control in a `Form.Item`, with the address id as its value.
 - [MUI, Mantine and others](https://dk-address.dyrhoi.com/docs/guides/component-libraries): drive your component library's own autocomplete with `useAddressAutosuggest()`.
 
-The [quickstart](https://dk-address.dyrhoi.com/docs/quickstart) and the [`AddressInput` reference](https://dk-address.dyrhoi.com/docs/reference/address-input) cover styling, forms and server rendering.
+The [quickstart](https://dk-address.dyrhoi.com/docs/quickstart) and the [`AddressInput` page](https://dk-address.dyrhoi.com/docs/address-input) cover styling, forms and server rendering.
 
 ## Packages
 
@@ -57,7 +57,7 @@ The three packages share one version.
 
 ## Moving from DAWA
 
-DAWA has shut down. [Skift fra DAWA](https://dk-address.dyrhoi.com/docs/guides/dawa) ("Switch from DAWA") shows how to move a field that used DAWA's autocomplete.
+DAWA has shut down. [Skift fra DAWA til KDS Adressevælger](https://dk-address.dyrhoi.com/blog/skift-fra-dawa), a blog post in Danish, shows how to move a field that used DAWA's autocomplete.
 
 ## Contributing
 

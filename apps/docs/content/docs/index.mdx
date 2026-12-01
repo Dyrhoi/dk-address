@@ -1,6 +1,6 @@
 ---
-title: Introduktion
-description: Dansk adresse-autocomplete til React, bygget på KDS Adressevælger, der har afløst DAWA's autocomplete.
+title: Introduction
+description: Danish address autocomplete for React, built on KDS Adressevælger, the replacement for DAWA's autocomplete.
 references:
   - title: KDS Adressevælger
     href: https://confluence.kds.dk/spaces/ADV/pages/234782998/Adressev%C3%A6lger+Adressevask
@@ -9,85 +9,85 @@ references:
 
 import { ArrowRightLeft, Blocks, Palette, Route, Rocket } from "lucide-react";
 
-dk-address er et adressefelt til danske adresser. Man skriver et vejnavn, vælger et husnummer og en etage og dør, og din app får hele adressen med id, postnummer, kommune og position.
+dk-address is an address field for Danish addresses. People type a street name, pick a house number, then a floor and door, and your app gets the whole address with its id, postcode, municipality and position.
 
 <Cards>
   <Card
     icon={<ReferenceIcon icon="shadcn" />}
     title="shadcn/ui"
     href="/docs/blocks/shadcn"
-    description="Et stylet felt, du kopierer ind i components/ui og selv ejer."
+    description="A styled field you copy into components/ui and own."
   />
   <Card
     icon={<ReferenceIcon icon="antd" />}
     title="Ant Design"
     href="/docs/blocks/antd"
-    description="En AutoComplete, der virker som kontrol i et Form.Item, med adressens id som værdi."
+    description="An AutoComplete that works as a control in a Form.Item, with the address id as its value."
   />
   <Card
     icon={<Palette />}
-    title="Tailwind eller din egen CSS"
+    title="Tailwind or your own CSS"
     href="/docs/guides/styling"
-    description="Style de ustylede dele, og pak dem ind i din egen feltkomponent."
+    description="Style the unstyled parts and wrap them in your own field component."
   />
   <Card
     icon={<Blocks />}
-    title="MUI, Mantine og andre"
+    title="MUI, Mantine and others"
     href="/docs/guides/component-libraries"
-    description="Styr dit komponentbiblioteks egen autocomplete med en hook."
+    description="Drive your component library's own autocomplete with a hook."
   />
 </Cards>
 
-## Kom i gang
+## Get started
 
-Installér pakken, og vis et felt i to trin. Se derefter, hvad der sker, når nogen vælger et forslag:
+Install the package and show a field in two steps, then see what happens when someone picks a suggestion:
 
 <Cards>
   <Card
     icon={<Rocket />}
-    title="Kom i gang"
+    title="Quickstart"
     href="/docs/quickstart"
-    description="Installér @dk-address/react, og vis et adressefelt, der virker."
+    description="Install @dk-address/react and show an address field that works."
   />
   <Card
     icon={<Route />}
-    title="Sådan virker det"
+    title="How it works"
     href="/docs/how-it-works"
-    description="Hvordan feltet fører folk fra et vejnavn til en hel adresse."
+    description="How the field takes people from a street name to a whole address."
   />
   <Card
     icon={<ArrowRightLeft />}
-    title="Skift fra DAWA"
-    href="/docs/guides/dawa"
-    description="Flyt et adressefelt fra DAWA's autocomplete over på Adressevælgeren."
+    title="Moving from DAWA"
+    href="/blog/skift-fra-dawa"
+    description="A walkthrough in Danish, from dawa-autocomplete2 to dk-address."
   />
 </Cards>
 
-## Hvad er KDS Adressevælger?
+## What KDS Adressevælger is
 
-KDS Adressevælger er adressesøgningen fra Klimadatastyrelsen (KDS). Den søger i Danmarks Adresseregister (DAR) og har afløst DAWA's autocomplete, efter DAWA lukkede 1. oktober 2026. Nye og ændrede adresser kan findes dagen efter, de er registreret.
+KDS Adressevælger is the address search from Klimadatastyrelsen (KDS), the Danish agency that also ran DAWA. It searches the Danish Address Register (DAR) and replaced DAWA's autocomplete when DAWA shut down on 1 October 2026. New and changed addresses become searchable the day after they're registered.
 
-Du skal ikke oprette dig. Indtil KDS indfører brugerstyring, bruger alle den samme fælles token, og dk-address sender den for dig.
+There's no sign-up. Until KDS adds user management, everyone uses the same shared token, and dk-address sends it for you.
 
-## Det lægger dk-address oven på
+## What dk-address adds
 
-KDS sender forslag, men der skal mere end en liste til et felt, folk kan udfylde. dk-address klarer:
+KDS returns suggestions, but a field people can fill in needs more than a list. dk-address adds:
 
-- **Markørens placering**: vælger man en vej, står markøren dér, hvor husnummeret skal stå (`Vesterbrogade |, 1620 København V`), og vælger man et husnummer, står den dér, hvor etage og dør skal stå. KDS' egen komponent gør ingen af delene.
-- **Husnumre på begyndelsen**: KDS finder kun hele husnumre, så `2` finder intet på vej til `28`. Når en vej er valgt, matcher dk-address vejens husnumre, mens man skriver.
-- **Typede resultater**: én `Suggestion`-type med engelske feltnavne i stedet for KDS' fem forskellige svarformater, og fejl, du kan fange, i stedet for dansk fejltekst.
-- **Din brugerflade**: ustylede dele, der tager din `className`, færdige blokke til shadcn/ui og Ant Design eller en hook til ethvert andet autocomplete-felt.
+- **Caret placement**: after a street, the caret waits where the house number goes (`Vesterbrogade |, 1620 København V`), and after a house number, where the floor and door go. KDS' own component does neither.
+- **House numbers by prefix**: KDS only matches whole house numbers, so `2` finds nothing on the way to `28`. Once a street is picked, dk-address matches the street's house numbers as people type.
+- **Typed results**: one `Suggestion` type with English field names instead of KDS' five response shapes, and errors you can catch instead of Danish error text.
+- **Your UI**: unstyled parts that take your `className`, ready-made blocks for shadcn/ui and Ant Design, or a hook for any other autocomplete.
 
-KDS udgiver også sin egen JavaScript-komponent. [Sammenlignet med KDS' komponent](/docs/kds-component) stiller de to op side om side, fra installation til hvad din kode afhænger af.
+KDS also publishes its own JavaScript component. [dk-address og KDS' egen komponent](/blog/kds-komponent), a post in Danish, compares the two from installation to what your code depends on.
 
-## Pakker
+## Packages
 
-De fleste apps installerer kun `@dk-address/react`. Den tager de to andre med:
+Most apps install only `@dk-address/react`, which brings the other two:
 
-| Pakke                | Brug den til                                         |
-| -------------------- | ---------------------------------------------------- |
-| `@dk-address/react`  | At vise adressefeltet i React                        |
-| `@dk-address/core`   | At få samme opførsel uden React                      |
-| `@dk-address/client` | At kalde KDS selv, med engelske typer og typede fejl |
+| Package              | Use it to                                              |
+| -------------------- | ------------------------------------------------------ |
+| `@dk-address/react`  | Show the address field in React                        |
+| `@dk-address/core`   | Get the same behaviour without React                   |
+| `@dk-address/client` | Call KDS yourself, with English types and typed errors |
 
-Vil du importere fra `core` eller `client` i en React-app, fx `createClient()` i dine tests, så tilføj også den pakke til dine dependencies.
+To import from `core` or `client` in a React app, for example `createClient()` in your tests, add that package to your dependencies too.

@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { usePathname } from "fumadocs-core/framework";
 import { useFumadocsLoader } from "fumadocs-core/source/client";
@@ -25,8 +25,20 @@ import { baseOptions } from "@/lib/layout.shared";
 import { pageHead, pageTitle } from "@/lib/shared";
 import { docs, source } from "@/lib/source";
 
+/** Pages that moved, by their old path under `/docs`, so old links keep working. */
+const moved: Record<string, string> = {
+  "guides/address-input": "/docs/address-input",
+  "reference/address-input": "/docs/address-input#api-reference",
+  "guides/dawa": "/blog/skift-fra-dawa",
+  "kds-component": "/blog/kds-komponent",
+};
+
 export const Route = createFileRoute("/docs/$")({
   component: Page,
+  beforeLoad: ({ params }) => {
+    const to = moved[params._splat ?? ""];
+    if (to) throw redirect({ href: to, statusCode: 301 });
+  },
   loader: async ({ params }) => {
     const slugs = params._splat?.split("/") ?? [];
     const data = await serverLoader({ data: slugs });

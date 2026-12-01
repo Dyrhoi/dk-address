@@ -1,14 +1,29 @@
 ---
 title: Client
-description: Typerne i @dk-address/client, en typet klient til KDS Adressevælger.
+description: The types in @dk-address/client, a typed client for KDS Adressevælger.
 references:
-  - title: KDS' søge-API
+  - title: KDS search API
     href: https://confluence.kds.dk/spaces/ADV/pages/244318431/Adressev%C3%A6lger+-+Fonetisk+s%C3%B8gning
     icon: kds
-  - title: KDS' opslags-API
+  - title: KDS lookup API
     href: https://confluence.kds.dk/spaces/ADV/pages/246743156/Adressev%C3%A6lger+-+Opslag+med+ID
     icon: kds
 ---
+
+| Export                                          | What it is                                                            |
+| ----------------------------------------------- | --------------------------------------------------------------------- |
+| [`createClient`](#createclient)                 | Creates a client for KDS' search and lookup endpoints                 |
+| [`ClientOptions`](#clientoptions)               | The client's options: token, `fetch` and base URL                     |
+| [`AdressevaelgerClient`](#adressevaelgerclient) | The client's methods: `search` and the lookups by id                  |
+| [`SearchOptions`](#searchoptions)               | The options a search takes                                            |
+| [`suggestionKey`](#suggestionkey)               | A stable key for a suggestion, since two of the five types have no id |
+| [`Suggestion`](#suggestion)                     | What a search returns, one of five types                              |
+| [`Address`](#address)                           | A whole address, down to floor and door                               |
+| [`AccessAddress`](#accessaddress)               | A house number, or entrance                                           |
+| [`Street`](#street)                             | A street in one postcode                                              |
+| [`PostalCode`](#postalcode)                     | A postcode and its name                                               |
+| [`Position`](#position)                         | A point in ETRS89 / UTM zone 32N                                      |
+| [`AdressevaelgerError`](#adressevaelgererror)   | What a failed call throws                                             |
 
 ## createClient
 

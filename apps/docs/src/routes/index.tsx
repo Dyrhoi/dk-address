@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { HomeLayout } from "fumadocs-ui/layouts/home";
 import { LandingHero } from "@/components/landing/landing-hero";
 import { LandingSections } from "@/components/landing/landing-sections";
-import { baseOptions } from "@/lib/layout.shared";
+import { baseOptions, danishLinks } from "@/lib/layout.shared";
 import { pageHead, pageTitle } from "@/lib/shared";
 
 export const Route = createFileRoute("/")({
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   return (
-    <HomeLayout {...baseOptions()} links={[{ text: "Dokumentation", url: "/docs" }]}>
+    <HomeLayout {...baseOptions()} links={danishLinks}>
       <main className="flex flex-col">
         <LandingHero />
         <LandingSections />

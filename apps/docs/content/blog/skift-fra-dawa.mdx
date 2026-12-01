@@ -1,6 +1,8 @@
 ---
-title: Skift fra DAWA til Adressevælger
-description: DAWA lukkede 1. oktober 2026, og dermed også DAWA's autocomplete. Sådan flytter du et adressefelt i React over på KDS Adressevælger.
+title: Skift fra DAWA til KDS Adressevælger
+description: DAWA lukkede 1. oktober 2026, og dawa-autocomplete2 giver ikke længere forslag. Sådan flytter du et adressefelt over på KDS Adressevælger med dk-address.
+date: 2026-12-01
+authors: [dyrhoi]
 references:
   - title: KDS Adressevælger
     href: https://confluence.kds.dk/spaces/ADV/pages/234782998/Adressev%C3%A6lger+Adressevask
@@ -9,21 +11,34 @@ references:
     href: https://github.com/SDFIdk/dawa-autocomplete2
 ---
 
-Klimadatastyrelsen (KDS) lukkede DAWA, Danmarks Adressers Web API, den 1. oktober 2026. Adressefelter, der søger i DAWA, som `dawa-autocomplete2`, virker ikke længere. DAWA's autocomplete er afløst af KDS Adressevælger: et nyt API, der søger i de samme adresser fra Danmarks Adresseregister (DAR).
+Klimadatastyrelsen (KDS) lukkede DAWA, Danmarks Adressers Web API, den 1. oktober 2026. Adressefelter, der søgte i DAWA, som `dawa-autocomplete2`, giver ikke længere forslag. Afløseren er KDS Adressevælger: et nyt API, der søger i de samme adresser fra Danmarks Adresseregister (DAR).
 
-dk-address er et adressefelt til React, bygget på Adressevælgeren. Denne side er til dig, der skal skifte et DAWA-felt ud.
+dk-address er et adressefelt til React, bygget på Adressevælgeren. Her kan du se, hvad der er anderledes, og hvordan du skifter et felt ud. Dokumentationen til dk-address er på engelsk ligesom koden, så linkene herfra fører til engelske sider.
+
+## Prøv feltet
+
+<DemoPreview
+  name="quickstart"
+  caption="Skriv “Vesterbrog”, og vælg den første vej. Skriv 28, og vælg en lejlighed. Under feltet står den adresse, din app får."
+>
+
+<include>../../src/components/demos/quickstart-demo.tsx</include>
+
+</DemoPreview>
 
 ## Det er anderledes i Adressevælgeren
 
-- **Et nyt API og et nyt svarformat.** Adressevælgeren har sine egne endpoints på `adressevaelger.dk`. DAWA's felter som `husnr`, `etage` og `postnrnavn` hedder noget andet, og flere af dem ligger i indlejrede objekter.
-- **De samme id'er.** Adresser og adgangsadresser har de samme id'er som i DAWA, fordi begge bruger id'erne fra DAR. Id'er, du har gemt fra DAWA, kan slås op i Adressevælgeren.
-- **Koordinater i UTM.** DAWA svarede som standard med længde- og breddegrad (WGS84). Adressevælgeren svarer kun i ETRS89 / UTM zone 32N (EPSG:25832), så et kort, der bruger længde- og breddegrad, skal have positionen omregnet.
-- **En token.** Adressevælgeren kræver en token. dk-address sender KDS' fælles token som standard, så du behøver ikke en API-nøgle.
-- **Husnumre skal matche helt.** Hos KDS finder `Vesterbrogade 2, 1620` ikke nummer 28. dk-address matcher vejens husnumre på begyndelsen, når en vej er valgt. [Sådan søger KDS](/docs/kds-api) har flere forskelle.
+- **Nyt API og nyt svarformat.** Adressevælgeren har sine egne endpoints på `adressevaelger.dk`. DAWA's felter som `husnr`, `etage` og `postnrnavn` hedder noget andet, og flere af dem ligger i indlejrede objekter.
+- **Samme id'er.** Adresser og adgangsadresser har de samme id'er som i DAWA, fordi begge tager dem fra DAR. Id'er, du har gemt fra DAWA, kan slås op i Adressevælgeren.
+- **Koordinater i UTM.** DAWA svarede som standard med længde- og breddegrad (WGS84). Adressevælgeren svarer kun i ETRS89 / UTM zone 32N (EPSG:25832), så et kort, der bruger længde- og breddegrad, skal have positionen regnet om.
+- **En token.** Adressevælgeren kræver en token. Indtil KDS indfører brugerstyring, bruger alle den samme fælles token, og dk-address sender den for dig.
+- **Husnumre skal skrives helt.** KDS finder ikke nummer 28, når der står `Vesterbrogade 2, 1620`. Når en vej er valgt, henter dk-address vejens husnumre, så `2` også finder 28.
+
+[How KDS searches](/docs/kds-api) beskriver flere ting, der overrasker, når man skriver.
 
 ## Fra dawa-autocomplete2 til dk-address
 
-Med `dawa-autocomplete2` koblede du komponenten på et input-felt og fik den valgte adresse i `select`:
+Med `dawa-autocomplete2` koblede du komponenten på et input og fik adressen i `select`:
 
 ```js title="Før: dawa-autocomplete2"
 dawaAutocomplete.dawaAutocomplete(document.getElementById("adresse"), {
@@ -33,7 +48,7 @@ dawaAutocomplete.dawaAutocomplete(document.getElementById("adresse"), {
 });
 ```
 
-Med dk-address er feltet en React-komponent, og den valgte adresse kommer i `onSelect`, når detaljerne er hentet:
+Med dk-address er feltet en React-komponent. Adressen kommer i `onSelect`, når detaljerne er hentet:
 
 ```npm
 npm i @dk-address/react
@@ -55,7 +70,7 @@ export function AddressField() {
 }
 ```
 
-Feltet har ingen styling endnu. [Style feltet](/docs/guides/styling) viser, hvordan du styler delene, og bruger du shadcn/ui eller Ant Design, er der færdige blokke til [shadcn/ui](/docs/blocks/shadcn) og [Ant Design](/docs/blocks/antd).
+Feltet er ustylet. [Style the field](/docs/guides/styling) viser, hvordan du styler det. Bruger du shadcn/ui eller Ant Design, er der færdige blokke til [shadcn/ui](/docs/blocks/shadcn) og [Ant Design](/docs/blocks/antd).
 
 ### Indstillinger
 
@@ -65,7 +80,7 @@ Feltet har ingen styling endnu. [Style feltet](/docs/guides/styling) viser, hvor
 | `adgangsadresserOnly: true`      | `kind: "accessAddress"`                                   |
 | `params: { kommunekode: "101" }` | `municipalityCodes: ["0101"]`, med fire cifre             |
 | `id: "…"`                        | `selectById(id)` fra `useAddressInput()`                  |
-| `fuzzy`                          | Ingen indstilling: Adressevælgeren søger fonetisk         |
+| `fuzzy`                          | Ingen indstilling: Adressevælgeren søger altid fonetisk   |
 | `selected()`                     | `useAddressInput().state.selection`                       |
 | `destroy()`                      | Ikke nødvendig: feltet rydder op, når det unmountes       |
 | CSS-klasser som `.dawa-selected` | Din `className` på hver del                               |
@@ -90,11 +105,11 @@ Feltet har ingen styling endnu. [Style feltet](/docs/guides/styling) viser, hvor
 | `x`, `y` (WGS84)      | `accessAddress.position` (EPSG:25832) |
 | `selected.tekst`      | `label`                               |
 
-Med `kind: "accessAddress"` er `selection.details` selve adgangsadressen, så felterne ligger direkte på den: `streetName`, `houseNumber`, `postalCode` og så videre. Mangler du et felt, ligger svaret fra KDS urørt i `raw`.
+Med `kind: "accessAddress"` er `selection.details` selve adgangsadressen, så felterne ligger direkte på den: `streetName`, `houseNumber`, `postalCode` og så videre. Mangler du et felt, ligger KDS' svar uændret i `raw`.
 
 ## Gemte DAWA-id'er
 
-Id'erne er de samme, så du kan beholde dem i din database. I en redigeringsformular udfylder `selectById` feltet ud fra et gemt id uden at åbne listen eller flytte fokus:
+Id'erne er de samme, så du kan beholde dem i din database. I en redigeringsformular udfylder `selectById` feltet fra et gemt id. Listen åbner ikke, og fokus flytter sig ikke:
 
 ```tsx
 import { AddressInput, useAddressInput } from "@dk-address/react";
@@ -122,7 +137,7 @@ export function EditAddress({ savedId }: { savedId: string }) {
 }
 ```
 
-På serveren slår `@dk-address/client` et gemt id op. `getAddress` giver `null`, hvis KDS ikke kender id'et:
+På serveren slår du et gemt id op med `@dk-address/client`. `getAddress` giver `null`, hvis KDS ikke kender id'et:
 
 ```ts
 import { createClient } from "@dk-address/client";
@@ -133,7 +148,7 @@ const address = await client.getAddress(savedId);
 
 ## Kort og koordinater
 
-DAWA's `x` og `y` var længde- og breddegrad. dk-address giver positionen i UTM zone 32N, ligesom Adressevælgeren. Skal et kort som Leaflet eller Google Maps bruge længde- og breddegrad, kan du omregne med [proj4](https://www.npmjs.com/package/proj4):
+DAWA's `x` og `y` var længde- og breddegrad. dk-address giver positionen i UTM zone 32N, ligesom Adressevælgeren. Skal et kort som Leaflet eller Google Maps have længde- og breddegrad, kan du regne om med [proj4](https://www.npmjs.com/package/proj4):
 
 ```ts
 import proj4 from "proj4";
@@ -151,8 +166,8 @@ if (position) {
 
 ## Uden React eller uden bundler
 
-- **Uden React.** [Brug feltet uden React](/docs/guides/vanilla) kobler samme søgning og markørhåndtering til dit eget input, og [Kald KDS direkte](/docs/guides/client) viser den typede klient til Adressevælgerens API, også på serveren.
-- **Uden bundler.** Hentede du `dawa-autocomplete2` med et script-tag fra Dataforsyningens CDN, er KDS' egen komponent det nemmeste skift: ét script og ét stylesheet. dk-address installeres fra npm. [Sammenlignet med KDS' komponent](/docs/kds-component) sammenligner de to.
+- **Uden React.** `@dk-address/core` har den samme søgning og markørhåndtering uden React. [Use it without React](/docs/guides/vanilla) viser, hvordan du kobler den til dit eget input, og [Call KDS directly](/docs/guides/client) viser den typede klient til Adressevælgerens API, også på serveren.
+- **Uden bundler.** Hentede du `dawa-autocomplete2` med et script-tag fra Dataforsyningens CDN, er KDS' egen komponent det mindste skift: ét script og ét stylesheet. dk-address installeres fra npm. [dk-address og KDS' egen komponent](/blog/kds-komponent) sammenligner de to.
 
 ## Andre dele af DAWA
 

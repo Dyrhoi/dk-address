@@ -61,8 +61,8 @@ function Hero() {
     <section className="mx-auto w-full max-w-6xl px-4 pt-16 pb-12 sm:px-6 lg:pt-28 lg:pb-16">
       {/* A wide headline, then the subline on the left and the actions on the right. */}
       <Link
-        to="/docs/$"
-        params={{ _splat: "guides/dawa" }}
+        to="/blog/$slug"
+        params={{ slug: "skift-fra-dawa" }}
         className="mb-6 inline-flex items-center gap-1.5 rounded-full border bg-fd-card px-3 py-1 text-sm text-fd-muted-foreground transition-colors duration-150 hover:text-fd-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fd-ring"
       >
         DAWA er lukket. Sådan skifter du

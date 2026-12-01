@@ -1,13 +1,13 @@
 ---
-title: Brug dit komponentbibliotek
-description: Styr Ant Designs, MUI's eller Mantines egen autocomplete med adresselageret.
+title: Use your component library
+description: Drive the autocomplete from Ant Design, MUI or Mantine with the address store.
 ---
 
-Denne guide kobler adressesøgningen til en autocomplete, dit komponentbibliotek allerede har, som Ant Designs `AutoComplete`, MUI's `Autocomplete` eller Mantines `Autocomplete`. Styler du selv det hele, fx med shadcn/ui, så følg [Style feltet](/docs/guides/styling) i stedet.
+This guide connects the address search to an autocomplete your component library already has, like Ant Design's `AutoComplete`, MUI's `Autocomplete` or Mantine's `Autocomplete`. If you style everything yourself, for example with shadcn/ui, follow [Style the field](/docs/guides/styling) instead.
 
-## Kobl hooken på
+## Connect the hook
 
-Dit biblioteks autocomplete klarer allerede ARIA, tastaturet, popuppen og stylingen. Vis ikke vores ved siden af; styr dit eget med lageret i stedet. [`useAddressAutosuggest(options)`](/docs/reference/hooks#useaddressautosuggest) viser intet og returnerer `{ state, store, inputRef }`:
+Your library's autocomplete already handles ARIA, the keyboard, the popup and the styling. Don't render ours next to it; drive yours with the store instead. [`useAddressAutosuggest(options)`](/docs/reference/hooks#useaddressautosuggest) renders nothing and returns `{ state, store, inputRef }`:
 
 ```tsx
 import { suggestionKey, useAddressAutosuggest } from "@dk-address/react";
@@ -15,35 +15,35 @@ import { suggestionKey, useAddressAutosuggest } from "@dk-address/react";
 const { state, store, inputRef } = useAddressAutosuggest({ kind: "address" });
 ```
 
-Forbind det derefter med dit biblioteks props:
+Then connect it to your library's props:
 
-| Lager                               | Typisk prop på en autocomplete                                                |
-| ----------------------------------- | ----------------------------------------------------------------------------- |
-| `state.value`                       | den styrede tekst i inputtet (`value`, `inputValue`)                          |
-| `store.setInput(text)`              | callbacken for skrivning (`onSearch`, `onInputChange`)                        |
-| `state.suggestions`                 | `options`, med nøglen `suggestionKey(suggestion)` og den tekst, du vil        |
-| `store.select(suggestion)`          | callbacken for valg (`onSelect`, `onChange` med et valgt forslag)             |
-| `state.open`, `store.setOpen(open)` | styret `open` og dens callback                                                |
-| `state.status`                      | indhold ved indlæsning og ingen resultater                                    |
-| `inputRef`                          | det rigtige `<input>`-element, så markøren flytter ind i hullet efter et valg |
-| `state.selection`                   | formularens værdi, som regel `state.selection.details.id`                     |
+| Store                               | Typical autocomplete prop                                                    |
+| ----------------------------------- | ---------------------------------------------------------------------------- |
+| `state.value`                       | The controlled input text (`value`, `inputValue`)                            |
+| `store.setInput(text)`              | The typing callback (`onSearch`, `onInputChange`)                            |
+| `state.suggestions`                 | `options`, keyed by `suggestionKey(suggestion)`, with whatever text you want |
+| `store.select(suggestion)`          | The pick callback (`onSelect`, or `onChange` with a picked option)           |
+| `state.open`, `store.setOpen(open)` | The controlled `open` and its callback                                       |
+| `state.status`                      | What to show while loading and when nothing is found                         |
+| `inputRef`                          | The real `<input>` element, so the caret moves into the gap after a pick     |
+| `state.selection`                   | The form's value, usually `state.selection.details.id`                       |
 
-## Undgå de typiske faldgruber
+## Avoid the usual traps
 
-Autocompletes i biblioteker går ud fra, at de ejer teksten og popuppen. Her støder det sammen med adressesøgningen, og sådan klarer [Ant Design-blokken](/docs/blocks/antd) det hver gang:
+Library autocompletes assume they own the text and the popup. That clashes with the address search, and this is how the [Ant Design block](/docs/blocks/antd) handles each clash:
 
-- **Hold skrivning og valg adskilt.** Ant Design og andre kalder også deres change-handler med det valgte forslags værdi. Send kun skrivning til `setInput`, ellers havner forslagets nøgle i inputtet.
-- **Slå bibliotekets filtrering fra.** KDS har allerede filtreret resultaterne (`filterOption={false}`, `filterOptions={(options) => options}`…).
-- **Biblioteket lukker popuppen efter hvert valg.** Når et valg kun forfiner teksten (en vej, et husnummer), holder lageret listen åben. Ignorer bibliotekets ønske om at lukke efter et valg; det kan komme en render senere, ikke i samme tick.
-- **Lyt efter valget, ikke tekstændringen.** Vælger man et forslag, hvis tekst er den samme som den nuværende, ændrer teksten sig måske slet ikke.
-- **Find det rigtige input.** Brug bibliotekets ref, et sted til input-props (`inputProps`, `renderInput`) eller `nativeElement.querySelector("input")`, og sæt det på `inputRef.current`.
-- **Brug adressens id som formularens værdi.** Meld id'et, når der er valgt en hel adresse, og `undefined`, når teksten rettes; udfyld fra et id med `store.selectById(id)`.
+- **Keep typing and picking apart.** Ant Design and others also call their change handler with the picked option's value. Send only typing to `setInput`, or the option's key ends up in the input.
+- **Turn off the library's filtering.** KDS has already filtered the results (`filterOption={false}`, `filterOptions={(options) => options}`…).
+- **Ignore the library closing the popup after a pick.** When a pick only refines the text (a street, a house number), the store keeps the list open. The library's request to close can come a render later, not in the same tick.
+- **Listen for the pick, not the text change.** Picking a suggestion whose text matches the current text may not change the text at all.
+- **Find the real input.** Use the library's ref, a slot for input props (`inputProps`, `renderInput`) or `nativeElement.querySelector("input")`, and set it on `inputRef.current`.
+- **Use the address id as the form's value.** Report the id once a whole address is picked, and `undefined` when the text is edited. Prefill from an id with `store.selectById(id)`.
 
-## Start fra en blok
+## Start from a block
 
-Blokke er filer, du kopierer ind i din app og selv ejer. Hver af dem er testet mod en rigtig version af sit bibliotek og har en levende demo:
+Blocks are files you copy into your app and own. Each is tested against a real version of its library and has a live demo:
 
-| Blok                             | Det får du                                                                                                            |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| [Ant Design](/docs/blocks/antd)  | `AutoComplete` fra Ant Design 6, der virker som kontrol i et `Form.Item`, med adressens id som værdi                  |
-| [shadcn/ui](/docs/blocks/shadcn) | `AddressInput` stylet med dit shadcn/ui-tema. Ikke en autocomplete fra et bibliotek: det er de ustylede dele, stylet. |
+| Block                            | What you get                                                                                                      |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| [Ant Design](/docs/blocks/antd)  | Ant Design 6's `AutoComplete`, working as a control in a `Form.Item`, with the address id as its value            |
+| [shadcn/ui](/docs/blocks/shadcn) | `AddressInput` styled with your shadcn/ui theme. It isn't a library autocomplete: it's the unstyled parts, styled |

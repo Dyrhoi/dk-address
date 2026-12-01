@@ -1,25 +1,26 @@
 ---
-title: Style feltet
-description: Til shadcn/ui, Tailwind, CSS-moduler eller håndskrevet CSS. Style de ustylede dele, og pak dem ind én gang i din egen feltkomponent.
+title: Style the field
+description: For shadcn/ui, Tailwind, CSS modules or hand-written CSS. Style the unstyled parts, and wrap them once in your own field component.
 ---
 
-Denne guide er til apps, der selv styler alt, med Tailwind, CSS-moduler eller almindelig CSS. `AddressInput` er i samme ånd som shadcn/ui: ustylede dele, der allerede klarer opførslen (ARIA, tastatur, fokus, placering af popuppen, hullerne til markøren og søgningen i KDS), i din egen komponent, som du styler og ejer. Den kommer uden styles, ikoner og tekster.
+This guide is for apps that style everything themselves, with Tailwind, CSS modules or plain CSS. `AddressInput` works like shadcn/ui: unstyled parts that already handle the behaviour (ARIA, keyboard, focus, popup placement, the caret gaps and the KDS search), inside your own component that you style and own. It ships without styles, icons or text.
 
-Du bygger et `AddressField` som det herunder. Bruger du shadcn/ui, er [shadcn/ui-blokken](/docs/blocks/shadcn) et færdigt et, stylet med dit temas tokens. Har dit komponentbibliotek sin egen autocomplete, som Ant Design, så se [Komponentbiblioteker](/docs/guides/component-libraries) i stedet.
+By the end you'll have an `AddressField` like the one below. If you use shadcn/ui, the [shadcn/ui block](/docs/blocks/shadcn) is a finished one, styled with your theme's tokens. If your component library has its own autocomplete, like Ant Design, follow [Use your component library](/docs/guides/component-libraries) instead.
 
-<DemoPreview name="design-system">
+<DemoPreview
+  name="design-system"
+  caption="Pick an address in both fields, clear one of them, and press Gem to see the validation. The billing address starts filled in from a saved id."
+>
 
 <include>../../../src/components/demos/design-system/address-field.tsx</include>
 
 </DemoPreview>
 
-Prøv begge felter: vælg en adresse, ryd et af dem, og tryk på **Gem** for at se valideringen. Læg mærke til, at faktureringsadressen er udfyldt på forhånd fra et gemt id.
+## 1. Choose a shape
 
-## 1. Vælg en form
+You can wrap the parts in two ways. Start with the first, unless product teams need to rearrange the parts.
 
-Der er to måder at pakke den ind på. Start med den første, medmindre produktteams skal kunne flytte rundt på delene.
-
-**En feltkomponent.** Ét `AddressField` med dine props (`label`, `description`, `error`) og delene sat sammen indeni. Appkoden kan ikke sætte delene forkert sammen, og designsystemet ejer hver detalje. Eksemplet ovenfor har den form. Send `AddressInputProps` videre, så `kind`, `onSelect`, `municipalityCodes` og resten stadig virker:
+**One field component.** A single `AddressField` with your props (`label`, `description`, `error`) and the parts put together inside. App code can't put the parts together wrong, and the design system owns every detail. The example above has this shape. Pass `AddressInputProps` through, so `kind`, `onSelect`, `municipalityCodes` and the rest still work:
 
 ```tsx
 export interface AddressFieldProps extends Omit<AddressInputProps, "children"> {
@@ -29,7 +30,7 @@ export interface AddressFieldProps extends Omit<AddressInputProps, "children"> {
 }
 ```
 
-**Stylede dele.** Eksportér hver del igen med dine klasser, som shadcn gør, når produktteams skal kunne flytte rundt på delene. En dels `className` kan være en streng eller en funktion af dens tilstand, så flet din sammen med kalderens med en lille hjælpefunktion:
+**Styled parts.** Export each part again with your classes, the way shadcn does, so product teams can rearrange them. A part's `className` can be a string or a function of its state, so merge yours with the caller's in a small helper:
 
 ```tsx
 import { AddressInput, type AddressInputItemProps } from "@dk-address/react";
@@ -61,19 +62,11 @@ export function AddressItem({ className, ...props }: AddressInputItemProps) {
 export const AddressRoot = AddressInput;
 ```
 
-## 2. Style med dine tokens
+## 2. Style with your tokens
 
-Hver del tager `className` og `style` og sender sit elements props videre, så brug den måde at style på, dit designsystem allerede bruger. Delene sætter attributter for deres tilstand, som du kan style efter:
+Each part takes `className` and `style` and passes its element's props through, so style it the way your design system already does. The parts set data attributes for their state, listed under [Styling](/docs/address-input#styling) on the AddressInput page.
 
-| Del       | Attributter                                                                        |
-| --------- | ---------------------------------------------------------------------------------- |
-| `Control` | `data-open`, `data-loading`                                                        |
-| `Input`   | `data-open`, `data-disabled`                                                       |
-| `Clear`   | `data-disabled`                                                                    |
-| `Popup`   | `data-open`, `data-side`, `data-align`, `data-starting-style`, `data-ending-style` |
-| `Item`    | `data-highlighted`, `data-disabled`, `data-type`                                   |
-
-`className` og `style` kan også være funktioner af delens tilstand, fx `className={(state) => (state.highlighted ? "item item--active" : "item")}`. [AddressInput-referencen](/docs/reference/address-input#state) viser tilstanden for hver del.
+`className` and `style` can also be functions of the part's state, like `className={(state) => (state.highlighted ? "item item--active" : "item")}`. The [State](/docs/address-input#state) table lists what each part passes.
 
 **Tailwind**
 
@@ -84,7 +77,7 @@ Hver del tager `className` og `style` og sender sit elements props videre, så b
 />
 ```
 
-**Almindelig CSS eller CSS-moduler**
+**Plain CSS or CSS modules**
 
 ```css
 .item[data-highlighted] {
@@ -106,19 +99,19 @@ Hver del tager `className` og `style` og sender sit elements props videre, så b
 }
 ```
 
-**Placering af popuppen.** `Popup` flugter med `Control`, når du viser en, så et ikon eller padding inde i boksen ikke flytter den, og ellers med inputtet. Den vender om, når der ikke er plads, og tager `side`, `align`, `sideOffset`, `alignOffset`, `collisionPadding` og `anchor`. Den sætter `--anchor-width`, bredden af det, den flugter med, og `--available-height`, pladsen til kanten af viewporten. Animér den med `data-starting-style` og `data-ending-style`; den venter på din transition, før den fjernes.
+**Popup placement.** `Popup` lines up with `Control` when you render one, so an icon or padding inside the box doesn't shift it. Otherwise it lines up with the input. It flips when there's no room, and takes `side`, `align`, `sideOffset`, `alignOffset`, `collisionPadding` and `anchor`. It sets `--anchor-width`, the width of what it lines up with, and `--available-height`, the room left to the edge of the viewport. Animate it with `data-starting-style` and `data-ending-style`; it waits for your transition before it unmounts.
 
-## 3. Vis forslagene på din måde
+## 3. Show suggestions your way
 
-`List` giver dig hvert forslag; vis det, som dit designsystem viser rækker i en liste. `suggestion.type` fortæller, hvad det er, og er et godt sted til et ikon og et hint:
+`List` hands you each suggestion; render it the way your design system renders list rows. `suggestion.type` says what it is, which makes it a good place for an icon and a hint:
 
-| `type`             | Det er                                  | Godt hint                                      |
-| ------------------ | --------------------------------------- | ---------------------------------------------- |
-| `streetName`       | Et vejnavn, endnu uden postnummer       | "Vej"                                          |
-| `streetNameNumber` | Vejnavn og nummer på tværs af postnumre | "Vej og nummer"                                |
-| `street`           | En vej i ét postnummer                  | `` `${suggestion.accessAddressCount} numre` `` |
-| `accessAddress`    | En adgangsadresse                       | "Husnummer"                                    |
-| `address`          | En hel adresse med etage og dør         | (intet, det er svaret)                         |
+| `type`             | What it is                                | Hint                                           |
+| ------------------ | ----------------------------------------- | ---------------------------------------------- |
+| `streetName`       | A street name, not yet tied to a postcode | "Vej"                                          |
+| `streetNameNumber` | A street name and number across postcodes | "Vej og nummer"                                |
+| `street`           | A street in one postcode                  | `` `${suggestion.accessAddressCount} numre` `` |
+| `accessAddress`    | An access address                         | "Husnummer"                                    |
+| `address`          | A whole address with floor and door       | (none, it's the answer)                        |
 
 ```tsx
 <AddressInput.List>
@@ -131,28 +124,28 @@ Hver del tager `className` og `style` og sender sit elements props videre, så b
 </AddressInput.List>
 ```
 
-## 4. Hjælp folk gennem trinene
+## 4. Guide people through the steps
 
-Et valg af en vej eller et husnummer afslutter ikke feltet: teksten skrives om, og markøren flytter ind i et hul (`Vesterbrogade |, 1620 København V`). Hjælp folk med at opdage det:
+Picking a street or a house number doesn't finish the field. The text is rewritten, and the caret moves into a gap (`Vesterbrogade |, 1620 København V`). Help people notice:
 
-- **Hints til hullet.** `useAddressInput().state.slot` fortæller, hvad hullet mangler (`houseNumber` eller `unit`), og hvad der er skrevet indtil nu. Eksemplets `GapHint` viser en linje hjælp, mens hullet er tomt, i en `aria-live`-region.
-- **Indlæsning og ingen resultater.** Læg `Status` i popuppen med en klasse, der skjuler den visuelt, så skærmlæsere hører "Søger…" og antallet af resultater, og `Empty` til "Ingen adresser fundet". Deres children kan være funktioner af `{ loading, count }` og `{ empty, loading, query }`.
-- **Fejl.** `state.status === "error"` og `state.error` dækker, at KDS er nede; vis dit designsystems fejltekst ved feltet.
+- **Gap hints.** `useAddressInput().state.slot` says what the gap is missing (`houseNumber` or `unit`) and what's been typed so far. The example's `GapHint` shows a line of help in an `aria-live` region while the gap is empty.
+- **Loading and no results.** Put `Status` in the popup with a class that hides it visually, so screen readers hear "Søger…" and the number of results, and `Empty` for "Ingen adresser fundet". Their children can be functions of `{ loading, count }` and `{ empty, loading, query }`.
+- **Errors.** `state.status === "error"` and `state.error` cover KDS being down. Show your design system's error text by the field.
 
-Formularen omkring feltet, med id, validering og udfyldning fra et gemt id, er beskrevet i [Brug feltet i en formular](/docs/guides/forms).
+The form around the field, with the id, validation and prefilling from a saved id, is in [Use it in a form](/docs/guides/forms).
 
-## 5. Tjekliste til tilgængelighed
+## 5. Accessibility checklist
 
-- Vis altid `Label`, eller giv `Input` en `aria-label`. Agenter og skærmlæsere finder feltet ved det navn.
-- Giv `Clear` et tilgængeligt navn, når den kun viser et ikon, fx `aria-label="Ryd leveringsadressen"`.
-- Markér ikoner med `aria-hidden`, og hav tekst på hver forslagsrække.
-- Behold en synlig fokusstil på `Input` (eller på `Control` med `:focus-within`) og en synlig markering af forslag, som er det eneste fingerpeg for tastaturbrugere, da fokus bliver i inputtet.
-- Tekst skal have en kontrast på 4,5:1, og markering, kanter og fokusring 3:1.
-- Tilføj ikke `role`-attributter: delene sætter allerede rollerne combobox, listbox og option.
+- Always show a `Label`, or give `Input` an `aria-label`. Agents and screen readers find the field by that name.
+- Give `Clear` an accessible name when it only shows an icon, like `aria-label="Ryd leveringsadressen"`.
+- Mark icons with `aria-hidden`, and keep text on every suggestion row.
+- Keep a visible focus style on `Input` (or on `Control` with `:focus-within`) and a visible highlight on suggestions. Focus stays in the input, so the highlight is the only cue keyboard users get.
+- Give text a contrast of 4.5:1, and the highlight, borders and focus ring 3:1.
+- Don't add `role` attributes: the parts already set the combobox, listbox and option roles.
 
-## 6. Test din wrapper
+## 6. Test your wrapper
 
-Giv den en `client` fra `@dk-address/client` med en falsk `fetch`, så testene aldrig kalder KDS:
+Give it a `client` from `@dk-address/client` with a fake `fetch`, so tests never call KDS:
 
 ```tsx
 import { createClient } from "@dk-address/client";
@@ -162,6 +155,6 @@ const client = createClient({ fetch: fakeFetch });
 <AddressField label="Leveringsadresse" client={client} debounceMs={0} />;
 ```
 
-Optag et par rigtige svar fra KDS én gang ([client-referencen](/docs/reference/client#adressevaelgerclient) viser endpoints), og lad `fakeFetch` sende dem ud fra URL'en, så testene er hurtige og ikke ændrer sig, når KDS' data gør.
+Record a few real KDS responses once (the [Client reference](/docs/reference/client#adressevaelgerclient) lists the endpoints), and have `fakeFetch` return them by URL. The tests stay fast and don't change when KDS' data does.
 
-Kør testene i en rigtig browser (Playwright eller Vitest browser mode) frem for en DOM-efterligning som jsdom. Markørens placering, fokus og popuppen afhænger af rigtige input-events og layout, som en efterligning kun tilnærmer. Find feltet ved dets rolle og navn (`combobox`, "Leveringsadresse"), som en skærmlæser ville.
+Run the tests in a real browser, with Playwright or Vitest browser mode, rather than a DOM emulation like jsdom. Caret placement, focus and the popup depend on real input events and layout, which an emulation only approximates. Find the field by its role and name (`combobox`, "Leveringsadresse"), as a screen reader would.

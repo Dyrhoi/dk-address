@@ -1,45 +1,50 @@
 ---
-title: Sådan virker det
-description: Hvordan feltet fører folk fra et vejnavn til en hel adresse.
+title: How it works
+description: How the field takes people from a street name to a whole address.
 ---
 
-Denne side forklarer, hvad feltet gør ved hvert valg, så du kan bygge hints og formularhåndtering omkring det. KDS svarer på forskellige niveauer, alt efter hvor præcis teksten er: vejnavne, en vej i ét postnummer, en adgangsadresse eller en hel adresse med etage og dør. Når der kun er ét match tilbage, springer KDS til næste niveau. Feltet gør niveauerne til trin.
+This page explains what the field does on each pick, so you can build hints and form handling around it. KDS answers at different levels depending on how precise the text is: street names, a street in one postcode, an access address, or a whole address with floor and door. When only one match is left, KDS jumps to the next level. The field turns those levels into steps.
 
-## Fra vej til adresse
+<DemoPreview
+  name="steps"
+  caption="Type “Vesterbrog” and pick a street: value shows the gap in brackets, and slot waits for a houseNumber. Type 1 and pick Vesterbrogade 1A, an accessAddress, and the gap moves on to the unit. Pick the address below it, and the list closes while selection turns to success."
+/>
 
-Et valgt forslag **forfiner** enten teksten eller **afslutter** feltet:
+## From street to address
 
-- **Forfiner**: teksten skrives om, markøren flytter ind i et hul, listen bliver stående, og der søges igen med det samme
-- **Afslutter**: teksten bliver til adressen, listen lukker, og alle detaljer hentes
+A picked suggestion either **refines** the text or **finishes** the field:
 
-| Valgt                                     | Søger adresser (standard)                | Søger adgangsadresser (`kind: "accessAddress"`) |
-| ----------------------------------------- | ---------------------------------------- | ----------------------------------------------- |
-| Et vejnavn (`streetName`)                 | `Lærkesti \|`                            | samme                                           |
-| Et vejnavn og nummer (`streetNameNumber`) | `Christian 10 Gade 8\|`                  | samme                                           |
-| En vej i et postnummer (`street`)         | `Vesterbrogade \|, 1620 København V`     | samme                                           |
-| En adgangsadresse (`accessAddress`)       | `Vesterbrogade 28, \|, 1620 København V` | **afslutter**                                   |
-| En hel adresse (`address`)                | **afslutter**                            | (kommer ikke)                                   |
+- **Refines**: the text is rewritten, the caret moves into a gap, the list stays open, and the field searches again straight away
+- **Finishes**: the text becomes the address, the list closes, and the full details are fetched
 
-`|` er dér, hvor markøren havner. Hullerne bruger KDS' egen tegnsætning, så det, man skriver i dem, giver adressen, som KDS skriver den: `Vesterbrogade 28, st. 1, 1620 København V`.
+| Picked                                        | Searching addresses (default)            | Searching access addresses (`kind: "accessAddress"`) |
+| --------------------------------------------- | ---------------------------------------- | ---------------------------------------------------- |
+| A street name (`streetName`)                  | `Lærkesti \|`                            | same                                                 |
+| A street name and number (`streetNameNumber`) | `Christian 10 Gade 8\|`                  | same                                                 |
+| A street in one postcode (`street`)           | `Vesterbrogade \|, 1620 København V`     | same                                                 |
+| An access address (`accessAddress`)           | `Vesterbrogade 28, \|, 1620 København V` | **finishes**                                         |
+| A whole address (`address`)                   | **finishes**                             | (not suggested)                                      |
 
-## Når et hul udfyldes
+`|` is where the caret lands. The gaps use KDS' own punctuation, so what people type into them gives the address the way KDS writes it: `Vesterbrogade 28, st. 1, 1620 København V`.
 
-Mens nogen skriver i et hul, beskriver `state.slot` det: hvad der mangler (`houseNumber` eller `unit`), og hvad der er skrevet indtil nu. Retter man uden for hullet, slutter det. Brug det til hints som "Skriv husnummeret".
+## Filling a gap
 
-KDS finder kun hele husnumre, så `Vesterbrogade 2, 1620` finder intet på vej til `28`. Når en vej er valgt, henter feltet vejens husnumre én gang (cirka 20 KB) og matcher dem på begyndelsen, mens man skriver, efter KDS' egne resultater. Slå det fra med `houseNumberPrefix: false`. Kan husnumrene ikke hentes, viser feltet kun KDS' egne match.
+While someone types in a gap, `state.slot` describes it: what's missing (`houseNumber` or `unit`) and what's been typed so far. Editing outside the gap ends it. Use it to show a hint while the gap is empty.
 
-Etager og døre matcher på begyndelsen i KDS selv: `st` finder lejlighederne i stueetagen, og `2. t` finder `2. tv` og `2. th`.
+KDS only matches whole house numbers, so `Vesterbrogade 2, 1620` finds nothing on the way to `28`. Once a street is picked, the field fetches the street's house numbers once (about 20 KB) and matches them by prefix as people type, after KDS' own results. Turn it off with `houseNumberPrefix: false`. If the house numbers can't be fetched, the field shows KDS' own matches only.
 
-## Når feltet er udfyldt
+Floors and doors match by prefix in KDS itself: `st` finds the ground-floor flats, and `2. t` finds `2. tv` and `2. th`.
 
-Et afsluttende valg sætter `state.selection`. Med standarden `fetchDetails: true` hentes hele adressen først, og derefter kaldes `onSelect` med den:
+## When the field is finished
 
-- `id`, `label`, `floor` og `door`
-- adgangsadressen (`accessAddress`) med husnummer, vej, postnummer, kommunekode og position (EPSG:25832)
-- `raw`, KDS' objekt, som det kom
+A finishing pick sets `state.selection`. With the default `fetchDetails: true`, the whole address is fetched first, and then `onSelect` gets it:
 
-Retter man teksten bagefter, nulstilles valget, så din formular aldrig beholder en adresse, der ikke længere passer til teksten.
+- `id`, `label`, `floor` and `door`
+- the access address (`accessAddress`) with the house number, street, postcode, municipality code and position (EPSG:25832)
+- `raw`, KDS' object as it came
 
-## Søg adgangsadresser i stedet
+Editing the text afterwards clears the selection, so your form never keeps an address that no longer matches the text.
 
-Med `kind: "accessAddress"` stopper feltet ved adgangsadresser (KDS' _husnummer_ eller _adgangsadresse_) i stedet for at gå ned til etage og dør. Brug det, når du skal bruge en indgang og ikke en bolig, fx til levering til en hel bygning.
+## Search access addresses instead
+
+With `kind: "accessAddress"`, the field stops at access addresses (KDS' _husnummer_ or _adgangsadresse_) instead of going on to the floor and door. Use it when you need an entrance rather than a home, for example to deliver to a whole building.

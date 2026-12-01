@@ -6,7 +6,17 @@ export const docsRoute = "/docs";
 export const siteUrl = "https://dk-address.dyrhoi.com";
 export const githubUrl = "https://github.com/Dyrhoi/dk-address";
 
-/** `Kom i gang | dk-address`, or just the app name for the home page. */
+/**
+ * The docs are in English, like the code. The landing page and the blog are in Danish, for
+ * people searching in Danish, e.g. for a way off DAWA.
+ */
+export type Locale = "en" | "da";
+
+export function localeOf(pathname: string): Locale {
+  return pathname === "/" || pathname === "/blog" || pathname.startsWith("/blog/") ? "da" : "en";
+}
+
+/** `Quickstart | dk-address`, or just the app name for the home page. */
 export function pageTitle(title?: string): string {
   return title ? `${title} | ${appName}` : appName;
 }
@@ -29,7 +39,7 @@ export function pageHead({
       { property: "og:site_name", content: appName },
       { property: "og:type", content: "website" },
       { property: "og:url", content: url },
-      { property: "og:locale", content: "da_DK" },
+      { property: "og:locale", content: localeOf(path) === "da" ? "da_DK" : "en_US" },
       // Drawn by `bun run icons`.
       { property: "og:image", content: new URL("/og.png", siteUrl).href },
       { property: "og:image:width", content: "1200" },

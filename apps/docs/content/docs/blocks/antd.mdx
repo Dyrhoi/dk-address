@@ -1,6 +1,6 @@
 ---
 title: Ant Design
-description: En AutoComplete fra Ant Design 6, styret af KDS-adresselageret og klar til brug som kontrol i et Form.Item.
+description: An AutoComplete from Ant Design 6, driven by the KDS address store and ready to use as a control in a Form.Item.
 references:
   - title: AutoComplete
     href: https://ant.design/components/auto-complete
@@ -10,26 +10,28 @@ references:
     icon: antd
 ---
 
-<BlockPreview name="antd" minHeight={520}>
+<BlockPreview
+  name="antd"
+  minHeight={520}
+  caption="Both fields are real Form.Items: the first is required, and the second is filled in from initialValues. Submit the form to see the address ids it sends."
+>
 
 <include>../../../../../blocks/antd/src/address-auto-complete.tsx</include>
 
 </BlockPreview>
 
-Begge felter er rigtige `Form.Item`s fra Ant Design: det første er påkrævet, og det andet er udfyldt på forhånd fra `initialValues`. Indsend formularen for at se de indsendte adresse-id'er.
+## Install the block
 
-## Installér blokken
-
-1. Installér afhængighederne:
+1. Install the dependencies:
 
    ```npm
    npm i antd@6 @ant-design/icons@6 @dk-address/react
    ```
 
-2. Kopiér `address-auto-complete.tsx` (fanen **Kode**) ind i din app.
-3. Anbefalet: Ant Designs Select, og dermed `AutoComplete`, sætter som standard `autocomplete="new-password"`, så password-managere tilbyder at lave en adgangskode til adressefeltet. Slå det fra i hele appen med `<ConfigProvider select={{ autoComplete: "off" }}>`, som demoen gør.
+2. Copy `address-auto-complete.tsx` (the **Code** tab) into your app.
+3. Recommended: Ant Design's Select, and so `AutoComplete`, sets `autocomplete="new-password"` by default, so password managers offer to create a password for the address field. Turn it off app-wide with `<ConfigProvider select={{ autoComplete: "off" }}>`, as the demo does.
 
-## Brug den i en formular
+## Use it in a form
 
 ```tsx
 import { Form } from "antd";
@@ -46,34 +48,39 @@ import { AddressAutoComplete } from "./address-auto-complete";
 </Form>;
 ```
 
-- **Værdien er adressens id.** Et valg af en hel adresse sætter den; retter eller rydder man teksten, bliver den `undefined`, så `required` betyder "der er valgt en adresse", ikke "der er skrevet noget".
-- **Udfyldning og nulstilling går gennem formularen.** Et id fra `initialValues` eller `setFieldsValue` udfylder teksten, og en nulstilling rydder den.
-- **Detaljerne** kommer som andet argument til `onChange(id, details)`: etage, dør, kommune, postnummer og position.
-- **Props:** alle core-indstillinger (`kind`, `municipalityCodes`, `limit`, `includeProvisional`, `debounceMs`, `client`, `fields`, `searchField`) samt `placeholder`, `disabled`, `status`, `className`, `style` og `id`. `Form.Item` sætter `id` og `status`, så label og fejltilstand virker som på enhver anden kontrol fra Ant Design.
+- **The value is the address id.** Picking a whole address sets it. Editing or clearing the text makes it `undefined`, so `required` means an address was picked, not that something was typed.
+- **Prefill and reset go through the form.** An id from `initialValues` or `setFieldsValue` fills in the text, and a reset clears it.
+- **The details** come as the second argument to `onChange(id, details)`: floor, door, municipality, postcode and position.
+- **Props:** every core option (`kind`, `municipalityCodes`, `limit`, `includeProvisional`, `debounceMs`, `client`, `fields`, `searchField`), plus `placeholder`, `disabled`, `status`, `className`, `style` and `id`. `Form.Item` sets `id` and `status`, so the label and the error state work as on any other Ant Design control.
 
-## Del adressen op i felter
+## Split the address into fields
 
-<BlockPreview name="antd" demo="fields" minHeight={560}>
+<BlockPreview
+  name="antd"
+  demo="fields"
+  minHeight={560}
+  caption="Pick an address to fill the other Form.Items, then submit to see each field and the address id. Edit a field first, and addressId is empty."
+>
 
 <include>../../../../../blocks/antd/src/delivery-address-form.tsx</include>
 
 </BlockPreview>
 
-Giv `AddressAutoComplete` [`fields`](/docs/guides/fields) og `searchField`, så udfylder et valg formularens andre felter med de samme navne. De er almindelige `Form.Item`s med Ant Designs `Input`, så `rules`, `onFinish` og nulstilling virker som altid.
+Give `AddressAutoComplete` [`fields`](/docs/guides/fields) and `searchField`, and a pick fills the form's other fields that have the same names. They're plain `Form.Item`s with Ant Design's `Input`, so `rules`, `onFinish` and reset work as always.
 
-- **Værdien er teksten.** Med `fields` er feltets værdi teksten i det, ligesom i et `Input`, og ikke adressens id. Id'et kommer som andet argument til `onChange(text, details)`, så længe felterne er, som valget udfyldte dem; eksemplet gemmer det i et skjult `addressId`.
-- **Retter man et felt**, kalder blokken `onChange` igen uden `details`, så `addressId` bliver tomt.
-- **Navnene skal passe.** Hvert `Form.Item` skal have det samme `name` som feltet i [`addressFields()`](/docs/reference/core#addressfields)-definitionen.
-- **Felterne vises hele tiden**, som i de fleste formularer med Ant Design. Påkrævede felter melder først fejl, når formularen indsendes.
+- **The value is the text.** With `fields`, the field's value is its text, like an `Input`, not the address id. The id comes as the second argument to `onChange(text, details)` while the fields are as the pick filled them; the example keeps it in a hidden `addressId`.
+- **Editing a field** makes the block call `onChange` again without `details`, so `addressId` empties.
+- **The names must match.** Each `Form.Item` needs the same `name` as its field in the [`addressFields()`](/docs/reference/core#addressfields) definition.
+- **The fields show all the time**, as in most Ant Design forms. Required fields only report errors when the form is submitted.
 
-## Tilpas din kopi
+## Adapt your copy
 
-Blokken er [`useAddressAutosuggest()`](/docs/reference/hooks#useaddressautosuggest) koblet til Ant Designs `AutoComplete`. Behold disse forbindelser, når du retter i den, ellers holder markøren og popuppen op med at virke:
+The block is [`useAddressAutosuggest()`](/docs/reference/hooks#useaddressautosuggest) connected to Ant Design's `AutoComplete`. Keep these connections when you change it, or the caret and the popup stop working:
 
-- **Skrivning og valg holdes adskilt**: skrivning går gennem `showSearch.onSearch` og valg gennem `onSelect`. Ant Design kalder `onChange` med det valgte forslags nøgle, så blokken bruger den ikke.
-- **Filtrering er slået fra**: `showSearch.filterOption` er `false`, da KDS allerede har filtreret resultaterne.
-- **Lageret styrer `open`**: Ant Design beder om at lukke popuppen efter hvert valg. Blokken ignorerer det, så listen bliver stående, mens adressen forfines.
-- **Det rigtige `<input>` går til `inputRef`**: det er sådan, markøren flytter ind i hullet efter et valg.
-- **Med `fields` holder `useFormFields` lageret og formularen i takt**: et valg skriver felterne ind i formularen, og en rettelse i formularen går tilbage til lageret, som så slipper den valgte adresse.
+- **Typing and picking stay apart.** Typing goes through `showSearch.onSearch`, and picks through `onSelect`. Ant Design calls `onChange` with the picked option's key, so the block doesn't use it.
+- **Filtering is off.** `showSearch.filterOption` is `false`, since KDS has already filtered the results.
+- **The store controls `open`.** Ant Design asks to close the popup after every pick. The block ignores that, so the list stays open while the address is refined.
+- **The real `<input>` goes to `inputRef`.** That's how the caret moves into the gap after a pick.
+- **With `fields`, `useFormFields` keeps the store and the form in step.** A pick writes the fields into the form, and an edit in the form goes back to the store, which then drops the picked address.
 
-Vil du ændre, hvordan popuppen ser ud, så ret `popupRender`, som viser hintet til hullet over forslagene, og forslagenes tekst, som viser et ikon og et hint for hver type.
+To change how the popup looks, edit `popupRender`, which shows the gap hint above the suggestions, and the suggestions' label, which shows an icon and a hint for each type.

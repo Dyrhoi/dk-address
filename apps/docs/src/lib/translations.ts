@@ -1,6 +1,9 @@
 import type { Translations } from "fumadocs-ui/i18n";
 
-/** Fumadocs' own UI text in Danish, like the rest of the site. The language switcher is left out: there's one language. */
+/**
+ * Fumadocs' own UI text in Danish, for the Danish pages: the landing page and the blog. The
+ * English docs use Fumadocs' defaults. No page is in both languages, so there's no switcher.
+ */
 export const translations = {
   "Ask AI(AI chat button)": "Spørg AI",
   "Back to Home(404 not found page)": "Tilbage til forsiden",

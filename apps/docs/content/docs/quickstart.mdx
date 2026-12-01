@@ -1,14 +1,14 @@
 ---
-title: Kom i gang
-description: Installér pakken, og vis et adressefelt, der virker.
+title: Quickstart
+description: Install the package and show an address field that works.
 ---
 
-Denne side får et ustylet adressefelt til at virke i en React-app. Du skal bruge React 19 eller nyere. Du skal ikke bruge en API-nøgle: KDS' fælles token er standard.
+This page gets an unstyled address field working in a React app. You need React 19 or newer. You don't need an API key: KDS' shared token is the default.
 
 <Steps>
 <Step>
 
-### Installér pakken
+### Install the package
 
 ```npm
 npm i @dk-address/react
@@ -17,7 +17,7 @@ npm i @dk-address/react
 </Step>
 <Step>
 
-### Vis et felt
+### Show a field
 
 ```tsx
 import { AddressInput } from "@dk-address/react";
@@ -35,35 +35,38 @@ export function AddressField() {
 }
 ```
 
-`AddressInput` søger hos KDS, mens man skriver, og `onSelect` kaldes, når man har valgt en hel adresse.
+`AddressInput` searches KDS as people type, and calls `onSelect` once they've picked a whole address.
 
-I Next.js' App Router skal filen starte med `"use client"`: `onSelect` er en funktion, og en Server Component kan ikke sende en videre. [Server Components](/docs/guides/forms#server-components) viser, hvad der kan vises uden.
+In the Next.js App Router, the file needs `"use client"` at the top: `onSelect` is a function, and a server component can't pass one on. [Server components](/docs/guides/forms#server-components) shows what works without it.
 
 </Step>
 <Step>
 
-### Prøv det
+### Try it
 
-Skriv `Vesterbrog`, vælg den første vej, skriv `28`, vælg husnummeret, skriv så `st`, og vælg en lejlighed. `onSelect` får derefter hele adressen: id, etage, dør, kommune, postnummer og position. Felterne herunder er det samme felt med lidt styling, så listen kan ses:
+This is the same field with a little styling, so you can see the list:
 
-<DemoPreview name="quickstart">
+<DemoPreview
+  name="quickstart"
+  caption="Type “Vesterbrog” and pick the first street, then type 28 and pick a flat. The JSON below is what onSelect gets."
+>
 
 <include>../../src/components/demos/quickstart-demo.tsx</include>
 
 </DemoPreview>
 
-[Sådan virker det](/docs/how-it-works) forklarer hvert trin.
+[How it works](/docs/how-it-works) explains each step.
 
 </Step>
 </Steps>
 
-Feltet har ingen styles endnu. Giv hver del en `className`; almindelig CSS, CSS-moduler og Tailwind virker alle sammen.
+The field has no styles yet. Give each part a `className`; plain CSS, CSS modules and Tailwind all work.
 
-## Næste skridt
+## Next steps
 
-- [Sæt feltet sammen](/docs/guides/address-input): se alle delene i en demo, og læs feltets tilstand
-- [Style feltet](/docs/guides/styling): style delene, og pak dem ind i din egen feltkomponent, eller start fra [shadcn/ui-blokken](/docs/blocks/shadcn)
-- [Del adressen op i felter](/docs/guides/fields): vis etage, dør, postnummer og by i hver sit felt
-- [Brug feltet i en formular](/docs/guides/forms): indsend adressens id, kræv et rigtigt valg, og udfyld fra et gemt id
-- [Brug dit komponentbibliotek](/docs/guides/component-libraries): brug autocompleten fra Ant Design, MUI eller Mantine i stedet
-- [Skift fra DAWA](/docs/guides/dawa): flyt et felt, der brugte DAWA's autocomplete
+- [AddressInput](/docs/address-input): every part, option and piece of state, with a demo for each
+- [Style the field](/docs/guides/styling): style the parts and wrap them in your own field component, or start from the [shadcn/ui block](/docs/blocks/shadcn)
+- [Split the address into fields](/docs/guides/fields): show floor, door, postcode and city in their own inputs
+- [Use it in a form](/docs/guides/forms): submit the address id, require a real pick, and prefill from a saved id
+- [Use your component library](/docs/guides/component-libraries): drive the autocomplete from Ant Design, MUI or Mantine instead
+- [Moving from DAWA](/blog/skift-fra-dawa), in Danish: replace a field that used DAWA's autocomplete

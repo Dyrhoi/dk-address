@@ -1,0 +1,331 @@
+---
+title: AddressInput
+description: The unstyled address field. Its parts search KDS, move the caret and handle the keyboard; you choose the markup and styles.
+---
+
+Use `AddressInput` when you want the field's behaviour with your own markup and styles. It searches KDS as people type, moves the caret into the gap a street or house number leaves, and fetches the whole address once one is picked.
+
+<DemoPreview
+  name="address-input"
+  caption="Type “Vesterbrog” and pick a street. The list stays open and the caret waits where the house number goes. Type 28 and pick one of the flats."
+>
+
+<include>../../src/components/demos/address-input/demo-field.tsx</include>
+
+</DemoPreview>
+
+## Installation
+
+```npm
+npm i @dk-address/react
+```
+
+It needs React 19 or newer. There's no API key: the field sends KDS' shared token.
+
+## Composition
+
+Use these parts to build an `AddressInput`:
+
+```
+AddressInput
+├── AddressInput.Label
+├── AddressInput.Control
+│   ├── AddressInput.Input
+│   └── AddressInput.Clear
+└── AddressInput.Popup
+    ├── AddressInput.Status
+    ├── AddressInput.Empty
+    └── AddressInput.List
+        └── AddressInput.Item
+```
+
+An `Input`, a `Popup` and a `List` make a working field. Add a `Label`, or an `aria-label` on the `Input`, so screen readers and agents can find it.
+
+## Usage
+
+```tsx
+import { AddressInput } from "@dk-address/react";
+
+<AddressInput onSelect={(selection) => save(selection.details)}>
+  <AddressInput.Label>Adresse</AddressInput.Label>
+  <AddressInput.Control>
+    <AddressInput.Input placeholder="Vesterbrogade 28…" />
+    <AddressInput.Clear aria-label="Ryd">×</AddressInput.Clear>
+  </AddressInput.Control>
+  <AddressInput.Popup>
+    <AddressInput.Status>{(status) => (status.loading ? "Søger…" : null)}</AddressInput.Status>
+    <AddressInput.Empty>
+      {(empty) => (empty.empty && !empty.loading ? "Ingen resultater" : null)}
+    </AddressInput.Empty>
+    <AddressInput.List />
+  </AddressInput.Popup>
+</AddressInput>;
+```
+
+- `AddressInput` takes the search options, like `kind` and `municipalityCodes`, and renders nothing itself.
+- `AddressInput.Label` names the input.
+- `AddressInput.Control` is an optional box around the input and the clear button. The popup lines up with it, so an icon inside the box doesn't shift the list.
+- `AddressInput.Input` is the combobox people type in.
+- `AddressInput.Clear` empties the field and keeps focus in it.
+- `AddressInput.Popup` holds the list. It places itself below the field and flips when there's no room.
+- `AddressInput.Status` tells screen readers that a search is running and how many suggestions came back.
+- `AddressInput.Empty` shows when a search finds nothing.
+- `AddressInput.List` renders one `Item` per suggestion, or calls your function for each.
+- `AddressInput.Item` is one suggestion. It shows the suggestion's label unless you pass children.
+
+The field has no built-in text, so the strings above are yours, in your app's language.
+
+## AddressInput, a block or the hook
+
+All of them search and move the caret the same way. They differ in who draws the field:
+
+- **`AddressInput`**: you style the parts with Tailwind, CSS modules or plain CSS. [Style the field](/docs/guides/styling) walks through it.
+- **A block**: you use shadcn/ui or Ant Design and want a field that already matches your app. Copy the [shadcn/ui block](/docs/blocks/shadcn) or the [Ant Design block](/docs/blocks/antd).
+- **`useAddressAutosuggest()`**: your component library has its own autocomplete, like MUI's or Mantine's. The hook drives it and renders nothing. See [Use your component library](/docs/guides/component-libraries).
+- **`@dk-address/core`**: your app doesn't use React. See [Use it without React](/docs/guides/vanilla).
+
+## Choose what to search
+
+By default the field leads people down to a floor and door. With `kind="accessAddress"` it stops at the house number, for example when you deliver to a building rather than a flat.
+
+<DemoPreview
+  name="kind"
+  caption="Choose Access addresses, then pick a street and a house number. The house number closes the list and finishes the field. With Addresses, the field asks for a floor and door next."
+>
+
+<include>../../src/components/demos/address-input/kind-demo.tsx</include>
+
+</DemoPreview>
+
+With `accessAddress`, `selection.details` is the access address itself, and `selectById()` takes an access address id. [How it works](/docs/how-it-works#search-access-addresses-instead) shows each step for both kinds.
+
+## Narrow the search
+
+`municipalityCodes` limits suggestions to some municipalities, with four-digit codes like `"0101"` for Copenhagen. `limit` caps the suggestions per search at a number from 1 to 200; KDS' default is 100. `includeProvisional` adds provisional addresses (DAR's _foreløbige_).
+
+```tsx
+<AddressInput municipalityCodes={["0101", "0147"]} limit={20}>
+```
+
+Changing any of them searches again. [How KDS searches](/docs/kds-api#what-narrows-a-search) explains why `municipalityCodes` can skip a step.
+
+## Read the state
+
+`useAddressInput()` reads the field's state from any component inside `AddressInput`. Use it to show the picked address, or a hint while a gap is empty.
+
+<DemoPreview
+  name="state"
+  caption="Type and pick a few suggestions. After a street, slot shows the gap waiting for a house number. After a flat, selection holds the whole address."
+>
+
+<include>../../src/components/demos/address-input/state-demo.tsx</include>
+
+</DemoPreview>
+
+```tsx
+import { AddressInput, useAddressInput } from "@dk-address/react";
+
+function SelectedAddress() {
+  const { state } = useAddressInput();
+  if (state.selection?.status !== "success") return null;
+  return <p>{state.selection.details?.label}</p>;
+}
+
+<AddressInput>
+  {/* …the parts… */}
+  <SelectedAddress />
+</AddressInput>;
+```
+
+The parts of the state you'll use most:
+
+| Field               | Holds                                                                                  |
+| ------------------- | -------------------------------------------------------------------------------------- |
+| `state.value`       | The text in the input                                                                  |
+| `state.slot`        | The gap a street or house number left, while someone fills it: `houseNumber` or `unit` |
+| `state.suggestions` | The suggestions for the current text                                                   |
+| `state.status`      | `"idle"`, `"loading"` or `"error"` for the search                                      |
+| `state.selection`   | The picked address, with its own `status` and `details`, or `null`                     |
+
+`useAddressInput()` also returns `selectById(id)`, which fills the field from a saved id, and `clear()`. Outside `AddressInput`, it throws. [Hooks](/docs/reference/hooks#useaddressinput) lists everything it returns.
+
+## Loading, no results and errors
+
+`Status` and `Empty` take a function of their state as children:
+
+```tsx
+<AddressInput.Status className="sr-only">
+  {(status) => (status.loading ? "Søger…" : `${status.count} forslag`)}
+</AddressInput.Status>
+<AddressInput.Empty>
+  {(empty) => (empty.empty && !empty.loading ? "Ingen adresser fundet." : null)}
+</AddressInput.Empty>
+```
+
+`Status` is a live region, so hide it visually and screen readers still hear it. `Empty` shows while a search has found nothing. When KDS can't be reached, `state.status` is `"error"` and `state.error` holds the error, so show your own message next to the field.
+
+## In a form
+
+The text submits under `name`, and `required` stops an empty submit. Most forms also want the address id, a real pick rather than any text, and a way to prefill an edit form. [Use it in a form](/docs/guides/forms) covers those, and [Split the address into fields](/docs/guides/fields) fills separate floor, door, postcode and city inputs.
+
+## Styling
+
+Each part takes `className` and `style`, as a value or as a function of the part's [state](#state). The parts also set data attributes you can style against:
+
+| Part      | Attributes                                                                         |
+| --------- | ---------------------------------------------------------------------------------- |
+| `Control` | `data-open`, `data-loading`                                                        |
+| `Input`   | `data-open`, `data-disabled`                                                       |
+| `Clear`   | `data-disabled`                                                                    |
+| `Popup`   | `data-open`, `data-side`, `data-align`, `data-starting-style`, `data-ending-style` |
+| `Item`    | `data-highlighted`, `data-disabled`, `data-type`                                   |
+
+`Popup` sets `--anchor-width`, the width of what it lines up with, and `--available-height`, the room left to the edge of the viewport. It waits for your exit transition before it unmounts. [Style the field](/docs/guides/styling) puts all of this together.
+
+## Keyboard
+
+The field follows the [ARIA pattern for a combobox with list autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/). Focus stays in the input while the highlight moves through the list:
+
+| Key                         | Action                                 |
+| --------------------------- | -------------------------------------- |
+| <kbd>↓</kbd> / <kbd>↑</kbd> | Opens the list and moves the highlight |
+| <kbd>Enter</kbd>            | Picks the highlighted suggestion       |
+| <kbd>Escape</kbd>           | Closes the list                        |
+
+With `autoHighlight`, the first suggestion is highlighted while people type, so <kbd>Enter</kbd> picks it. With `loop`, the arrow keys wrap from the last suggestion to the first. The package's tests press these keys in a real browser.
+
+## API reference
+
+### AddressInput
+
+<auto-type-table path="../../../../packages/react/src/address-input.tsx" name="AddressInputProps" />
+
+### Parts
+
+{/* Written by hand: the parts' props come from ui-sdk, whose names stay out of these docs. */}
+
+<TypeTable
+  type={{
+    "AddressInput.Label": {
+      type: "AddressInputLabelProps",
+      description: "Names the input. Renders a `label` and takes its props.",
+    },
+    "AddressInput.Control": {
+      type: "AddressInputControlProps",
+      description:
+        "Optional box around the input and clear button, for styling them as one field. The popup lines up with it, and `--anchor-width` is its width. Renders a `div`.",
+    },
+    "AddressInput.Input": {
+      type: "AddressInputInputProps",
+      description: "The text field, with the combobox role. Renders an `input`.",
+    },
+    "AddressInput.Clear": {
+      type: "AddressInputClearProps",
+      description: "Empties the field and keeps focus in it. Renders a `button`.",
+    },
+    "AddressInput.Popup": {
+      type: "AddressInputPopupProps",
+      description:
+        "The suggestions popup, positioned against `Control` when there is one, otherwise against the input. Renders a `div`.",
+    },
+    "AddressInput.Status": {
+      type: "AddressInputStatusProps",
+      description: "Announces loading and result counts to screen readers. Renders a `div`.",
+    },
+    "AddressInput.Empty": {
+      type: "AddressInputEmptyProps",
+      description: "Shows when a search finds nothing. Renders a `div`.",
+    },
+    "AddressInput.List": {
+      type: "AddressInputListProps",
+      description: "The listbox holding the suggestions. Renders a `div`.",
+    },
+    "AddressInput.Item": {
+      type: "AddressInputItemProps",
+      description: "One suggestion. Shows its label unless you pass children. Renders a `div`.",
+    },
+  }}
+/>
+
+### AddressInput.Item
+
+<auto-type-table
+  path="../../../../packages/react/src/address-input.tsx"
+  type="Pick<AddressInputItemProps, 'suggestion'>"
+/>
+
+### AddressInput.List
+
+<auto-type-table
+  path="../../../../packages/react/src/address-input.tsx"
+  type="Pick<AddressInputListProps, 'children'>"
+/>
+
+### AddressInput.Popup
+
+<TypeTable
+  type={{
+    side: {
+      type: '"top" | "bottom" | "left" | "right" | "start" | "end"',
+      description: "Which side of the field the suggestions open on. Flips when there isn't room.",
+      default: '"bottom"',
+    },
+    align: {
+      type: '"start" | "center" | "end"',
+      description:
+        "How the suggestions line up with the field along that side. `start` and `end` follow the reading direction.",
+      default: '"start"',
+    },
+    sideOffset: {
+      type: "number",
+      description: "Gap between the field and the suggestions, in pixels.",
+      default: "4",
+    },
+    alignOffset: { type: "number", description: "Shift along the field, in pixels.", default: "0" },
+    collisionPadding: {
+      type: "number",
+      description: "Space to keep from the viewport edges, in pixels.",
+      default: "8",
+    },
+    anchor: {
+      type: "HTMLElement | string | null",
+      description:
+        "Line up with this element or CSS selector instead of `Control` or the input. Pass `null` for the input itself.",
+    },
+  }}
+/>
+
+### State
+
+{/* `className` and `style` take a function of these, and `Status` and `Empty` children too. */}
+
+<TypeTable
+  type={{
+    Input: {
+      type: "{ open: boolean; disabled: boolean; readOnly: boolean; required: boolean }",
+      description: "What `className` and `style` functions on `Input` get.",
+    },
+    Clear: {
+      type: "{ disabled: boolean }",
+      description:
+        "What `className` and `style` functions on `Clear` get. `disabled` is also true while read-only.",
+    },
+    Popup: {
+      type: '{ open: boolean; status: "idle" | "loading" | "error" }',
+      description:
+        "What `className` and `style` functions on `Popup` and `List` get. `open` is false while it animates out.",
+    },
+    Item: {
+      type: "{ highlighted: boolean; disabled: boolean }",
+      description: "What `className` and `style` functions on `Item` get.",
+    },
+    Status: {
+      type: "{ loading: boolean; count: number }",
+      description: "What a function as `Status` children gets.",
+    },
+    Empty: {
+      type: "{ empty: boolean; loading: boolean; query: string }",
+      description: "What a function as `Empty` children gets.",
+    },
+  }}
+/>

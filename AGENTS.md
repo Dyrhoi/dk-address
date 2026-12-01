@@ -33,13 +33,17 @@ Before relying on how the KDS API behaves, check it with the probe CLI. It calls
 - `bun scripts/probe.ts get <address|accessAddress|street> <id> [--units|--house-numbers] [--shape]`
 - `--save <file>` records a response as a test fixture in `packages/kds-fixtures/src/fixtures/`. Then add it to `packages/kds-fixtures/src/fixtures.ts` (static imports, so the browser bundle has it too).
 
-Known quirks are in `docs/kds-api.md`. Add new ones there. When a quirk changes what people see while typing, also update the docs site's "Sådan søger KDS" page (`apps/docs/content/docs/kds-api.mdx`), which is written for users of the packages.
+Known quirks are in `docs/kds-api.md`. Add new ones there. When a quirk changes what people see while typing, also update the docs site's "How KDS searches" page (`apps/docs/content/docs/kds-api.mdx`), which is written for users of the packages.
 
 ## Docs site
 
 `apps/docs` is for people using the packages, not for contributors. Keep repo layout, internal dependencies (ui-sdk), test setup and how a block was built out of it; those go in `CONTRIBUTING.md` or `docs/`.
 
-The docs site, landing page included, is in Danish: the people who search for the packages are Danish developers, many of them replacing DAWA. Code stays in English: API names, identifiers, code comments and URL slugs. So do the package READMEs and npm metadata, and everything for contributors (`README.md`, `docs/`, this file). Text that people see in the docs demos is Danish. Fumadocs' own UI text is translated in `apps/docs/src/lib/translations.ts`, and search uses Orama's Danish tokenizer (`apps/docs/src/routes/api/search.ts`).
+The docs (`content/docs`, served under `/docs`) are in English, like the code, the package READMEs, the npm metadata and everything for contributors (`README.md`, `docs/`, this file). The landing page and the blog (`content/blog`, under `/blog`) are in Danish: they're for people who search in Danish, many of them replacing DAWA. A post links into the English docs for the API instead of repeating it, so it doesn't go stale when the API changes. A page is in one language, never both. `localeOf()` in `apps/docs/src/lib/shared.ts` picks the language by path and sets `lang`, `og:locale` and Fumadocs' own UI text (in Danish in `apps/docs/src/lib/translations.ts`). Search covers the docs only, with Orama's English tokenizer (`apps/docs/src/routes/api/search.ts`). Blog slugs are Danish, like the posts; every other URL slug is English.
+
+In the docs, write sentences with the identifier as the subject ("`AddressInput.Clear` empties the field"), not a translation of it. Text inside the example fields in demos and code samples (labels, placeholders, messages) is Danish, as in a real Danish app; the controls around a demo (toggles, tabs, captions) follow the page's language. Give every `DemoPreview` and `BlockPreview` a `caption` that says what to try and what happens.
+
+When a docs page moves or merges into another, add its old path to `moved` in `apps/docs/src/routes/docs/$.tsx`, so old links redirect.
 
 ## ui-sdk
 

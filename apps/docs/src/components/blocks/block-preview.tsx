@@ -1,6 +1,7 @@
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 import { LoaderCircle } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { PreviewCaption } from "../demos/demo-preview";
 
 /**
  * Blocks live in their own workspace packages (`blocks/*`) with their own dependencies.
@@ -24,12 +25,15 @@ export function BlockPreview({
   name,
   demo,
   minHeight = 480,
+  caption,
   children,
 }: {
   name: BlockName;
   /** Another demo in the same block, passed as `?demo=`. */
   demo?: string;
   minHeight?: number;
+  /** What to try in the demo and what to look for, shown under it. */
+  caption?: string;
   children?: ReactNode;
 }) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -70,19 +74,19 @@ export function BlockPreview({
   const ready = src !== null && readySrc === src;
 
   return (
-    <Tabs items={["Forhåndsvisning", "Kode"]}>
-      <Tab value="Forhåndsvisning">
+    <Tabs items={["Preview", "Code"]}>
+      <Tab value="Preview">
         <div className="relative" style={{ height }}>
           {!ready && (
             <output className="absolute inset-0 flex items-center justify-center gap-2 text-sm text-fd-muted-foreground">
               <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
-              Henter demo…
+              Loading demo…
             </output>
           )}
           {src && (
             <iframe
               ref={iframeRef}
-              title={demo ? `Demo af ${name}-blokken med felter` : `Demo af ${name}-blokken`}
+              title={demo ? `Demo of the ${name} block with fields` : `Demo of the ${name} block`}
               src={src}
               onLoad={(event) => {
                 const loaded = event.currentTarget.getAttribute("src");
@@ -97,8 +101,9 @@ export function BlockPreview({
             />
           )}
         </div>
+        <PreviewCaption>{caption}</PreviewCaption>
       </Tab>
-      <Tab value="Kode">{children}</Tab>
+      <Tab value="Code">{children}</Tab>
     </Tabs>
   );
 }
