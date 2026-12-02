@@ -35,6 +35,11 @@ export interface DkAddressElement extends HTMLElement {
   fetchDetails: boolean;
   /** The id of a saved address, filled in when the field connects and when its form resets. */
   defaultAddressId: string | null;
+  /**
+   * The picked address's id, or `""` before a pick and after the text is edited. Set it, or the
+   * `address-id` attribute, to fill the field from a saved id; `""` empties the field.
+   */
+  addressId: string;
   /** The name a hidden input submits the picked address's id under. */
   idName: string | null;
   /** The name the text submits under in a form. */
@@ -69,6 +74,9 @@ export type AddressSelectEvent = CustomEvent<Selection>;
 /** `statechange` on `<dk-address>`: the field's state changed. It doesn't bubble. */
 export type StateChangeEvent = CustomEvent<AutosuggestState>;
 
+/** `addressidchange` on `<dk-address>`: `addressId` changed, to `value`. It bubbles. */
+export type AddressIdChangeEvent = CustomEvent<{ value: string; selection: Selection | null }>;
+
 declare global {
   interface HTMLElementTagNameMap {
     "dk-address": DkAddressElement;
@@ -76,6 +84,7 @@ declare global {
   interface HTMLElementEventMap {
     addressselect: AddressSelectEvent;
     statechange: StateChangeEvent;
+    addressidchange: AddressIdChangeEvent;
   }
 }
 
@@ -94,10 +103,30 @@ interface Binding {
   byKey: Map<string, Suggestion>;
   pickHandled: boolean;
   caretRevision: number | null;
+  /** The id `addressidchange` last reported. */
+  id: string;
+  /** The id last set, or reported: a lookup for it may still be running. */
+  wantedId: string;
   stop: () => void;
 }
 
 const bindings = new WeakMap<HTMLElement, Binding>();
+
+/** `addressId`s set before the element connected, for when it does. */
+const pendingIds = new WeakMap<HTMLElement, string>();
+
+/** Fill the field from `id`, or empty it for `""`, unless it already shows or is fetching that id. */
+function setAddressId(binding: Binding, id: string) {
+  const { state, store } = binding;
+  if (!id) {
+    binding.wantedId = "";
+    if (state.value || state.selection) store.clear();
+    return;
+  }
+  if (id === binding.wantedId || id === state.selection?.suggestion.id) return;
+  binding.wantedId = id;
+  void store.selectById(id);
+}
 
 /** Our attributes, beside the ones ui-sdk's Autocomplete takes (name, required, disabled and so on). */
 const kinds = {
@@ -287,6 +316,8 @@ function bind(el: DkAddressElement): Binding {
     byKey: new Map(),
     pickHandled: false,
     caretRevision: null,
+    id: "",
+    wantedId: "",
     stop: () => {},
   };
 
@@ -303,6 +334,17 @@ function bind(el: DkAddressElement): Binding {
     binding.state = state;
     apply(el, binding);
     el.dispatchEvent(new CustomEvent("statechange", { detail: state }));
+    const id = state.selection?.suggestion.id ?? "";
+    if (id !== binding.id) {
+      binding.id = id;
+      binding.wantedId = id;
+      el.dispatchEvent(
+        new CustomEvent("addressidchange", {
+          detail: { value: id, selection: state.selection },
+          bubbles: true,
+        }),
+      );
+    }
   });
 
   el.addEventListener(
@@ -366,14 +408,18 @@ function bind(el: DkAddressElement): Binding {
       // A reset button's form resets its controls after this event, and after its microtasks.
       setTimeout(() => {
         store.clear();
-        if (el.defaultAddressId) void store.selectById(el.defaultAddressId);
+        if (el.defaultAddressId) setAddressId(binding, el.defaultAddressId);
       });
     },
     { signal },
   );
 
-  const observer = new MutationObserver(() => store.setOptions(optionsOf(el)));
-  observer.observe(el, { attributeFilter: ownAttributes });
+  const observer = new MutationObserver((records) => {
+    const names = new Set(records.map((record) => record.attributeName));
+    if (names.delete("address-id")) setAddressId(binding, el.getAttribute("address-id") ?? "");
+    if (names.size > 0) store.setOptions(optionsOf(el));
+  });
+  observer.observe(el, { attributeFilter: [...ownAttributes, "address-id"] });
 
   binding.stop = () => {
     unsubscribe();
@@ -382,7 +428,15 @@ function bind(el: DkAddressElement): Binding {
     store.destroy();
   };
   apply(el, binding);
-  if (el.defaultAddressId) void store.selectById(el.defaultAddressId);
+  // A property set before the element was defined is an own property, hiding our accessor.
+  if (Object.hasOwn(el, "addressId")) {
+    const id = (el as { addressId?: unknown }).addressId;
+    delete (el as { addressId?: unknown }).addressId;
+    pendingIds.set(el, typeof id === "string" ? id : "");
+  }
+  const startId = pendingIds.get(el) ?? el.getAttribute("address-id") ?? el.defaultAddressId;
+  pendingIds.delete(el);
+  if (startId) setAddressId(binding, startId);
   return binding;
 }
 
@@ -440,6 +494,18 @@ if (Root) {
     selection: {
       get(this: DkAddressElement) {
         return bindings.get(this)?.state.selection ?? null;
+      },
+    },
+    addressId: {
+      get(this: DkAddressElement) {
+        const binding = bindings.get(this);
+        return binding ? binding.id : (pendingIds.get(this) ?? "");
+      },
+      set(this: DkAddressElement, id: unknown) {
+        const value = typeof id === "string" ? id : "";
+        const binding = bindings.get(this);
+        if (binding) setAddressId(binding, value);
+        else pendingIds.set(this, value);
       },
     },
     selectById: {

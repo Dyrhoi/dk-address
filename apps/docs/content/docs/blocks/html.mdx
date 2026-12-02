@@ -52,6 +52,7 @@ The field is the same [`<dk-address>`](/docs/guides/vanilla#composition) the ref
 
 - **What the form submits**: `name` and `id-name` on `<dk-address>` set the names of the text and the id.
 - **An edit form**: add `default-address-id` with a saved id. The field fills in from it, and fills in again when the form is reset.
+- **A form library**: bind `addressId` and listen for `addressidchange`, as [With a form library](/docs/guides/vanilla#with-a-form-library) shows.
 - **House numbers only**: `kind="accessAddress"` stops at the house number, for example when you deliver to a building.
 - **The text**: the label, the placeholder, the empty text and the clear button's `aria-label` are in the HTML. The status and the hints are in the script. All of them are in Danish.
 - **More than one field**: copy the HTML again with another `name` and `id-name`. The stylesheet and the script already cover it.

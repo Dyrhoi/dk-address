@@ -252,6 +252,50 @@ describe("<dk-address>", () => {
     await expect.element(input()).toHaveValue(addressLabel);
   });
 
+  test("address-id fills the field, addressId reads the picked id, and an empty one empties it", async () => {
+    const { field } = mount(fieldMarkup(`address-id="${addressId}"`), ["address"]);
+    await expect.element(input()).toHaveValue(addressLabel);
+    expect(field.addressId).toBe(addressId);
+    field.setAttribute("address-id", "");
+    await expect.element(input()).toHaveValue("");
+    expect(field.addressId).toBe("");
+  });
+
+  test("setting addressId fills the field, and an empty id empties it", async () => {
+    const { field } = mount(fieldMarkup(), ["address"]);
+    field.addressId = addressId;
+    await expect.element(input()).toHaveValue(addressLabel);
+    expect(field.addressId).toBe(addressId);
+    field.addressId = "";
+    await expect.element(input()).toHaveValue("");
+    expect(field.addressId).toBe("");
+  });
+
+  test("an addressId set before the element is defined fills it once it connects", async () => {
+    const template = document.createElement("template");
+    template.innerHTML = fieldMarkup();
+    // Elements in a template aren't upgraded, so this sets a plain property, as a framework might.
+    const pending = template.content.querySelector("dk-address")!;
+    pending.client = createClient({ fetch: fixtureFetch("address") });
+    pending.addressId = addressId;
+    document.body.replaceChildren(template.content);
+    await expect.element(input()).toHaveValue(addressLabel);
+    expect(document.querySelector("dk-address")!.addressId).toBe(addressId);
+  });
+
+  test("addressidchange reports a pick, and an empty id once the text is edited", async () => {
+    const { field } = mount(fieldMarkup('fetch-details="false"'), ["search-vesterbrogade-28"]);
+    const ids: string[] = [];
+    field.addEventListener("addressidchange", (event) => ids.push(event.detail.value));
+    await enter(input(), "Vesterbrogade 28, 1620 København V");
+    await expect.element(options().nth(1)).toHaveTextContent(addressLabel);
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}{Enter}");
+    await expect.poll(() => ids).toEqual([addressId]);
+    await userEvent.keyboard("{Backspace}");
+    await expect.poll(() => ids).toEqual([addressId, ""]);
+    expect(field.addressId).toBe("");
+  });
+
   test("selectById() and clear() drive the field from outside", async () => {
     const { field } = mount(fieldMarkup(), ["address"]);
     const selection = await field.selectById(addressId);

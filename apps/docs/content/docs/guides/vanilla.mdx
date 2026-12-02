@@ -154,6 +154,25 @@ None of this needs JavaScript of your own. `required` stops a submit with no tex
 
 From a script, `field.selectById(id)` fills the field from a saved id, like `default-address-id`, and `field.clear()` empties it.
 
+### With a form library
+
+A form library, or your framework's state, keeps the value itself and often sets it after the page has loaded, like an edit form that fetches the record first. Bind it to `addressId`, the picked address's id. `default-address-id` is only read when the field appears and when its form resets.
+
+- **Setting `addressId`**, or the `address-id` attribute, fills the field from KDS without opening the list or moving focus. `""` empties it.
+- **Reading `addressId`** gives the picked address's id, or `""` before a pick and once the text is edited. While a set id is being looked up, it still reads the one before.
+- **`addressidchange`** fires whenever `addressId` changes, with the new id in `event.detail.value` and the selection in `event.detail.selection`: after a pick, once a set id is filled in, and with `""` when the text is edited. It bubbles.
+
+```js
+const field = document.querySelector("dk-address");
+
+field.addressId = order.addressId;
+field.addEventListener("addressidchange", (event) => {
+  form.setValue("addressId", event.detail.value);
+});
+```
+
+To require a real address, treat an empty `addressId` as invalid, rather than empty text.
+
 ## Read the state
 
 `statechange` fires on every change to the field, and `field.state` holds the latest state. Use them to show a hint while a gap is empty, or the address that's picked.
@@ -207,8 +226,8 @@ document.querySelector("dk-address").client = createClient({ baseUrl: "/kds" });
 
 Custom elements work in any framework that renders HTML. Import `@dk-address/web` once, write the elements in your templates, and listen for `addressselect` like any other event:
 
-- **Vue**: tell the compiler the tags are custom elements, with `compilerOptions.isCustomElement: (tag) => tag.startsWith("dk-address")` in your Vue or Vite config. Then `@addressselect="save"` listens.
-- **Angular**: add `CUSTOM_ELEMENTS_SCHEMA` to the `schemas` of the component that uses them.
+- **Vue**: tell the compiler the tags are custom elements, with `compilerOptions.isCustomElement: (tag) => tag.startsWith("dk-address")` in your Vue or Vite config. Then bind the id with `:address-id="addressId"` and `@addressidchange="addressId = $event.detail.value"`, or listen with `@addressselect="save"`.
+- **Angular**: add `CUSTOM_ELEMENTS_SCHEMA` to the `schemas` of the component that uses them, and bind `[addressId]` and `(addressidchange)`.
 - **React**: use [`AddressInput`](/docs/address-input) instead. It's the same field, with props and hooks.
 
 ## Styling
@@ -325,10 +344,15 @@ Each attribute has a property of the same name in camelCase, like `field.municip
       description: 'Look up the whole address after a pick. Set it to `"false"` to turn it off.',
       default: "true",
     },
+    "address-id": {
+      type: "string",
+      description:
+        "Fills the field from this address id when the element connects and whenever the attribute changes. An empty value empties the field. The `addressId` property reads the picked id.",
+    },
     "default-address-id": {
       type: "string",
       description:
-        'A saved address id (an access address id with `kind="accessAddress"`), filled in when the element connects and when its form resets.',
+        'A saved address id (an access address id with `kind="accessAddress"`), filled in when the element connects and when its form resets. `address-id` wins when both are set.',
     },
     "id-name": {
       type: "string",
@@ -364,6 +388,11 @@ Each attribute has a property of the same name in camelCase, like `field.municip
       default: "createClient()",
     },
     value: { type: "string", description: "The text in the input. Read-only." },
+    addressId: {
+      type: "string",
+      description:
+        'The picked address\'s id, or `""` before a pick and after the text is edited. Set it to fill the field from an id, or to `""` to empty it.',
+    },
     state: {
       type: "AutosuggestState | null",
       description: "The field's state, or `null` until it's in the page.",
@@ -387,6 +416,11 @@ Each attribute has a property of the same name in camelCase, like `field.municip
     addressselect: {
       type: "CustomEvent<Selection>",
       description: "A whole address was picked, and its details are fetched. It bubbles.",
+    },
+    addressidchange: {
+      type: "CustomEvent<{ value: string; selection: Selection | null }>",
+      description:
+        '`addressId` changed: after a pick, once a set id is filled in, or to `""` when the text is edited. It bubbles.',
     },
     statechange: {
       type: "CustomEvent<AutosuggestState>",
@@ -435,4 +469,4 @@ Each attribute has a property of the same name in camelCase, like `field.municip
 
 ### Types
 
-With npm, the types come with the package: `DkAddressElement`, `AddressSelectEvent`, `StateChangeEvent`, `Selection` and `AutosuggestState`. `document.querySelector("dk-address")` is typed as a `DkAddressElement`, and `addEventListener("addressselect", …)` knows the event's detail.
+With npm, the types come with the package: `DkAddressElement`, `AddressSelectEvent`, `AddressIdChangeEvent`, `StateChangeEvent`, `Selection` and `AutosuggestState`. `document.querySelector("dk-address")` is typed as a `DkAddressElement`, and `addEventListener("addressselect", …)` knows the event's detail.
