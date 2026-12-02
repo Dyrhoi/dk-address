@@ -40,7 +40,7 @@ const comparison: { topic: string; kds: ReactNode; ours: ReactNode }[] = [
     ours: "Typerne fra dk-address, så ændringer i API'et klares i en opdatering",
   },
   {
-    topic: "Efter valg af vej",
+    topic: "Efter valg af vejnavn",
     kds: "Teksten erstattes, men markøren flyttes ikke",
     ours: "Markøren står dér, hvor husnummeret skal stå",
   },
@@ -125,7 +125,8 @@ export function LandingSections() {
           </div>
           <Link
             to="/blog/$slug"
-            params={{ slug: "kds-komponent" }}
+            params={{ slug: "kds-adressevaelger-react" }}
+            hash="hvad-med-kds-egen-komponent"
             className={`mt-4 inline-flex items-center gap-1 text-sm ${linkClass}`}
           >
             Hele sammenligningen

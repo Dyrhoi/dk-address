@@ -29,11 +29,11 @@ Vi har bygget et adressefelt til React oven på Adressevælgeren. Her gennemgår
 
 ## Det er anderledes i Adressevælgeren
 
-- **Nyt API og nyt svarformat.** Adressevælgeren har sine egne endpoints på `adressevaelger.dk`. DAWA's felter som `husnr`, `etage` og `postnrnavn` hedder noget andet, og flere af dem ligger i indlejrede objekter.
+- **Nyt API og nyt svarformat.** Adressevælgeren har sine egne endpoints på `adressevaelger.dk`. DAWA's felter som `husnr`, `etage` og `postnrnavn` hedder noget andet, og flere af dem ligger i nestede objekter.
 - **Samme id'er.** Adresser og adgangsadresser har de samme id'er som i DAWA, fordi begge tager dem fra DAR. Id'er, du har gemt fra DAWA, kan slås op i Adressevælgeren.
 - **Koordinater i UTM.** DAWA svarede som standard med længde- og breddegrad (WGS84). Adressevælgeren svarer kun i ETRS89 / UTM zone 32N (EPSG:25832), så et kort, der bruger længde- og breddegrad, skal have positionen regnet om.
 - **En token.** Adressevælgeren kræver en token. Indtil KDS indfører brugerstyring, bruger alle den samme fælles token, og feltet sender den for dig.
-- **Husnumre skal skrives helt.** KDS finder ikke nummer 28, når der står `Vesterbrogade 2, 1620`. Når en vej er valgt, henter feltet vejens husnumre, så `2` også finder 28.
+- **Husnumre skal skrives helt.** KDS finder ikke nummer 28, når der står `Vesterbrogade 2, 1620`. Når et vejnavn er valgt, henter feltet vejens husnumre, så `2` også finder 28.
 
 [How KDS searches](/docs/kds-api) beskriver flere ting, der overrasker, når man skriver.
 
@@ -168,7 +168,7 @@ if (position) {
 ## Uden React eller uden bundler
 
 - **Uden React.** `@dk-address/core` har den samme søgning og markørhåndtering uden React. [Use it without React](/docs/guides/vanilla) viser, hvordan du kobler den til dit eget input, og [Call KDS directly](/docs/guides/client) viser den typede klient til Adressevælgerens API, også på serveren.
-- **Uden bundler.** Hentede du `dawa-autocomplete2` med et script-tag fra Dataforsyningens CDN, er KDS' egen komponent det mindste skift: ét script og ét stylesheet. Vores pakker installeres fra npm. [To måder at bruge KDS Adressevælger](/blog/kds-komponent) sammenligner de to.
+- **Uden bundler.** Hentede du `dawa-autocomplete2` med et script-tag fra Dataforsyningens CDN, er KDS' egen komponent det mindste skift: ét script og ét stylesheet. Vores pakker installeres fra npm. [Byg et adressefelt med KDS Adressevælger i React](/blog/kds-adressevaelger-react#hvad-med-kds-egen-komponent) sammenligner de to.
 
 ## Andre dele af DAWA
 
