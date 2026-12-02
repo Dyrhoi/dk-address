@@ -33,7 +33,7 @@ Vi har bygget et adressefelt til React oven på Adressevælgeren. Her gennemgår
 - **Samme id'er.** Adresser og adgangsadresser har de samme id'er som i DAWA, fordi begge tager dem fra DAR. Id'er, du har gemt fra DAWA, kan slås op i Adressevælgeren.
 - **Koordinater i UTM.** DAWA svarede som standard med længde- og breddegrad (WGS84). Adressevælgeren svarer kun i ETRS89 / UTM zone 32N (EPSG:25832), så et kort, der bruger længde- og breddegrad, skal have positionen regnet om.
 - **En token.** Adressevælgeren kræver en token. Indtil KDS indfører brugerstyring, bruger alle den samme fælles token, og feltet sender den for dig.
-- **Husnumre skal skrives helt.** KDS finder ikke nummer 28, når der står `Vesterbrogade 2, 1620`. Når en vej er valgt, henter feltet vejens husnumre, så `2` også finder 28.
+- **Husnumre skal skrives helt.** KDS finder ikke nummer 28, når der står `Vesterbrogade 2, 1620`. Når et vejnavn er valgt, henter feltet vejens husnumre, så `2` også finder 28.
 
 [How KDS searches](/docs/kds-api) beskriver flere ting, der overrasker, når man skriver.
 

@@ -40,7 +40,7 @@ const comparison: { topic: string; kds: ReactNode; ours: ReactNode }[] = [
     ours: "Typerne fra dk-address, så ændringer i API'et klares i en opdatering",
   },
   {
-    topic: "Efter valg af vej",
+    topic: "Efter valg af vejnavn",
     kds: "Teksten erstattes, men markøren flyttes ikke",
     ours: "Markøren står dér, hvor husnummeret skal stå",
   },

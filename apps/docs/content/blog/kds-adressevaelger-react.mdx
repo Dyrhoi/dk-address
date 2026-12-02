@@ -148,7 +148,7 @@ Med et server state-bibliotek som TanStack Query (React Query) eller RTK Query b
 
 </Callout>
 
-## Når man vælger en vej
+## Autocomplete, der hjælper videre
 
 Indtil nu skriver et klik forslagets `titel` ind i feltet. Vælg `Vesterbrogade 1620 København V`, og markøren (caret) står til sidst. Skriv 28, og der står `Vesterbrogade 1620 København V28`. KDS ser bort fra et husnummer efter postnummeret, så forslagene begynder stadig ved 1A.
 
@@ -199,7 +199,7 @@ Feltet skal også huske hullet, så det ved, at det, man skriver mellem `Vesterb
 
 Skriv 28 i hullet. Undervejs står der `Vesterbrogade 2, 1620 København V`, og listen er tom. KDS finder kun hele husnumre. Vesterbrogade har 2A til 2Z og 20 til 29H, men intet nummer 2, så forslagene forsvinder, mens man skriver, og kommer først igen ved 28.
 
-KDS har et endpoint med alle husnumre på en vej i et postnummer, men det står ikke i KDS' dokumentation. For Vesterbrogade i 1620 er det 341 husnumre og 650 KB JSON, omkring 22 KB med gzip. Hent dem, når vejen bliver valgt:
+KDS har et endpoint med alle husnumre på en vej i et postnummer, men det står ikke i KDS' dokumentation. For Vesterbrogade i 1620 er det 341 husnumre og 650 KB JSON, omkring 22 KB med gzip. Hent dem, når vejnavnet bliver valgt:
 
 ```ts
 const response = await fetch(
@@ -285,7 +285,7 @@ export function AddressField() {
 - **Tekst og fejl.** Teksten bliver renset og forkortet til 73 tegn, og KDS' fejl kommer som fejl, du kan fange.
 - **Typer.** Én `Suggestion`-type med engelske feltnavne i stedet for KDS' fem formater.
 - **Hul og markør.** Markøren står, hvor husnummeret skal skrives, og efter et husnummer, hvor etage og dør skal skrives. `state.slot` fortæller, hvad der mangler, så du kan vise et hint.
-- **Husnumre.** Når en vej er valgt, matcher feltet begyndelsen af husnumrene. Kan de ikke hentes, viser det KDS' egne forslag.
+- **Husnumre.** Når et vejnavn er valgt, matcher feltet begyndelsen af husnumrene. Kan de ikke hentes, viser det KDS' egne forslag.
 - **Adressen.** `onSelect` får hele adressen med typer og KDS' svar uændret i `raw`. Retter man i teksten, bliver den glemt.
 - **Tastatur.** En combobox efter ARIA-mønstret med fokus i inputtet. Listen bliver placeret ved inputtet og flipper op over det, når der ikke er plads under det.
 - **Styling.** Ustylede dele, der tager din `className`, eller færdige blokke til [shadcn/ui](/docs/blocks/shadcn) og [Ant Design](/docs/blocks/antd).
@@ -302,7 +302,7 @@ KDS udgiver også et færdigt adressefelt: en JavaScript-komponent på GitHub, d
 | Typer                            | Ingen, det er ren JavaScript                            | TypeScript-typer på hver indstilling, hvert forslag og hver adresse   |
 | Navne på indstillinger og felter | Danske, som KDS sender dem                              | Engelske                                                              |
 | Din kode læser                   | KDS' svarformat                                         | Pakkens typer, med KDS' objekt i `raw`                                |
-| Efter valg af en vej             | Teksten skiftes ud, men markøren bliver ikke flyttet    | Markøren står, hvor husnummeret skal skrives                          |
+| Efter valg af et vejnavn         | Teksten skiftes ud, men markøren bliver ikke flyttet    | Markøren står, hvor husnummeret skal skrives                          |
 | Husnumre                         | Kun hele numre: `2` finder ikke `28`                    | Matcher begyndelsen af nummeret, mens man skriver                     |
 | Debounce                         | 500 ms (300 ms i web component-udgaven)                 | 100 ms, og ingen efter et valg                                        |
 | Styling                          | Globale CSS-klasser på en liste, komponenten selv viser | Din `className` på hver del, eller blokke til shadcn/ui og Ant Design |
