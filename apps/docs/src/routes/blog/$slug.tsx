@@ -58,7 +58,7 @@ function Content() {
       <header className="flex flex-col items-start gap-5 border-b pb-8">
         <BlogBackLink href="/blog">Alle indlæg</BlogBackLink>
         <BlogTitle>{post.title}</BlogTitle>
-        <BlogMeta post={post} className="text-sm text-fd-muted-foreground" />
+        <BlogMeta post={post} showUpdated className="text-sm text-fd-muted-foreground" />
         <BlogAuthors authors={post.authors} />
         {references.length > 0 && (
           <div className="flex flex-row flex-wrap gap-2">

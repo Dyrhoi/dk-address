@@ -2,7 +2,7 @@ import { Image } from "fumadocs-core/framework";
 import Link from "fumadocs-core/link";
 import type { TOCItemType } from "fumadocs-core/toc";
 import { ChevronLeftIcon, ChevronRightIcon, CornerLeftUpIcon } from "lucide-react";
-import type { ComponentProps, ReactNode } from "react";
+import { type ComponentProps, Fragment, type ReactNode } from "react";
 import { DenmarkMap } from "@/components/landing/denmark-map";
 import type { BlogAuthor, BlogPost } from "@/lib/blog";
 import { cn } from "@/lib/cn";
@@ -105,14 +105,48 @@ function BlogCover({ post, className }: { post: BlogPost; className?: string }) 
   );
 }
 
-/** "1. dec. 2026 · 6 min. læsetid" */
-export function BlogMeta({ post, className }: { post: BlogPost; className?: string }) {
-  if (!post.date && !post.readingTime) return null;
+/**
+ * "1. dec. 2026 · 6 min. læsetid". With `showUpdated`, for the post itself, also "Opdateret 2. dec.
+ * 2026" when the post was changed after it was published.
+ */
+export function BlogMeta({
+  post,
+  showUpdated = false,
+  className,
+}: {
+  post: BlogPost;
+  showUpdated?: boolean;
+  className?: string;
+}) {
+  const updated =
+    showUpdated && post.updated && (!post.date || post.updated > post.date)
+      ? post.updated
+      : undefined;
+  const parts: { key: string; node: ReactNode }[] = [];
+  if (post.date) parts.push({ key: "date", node: <BlogDate date={post.date} /> });
+  if (updated) {
+    parts.push({
+      key: "updated",
+      node: (
+        <span>
+          Opdateret <BlogDate date={updated} />
+        </span>
+      ),
+    });
+  }
+  if (post.readingTime) {
+    parts.push({ key: "reading", node: <span>{post.readingTime} min. læsetid</span> });
+  }
+  if (parts.length === 0) return null;
+
   return (
     <span className={cn("inline-flex flex-wrap items-center gap-x-2", className)}>
-      {post.date && <BlogDate date={post.date} />}
-      {post.date && post.readingTime && <span aria-hidden="true">·</span>}
-      {post.readingTime && <span>{post.readingTime} min. læsetid</span>}
+      {parts.map(({ key, node }, index) => (
+        <Fragment key={key}>
+          {index > 0 && <span aria-hidden="true">·</span>}
+          {node}
+        </Fragment>
+      ))}
     </span>
   );
 }

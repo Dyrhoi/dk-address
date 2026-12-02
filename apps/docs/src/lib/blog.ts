@@ -5,6 +5,8 @@ import { z } from "zod";
 export const blogPageSchema = pageSchema.extend({
   /** Publish date. Posts are sorted by it, and the newest is featured on `/blog`. */
   date: z.iso.date().or(z.date()).optional(),
+  /** Date of the last substantial change. The post shows it, but `date` still decides the order. */
+  updated: z.iso.date().or(z.date()).optional(),
   /** Minutes it takes to read, shown next to the date. An estimate, written by hand. */
   readingTime: z.number().int().positive().optional(),
   /** Keys in `blogAuthors`. */
@@ -28,6 +30,8 @@ export interface BlogPost {
   title: string;
   description?: string;
   date?: Date;
+  /** Set when the post was changed after `date`. */
+  updated?: Date;
   readingTime?: number;
   /** Cover image URL. */
   image?: string;
@@ -64,6 +68,7 @@ export function getPosts(pages: BlogPage[], authors: Record<string, BlogAuthor> 
     title: data.title,
     description: data.description,
     date: data.date === undefined ? undefined : new Date(data.date),
+    updated: data.updated === undefined ? undefined : new Date(data.updated),
     readingTime: data.readingTime,
     image: data.image,
     authors: (data.authors ?? []).map((id) => authors[id] ?? { name: id }),
