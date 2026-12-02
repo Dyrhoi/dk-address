@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HTML-blok</title>
+    <script>
+      // Match the embedding page's theme before anything paints. A color-scheme that differs
+      // from the parent page makes browsers paint an opaque (white) iframe background.
+      {
+        const dark = new URLSearchParams(location.search).get("theme") === "dark";
+        document.documentElement.style.colorScheme = dark ? "dark" : "light";
+      }
+    </script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: transparent;
+      }
+      body {
+        /* Room below the form for the suggestions popup, which can't leave the iframe. */
+        padding: 16px 16px 320px;
+        color: CanvasText;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      form {
+        display: grid;
+        gap: 1rem;
+        max-width: 28rem;
+      }
+      form > div {
+        display: flex;
+        gap: 0.5rem;
+      }
+      button:is([type="submit"], [type="reset"]) {
+        border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+        border-radius: 0.5rem;
+        padding: 0.375rem 0.75rem;
+        background: none;
+        color: inherit;
+        font: inherit;
+        font-size: 0.875rem;
+      }
+      pre {
+        margin: 0;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <form>
+      <div>
+        <button type="submit">Gem</button>
+        <button type="reset">Nulstil</button>
+      </div>
+      <pre hidden></pre>
+    </form>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

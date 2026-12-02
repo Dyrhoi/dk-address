@@ -7,7 +7,7 @@
         "patterns": [
           {
             "group": ["react", "react/*", "react-dom", "react-dom/*", "@ui-sdk/*"],
-            "message": "client and core must stay framework-free. Put framework code in @dk-address/react."
+            "message": "client and core must stay framework-free. Put framework code in @dk-address/react or @dk-address/web."
           }
         ]
       }

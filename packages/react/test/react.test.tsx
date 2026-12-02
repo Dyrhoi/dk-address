@@ -160,6 +160,23 @@ describe("AddressInput", () => {
     await expect.element(input).toHaveFocus();
   });
 
+  // ui-sdk reports no text change for a suggestion whose label is already the text. A tap, unlike
+  // a mouse, doesn't hover the suggestion first, so nothing is highlighted when it lands.
+  test("tapping a suggestion whose label is already the text picks it", async () => {
+    const screen = await render(
+      <Field fixtures={["search-vesterbrogade-28"]} fetchDetails={false} />,
+    );
+    const input = screen.getByRole("combobox", { name: "Address" });
+    const options = screen.getByRole("option");
+    await enter(input, "Vesterbrogade 28, 1620 København V");
+    await expect.element(options.first()).toHaveTextContent("Vesterbrogade 28, 1620 København V");
+    (options.first().element() as HTMLElement).click();
+    await expect
+      .element(screen.getByTestId("selection-label"))
+      .toHaveTextContent("Vesterbrogade 28, 1620 København V");
+    await expect.element(input).toHaveAttribute("aria-expanded", "false");
+  });
+
   test("passes className and style through, with className as a function of state", async () => {
     const screen = await render(<Field fixtures={streetFlow} />);
     const input = screen.getByRole("combobox", { name: "Address" });

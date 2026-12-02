@@ -1,0 +1,19 @@
+{
+  "extends": ["./node_modules/@repo/oxlint-config/base.json"],
+  "env": {
+    "browser": true
+  },
+  "rules": {
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["react", "react/*", "react-dom", "react-dom/*", "@dk-address/react"],
+            "message": "@dk-address/web is framework-free: build on @dk-address/core and @ui-sdk/web."
+          }
+        ]
+      }
+    ]
+  }
+}

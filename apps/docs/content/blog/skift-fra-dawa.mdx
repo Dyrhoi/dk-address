@@ -2,7 +2,8 @@
 title: "DAWA er lukket: sådan flytter du dit adressefelt til KDS Adressevælger"
 description: dawa-autocomplete2 giver ikke længere forslag. Her er, hvad der er anderledes i KDS Adressevælger, og hvordan du skifter dit adressefelt ud.
 date: 2026-12-01
-readingTime: 6
+updated: 2026-12-02
+readingTime: 7
 authors: [dyrhoi]
 references:
   - title: KDS Adressevælger
@@ -12,11 +13,11 @@ references:
     href: https://github.com/SDFIdk/dawa-autocomplete2
 ---
 
-import { Rocket, Route } from "lucide-react";
+import { Code, Rocket, Route } from "lucide-react";
 
 Klimadatastyrelsen (KDS) lukkede DAWA, Danmarks Adressers Web API, den 1. oktober 2026. Adressefelter, der søgte i DAWA, som `dawa-autocomplete2`, giver ikke længere forslag. Afløseren er KDS Adressevælger: et nyt API, der søger i de samme adresser fra Danmarks Adresseregister (DAR).
 
-Vi har bygget et adressefelt til React oven på Adressevælgeren. Her gennemgår vi, hvad der er anderledes, og hvordan du skifter dit felt ud. Dokumentationen er på engelsk ligesom koden, så linkene herfra fører til engelske sider.
+Vi har bygget et adressefelt oven på Adressevælgeren, til React og til almindelig HTML. Her gennemgår vi, hvad der er anderledes, og hvordan du skifter dit felt ud. Dokumentationen er på engelsk ligesom koden, så linkene herfra fører til engelske sider.
 
 ## Prøv feltet
 
@@ -41,7 +42,7 @@ Vi har bygget et adressefelt til React oven på Adressevælgeren. Her gennemgår
 
 <Callout title="Hvorfor ikke bygge feltet selv?">
 
-I [Byg et adressefelt med KDS Adressevælger i React](/blog/kds-adressevaelger-react) bygger vi feltet fra bunden. Et input og et kald til API'et er hurtigt skrevet. Men feltet skal også debounce søgningen, afbryde gamle kald, fange KDS' fejl, forstå fem slags forslag, finde husnumre, mens man skriver, og kunne bruges med tastatur og skærmlæser. `@dk-address/react` gør det hele, og den bruger vi i resten af indlægget.
+I [Byg et adressefelt med KDS Adressevælger i React](/blog/kds-adressevaelger-react) bygger vi feltet fra bunden. Et input og et kald til API'et er hurtigt skrevet. Men feltet skal også debounce søgningen, afbryde gamle kald, fange KDS' fejl, forstå fem slags forslag, finde husnumre, mens man skriver, og kunne bruges med tastatur og skærmlæser. `@dk-address/react` gør det hele, og den bruger vi i det meste af indlægget.
 
 </Callout>
 
@@ -81,6 +82,12 @@ export function AddressField() {
 
 Feltet er ustylet. [Style the field](/docs/guides/styling) viser, hvordan du styler det. Bruger du shadcn/ui eller Ant Design, er der færdige blokke til [shadcn/ui](/docs/blocks/shadcn) og [Ant Design](/docs/blocks/antd).
 
+<Callout title="Bruger du ikke React?">
+
+Så kan du hente feltet fra et CDN med ét script-tag og bruge det som webkomponenter, i almindelig HTML eller i Vue, Svelte og Angular. Ligesom med `dawa-autocomplete2` skal du ikke have en bundler. [Uden React eller uden bundler](#uden-react-eller-uden-bundler) viser skiftet, og [HTML-blokken](/docs/blocks/html) er et færdigt felt, du kan kopiere.
+
+</Callout>
+
 ### Indstillinger
 
 | dawa-autocomplete2               | `@dk-address/react`                                       |
@@ -118,7 +125,7 @@ Med `kind: "accessAddress"` er `selection.details` selve adgangsadressen, så fe
 
 ## Gemte DAWA-id'er
 
-Id'erne er de samme, så du kan beholde dem i din database. I en redigeringsformular udfylder `selectById` feltet fra et gemt id. Listen åbner ikke, og fokus flytter sig ikke:
+Id'erne er de samme, så du kan beholde dem i din database. I en redigeringsformular udfylder `selectById` feltet fra et gemt id. Med webkomponenten nedenfor gør attributten `default-address-id` det samme. Listen åbner ikke, og fokus flytter sig ikke:
 
 ```tsx
 import { AddressInput, useAddressInput } from "@dk-address/react";
@@ -175,8 +182,32 @@ if (position) {
 
 ## Uden React eller uden bundler
 
-- **Uden React.** `@dk-address/core` har den samme søgning og markørhåndtering uden React. [Use it without React](/docs/guides/vanilla) viser, hvordan du kobler den til dit eget input, og [Call KDS directly](/docs/guides/client) viser den typede klient til Adressevælgerens API, også på serveren.
-- **Uden bundler.** Hentede du `dawa-autocomplete2` med et script-tag fra Dataforsyningens CDN, er KDS' egen komponent det mindste skift: ét script og ét stylesheet. Vores pakker installeres fra npm. [Byg et adressefelt med KDS Adressevælger i React](/blog/kds-adressevaelger-react#hvad-med-kds-egen-komponent) sammenligner de to.
+Hentede du `dawa-autocomplete2` med et script-tag, er `@dk-address/web` det mindste skift. Det er det samme felt som webkomponenter (custom elements), og det kan hentes med ét script-tag fra et CDN:
+
+```html title="Efter: @dk-address/web"
+<script
+  type="module"
+  src="https://cdn.jsdelivr.net/npm/@dk-address/web@0.1/dist/dk-address.js"
+></script>
+
+<dk-address name="adresse" id-name="adresse_id">
+  <dk-address-label>Adresse</dk-address-label>
+  <dk-address-input><input /></dk-address-input>
+  <dk-address-popup hidden>
+    <dk-address-list></dk-address-list>
+  </dk-address-popup>
+</dk-address>
+
+<script type="module">
+  document.querySelector("dk-address").addEventListener("addressselect", (event) => {
+    save(event.detail.details);
+  });
+</script>
+```
+
+`addressselect` svarer til `select`, og `event.detail.details` har de samme felter som `selection.details` i tabellen ovenfor. I en formular sender `id-name` adressens id med, og `default-address-id` udfylder feltet fra et gemt id. Ingen af delene kræver JavaScript. Feltet er ustylet. [HTML-blokken](/docs/blocks/html) er et færdigt felt med stylesheet, du kan kopiere, og [Use it without React](/docs/guides/vanilla) viser, hvordan elementerne bruges i Vue og Angular.
+
+Vil du tegne hele feltet selv, har `@dk-address/core` den samme søgning og markørhåndtering uden noget UI. [Draw the field yourself](/docs/guides/vanilla#draw-the-field-yourself) viser, hvordan du kobler den til dit eget input, og [Call KDS directly](/docs/guides/client) viser den typede klient til Adressevælgerens API, også på serveren. KDS har også sin egen komponent med et script og et stylesheet. [Byg et adressefelt med KDS Adressevælger i React](/blog/kds-adressevaelger-react#hvad-med-kds-egen-komponent) sammenligner den med vores pakker.
 
 ## Andre dele af DAWA
 
@@ -184,7 +215,7 @@ Pakkerne afløser DAWA's autocomplete og opslag af adresser på id. DAWA's øvri
 
 ## Klar til at komme i gang?
 
-Ligger dit DAWA-felt i en React-app, kan du starte med Quickstart eller med en færdig blok til dit komponentbibliotek.
+Ligger dit DAWA-felt i en React-app, kan du starte med Quickstart eller med en færdig blok til dit komponentbibliotek. Ellers kan du starte med webkomponenten.
 
 <Cards>
   <Card
@@ -192,6 +223,12 @@ Ligger dit DAWA-felt i en React-app, kan du starte med Quickstart eller med en f
     title="Quickstart"
     href="/docs/quickstart"
     description="Installér @dk-address/react, og vis et adressefelt, der virker."
+  />
+  <Card
+    icon={<Code />}
+    title="Use it without React"
+    href="/docs/guides/vanilla"
+    description="Feltet som webkomponenter til almindelig HTML, Vue og Svelte, hentet fra et CDN."
   />
   <Card
     icon={<Route />}

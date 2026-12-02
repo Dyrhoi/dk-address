@@ -55,6 +55,18 @@ function useAddressInputContext(part: string): AddressInputContextValue {
   return context;
 }
 
+/** The suggestion each rendered `Item` shows, by its element. */
+const itemKeys = new WeakMap<Element, string>();
+
+/** The suggestion of the item an event landed on, if it landed on one. */
+function pressedKey(target: EventTarget | null | undefined): string | undefined {
+  for (let node = target instanceof Element ? target : null; node; node = node.parentElement) {
+    const key = itemKeys.get(node);
+    if (key) return key;
+  }
+  return undefined;
+}
+
 function isListShown(state: AutosuggestState): boolean {
   return state.open && state.status !== "idle";
 }
@@ -154,11 +166,11 @@ function AddressInputRoot<Fields extends AddressFields = AddressFields>({
         }}
         onOpenChange={(next, details) => {
           if (details.reason === "item-press") {
-            // When a pick's label equals the current text, ui-sdk skips the text change and
-            // the pick only shows up here, so fall back to the highlighted suggestion.
-            const highlighted = highlightedRef.current;
+            // When a pick's label equals the current text, ui-sdk skips the text change and the
+            // pick only shows up here. A tap highlights nothing, so read the item it landed on.
+            const key = pressedKey(details.event?.target) ?? highlightedRef.current;
             queueMicrotask(() => {
-              if (!pickHandledRef.current) pick(highlighted);
+              if (!pickHandledRef.current) pick(key);
               pickHandledRef.current = false;
             });
             // The store decides: it keeps the list open to refine, or closes it when done.
@@ -310,13 +322,24 @@ export type AddressInputItemProps = Omit<
  * One suggestion. Shows its label unless you pass children. Has `data-type` with the
  * suggestion's type and `data-highlighted` while highlighted.
  */
-function Item({ suggestion, children, ...props }: AddressInputItemProps) {
+function Item({ suggestion, children, ref, ...props }: AddressInputItemProps) {
   useAddressInputContext("Item");
+  const key = suggestionKey(suggestion);
+  const setRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      if (node) itemKeys.set(node, key);
+      if (typeof ref === "function") return ref(node);
+      if (ref) ref.current = node;
+      return undefined;
+    },
+    [ref, key],
+  );
   return (
     <AutocompleteItem
       data-type={suggestion.type}
       {...props}
-      value={suggestionKey(suggestion)}
+      ref={setRef}
+      value={key}
       label={suggestion.label}
     >
       {children ?? suggestion.label}

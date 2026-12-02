@@ -1,0 +1,69 @@
+{
+  "name": "@dk-address/web",
+  "version": "0.1.2",
+  "description": "Danish address autocomplete as web components, built on KDS Adressevælger. For plain HTML and any framework.",
+  "keywords": [
+    "address",
+    "adressevaelger",
+    "adressevælger",
+    "autocomplete",
+    "custom-elements",
+    "danish",
+    "dar",
+    "dawa",
+    "denmark",
+    "kds",
+    "web-components"
+  ],
+  "homepage": "https://dk-address.dyrhoi.com/docs",
+  "bugs": "https://github.com/Dyrhoi/dk-address/issues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dyrhoi/dk-address.git",
+    "directory": "packages/web"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "unpkg": "./dist/dk-address.js",
+  "jsdelivr": "./dist/dk-address.js",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && bun build ./src/index.ts --outdir ./dist --entry-naming \"dk-address.[ext]\" --target browser --format esm --production --sourcemap=linked",
+    "lint": "bun lint --deny-warnings",
+    "typecheck": "bun check",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dk-address/client": "workspace:*",
+    "@dk-address/core": "workspace:*",
+    "@ui-sdk/core": "catalog:",
+    "@ui-sdk/web": "catalog:"
+  },
+  "devDependencies": {
+    "@repo/kds-fixtures": "workspace:*",
+    "@repo/oxlint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@repo/vitest-config": "workspace:*",
+    "@types/bun": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "playwright": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

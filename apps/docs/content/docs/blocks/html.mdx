@@ -1,0 +1,58 @@
+---
+title: Plain HTML
+description: A styled address field for plain HTML pages and CMS templates, in three files you copy, with no build step.
+---
+
+<BlockPreview
+  name="html"
+  minHeight={460}
+  caption="Pick a street, and the line under the label asks for the house number. Type 28 and pick a flat, then press Gem to see what the form submits, the address id included."
+>
+
+<include meta='title="address-field.html"'>
+  ../../../../../blocks/html/src/address-field.html
+</include>
+
+<include meta='title="address-field.css"'>../../../../../blocks/html/src/address-field.css</include>
+
+<include meta='title="address-field.js"'>../../../../../blocks/html/src/address-field.js</include>
+
+</BlockPreview>
+
+The web component from [Use it without React](/docs/guides/vanilla), styled and ready for a form. It needs no framework and no build step: one script tag loads the elements from a CDN, and the field is HTML you paste into a page or a template. Its colours follow the page's light or dark color scheme.
+
+## Install the block
+
+1. Load the elements in the page's `<head>`:
+
+   ```html
+   <script
+     type="module"
+     src="https://cdn.jsdelivr.net/npm/@dk-address/web@0.1/dist/dk-address.js"
+   ></script>
+   ```
+
+   With a bundler, run `npm i @dk-address/web` and add `import "@dk-address/web"` to your entry instead.
+
+2. Copy `address-field.html` into a `<form>`, where the field goes.
+3. Copy `address-field.css` into your stylesheet.
+4. Save `address-field.js` next to your page and load it with `<script type="module" src="address-field.js"></script>`, or paste it into a `<script type="module">`.
+
+## What each file does
+
+| File                 | Does                                                                                                                                                                                                                                                    |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `address-field.html` | The field. The form submits the text as `adresse` and the picked address's id as `adresse_id`, and `required` stops a submit with no text.                                                                                                              |
+| `address-field.css`  | Styles every `.address-field`. Its colours come from the text colour and the page's `Canvas`, so they follow light and dark mode. The custom properties at the top set your own.                                                                        |
+| `address-field.js`   | Writes what screen readers hear ("Søger…", "33 forslag") and the hint under the label: what goes in the [gap](/docs/how-it-works#filling-a-gap), or that KDS isn't answering. It covers every `.address-field` on the page, including ones added later. |
+
+The field is the same [`<dk-address>`](/docs/guides/vanilla#composition) the reference describes, so its attributes, events and styling hooks all apply.
+
+## Change it
+
+- **What the form submits**: `name` and `id-name` on `<dk-address>` set the names of the text and the id.
+- **An edit form**: add `default-address-id` with a saved id. The field fills in from it, and fills in again when the form is reset.
+- **House numbers only**: `kind="accessAddress"` stops at the house number, for example when you deliver to a building.
+- **The text**: the label, the placeholder, the empty text and the clear button's `aria-label` are in the HTML. The status and the hints are in the script. All of them are in Danish.
+- **More than one field**: copy the HTML again with another `name` and `id-name`. The stylesheet and the script already cover it.
+- **The picked address**: listen for `addressselect` on the field to use the whole address in your own script, as [Get the picked address](/docs/guides/vanilla#get-the-picked-address) shows.

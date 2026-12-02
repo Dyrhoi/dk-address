@@ -1,0 +1,28 @@
+{
+  "name": "@repo/block-html",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun ./serve.ts",
+    "build": "rm -rf dist && bun build ./index.html --outdir dist --minify",
+    "lint": "bun lint --deny-warnings",
+    "typecheck": "bun check",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dk-address/web": "workspace:*"
+  },
+  "devDependencies": {
+    "@dk-address/client": "workspace:*",
+    "@repo/kds-fixtures": "workspace:*",
+    "@repo/oxlint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@repo/vitest-config": "workspace:*",
+    "@types/bun": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "playwright": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

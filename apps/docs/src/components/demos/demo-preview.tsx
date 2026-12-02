@@ -8,6 +8,9 @@ import { DesignSystemDemo } from "./design-system/form-demo";
 import { FieldsDemo } from "./fields-demo";
 import { QuickstartDemo } from "./quickstart-demo";
 import { StepsDemo } from "./steps-demo";
+import { mount as mountWebComponent } from "./web-component/field";
+import { mount as mountWebComponentForm } from "./web-component/form";
+import { WebComponentDemo } from "./web-component/web-component-demo";
 
 const demos = {
   "address-input": () => <DemoField />,
@@ -17,6 +20,8 @@ const demos = {
   "design-system": DesignSystemDemo,
   fields: FieldsDemo,
   quickstart: QuickstartDemo,
+  "web-component": () => <WebComponentDemo mount={mountWebComponent} />,
+  "web-component-form": () => <WebComponentDemo mount={mountWebComponentForm} />,
 };
 
 const tabs = { en: ["Preview", "Code"], da: ["Forhåndsvisning", "Kode"] } as const;
