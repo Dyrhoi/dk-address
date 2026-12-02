@@ -12,6 +12,8 @@ references:
     href: https://github.com/SDFIdk/dawa-autocomplete2
 ---
 
+import { Rocket, Route } from "lucide-react";
+
 Klimadatastyrelsen (KDS) lukkede DAWA, Danmarks Adressers Web API, den 1. oktober 2026. Adressefelter, der søgte i DAWA, som `dawa-autocomplete2`, giver ikke længere forslag. Afløseren er KDS Adressevælger: et nyt API, der søger i de samme adresser fra Danmarks Adresseregister (DAR).
 
 Vi har bygget et adressefelt til React oven på Adressevælgeren. Her gennemgår vi, hvad der er anderledes, og hvordan du skifter dit felt ud. Dokumentationen er på engelsk ligesom koden, så linkene herfra fører til engelske sider.
@@ -36,6 +38,12 @@ Vi har bygget et adressefelt til React oven på Adressevælgeren. Her gennemgår
 - **Husnumre skal skrives helt.** KDS finder ikke nummer 28, når der står `Vesterbrogade 2, 1620`. Når et vejnavn er valgt, henter feltet vejens husnumre, så `2` også finder 28.
 
 [How KDS searches](/docs/kds-api) beskriver flere ting, der overrasker, når man skriver.
+
+<Callout title="Hvorfor ikke bygge feltet selv?">
+
+I [Byg et adressefelt med KDS Adressevælger i React](/blog/kds-adressevaelger-react) bygger vi feltet fra bunden. Et input og et kald til API'et er hurtigt skrevet. Men feltet skal også debounce søgningen, afbryde gamle kald, fange KDS' fejl, forstå fem slags forslag, finde husnumre, mens man skriver, og kunne bruges med tastatur og skærmlæser. `@dk-address/react` gør det hele, og den bruger vi i resten af indlægget.
+
+</Callout>
 
 ## Skift komponenten ud
 
@@ -173,3 +181,34 @@ if (position) {
 ## Andre dele af DAWA
 
 Pakkerne afløser DAWA's autocomplete og opslag af adresser på id. DAWA's øvrige data, som adressevask, findes nu hos KDS i Adressevask og på Datafordeleren.
+
+## Klar til at komme i gang?
+
+Ligger dit DAWA-felt i en React-app, kan du starte med Quickstart eller med en færdig blok til dit komponentbibliotek.
+
+<Cards>
+  <Card
+    icon={<Rocket />}
+    title="Quickstart"
+    href="/docs/quickstart"
+    description="Installér @dk-address/react, og vis et adressefelt, der virker."
+  />
+  <Card
+    icon={<Route />}
+    title="How it works"
+    href="/docs/how-it-works"
+    description="Sådan fører feltet folk fra et vejnavn til en hel adresse."
+  />
+  <Card
+    icon={<ReferenceIcon icon="shadcn" />}
+    title="shadcn/ui"
+    href="/docs/blocks/shadcn"
+    description="Et stylet felt, du kopierer ind i components/ui og selv ejer."
+  />
+  <Card
+    icon={<ReferenceIcon icon="antd" />}
+    title="Ant Design"
+    href="/docs/blocks/antd"
+    description="En AutoComplete, der virker som kontrol i et Form.Item."
+  />
+</Cards>

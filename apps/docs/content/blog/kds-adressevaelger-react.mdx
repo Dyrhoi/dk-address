@@ -14,6 +14,8 @@ references:
     icon: kds
 ---
 
+import { Rocket, Route } from "lucide-react";
+
 KDS Adressevælger er et API til at søge i danske adresser. Det er lavet af Klimadatastyrelsen (KDS), styrelsen bag Danmarks Adresseregister, og afløste DAWA, da det lukkede 1. oktober 2026. Den 1. december 2026 blev KDS lagt sammen med DMI til DMI, Kort og Grunddata, men Adressevælgeren svarer stadig på `adressevaelger.dk`.
 
 Skal din React-app have et adressefelt, ligner det en lille opgave: et input, et kald til API'et og en liste med forslag. Så lad os bygge det fra bunden og se, hvor langt vi kommer.
@@ -290,7 +292,7 @@ export function AddressField() {
 - **Tastatur.** En combobox efter ARIA-mønstret med fokus i inputtet. Listen bliver placeret ved inputtet og flipper op over det, når der ikke er plads under det.
 - **Styling.** Ustylede dele, der tager din `className`, eller færdige blokke til [shadcn/ui](/docs/blocks/shadcn) og [Ant Design](/docs/blocks/antd).
 
-Ændrer KDS noget, opdaterer du pakken i stedet for din kode. [Quickstart](/docs/quickstart) kommer i gang, og [How it works](/docs/how-it-works) gennemgår hvert trin. Dokumentationen er på engelsk ligesom koden.
+Ændrer KDS noget, opdaterer du pakken i stedet for din kode.
 
 ## Hvad med KDS' egen komponent?
 
@@ -333,3 +335,34 @@ KDS udgiver kun komponenten på GitHub. Du kopierer `adressevaelger.iife.js` ell
 ### Når KDS' komponent passer bedre
 
 KDS' komponent kræver intet build-trin: ét script-tag og ét stylesheet, så virker feltet. På en side uden npm og bundler er det mindre opsætning end vores pakker.
+
+## Klar til at komme i gang?
+
+Bruger din app React og npm, kan du starte med Quickstart eller med en færdig blok til dit komponentbibliotek. Dokumentationen er på engelsk ligesom koden.
+
+<Cards>
+  <Card
+    icon={<Rocket />}
+    title="Quickstart"
+    href="/docs/quickstart"
+    description="Installér @dk-address/react, og vis et adressefelt, der virker."
+  />
+  <Card
+    icon={<Route />}
+    title="How it works"
+    href="/docs/how-it-works"
+    description="Sådan fører feltet folk fra et vejnavn til en hel adresse."
+  />
+  <Card
+    icon={<ReferenceIcon icon="shadcn" />}
+    title="shadcn/ui"
+    href="/docs/blocks/shadcn"
+    description="Et stylet felt, du kopierer ind i components/ui og selv ejer."
+  />
+  <Card
+    icon={<ReferenceIcon icon="antd" />}
+    title="Ant Design"
+    href="/docs/blocks/antd"
+    description="En AutoComplete, der virker som kontrol i et Form.Item."
+  />
+</Cards>
