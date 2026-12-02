@@ -29,12 +29,15 @@ function Page() {
         <h1 className="sr-only">{title}</h1>
         {featured && <BlogFeatured post={featured} />}
         {rest.length > 0 && (
-          <section aria-labelledby="more-posts">
-            <h2 id="more-posts" className="sr-only">
-              Flere indlæg
-            </h2>
-            <BlogList posts={rest} />
-          </section>
+          <>
+            <div className="border-t" />
+            <section aria-labelledby="more-posts">
+              <h2 id="more-posts" className="sr-only">
+                Flere indlæg
+              </h2>
+              <BlogList posts={rest} />
+            </section>
+          </>
         )}
       </main>
     </HomeLayout>
