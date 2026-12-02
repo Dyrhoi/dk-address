@@ -1,15 +1,272 @@
 ---
 title: Use it without React
-description: Connect the address field's behaviour to your own input in plain JavaScript, Vue, Svelte or web components.
+description: The address field as unstyled custom elements, for plain HTML, Vue, Svelte or Angular, loaded from a CDN. Or drive your own input with the store underneath.
 ---
 
-`@dk-address/core` has the same search, caret handling and details lookup as the React components, without a framework. You connect it to your own input: send the text in, and render the state you get back.
+Without React, use `@dk-address/web`: the same field as [`AddressInput`](/docs/address-input), as custom elements. It works in a server-rendered form, a CMS template, Vue, Svelte or Angular. It searches KDS as people type, moves the caret into the gap a street or house number leaves, and fetches the whole address once one is picked. To draw the whole field yourself instead, see [Draw the field yourself](#draw-the-field-yourself).
+
+<DemoPreview
+  name="web-component"
+  caption="Type “Vesterbrog” and pick a street. The list stays open and the caret waits where the house number goes. Type 28 and pick a flat: the line under the field shows the whole address."
+>
+
+<include>../../../src/components/demos/web-component/field.ts</include>
+
+</DemoPreview>
+
+## Installation
+
+Load it from a CDN with one tag, in the page's `<head>`:
+
+```html
+<script
+  type="module"
+  src="https://cdn.jsdelivr.net/npm/@dk-address/web@0.1/dist/dk-address.js"
+></script>
+```
+
+Or install it and import it once in your app:
+
+```npm
+npm i @dk-address/web
+```
+
+```ts
+import "@dk-address/web";
+```
+
+Either way, the import defines the elements. Markup that's already in the page starts working when it runs. There's no API key: the field sends KDS' shared token.
+
+## Composition
+
+Use these elements to build a `<dk-address>`:
+
+```
+dk-address
+├── dk-address-label
+├── dk-address-control
+│   ├── dk-address-input
+│   │   └── input
+│   └── dk-address-clear
+│       └── button
+└── dk-address-popup
+    ├── dk-address-status
+    ├── dk-address-empty
+    └── dk-address-list
+        └── dk-address-item
+```
+
+An input, a popup and a list make a working field. `<dk-address-input>` and `<dk-address-clear>` wrap a native `<input>` and `<button>`, so their attributes, like `placeholder` and `aria-label`, go on those. The list fills itself with one `<dk-address-item>` per suggestion, so you don't write the items.
+
+## Usage
+
+```html
+<dk-address>
+  <dk-address-label>Adresse</dk-address-label>
+  <dk-address-control>
+    <dk-address-input><input placeholder="Vesterbrogade 28…" /></dk-address-input>
+    <dk-address-clear><button type="button" aria-label="Ryd">×</button></dk-address-clear>
+  </dk-address-control>
+  <dk-address-popup hidden>
+    <dk-address-empty>Ingen adresser fundet.</dk-address-empty>
+    <dk-address-list></dk-address-list>
+  </dk-address-popup>
+</dk-address>
+```
+
+- `<dk-address>` takes the search options as attributes, like `kind` and `municipality-codes`, and holds the parts.
+- `<dk-address-label>` names the input.
+- `<dk-address-control>` is an optional box around the input and the clear button. The popup lines up with it, so an icon inside the box doesn't shift the list.
+- `<dk-address-input>` holds the input people type in, which gets the combobox role.
+- `<dk-address-clear>` holds a button that empties the field and keeps focus in it. It hides while the field is empty.
+- `<dk-address-popup>` holds the list. It places itself below the field and flips when there's no room. Give it `hidden`, so it doesn't show before the script runs.
+- `<dk-address-status>` tells screen readers that a search is running and how many suggestions came back. You write its text, as [Loading, no results and errors](#loading-no-results-and-errors) shows.
+- `<dk-address-empty>` shows its text when a search finds nothing.
+- `<dk-address-list>` holds one `<dk-address-item>` per suggestion, with the suggestion's label as its text.
+
+The field has no built-in text, so the strings above are yours, in your page's language.
+
+## Choose what to search
+
+By default the field leads people down to a floor and door. With `kind="accessAddress"` it stops at the house number, for example when you deliver to a building rather than a flat:
+
+```html
+<dk-address kind="accessAddress">…</dk-address>
+```
+
+[How it works](/docs/how-it-works#search-access-addresses-instead) shows each step for both kinds.
+
+## Narrow the search
+
+`municipality-codes` limits suggestions to some municipalities, as a comma-separated list of codes like `0101` for Copenhagen. `limit` caps the suggestions per search at a number from 1 to 200; KDS' default is 100. `include-provisional` adds provisional addresses (DAR's _foreløbige_).
+
+```html
+<dk-address municipality-codes="0101,0147" limit="20">…</dk-address>
+```
+
+Changing any of them searches again. [How KDS searches](/docs/kds-api#what-narrows-a-search) explains why `municipality-codes` can skip a step.
+
+## Get the picked address
+
+`<dk-address>` fires `addressselect` once a whole address is picked and its details are fetched. `event.detail` is the selection: the `suggestion` that was picked, and `details`, the whole address from KDS.
+
+```js
+const field = document.querySelector("dk-address");
+
+field.addEventListener("addressselect", (event) => {
+  const address = event.detail.details;
+  console.log(address.id, address.accessAddress.postalCode.code);
+});
+```
+
+`details` has the `id`, `floor`, `door`, the street, postcode and municipality on `accessAddress`, its `position` (EPSG:25832) and `raw`, KDS' object as it came. With `kind="accessAddress"`, `details` is the access address itself. The event bubbles, so a form can listen for every field in it.
+
+`field.selection` holds the same selection until the text is edited, and `null` before a pick and after an edit.
+
+## In a form
+
+The text submits under `name`, like any input. `id-name` adds a hidden input that submits the picked address's id. It stays empty until a whole address is picked, and editing the text afterwards empties it again, so a stale id never submits. `default-address-id` fills the field from a saved id without opening the list or moving focus, and a form reset fills it in again.
+
+<DemoPreview
+  name="web-component-form"
+  caption="The field starts with a saved address. Press Gem to see what the form submits: the text under adresse and the id under adresse_id. Type in the field and press Gem again: adresse_id is empty. Nulstil brings back the saved address."
+>
+
+<include>../../../src/components/demos/web-component/form.ts</include>
+
+</DemoPreview>
+
+```html
+<form method="post" action="/order">
+  <dk-address
+    name="address"
+    id-name="address_id"
+    default-address-id="{{ order.address_id }}"
+    required
+  >
+    …
+  </dk-address>
+  <button>Save</button>
+</form>
+```
+
+None of this needs JavaScript of your own. `required` stops a submit with no text. To require a picked address rather than any text, check the id on your server, or in the form's `submit` event.
+
+From a script, `field.selectById(id)` fills the field from a saved id, like `default-address-id`, and `field.clear()` empties it.
+
+### With a form library
+
+A form library, or your framework's state, keeps the value itself and often sets it after the page has loaded, like an edit form that fetches the record first. Bind it to `addressId`, the picked address's id. `default-address-id` is only read when the field appears and when its form resets.
+
+- **Setting `addressId`**, or the `address-id` attribute, fills the field from KDS without opening the list or moving focus. `""` empties it.
+- **Reading `addressId`** gives the picked address's id, or `""` before a pick and once the text is edited. While a set id is being looked up, it still reads the one before.
+- **`addressidchange`** fires whenever `addressId` changes, with the new id in `event.detail.value` and the selection in `event.detail.selection`: after a pick, once a set id is filled in, and with `""` when the text is edited. It bubbles.
+
+```js
+const field = document.querySelector("dk-address");
+
+field.addressId = order.addressId;
+field.addEventListener("addressidchange", (event) => {
+  form.setValue("addressId", event.detail.value);
+});
+```
+
+To require a real address, treat an empty `addressId` as invalid, rather than empty text.
+
+## Read the state
+
+`statechange` fires on every change to the field, and `field.state` holds the latest state. Use them to show a hint while a gap is empty, or the address that's picked.
+
+```js
+field.addEventListener("statechange", (event) => {
+  hint.hidden = event.detail.slot?.kind !== "houseNumber";
+});
+```
+
+The parts of the state you'll use most:
+
+| Field               | Holds                                                                                  |
+| ------------------- | -------------------------------------------------------------------------------------- |
+| `state.value`       | The text in the input                                                                  |
+| `state.slot`        | The gap a street or house number left, while someone fills it: `houseNumber` or `unit` |
+| `state.suggestions` | The suggestions for the current text                                                   |
+| `state.status`      | `"idle"`, `"loading"`, `"success"` or `"error"` for the search                         |
+| `state.selection`   | The picked address, with its own `status` and `details`, or `null`                     |
+
+`state` is `null` until the element is in the page. [Core](/docs/reference/core) has the whole type, `AutosuggestState`.
+
+## Loading, no results and errors
+
+`<dk-address-status>` is a live region: screen readers read out whatever text you put in it. Fill it from `statechange`, and hide it visually:
+
+```js
+const status = field.querySelector("dk-address-status");
+
+field.addEventListener("statechange", (event) => {
+  const { status: search, suggestions } = event.detail;
+  status.textContent = search === "loading" ? "Søger…" : `${suggestions.length} forslag`;
+});
+```
+
+`<dk-address-empty>` holds the text you wrote in it only once a search has finished and found nothing. The rest of the time it's empty, so give it padding with `dk-address-empty:not(:empty)`. When KDS can't be reached, `state.status` is `"error"` and `state.error` holds the error, so show your own message next to the field.
+
+## Use your own client
+
+The field calls KDS straight from the browser. To go through a proxy of your own, or to answer requests in tests, give it a client. `createClient` comes from the same module:
+
+```js
+import { createClient } from "https://cdn.jsdelivr.net/npm/@dk-address/web@0.1/dist/dk-address.js";
+
+document.querySelector("dk-address").client = createClient({ baseUrl: "/kds" });
+```
+
+[The client](/docs/guides/client) covers its options.
+
+## In a framework
+
+Custom elements work in any framework that renders HTML. Import `@dk-address/web` once, write the elements in your templates, and listen for `addressselect` like any other event:
+
+- **Vue**: tell the compiler the tags are custom elements, with `compilerOptions.isCustomElement: (tag) => tag.startsWith("dk-address")` in your Vue or Vite config. Then bind the id with `:address-id="addressId"` and `@addressidchange="addressId = $event.detail.value"`, or listen with `@addressselect="save"`.
+- **Angular**: add `CUSTOM_ELEMENTS_SCHEMA` to the `schemas` of the component that uses them, and bind `[addressId]` and `(addressidchange)`.
+- **React**: use [`AddressInput`](/docs/address-input) instead. It's the same field, with props and hooks.
+
+## Styling
+
+The elements come unstyled. Style them by tag name, and their state through the data attributes they set:
+
+| Element                   | Attributes                                                                         |
+| ------------------------- | ---------------------------------------------------------------------------------- |
+| `dk-address-control`      | `data-open`, `data-loading`                                                        |
+| The `input` in it         | `data-open`, `data-disabled`                                                       |
+| The `button` in the clear | `data-disabled`                                                                    |
+| `dk-address-popup`        | `data-open`, `data-side`, `data-align`, `data-starting-style`, `data-ending-style` |
+| `dk-address-item`         | `data-highlighted`, `data-disabled`, `data-type`                                   |
+
+`data-type` is the suggestion's type: `streetName`, `street`, `accessAddress` or `address`. `dk-address-popup` sets `--anchor-width`, the width of what it lines up with, and `--available-height`, the room left to the edge of the viewport. It waits for your exit transition before it hides.
+
+For a styled field to start from, copy the [plain HTML block](/docs/blocks/html): the markup, a stylesheet and a short script for the status and hints.
+
+## Keyboard
+
+The field follows the [ARIA pattern for a combobox with list autocomplete](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/). Focus stays in the input while the highlight moves through the list:
+
+| Key                         | Action                                 |
+| --------------------------- | -------------------------------------- |
+| <kbd>↓</kbd> / <kbd>↑</kbd> | Opens the list and moves the highlight |
+| <kbd>Enter</kbd>            | Picks the highlighted suggestion       |
+| <kbd>Escape</kbd>           | Closes the list                        |
+
+With `auto-highlight`, the first suggestion is highlighted while people type, so <kbd>Enter</kbd> picks it. With `loop`, the arrow keys wrap from the last suggestion to the first. The package's tests press these keys in a real browser.
+
+## Draw the field yourself
+
+The elements draw the list and handle the keyboard and ARIA. To draw all of it yourself, use `@dk-address/core`, which the elements are built on. It has the same search, caret handling and details lookup, without any UI: you send the text in, and render the state you get back.
 
 ```npm
 npm i @dk-address/core
 ```
 
-## Connect the store to an input
+### Connect the store to an input
 
 ```ts
 import { createAddressAutosuggest } from "@dk-address/core";
@@ -21,11 +278,11 @@ input.addEventListener("input", () => store.setInput(input.value));
 
 Your `render` shows `state.value` in the input, and `state.suggestions` in your list while `state.open` is true. Call `store.select(suggestion)` when a suggestion is clicked, and `stop()` and `store.destroy()` when the input goes away. The list, the keyboard and ARIA are yours: the store has no UI.
 
-## Move the caret after a pick
+### Move the caret after a pick
 
 `select(suggestion)` either refines the text or finishes the field, as [How it works](/docs/how-it-works) describes. After a refinement, move the input's caret to `state.caret.position` while the input has focus. `state.caret.revision` changes on every move, even to the same position, so you know when to move it. `state.slot` says which gap is being filled, until someone edits outside it.
 
-## Split the address into fields
+### Split the address into fields
 
 Give the store an [`addressFields()`](/docs/guides/fields) definition, and it fills the fields itself:
 
@@ -38,3 +295,178 @@ const store = createAddressAutosuggest({ fields: delivery, searchField: "street"
 - The rest works as in React: [Split the address into fields](/docs/guides/fields) describes what happens after a pick, when KDS doesn't answer, and when the fields are edited.
 
 The [Core reference](/docs/reference/core) has all the types.
+
+## API reference
+
+{/* Written by hand: attributes are kebab-case, and some come from ui-sdk, whose names stay out of these docs. */}
+
+### Attributes
+
+Each attribute has a property of the same name in camelCase, like `field.municipalityCodes`.
+
+<TypeTable
+  type={{
+    kind: {
+      type: '"address" | "accessAddress"',
+      description:
+        "`address` leads down to floor and door; `accessAddress` stops at the house number.",
+      default: '"address"',
+    },
+    "municipality-codes": {
+      type: "string",
+      description:
+        "Only suggest addresses in these municipalities, comma-separated, like `0101,0147`.",
+    },
+    limit: {
+      type: "number",
+      description: "The most suggestions per search, from 1 to 200.",
+      default: "100",
+    },
+    "debounce-ms": {
+      type: "number",
+      description:
+        "Delay in milliseconds before searching while typing. Picks search straight away.",
+      default: "100",
+    },
+    "include-provisional": {
+      type: "boolean",
+      description: "Include provisional addresses (DAR's “foreløbige”).",
+      default: "false",
+    },
+    "house-number-prefix": {
+      type: "boolean",
+      description:
+        'Fetch the street\'s house numbers after a street is picked and match them by prefix. Set it to `"false"` to turn it off.',
+      default: "true",
+    },
+    "fetch-details": {
+      type: "boolean",
+      description: 'Look up the whole address after a pick. Set it to `"false"` to turn it off.',
+      default: "true",
+    },
+    "address-id": {
+      type: "string",
+      description:
+        "Fills the field from this address id when the element connects and whenever the attribute changes. An empty value empties the field. The `addressId` property reads the picked id.",
+    },
+    "default-address-id": {
+      type: "string",
+      description:
+        'A saved address id (an access address id with `kind="accessAddress"`), filled in when the element connects and when its form resets. `address-id` wins when both are set.',
+    },
+    "id-name": {
+      type: "string",
+      description: "The name a hidden input submits the picked address's id under.",
+    },
+    name: { type: "string", description: "The name the text submits under." },
+    form: {
+      type: "string",
+      description: "The id of a form to belong to, when the field isn't inside it.",
+    },
+    required: { type: "boolean", description: "The input must have text before the form submits." },
+    disabled: { type: "boolean", description: "The input can't be focused or edited." },
+    "read-only": { type: "boolean", description: "The input can be focused but not edited." },
+    "auto-highlight": {
+      type: "boolean",
+      description: "Highlight the first suggestion while typing, so Enter picks it.",
+    },
+    loop: {
+      type: "boolean",
+      description: "Arrow keys wrap from the last suggestion to the first.",
+    },
+  }}
+/>
+
+### Properties and methods
+
+<TypeTable
+  type={{
+    client: {
+      type: "AdressevaelgerClient",
+      description:
+        "The client that calls KDS. Set your own, made with `createClient`, for a proxy, a custom `fetch` or tests.",
+      default: "createClient()",
+    },
+    value: { type: "string", description: "The text in the input. Read-only." },
+    addressId: {
+      type: "string",
+      description:
+        'The picked address\'s id, or `""` before a pick and after the text is edited. Set it to fill the field from an id, or to `""` to empty it.',
+    },
+    state: {
+      type: "AutosuggestState | null",
+      description: "The field's state, or `null` until it's in the page.",
+    },
+    selection: {
+      type: "Selection | null",
+      description: "The finished pick, or `null` before a pick and after the text is edited.",
+    },
+    "selectById(id)": {
+      type: "(id: string) => Promise<Selection | null>",
+      description: "Fill the field from a saved id without opening the list or taking focus.",
+    },
+    "clear()": { type: "() => void", description: "Empty the field and drop the pick." },
+  }}
+/>
+
+### Events
+
+<TypeTable
+  type={{
+    addressselect: {
+      type: "CustomEvent<Selection>",
+      description: "A whole address was picked, and its details are fetched. It bubbles.",
+    },
+    addressidchange: {
+      type: "CustomEvent<{ value: string; selection: Selection | null }>",
+      description:
+        '`addressId` changed: after a pick, once a set id is filled in, or to `""` when the text is edited. It bubbles.',
+    },
+    statechange: {
+      type: "CustomEvent<AutosuggestState>",
+      description: "The field's state changed. It doesn't bubble.",
+    },
+  }}
+/>
+
+### dk-address-popup
+
+<TypeTable
+  type={{
+    side: {
+      type: '"top" | "bottom" | "left" | "right" | "start" | "end"',
+      description: "Which side of the field the suggestions open on. Flips when there isn't room.",
+      default: '"bottom"',
+    },
+    align: {
+      type: '"start" | "center" | "end"',
+      description:
+        "How the suggestions line up with the field along that side. `start` and `end` follow the reading direction.",
+      default: '"start"',
+    },
+    "side-offset": {
+      type: "number",
+      description: "Gap between the field and the suggestions, in pixels.",
+      default: "4",
+    },
+    "align-offset": {
+      type: "number",
+      description: "Shift along the field, in pixels.",
+      default: "0",
+    },
+    "collision-padding": {
+      type: "number",
+      description: "Space to keep from the viewport edges, in pixels.",
+      default: "8",
+    },
+    anchor: {
+      type: "string",
+      description:
+        "A CSS selector for an element to line up with, instead of `dk-address-control` or the input.",
+    },
+  }}
+/>
+
+### Types
+
+With npm, the types come with the package: `DkAddressElement`, `AddressSelectEvent`, `AddressIdChangeEvent`, `StateChangeEvent`, `Selection` and `AutosuggestState`. `document.querySelector("dk-address")` is typed as a `DkAddressElement`, and `addEventListener("addressselect", …)` knows the event's detail.

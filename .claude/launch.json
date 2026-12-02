@@ -21,6 +21,13 @@
       "runtimeArgs": ["--filter", "@repo/block-shadcn", "dev"],
       "port": 3102,
       "autoPort": false
+    },
+    {
+      "name": "block-html",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["--filter", "@repo/block-html", "dev"],
+      "port": 3103,
+      "autoPort": false
     }
   ]
 }

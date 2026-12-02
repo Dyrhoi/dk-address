@@ -50,8 +50,8 @@
   "dependencies": {
     "@dk-address/client": "workspace:*",
     "@dk-address/core": "workspace:*",
-    "@ui-sdk/core": "0.1.0-beta.17",
-    "@ui-sdk/react": "0.1.0-beta.17"
+    "@ui-sdk/core": "catalog:",
+    "@ui-sdk/react": "catalog:"
   },
   "devDependencies": {
     "@repo/kds-fixtures": "workspace:*",

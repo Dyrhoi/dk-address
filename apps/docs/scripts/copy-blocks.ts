@@ -3,7 +3,7 @@
 import { cpSync, existsSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-const blocks = ["antd", "shadcn"];
+const blocks = ["antd", "shadcn", "html"];
 
 for (const name of blocks) {
   const from = fileURLToPath(new URL(`../../../blocks/${name}/dist/`, import.meta.url));

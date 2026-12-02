@@ -1,0 +1,136 @@
+/* System colours follow the page's light or dark color-scheme. Set the custom properties to use your own. */
+.address-field {
+  --address-field-border: color-mix(in srgb, currentColor 45%, transparent);
+  --address-field-muted: color-mix(in srgb, currentColor 65%, transparent);
+  --address-field-highlight: color-mix(in srgb, currentColor 10%, transparent);
+  --address-field-ring: color-mix(in srgb, Highlight 70%, transparent);
+  --address-field-popup: Canvas;
+  display: grid;
+  gap: 0.375rem;
+  max-width: 28rem;
+}
+
+.address-field dk-address-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.address-field dk-address-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--address-field-border);
+  border-radius: 0.5rem;
+  padding-inline: 0.625rem 0.375rem;
+}
+
+.address-field dk-address-control:focus-within {
+  outline: 2px solid var(--address-field-ring);
+  outline-offset: 1px;
+}
+
+.address-field svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.address-field-icon {
+  color: var(--address-field-muted);
+}
+
+.address-field dk-address-input input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding-block: 0.5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+
+.address-field dk-address-clear button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 0.25rem;
+  padding: 0.25rem;
+  background: none;
+  color: var(--address-field-muted);
+  cursor: pointer;
+}
+
+.address-field dk-address-clear button:hover {
+  background: var(--address-field-highlight);
+  color: inherit;
+}
+
+.address-field-hint {
+  margin: 0;
+  color: var(--address-field-muted);
+  font-size: 0.8125rem;
+}
+
+.address-field-hint:empty {
+  display: none;
+}
+
+.address-field dk-address-popup {
+  width: var(--anchor-width);
+  max-height: min(20rem, var(--available-height));
+  margin: 0;
+  border: 1px solid var(--address-field-border);
+  border-radius: 0.5rem;
+  padding: 0.25rem;
+  overflow: auto;
+  background: var(--address-field-popup);
+  color: inherit;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
+  transition:
+    opacity 0.15s,
+    translate 0.15s;
+}
+
+.address-field dk-address-popup:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+  translate: 0 -4px;
+}
+
+.address-field dk-address-item {
+  border-radius: 0.25rem;
+  padding: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.address-field dk-address-item[data-highlighted] {
+  background: var(--address-field-highlight);
+}
+
+.address-field dk-address-empty:not(:empty) {
+  padding: 0.375rem 0.5rem;
+  color: var(--address-field-muted);
+  font-size: 0.875rem;
+}
+
+/* Screen readers hear the status; nobody sees it. */
+.address-field-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .address-field dk-address-popup {
+    transition: none;
+  }
+}

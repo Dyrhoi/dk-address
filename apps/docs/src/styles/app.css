@@ -3,6 +3,8 @@
 @import "fumadocs-ui/css/preset.css";
 /* preset.css only registers the docs, flux, home and notebook layouts' classes. */
 @import "fumadocs-ui/css/generated/spacious.css";
+/* The web component demos on Use it without React, in the docs' colours. */
+@import "../components/demos/web-component/field.css";
 
 /*
  * Ruby's structure (tinted borders, accents and secondary surfaces) with warm colours:
@@ -119,4 +121,49 @@ html {
 html > body[data-scroll-locked] {
   margin-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
+}
+
+/* The layout and form buttons around the web component demos. */
+.web-component-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  & form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  & form > div {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  & button:is([type="submit"], [type="reset"]) {
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-fd-border);
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  & button[type="submit"] {
+    border-color: transparent;
+    background: var(--color-fd-primary);
+    color: var(--color-fd-primary-foreground);
+  }
+
+  & pre {
+    border: 1px solid var(--color-fd-border);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    background: var(--color-fd-muted);
+    font-size: 0.75rem;
+  }
+
+  & p {
+    font-size: 0.875rem;
+    color: var(--color-fd-muted-foreground);
+  }
 }

@@ -1,13 +1,13 @@
 ---
 title: Introduction
-description: Danish address autocomplete for React, built on KDS Adressevælger, the replacement for DAWA's autocomplete.
+description: Danish address autocomplete for React and plain HTML, built on KDS Adressevælger, the replacement for DAWA's autocomplete.
 references:
   - title: KDS Adressevælger
     href: https://confluence.kds.dk/spaces/ADV/pages/234782998/Adressev%C3%A6lger+Adressevask
     icon: kds
 ---
 
-import { ArrowRightLeft, Blocks, Palette, Route, Rocket } from "lucide-react";
+import { ArrowRightLeft, Blocks, Code, Palette, Route, Rocket } from "lucide-react";
 
 dk-address is an address field for Danish addresses. People type a street name, pick a house number, then a floor and door, and your app gets the whole address with its id, postcode, municipality and position.
 
@@ -29,6 +29,12 @@ dk-address is an address field for Danish addresses. People type a street name, 
     title="Tailwind or your own CSS"
     href="/docs/guides/styling"
     description="Style the unstyled parts and wrap them in your own field component."
+  />
+  <Card
+    icon={<Code />}
+    title="Plain HTML, Vue or Svelte"
+    href="/docs/guides/vanilla"
+    description="Custom elements you load from a CDN, with no React needed."
   />
   <Card
     icon={<Blocks />}
@@ -82,12 +88,13 @@ KDS also publishes its own JavaScript component. [Byg et adressefelt med KDS Adr
 
 ## Packages
 
-Most apps install only `@dk-address/react`, which brings the other two:
+Most apps install only `@dk-address/react` or `@dk-address/web`, which bring `core` and `client`:
 
 | Package              | Use it to                                              |
 | -------------------- | ------------------------------------------------------ |
 | `@dk-address/react`  | Show the address field in React                        |
-| `@dk-address/core`   | Get the same behaviour without React                   |
+| `@dk-address/web`    | Show the address field in plain HTML or any framework  |
+| `@dk-address/core`   | Drive your own input with the same behaviour           |
 | `@dk-address/client` | Call KDS yourself, with English types and typed errors |
 
 To import from `core` or `client` in a React app, for example `createClient()` in your tests, add that package to your dependencies too.

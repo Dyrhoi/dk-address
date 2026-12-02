@@ -15,6 +15,7 @@
     "---[Blocks]Blocks---",
     "blocks/shadcn",
     "blocks/antd",
+    "blocks/html",
     "---[Code]Reference---",
     "reference/hooks",
     "reference/core",

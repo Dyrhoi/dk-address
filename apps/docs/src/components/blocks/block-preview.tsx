@@ -14,6 +14,7 @@ import { PreviewCaption } from "../demos/demo-preview";
 const blocks = {
   antd: { devUrl: "http://localhost:3101/", path: "/blocks/antd/" },
   shadcn: { devUrl: "http://localhost:3102/", path: "/blocks/shadcn/" },
+  html: { devUrl: "http://localhost:3103/", path: "/blocks/html/" },
 };
 
 export type BlockName = keyof typeof blocks;

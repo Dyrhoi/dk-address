@@ -1,0 +1,21 @@
+<dk-address class="address-field" name="adresse" id-name="adresse_id" required>
+  <dk-address-label>Adresse</dk-address-label>
+  <p class="address-field-hint" aria-live="polite"></p>
+  <dk-address-control>
+    <svg class="address-field-icon" aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0" />
+      <circle cx="12" cy="10" r="3" />
+    </svg>
+    <dk-address-input><input placeholder="Vesterbrogade 28, st. 1" /></dk-address-input>
+    <dk-address-clear>
+      <button type="button" aria-label="Ryd adressen">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      </button>
+    </dk-address-clear>
+  </dk-address-control>
+  <dk-address-popup hidden>
+    <dk-address-status class="address-field-status"></dk-address-status>
+    <dk-address-empty>Ingen adresser fundet.</dk-address-empty>
+    <dk-address-list></dk-address-list>
+  </dk-address-popup>
+</dk-address>

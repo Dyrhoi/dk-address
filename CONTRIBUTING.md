@@ -4,16 +4,17 @@ This is the guide to working on the repo: how to run it, test it and release it.
 
 dk-address is a Bun + Turborepo monorepo.
 
-| Path                                                           | What it is                                                                                                                                                                    |
-| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`packages/client`](packages/client)                           | `@dk-address/client`: typed KDS client                                                                                                                                        |
-| [`packages/core`](packages/core)                               | `@dk-address/core`: framework-free state machine with caret placement                                                                                                         |
-| [`packages/react`](packages/react)                             | `@dk-address/react`: unstyled `<AddressInput>` compound components and `useAddressAutosuggest()` for other UI libraries                                                       |
-| [`packages/kds-fixtures`](packages/kds-fixtures)               | `@repo/kds-fixtures`: recorded KDS responses and `fixtureFetch()`, for the tests of every package and block                                                                   |
-| [`blocks/antd`](blocks/antd), [`blocks/shadcn`](blocks/shadcn) | Copy-paste Ant Design and shadcn/ui blocks, each tested with its own dependencies; the docs iframe their demos                                                                |
-| [`apps/docs`](apps/docs)                                       | Fumadocs + TanStack Start docs with live stories against the real API (`bun run dev` from the root starts the docs and the block demos, then open http://localhost:3000/docs) |
-| [`packages/vitest-config`](packages/vitest-config)             | `@repo/vitest-config`: shared Vitest browser-mode settings for testing React in real Chrome                                                                                   |
-| [`scripts/probe.ts`](scripts/probe.ts)                         | CLI for poking the raw KDS API and recording test fixtures                                                                                                                    |
+| Path                                                                                         | What it is                                                                                                                                                                    |
+| -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`packages/client`](packages/client)                                                         | `@dk-address/client`: typed KDS client                                                                                                                                        |
+| [`packages/core`](packages/core)                                                             | `@dk-address/core`: framework-free state machine with caret placement                                                                                                         |
+| [`packages/react`](packages/react)                                                           | `@dk-address/react`: unstyled `<AddressInput>` compound components and `useAddressAutosuggest()` for other UI libraries                                                       |
+| [`packages/web`](packages/web)                                                               | `@dk-address/web`: the same field as unstyled custom elements (`<dk-address>`), for plain HTML and any framework, with a browser bundle for CDNs                              |
+| [`packages/kds-fixtures`](packages/kds-fixtures)                                             | `@repo/kds-fixtures`: recorded KDS responses and `fixtureFetch()`, for the tests of every package and block                                                                   |
+| [`blocks/antd`](blocks/antd), [`blocks/shadcn`](blocks/shadcn), [`blocks/html`](blocks/html) | Copy-paste Ant Design, shadcn/ui and plain HTML blocks, each tested with its own dependencies; the docs iframe their demos                                                    |
+| [`apps/docs`](apps/docs)                                                                     | Fumadocs + TanStack Start docs with live stories against the real API (`bun run dev` from the root starts the docs and the block demos, then open http://localhost:3000/docs) |
+| [`packages/vitest-config`](packages/vitest-config)                                           | `@repo/vitest-config`: shared Vitest browser-mode settings for testing React in real Chrome                                                                                   |
+| [`scripts/probe.ts`](scripts/probe.ts)                                                       | CLI for poking the raw KDS API and recording test fixtures                                                                                                                    |
 
 `@dk-address/*` are the packages we publish to npm (see [Releasing](#releasing)). Everything named `@repo/*` stays inside this repo.
 
@@ -27,7 +28,7 @@ dk-address is a Bun + Turborepo monorepo.
 
 ```sh
 bun install
-bun run dev    # docs at http://localhost:3000/docs; block demos at :3101 (Ant Design) and :3102 (shadcn/ui)
+bun run dev    # docs at http://localhost:3000/docs; block demos at :3101 (Ant Design), :3102 (shadcn/ui) and :3103 (plain HTML)
 bun run test   # all tests run against recorded KDS responses; no network needed
 ```
 
@@ -50,11 +51,11 @@ CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs format check, l
 
 ## Tests
 
-Anything that renders React runs in real, headless Chrome, with trusted clicks and key presses. There is no jsdom, happy-dom or Testing Library: caret placement, focus, popups and virtualized lists only behave for real in a browser.
+Anything that renders React or custom elements runs in real, headless Chrome, with trusted clicks and key presses. There is no jsdom, happy-dom or Testing Library: caret placement, focus, popups and virtualized lists only behave for real in a browser.
 
-Every package tests with [Vitest](https://vitest.dev), on Node. React tests run in [browser mode](https://vitest.dev/guide/browser/), through Playwright. `packages/react` and each block have a `vitest.config.ts` that spreads `browserTest(playwright)` from [`@repo/vitest-config`](packages/vitest-config), which sets up Chrome, the timeouts and ui-sdk's strict mode. `packages/client` and `packages/core` render nothing, so their tests run on Node without a browser.
+Every package tests with [Vitest](https://vitest.dev), on Node. React tests run in [browser mode](https://vitest.dev/guide/browser/), through Playwright. `packages/react`, `packages/web` and each block have a `vitest.config.ts` that spreads `browserTest(playwright)` from [`@repo/vitest-config`](packages/vitest-config), which sets up Chrome, the timeouts and ui-sdk's strict mode. `packages/client` and `packages/core` render nothing, so their tests run on Node without a browser.
 
-- Render with `render()` from `vitest-browser-react` and find elements by role and name (`getByRole("combobox", { name: "Address" })`). Enter text with `locator.fill()`, press keys with `userEvent.keyboard("{ArrowDown}")`, and wait with `expect.element()` or `expect.poll()`. A stuck wait fails with its own message before the 5 s test timeout.
+- Render React with `render()` from `vitest-browser-react`, and custom elements by putting their markup in `document.body`. Find elements by role and name (`getByRole("combobox", { name: "Address" })`). Enter text with `locator.fill()`, press keys with `userEvent.keyboard("{ArrowDown}")`, and wait with `expect.element()` or `expect.poll()`. A stuck wait fails with its own message before the 5 s test timeout.
 - When a test fails, Vitest prints a timeline of its steps and saves a screenshot to `.vitest/attachments/`. When an element can't be found, it prints the page's accessibility tree. Run `bun run test -- --browser.headless=false` in a package to watch the tests run.
 - `toMatchAriaInlineSnapshot()` compares the accessibility tree against a snapshot written into the test. Update snapshots with `bun run test -- --update`, then review the diff.
 - ui-sdk's strict mode is on, so a ui-sdk development warning fails the run.
@@ -116,7 +117,7 @@ Swap `react-library` for `base` or `react` as needed. Apps go in `apps/`.
 
 ## Blocks
 
-`blocks/<name>` are copy-paste integrations for component libraries, shown in the docs' "Blocks" section. Each is a private workspace package with the library as its own dependency, tests against the recorded KDS fixtures, and a demo page served by `bun run dev` (Ant Design on :3101, shadcn/ui on :3102).
+`blocks/<name>` are copy-paste integrations, shown in the docs' "Blocks" section: for component libraries, and for plain HTML with the web component. Each is a private workspace package with its library as its own dependency, tests against the recorded KDS fixtures, and a demo page served by `bun run dev` (Ant Design on :3101, shadcn/ui on :3102, plain HTML on :3103). The plain HTML block's demo loads `@dk-address/web` from the workspace, where readers load it from a CDN.
 
 The docs never depend on a block or its library. They show the block's source with `<include>` and embed its demo in an iframe: the block's dev server while developing, and in the build a static copy that [`apps/docs/scripts/copy-blocks.ts`](apps/docs/scripts/copy-blocks.ts) puts in `public/blocks/<name>/`.
 
@@ -124,7 +125,7 @@ To add a block, copy `blocks/antd`, swap the library and give its dev server a f
 
 ## Releasing
 
-`@dk-address/client`, `@dk-address/core` and `@dk-address/react` are released with [Changesets](https://changesets.dev). They always share one version: a release of one is a release of all three.
+`@dk-address/client`, `@dk-address/core`, `@dk-address/react` and `@dk-address/web` are released with [Changesets](https://changesets.dev). They always share one version: a release of one is a release of all four.
 
 1. A PR that changes a published package adds a changeset: run `bun run changeset`, pick the bump and write a line for the changelog. The [changeset status](.github/workflows/changeset-status.yml) comment on the PR says whether it has one, with a link to add it. It's a reminder, not a check: a PR without a changeset still merges, and changes only to the docs, blocks or tests don't need one.
 2. Merging to `main` opens or updates one "Version Packages" PR. It bumps the versions in each `package.json`, writes the `CHANGELOG.md` entries and refreshes `bun.lock`. Every changeset merged since the last release goes into it, and the largest bump wins.
