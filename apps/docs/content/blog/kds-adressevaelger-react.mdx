@@ -142,6 +142,12 @@ useEffect(() => {
 
 `clean` beholder bogstaver, tal og den tegnsætning, adresser bruger, og listen bruger nu `key={suggestion.id ?? suggestion.titel}`. Fejlen er stadig KDS' danske tekst, så du skal skrive din egen besked, før den vises i formularen.
 
+<Callout title="Bruger du TanStack Query eller RTK Query?">
+
+Med et server state-bibliotek som TanStack Query (React Query) eller RTK Query bliver data-fetching og afbrudte kald enklere. Det fjerner ikke behovet for et tilgængeligt felt, for at håndtere KDS' quirks eller for en god UX, mens man skriver, og det handler resten af indlægget om.
+
+</Callout>
+
 ## Når man vælger en vej
 
 Indtil nu skriver et klik forslagets `titel` ind i feltet. Vælg `Vesterbrogade 1620 København V`, og markøren (caret) står til sidst. Skriv 28, og der står `Vesterbrogade 1620 København V28`. KDS ser bort fra et husnummer efter postnummeret, så forslagene begynder stadig ved 1A.
