@@ -7,7 +7,7 @@ import { DenmarkMap } from "@/components/landing/denmark-map";
 import type { BlogAuthor, BlogPost } from "@/lib/blog";
 import { cn } from "@/lib/cn";
 import { TOCProvider } from "../toc";
-import { BlogPanel } from "./panel";
+import { BlogPanel, BlogSidebar } from "./panel";
 
 const dateFormat = new Intl.DateTimeFormat("da-DK", { dateStyle: "medium", timeZone: "UTC" });
 
@@ -189,7 +189,10 @@ function authorNames(authors: BlogAuthor[]): string {
 }
 
 export interface BlogPageProps extends ComponentProps<"article"> {
-  /** Shows a floating panel with the table of contents. */
+  /**
+   * Shows the table of contents: in a column on the right where the screen is wide enough to keep
+   * the post centred next to it, and in a floating panel at the bottom where it isn't.
+   */
   toc?: TOCItemType[];
 }
 
@@ -199,18 +202,22 @@ export function BlogPage({ toc, className, ...props }: BlogPageProps) {
       {...props}
       className={cn(
         "mx-auto flex w-full max-w-[760px] flex-col gap-8 px-4 py-12",
-        // Room for the panel.
-        toc && "pb-24",
+        // Room for the floating panel.
+        toc && "pb-24 xl:col-start-2 xl:pb-12",
         className,
       )}
     />
   );
   if (!toc) return article;
 
+  // From xl, an empty column on the left as wide as the table of contents keeps the post centred.
   return (
     <TOCProvider toc={toc}>
-      {article}
-      <BlogPanel />
+      <div className="xl:grid xl:grid-cols-[1fr_minmax(0,760px)_1fr]">
+        {article}
+        <BlogSidebar className="max-xl:hidden" />
+      </div>
+      <BlogPanel className="xl:hidden" />
     </TOCProvider>
   );
 }
