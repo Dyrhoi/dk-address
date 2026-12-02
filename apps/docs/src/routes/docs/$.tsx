@@ -30,7 +30,7 @@ const moved: Record<string, string> = {
   "guides/address-input": "/docs/address-input",
   "reference/address-input": "/docs/address-input#api-reference",
   "guides/dawa": "/blog/skift-fra-dawa",
-  "kds-component": "/blog/kds-komponent",
+  "kds-component": "/blog/kds-adressevaelger-react",
 };
 
 export const Route = createFileRoute("/docs/$")({

@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { HomeLayout } from "fumadocs-ui/layouts/home";
 import { Suspense, use } from "react";
@@ -18,8 +18,17 @@ import { baseOptions, danishLinks } from "@/lib/layout.shared";
 import { pageHead, pageTitle } from "@/lib/shared";
 import { blog, blogSource } from "@/lib/source";
 
+/** Posts whose slug changed, by their old slug, so old links and search results keep working. */
+const moved: Record<string, string> = {
+  "kds-komponent": "/blog/kds-adressevaelger-react",
+};
+
 export const Route = createFileRoute("/blog/$slug")({
   component: Page,
+  beforeLoad: ({ params }) => {
+    const to = moved[params.slug];
+    if (to) throw redirect({ href: to, statusCode: 301 });
+  },
   loader: async ({ params }) => {
     const data = await loadPost({ data: params.slug });
     await blog.get(data.path)?.preload();

@@ -54,7 +54,7 @@ In the docs, write sentences with the identifier as the subject ("`AddressInput.
 
 A component gets one docs page: a tree of its parts, a section per feature with its own demo, the styling hooks, the keyboard and the API reference (ADR-0002). Guides cover tasks that span it, like styling, fields and forms. Give every `DemoPreview` and `BlockPreview` a `caption` that says what to try and what happens, and try it against the real API before writing it.
 
-When a docs page moves or merges into another, add its old path to `moved` in `apps/docs/src/routes/docs/$.tsx`, so old links redirect.
+When a docs page moves or merges into another, add its old path to `moved` in `apps/docs/src/routes/docs/$.tsx`, so old links redirect. When a post's slug changes, add the old slug to `moved` in `apps/docs/src/routes/blog/$slug.tsx`, and point links at the new slug instead of through the redirect.
 
 ## ui-sdk
 

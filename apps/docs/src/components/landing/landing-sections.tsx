@@ -125,7 +125,8 @@ export function LandingSections() {
           </div>
           <Link
             to="/blog/$slug"
-            params={{ slug: "kds-komponent" }}
+            params={{ slug: "kds-adressevaelger-react" }}
+            hash="hvad-med-kds-egen-komponent"
             className={`mt-4 inline-flex items-center gap-1 text-sm ${linkClass}`}
           >
             Hele sammenligningen

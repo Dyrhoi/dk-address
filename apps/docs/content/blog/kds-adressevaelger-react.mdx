@@ -1,0 +1,329 @@
+---
+title: Byg et adressefelt med KDS Adressevælger i React
+description: "KDS Adressevælger afløste DAWA: et API til danske adresser fra Klimadatastyrelsen. Vi bygger et adressefelt i React fra bunden og ser, hvad det kræver."
+date: 2026-11-24
+updated: 2026-12-02
+readingTime: 10
+authors: [dyrhoi]
+references:
+  - title: KDS Adressevælger
+    href: https://confluence.kds.dk/spaces/ADV/pages/234782998/Adressev%C3%A6lger+Adressevask
+    icon: kds
+  - title: KDS' komponent på GitHub
+    href: https://github.com/Klimadatastyrelsen/adressevaelger
+    icon: kds
+---
+
+KDS Adressevælger er et API til at søge i danske adresser. Det er lavet af Klimadatastyrelsen (KDS), styrelsen bag Danmarks Adresseregister, og afløste DAWA, da det lukkede 1. oktober 2026. Den 1. december 2026 blev KDS lagt sammen med DMI til DMI, Kort og Grunddata, men Adressevælgeren svarer stadig på `adressevaelger.dk`.
+
+Skal din React-app have et adressefelt, ligner det en lille opgave: et input, et kald til API'et og en liste med forslag. Så lad os bygge det fra bunden og se, hvor langt vi kommer.
+
+## Første udgave
+
+```tsx title="AddressField.tsx"
+import { useState } from "react";
+
+export function AddressField() {
+  const [text, setText] = useState("");
+  const [suggestions, setSuggestions] = useState<any[]>([]);
+
+  async function search(value: string) {
+    setText(value);
+    const response = await fetch(
+      `https://adressevaelger.dk/adresser/soeg?tekst=${encodeURIComponent(value)}&token=adressevaelger123`,
+    );
+    const data = await response.json();
+    setSuggestions(data.fund);
+  }
+
+  return (
+    <>
+      <input aria-label="Adresse" value={text} onChange={(event) => search(event.target.value)} />
+      <ul>
+        {suggestions.map((suggestion) => (
+          <li key={suggestion.id} onClick={() => setText(suggestion.titel)}>
+            {suggestion.titel}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+```
+
+`adressevaelger123` er en fælles token. KDS beder alle om at bruge den, indtil der kommer brugerstyring, som ventes omkring 2027.
+
+Skriv `Vesterbrog`, og listen viser Vesterbrogade i 33 postnumre. Det virker, og her stopper de fleste eksempler. Men prøv at skrive lidt mere.
+
+## Et kald for hvert bogstav
+
+Feltet søger ved hvert tastetryk, så `Vesterbrogade` sender 13 kald. Søgningen skal debounces, så den først kører, når man holder en pause. Den flytter ind i en `useEffect`, der venter 100 ms efter sidste tastetryk, og inputtet sætter nu kun teksten:
+
+```tsx
+const searchUrl = (text: string) =>
+  `https://adressevaelger.dk/adresser/soeg?tekst=${encodeURIComponent(text)}&token=adressevaelger123`;
+
+useEffect(() => {
+  const timer = setTimeout(async () => {
+    const response = await fetch(searchUrl(text));
+    const data = await response.json();
+    setSuggestions(data.fund);
+  }, 100);
+  return () => clearTimeout(timer);
+}, [text]);
+```
+
+Hvor lang skal debounce være? KDS' egen komponent bruger 500 ms, og det kan mærkes, når KDS selv svarer på omkring 100 ms. Vi bruger 100 ms.
+
+## Svarene kommer i forkert rækkefølge
+
+Debounce forhindrer ikke, at to søgninger er i gang på samme tid. Skriv `Vesterbro`, hold en kort pause, og skriv videre. Kommer svaret på `Vesterbro` sidst, erstatter det de rigtige forslag med de gamle. Det er en klassisk race condition.
+
+Den gamle søgning skal afbrydes, når teksten ændrer sig. Effektens cleanup-funktion kan gøre det med en `AbortController`:
+
+```tsx
+useEffect(() => {
+  const controller = new AbortController();
+  const timer = setTimeout(async () => {
+    const response = await fetch(searchUrl(text), { signal: controller.signal });
+    const data = await response.json();
+    setSuggestions(data.fund);
+  }, 100);
+  return () => {
+    clearTimeout(timer);
+    controller.abort();
+  };
+}, [text]);
+```
+
+Det afbryder også kaldet, når feltet unmountes, så et sent svar ikke sætter state i en komponent, der er væk.
+
+## KDS svarer ikke altid med JSON
+
+Tøm feltet, og konsollen viser en fejl. `tekst` skal være mellem 1 og 73 tegn. Ellers svarer KDS med status 400 og en dansk sætning som almindelig tekst, `tekst skal være mindst 1 tegn ()`, og så fejler `response.json()`. Det samme sker, når nogen indsætter mere end 73 tegn.
+
+Nogle tegn giver ingen fejl, bare ingen forslag: med `&` eller HTML i teksten er svaret tomt. Og skriv `Ves`: React advarer om manglende `key`, fordi forslag på et vejnavn (`type: "vejnavn"`) ikke har noget `id`.
+
+Teksten skal renses, før den sendes, og fejl skal fanges. Et afbrudt kald kaster også en `AbortError`, så den skal skilles fra de rigtige fejl:
+
+```tsx
+function clean(text: string) {
+  return text
+    .replace(/[^\p{L}\p{N}\s.,'-]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 73);
+}
+
+useEffect(() => {
+  const query = clean(text);
+  if (!query) {
+    setSuggestions([]);
+    return;
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(async () => {
+    try {
+      const response = await fetch(searchUrl(query), { signal: controller.signal });
+      if (!response.ok) throw new Error(await response.text());
+      const data = await response.json();
+      setSuggestions(data.fund);
+      setError(null);
+    } catch (error) {
+      if (!controller.signal.aborted) setError(error as Error);
+    }
+  }, 100);
+  return () => {
+    clearTimeout(timer);
+    controller.abort();
+  };
+}, [text]);
+```
+
+`clean` beholder bogstaver, tal og den tegnsætning, adresser bruger, og listen bruger nu `key={suggestion.id ?? suggestion.titel}`. Fejlen er stadig KDS' danske tekst, så du skal skrive din egen besked, før den vises i formularen.
+
+## Når man vælger en vej
+
+Indtil nu skriver et klik forslagets `titel` ind i feltet. Vælg `Vesterbrogade 1620 København V`, og markøren (caret) står til sidst. Skriv 28, og der står `Vesterbrogade 1620 København V28`. KDS ser bort fra et husnummer efter postnummeret, så forslagene begynder stadig ved 1A.
+
+Feltet skal i stedet skrive vejen om med et hul til husnummeret og sætte markøren i hullet (`|`):
+
+```text
+Vesterbrogade |, 1620 København V
+```
+
+KDS tåler det ekstra mellemrum og komma, og når man skriver 28 i hullet, står adressen, som KDS selv skriver den: `Vesterbrogade 28, 1620 København V`.
+
+Hullet afhænger af, hvad man valgte. KDS sender fem slags forslag, og de har ikke engang de samme feltnavne: de to første har `vejNavn`, de andre `vejnavn`.
+
+| `type`                   | Eksempel                                    | Efter valget                             |
+| ------------------------ | ------------------------------------------- | ---------------------------------------- |
+| `vejnavn`                | `Lærkebakken`                               | `Lærkebakken \|`                         |
+| `vejnavnhusnummer`       | `Christian 10 Gade 10`                      | `Christian 10 Gade 10\|`                 |
+| `navngivenvejpostnummer` | `Vesterbrogade 1620 København V`            | `Vesterbrogade \|, 1620 København V`     |
+| `husnummer`              | `Vesterbrogade 1C, 1620 København V`        | `Vesterbrogade 1C, \|, 1620 København V` |
+| `adresse`                | `Vesterbrogade 28, st. 1, 1620 København V` | Feltet er færdigt                        |
+
+Kun en hel adresse gør feltet færdigt. Efter de andre skal listen blive åben, og feltet skal søge med det samme uden debounce. Et husnummer har ikke postnummeret i et felt for sig, så det skal klippes ud af `titel`.
+
+Så er der markøren. React skriver den nye tekst i inputtet, når komponenten renderer, så markøren kan først flyttes bagefter. `fillGap` er en `switch` på de fem typer, der bygger teksten efter tabellen og giver positionen for hullet:
+
+```tsx
+const inputRef = useRef<HTMLInputElement>(null);
+const caretRef = useRef<number | null>(null);
+
+useLayoutEffect(() => {
+  const input = inputRef.current;
+  if (!input || caretRef.current === null) return;
+  input.focus();
+  input.setSelectionRange(caretRef.current, caretRef.current);
+  caretRef.current = null;
+});
+
+function pick(suggestion: any) {
+  const { value, caret } = fillGap(suggestion);
+  caretRef.current = caret;
+  setText(value);
+}
+```
+
+Feltet skal også huske hullet, så det ved, at det, man skriver mellem `Vesterbrogade ` og `, 1620 København V`, er husnummeret. Det får vi brug for nu.
+
+## Husnummer 2 findes ikke
+
+Skriv 28 i hullet. Undervejs står der `Vesterbrogade 2, 1620 København V`, og listen er tom. KDS finder kun hele husnumre. Vesterbrogade har 2A til 2Z og 20 til 29H, men intet nummer 2, så forslagene forsvinder, mens man skriver, og kommer først igen ved 28.
+
+KDS har et endpoint med alle husnumre på en vej i et postnummer, men det står ikke i KDS' dokumentation. For Vesterbrogade i 1620 er det 341 husnumre og 650 KB JSON, omkring 22 KB med gzip. Hent dem, når vejen bliver valgt:
+
+```ts
+const response = await fetch(
+  `https://adressevaelger.dk/navngivenvejpostnumre/${street.id}/husnumre?token=adressevaelger123`,
+);
+const { husnumre } = await response.json();
+```
+
+Mens der bliver skrevet i hullet, finder feltet selv dem, der begynder med det, der står der:
+
+```ts
+const matches = husnumre.filter((h: any) =>
+  h.husnummertekst.toLowerCase().startsWith(typed.toLowerCase()),
+);
+```
+
+Husnumrene har et andet format end forslagene, så de skal laves om, før de kan merges med KDS' egne uden dubletter. Fejler kaldet, må feltet nøjes med KDS' egne forslag. Og fordi endpointet ikke er dokumenteret, kan KDS ændre det uden varsel.
+
+## Den valgte adresse
+
+Et forslag af typen `adresse` har kun `id`, `titel` og `husnummerId`. Skal formularen gemme vej, husnummer og postnummer hver for sig, skal adressen slås op på `/adresser/{id}`. Svaret har danske feltnavne i nestede objekter, så postnummeret ligger i `adresse.husnummer.postnummer.postnr`. Positionen er i UTM zone 32N (EPSG:25832), ikke i længde- og breddegrad.
+
+Opslaget skal afbrydes, hvis man skriver videre, før det er færdigt. Og retter man i teksten bagefter, skal den valgte adresse glemmes, så formularen ikke gemmer en adresse, der ikke passer til teksten.
+
+## Tastatur og skærmlæsere
+
+Vi har stadig ikke skrevet en linje til tastaturet, og en liste med `onClick` kan kun bruges med en mus. Et adressefelt er en combobox, og [ARIA-mønstret for combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) beskriver, hvad den skal kunne:
+
+- Inputtet har `role="combobox"`, `aria-expanded` og `aria-controls`. Listen har `role="listbox"`, og hvert forslag har `role="option"`.
+- Pil op og ned flytter det aktive forslag, mens fokus bliver i inputtet med `aria-activedescendant`, så man kan skrive videre. Enter vælger, og Escape lukker listen.
+- Det aktive forslag skal scrolles frem, når listen er længere, end der er plads til.
+- Inputtet får `blur`, før et klik på et forslag når frem. Lukker listen ved `blur`, er forslaget væk, før klikket rammer det.
+- Listen skal placeres ved inputtet og flippe op over det, når der ikke er plads under det.
+
+## Hvor er vi nu?
+
+Vi startede med et input, et kald og en liste. Nu skal feltet også have:
+
+- debounce på søgningen, men ikke efter et valg
+- afbrudte kald og fejl, der kommer som dansk tekst
+- rensning af teksten
+- fem slags forslag med hver sit hul og en markør, der flyttes efter render
+- et udokumenteret endpoint til husnumre
+- et opslag af hele adressen, der glemmes, når teksten ændres
+- en combobox, der kan bruges med tastatur og skærmlæser
+
+Hver del er til at overskue. Tilsammen er det en komponent, du skal teste og vedligeholde, og intet af det har typer. Din kode læser KDS' svarformat alle de steder, den bruger en adresse. Da DAWA lukkede, skiftede svarformatet, og apps skulle rettes alle de steder. Næste ændring hos KDS rammer de samme steder igen.
+
+## Eller brug `@dk-address/react`
+
+Vi har bygget feltet, så du ikke skal. `@dk-address/react` søger i det samme API og gør alt det ovenfor:
+
+```npm
+npm i @dk-address/react
+```
+
+```tsx title="AddressField.tsx"
+import { AddressInput } from "@dk-address/react";
+
+export function AddressField() {
+  return (
+    <AddressInput onSelect={(selection) => save(selection.details)}>
+      <AddressInput.Label>Adresse</AddressInput.Label>
+      <AddressInput.Input />
+      <AddressInput.Popup>
+        <AddressInput.List />
+      </AddressInput.Popup>
+    </AddressInput>
+  );
+}
+```
+
+<DemoPreview
+  name="quickstart"
+  caption="Skriv “Vesterbrog”, og vælg den første vej: markøren står i hullet til husnummeret. Skriv 2, og forslagene viser husnumre, der begynder med 2. Vælg et husnummer og derefter en lejlighed, så står den adresse, din app får, under feltet."
+>
+
+<include>../../src/components/demos/quickstart-demo.tsx</include>
+
+</DemoPreview>
+
+- **Debounce og afbrudte kald.** 100 ms debounce, og ingen efter et valg. Forældede kald bliver afbrudt, og feltet rydder op, når det unmountes.
+- **Tekst og fejl.** Teksten bliver renset og forkortet til 73 tegn, og KDS' fejl kommer som fejl, du kan fange.
+- **Typer.** Én `Suggestion`-type med engelske feltnavne i stedet for KDS' fem formater.
+- **Hul og markør.** Markøren står, hvor husnummeret skal skrives, og efter et husnummer, hvor etage og dør skal skrives. `state.slot` fortæller, hvad der mangler, så du kan vise et hint.
+- **Husnumre.** Når en vej er valgt, matcher feltet begyndelsen af husnumrene. Kan de ikke hentes, viser det KDS' egne forslag.
+- **Adressen.** `onSelect` får hele adressen med typer og KDS' svar uændret i `raw`. Retter man i teksten, bliver den glemt.
+- **Tastatur.** En combobox efter ARIA-mønstret med fokus i inputtet. Listen bliver placeret ved inputtet og flipper op over det, når der ikke er plads under det.
+- **Styling.** Ustylede dele, der tager din `className`, eller færdige blokke til [shadcn/ui](/docs/blocks/shadcn) og [Ant Design](/docs/blocks/antd).
+
+Ændrer KDS noget, opdaterer du pakken i stedet for din kode. [Quickstart](/docs/quickstart) kommer i gang, og [How it works](/docs/how-it-works) gennemgår hvert trin. Dokumentationen er på engelsk ligesom koden.
+
+## Hvad med KDS' egen komponent?
+
+KDS udgiver også et færdigt adressefelt: en JavaScript-komponent på GitHub, der søger i det samme API og finder de samme adresser. I React pakker man den ind i en komponent med `useRef` og `useEffect`. Den sparer dig for at bygge feltet selv, men ikke for alt på listen ovenfor. Sammenligningen gælder version 5.0.1 af KDS' komponent, den nyeste i november 2026.
+
+|                                  | KDS' komponent                                          | `@dk-address/react`                                                   |
+| -------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------- |
+| Installation                     | Kopiér filerne fra GitHub, også ved hver ny version     | `npm i @dk-address/react`                                             |
+| Typer                            | Ingen, det er ren JavaScript                            | TypeScript-typer på hver indstilling, hvert forslag og hver adresse   |
+| Navne på indstillinger og felter | Danske, som KDS sender dem                              | Engelske                                                              |
+| Din kode læser                   | KDS' svarformat                                         | Pakkens typer, med KDS' objekt i `raw`                                |
+| Efter valg af en vej             | Teksten skiftes ud, men markøren bliver ikke flyttet    | Markøren står, hvor husnummeret skal skrives                          |
+| Husnumre                         | Kun hele numre: `2` finder ikke `28`                    | Matcher begyndelsen af nummeret, mens man skriver                     |
+| Debounce                         | 500 ms (300 ms i web component-udgaven)                 | 100 ms, og ingen efter et valg                                        |
+| Styling                          | Globale CSS-klasser på en liste, komponenten selv viser | Din `className` på hver del, eller blokke til shadcn/ui og Ant Design |
+| Piletaster                       | Flytter fokus fra inputtet ned i listen                 | Fokus bliver i inputtet, som ARIA-mønstret for combobox beskriver     |
+| Cleanup                          | DOM-udgaven kan ikke fjernes igen                       | Komponenter og hooks rydder op, når de unmountes                      |
+| Token                            | Skal angives                                            | KDS' fælles token som standard                                        |
+
+### I React
+
+DOM-udgaven af KDS' komponent lytter efter klik på hele dokumentet og har ingen metode til at fjerne den igen. Pakker du den ind i en `useEffect`, har cleanup-funktionen ikke noget at kalde, når feltet unmountes. KDS' komponent viser også sin egen liste, som styles med globale CSS-klasser (`.adressevaelger-suggestions`, `.dawa-selected`) og skal ligge i en `div`, du selv tilføjer.
+
+### Navne og typer
+
+KDS' komponent er ren JavaScript uden typedefinitioner. Indstillingerne har KDS' danske parameternavne, og `select` får KDS' svarobjekt, som det er. Vores pakke har typer på hver indstilling og hvert resultat, med engelske navne:
+
+| KDS' komponent                  | `@dk-address/react`                                           |
+| ------------------------------- | ------------------------------------------------------------- |
+| `kommuneKode: "0101"`           | `municipalityCodes: ["0101"]`                                 |
+| `maksimum: 20`                  | `limit: 20`                                                   |
+| `medtagForeloebige: true`       | `includeProvisional: true`                                    |
+| `adgangsadresserOnly: true`     | `kind: "accessAddress"`                                       |
+| `select(selected)`, KDS' objekt | `onSelect(selection)`, en typet adresse i `selection.details` |
+
+### Installation
+
+KDS udgiver kun komponenten på GitHub. Du kopierer `adressevaelger.iife.js` eller `adressevaelger.esm.js` og stylesheetet ind i dit projekt, og det gør du igen ved hver ny version. Vores pakker ligger på npm, så opdateringer kommer gennem din package manager og din lockfil.
+
+### Når KDS' komponent passer bedre
+
+KDS' komponent kræver intet build-trin: ét script-tag og ét stylesheet, så virker feltet. På en side uden npm og bundler er det mindre opsætning end vores pakker.
