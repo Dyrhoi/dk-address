@@ -1,6 +1,6 @@
 {
   "name": "@dk-address/react",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Unstyled React address autocomplete for Danish addresses, built on KDS Adressevælger.",
   "keywords": [
     "address",

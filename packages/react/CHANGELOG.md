@@ -1,5 +1,16 @@
 # @dk-address/react
 
+## 0.1.3
+
+### Patch Changes
+
+- [#22](https://github.com/Dyrhoi/dk-address/pull/22) [`dfe6d51`](https://github.com/Dyrhoi/dk-address/commit/dfe6d51ccb68b3627bf81143a4c3bcc2c32f3f9b) Thanks [@Dyrhoi](https://github.com/Dyrhoi)! - Tapping a suggestion whose label is already the text in the field, like `Vesterbrogade 28, 1620 København V` after typing 28, now picks it. On touch screens nothing is highlighted before a tap, so the pick was lost and the list stayed open.
+
+- [#22](https://github.com/Dyrhoi/dk-address/pull/22) [`dfe6d51`](https://github.com/Dyrhoi/dk-address/commit/dfe6d51ccb68b3627bf81143a4c3bcc2c32f3f9b) Thanks [@Dyrhoi](https://github.com/Dyrhoi)! - Update ui-sdk, which `AddressInput` is built on, to 0.1.0-beta.20.
+- Updated dependencies []:
+  - @dk-address/client@0.1.3
+  - @dk-address/core@0.1.3
+
 ## 0.1.2
 
 ### Patch Changes
