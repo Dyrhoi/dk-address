@@ -48,9 +48,13 @@ function SelectionReadout() {
 function DeliveryForm({
   fixtures,
   formRef,
+  idName,
+  defaultAddressId,
 }: {
   fixtures: FixtureName[];
   formRef?: React.Ref<HTMLFormElement>;
+  idName?: string;
+  defaultAddressId?: string;
 }) {
   return (
     <form ref={formRef}>
@@ -59,6 +63,8 @@ function DeliveryForm({
         debounceMs={0}
         fields={delivery}
         searchField="line1"
+        idName={idName}
+        defaultAddressId={defaultAddressId}
       >
         <AddressInput.Label>Street and number</AddressInput.Label>
         <AddressInput.Control>
@@ -114,6 +120,26 @@ describe("AddressInput with fields", () => {
     await door.fill("2");
     await expect.element(door).toHaveValue("2");
     await expect.element(screen.getByTestId("selection")).toHaveTextContent("none");
+  });
+
+  test("defaultAddressId fills the fields, and idName submits the id until a field is edited", async () => {
+    const formRef = createRef<HTMLFormElement>();
+    const screen = await render(
+      <DeliveryForm
+        fixtures={["address"]}
+        formRef={formRef}
+        idName="addressId"
+        defaultAddressId="0a3f50a1-919f-32b8-e044-0003ba298018"
+      />,
+    );
+    const door = screen.getByRole("textbox", { name: "Door" });
+    await expect.element(door).toHaveValue("1");
+    expect(new FormData(formRef.current!).get("addressId")).toBe(
+      "0a3f50a1-919f-32b8-e044-0003ba298018",
+    );
+
+    await door.fill("2");
+    await expect.poll(() => new FormData(formRef.current!).get("addressId")).toBe("");
   });
 
   test("when search fails, the fields show with what was typed", async () => {

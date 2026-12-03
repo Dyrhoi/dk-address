@@ -62,6 +62,27 @@ describe("Ant Design DeliveryAddressForm", () => {
     expect(await submit()).toMatchObject({ door: "2", addressId: undefined });
   });
 
+  test("clearing the street empties the other fields and the address id", async () => {
+    const { street, textbox, submit } = await renderForm();
+    await street.click();
+    await street.fill("Vesterbrogade 28, st, 1620 København V");
+    await expect.poll(() => options()).toHaveLength(5);
+    const st1 = options().find((option) => option.textContent?.includes("st. 1,"));
+    await page.elementLocator(st1!).click();
+    await expect.element(textbox("Dør")).toHaveValue("1");
+
+    // Ant Design's clear icon has no role, and only shows while hovered.
+    await street.hover();
+    await page.elementLocator(document.querySelector(".ant-select-clear")!).click();
+    await expect.element(street).toHaveValue("");
+    await expect.element(textbox("Dør")).toHaveValue("");
+    await expect.element(textbox("By")).toHaveValue("");
+    await textbox("Postnr").fill("8000");
+    await textbox("By").fill("Aarhus C");
+    await street.fill("Testvej 1");
+    expect(await submit()).toMatchObject({ street: "Testvej 1", addressId: undefined });
+  });
+
   test("required fields wait for a submit before they complain", async () => {
     const { screen } = await renderForm();
     await expect.element(screen.getByText("Skriv vej og husnummer")).not.toBeInTheDocument();

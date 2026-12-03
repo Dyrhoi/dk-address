@@ -1,6 +1,6 @@
 ---
 title: Use it in a form
-description: Submit the address id, require a real pick, prefill from a saved id, and render the field from a server component.
+description: Submit the address id, require a real pick, prefill from a saved id, bind a form library, and render the field from a server component.
 ---
 
 In a form, it's usually the address id you want to save, not only the text. The form also needs to fill in again when someone edits it. The demo below has two fields: the delivery address must be picked, and the billing address is filled in from a saved id.
@@ -14,29 +14,66 @@ In a form, it's usually the address id you want to save, not only the text. The 
 
 </DemoPreview>
 
-The field in the demo is the `AddressField` from [Style the field](/docs/guides/styling), which is also where `SelectedId` and `Prefill` below live.
+The field in the demo is the `AddressField` from [Style the field](/docs/guides/styling). It passes `idName` and `defaultAddressId` on to `AddressInput`.
 
 ## Submit the address id
 
-The field submits the text, and your form adds the id:
+The field submits both the text and the id:
 
 - **The text** submits under `name`, like any other input.
-- **The id** submits from a hidden input that you render with [`useAddressInput()`](/docs/reference/hooks#useaddressinput). It stays empty until a whole address is picked, as in the example's `SelectedId`. Editing the text afterwards drops the pick, so a stale id never submits.
+- **The id** submits under `idName`, from a hidden input. It stays empty until a whole address is picked. Editing the text afterwards drops the pick, so a stale id never submits.
 - **Require a real address** by treating an empty id as invalid ("Vælg en adresse fra listen."), not an empty text field. Pass the message to your `error` prop, and point `aria-describedby` at it.
 
 To also save the address as floor, door, postcode and so on, see [Split the address into fields](/docs/guides/fields).
 
 ## Prefill an edit form
 
-Fill the field from a saved id with `selectById(id)` from `useAddressInput()`, as the example's `Prefill` does in an effect. It fills in the text without opening the list or moving focus.
+`defaultAddressId` fills the field from a saved id when it mounts, without opening the list or moving focus. When the form is reset, the field fills in from it again.
+
+```tsx
+<form action={update}>
+  <AddressInput name="address" idName="addressId" defaultAddressId={order.addressId}>
+    {/* … */}
+  </AddressInput>
+</form>
+```
+
+## With a form library
+
+A form library like React Hook Form keeps the value itself, and often sets it after the field has mounted, like an edit form that loads the record first. Bind it to `addressId` and `onAddressIdChange`:
+
+- **`addressId`** fills the field from KDS when it changes, without opening the list or moving focus. `""` empties the field.
+- **`onAddressIdChange(id, selection)`** runs after a pick, once a set id is filled in, and with `""` when the text is edited or cleared.
+- **The field only applies an id that differs from the last one it set or reported.** Passing back the `""` it just reported leaves the text being typed alone. A parent that keeps passing an old id doesn't overwrite the text either.
+
+```tsx
+import { Controller, useForm } from "react-hook-form";
+
+const { control, reset } = useForm({ defaultValues: { addressId: "" } });
+// Later, once the record has loaded:
+reset({ addressId: order.addressId });
+
+<Controller
+  control={control}
+  name="addressId"
+  rules={{ required: "Vælg en adresse fra listen." }}
+  render={({ field }) => (
+    <AddressInput addressId={field.value} onAddressIdChange={field.onChange}>
+      {/* … */}
+    </AddressInput>
+  )}
+/>;
+```
+
+`value` stays the text, and `name` still submits it, so a form can take a typed address when KDS can't be reached.
 
 ## Use the rest of the address
 
-`onSelect` gets all the details once they're fetched: `id`, `floor`, `door`, `accessAddress.municipalityCode`, `postalCode`, `position` (EPSG:25832) and `raw`, KDS' object as it came. With a form library, call its `setValue` from `onSelect`, or wrap its controller around the hidden input with the id.
+`onSelect` gets all the details once they're fetched: `id`, `floor`, `door`, `accessAddress.municipalityCode`, `postalCode`, `position` (EPSG:25832) and `raw`, KDS' object as it came. `onAddressIdChange` comes earlier, as soon as there's an id, so it may come before the details.
 
 ## Server components
 
-`AddressInput` and its parts can render from a React server component, like a page in the Next.js App Router. On its own there, the field submits the text under its `name`:
+`AddressInput` and its parts can render from a React server component, like a page in the Next.js App Router. On its own there, the field submits the text under its `name`, and the id under its `idName`. `defaultAddressId` prefills it:
 
 ```tsx title="app/page.tsx"
 import { AddressInput } from "@dk-address/react";
@@ -44,7 +81,7 @@ import { AddressInput } from "@dk-address/react";
 export default function Page() {
   return (
     <form action="/order">
-      <AddressInput name="address" required>
+      <AddressInput name="address" idName="addressId" required>
         <AddressInput.Label>Adresse</AddressInput.Label>
         <AddressInput.Input />
         <AddressInput.Popup>
@@ -56,7 +93,7 @@ export default function Page() {
 }
 ```
 
-A server component can't pass functions to the field: `onSelect`, your own `client`, `fields`, a function as children, or `className` and `style` as functions of state. A field that needs any of them goes in your own component, in a file that starts with `"use client"`, and your page renders that component:
+A server component can't pass functions to the field: `onSelect`, `onAddressIdChange`, your own `client`, `fields`, a function as children, or `className` and `style` as functions of state. A field that needs any of them goes in your own component, in a file that starts with `"use client"`, and your page renders that component:
 
 ```tsx title="app/address-field.tsx"
 "use client";

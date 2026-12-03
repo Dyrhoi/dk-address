@@ -16,6 +16,8 @@ import {
   Fragment,
   use,
   useCallback,
+  useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -29,11 +31,11 @@ import type {
   AddressFields,
   AddressFieldValues,
   AddressPart,
-  AutosuggestOptions,
   AutosuggestState,
   Selection,
 } from "@dk-address/core";
-import { useAddressAutosuggest } from "./use-address-autosuggest.ts";
+import { useAutosuggest, type UseAddressAutosuggestOptions } from "./use-address-autosuggest.ts";
+import { addressIdOf } from "./use-address-id.ts";
 
 // ui-sdk's Autocomplete does the combobox ARIA, keyboard, focus and popup positioning.
 // It is an implementation detail: the parts below are the public API.
@@ -41,6 +43,8 @@ import { useAddressAutosuggest } from "./use-address-autosuggest.ts";
 interface AddressInputContextValue {
   store: AddressAutosuggest;
   state: AutosuggestState;
+  /** `store.clear()`, also forgetting an id still being looked up. */
+  clear: () => void;
   inputRef: RefObject<HTMLInputElement | null>;
   /** The rendered `Control`, which the popup lines up with instead of the bare input. */
   control: HTMLElement | null;
@@ -71,9 +75,28 @@ function isListShown(state: AutosuggestState): boolean {
   return state.open && state.status !== "idle";
 }
 
+/** Run `onReset` once the input's form has reset its controls. */
+function useFormReset(inputRef: RefObject<HTMLInputElement | null>, onReset: () => void) {
+  const latest = useRef(onReset);
+  useLayoutEffect(() => {
+    latest.current = onReset;
+  });
+  useEffect(() => {
+    const doc = inputRef.current?.ownerDocument ?? document;
+    const listener = (event: Event) => {
+      const form = inputRef.current?.form;
+      if (!form || event.target !== form) return;
+      // A reset button's form resets its controls after this event, and after its microtasks.
+      setTimeout(() => latest.current());
+    };
+    doc.addEventListener("reset", listener);
+    return () => doc.removeEventListener("reset", listener);
+  }, [inputRef]);
+}
+
 export interface AddressInputProps<
   Fields extends AddressFields = AddressFields,
-> extends AutosuggestOptions<Fields> {
+> extends UseAddressAutosuggestOptions<Fields> {
   /** The parts: `Label`, `Control`, `Input`, `Popup` and the rest, and your own components. */
   children?: ReactNode;
   /**
@@ -81,6 +104,11 @@ export interface AddressInputProps<
    * @defaultValue `searchField`, when there are `fields`
    */
   name?: string;
+  /**
+   * The name a hidden input submits the picked address's id under. It's empty before a pick and
+   * once the text is edited.
+   */
+  idName?: string;
   /** The input must have text before the form submits. */
   required?: boolean;
   /** The input can't be focused or edited. */
@@ -102,6 +130,7 @@ export interface AddressInputProps<
 function AddressInputRoot<Fields extends AddressFields = AddressFields>({
   children,
   name,
+  idName,
   required,
   disabled,
   readOnly,
@@ -109,7 +138,13 @@ function AddressInputRoot<Fields extends AddressFields = AddressFields>({
   loop,
   ...options
 }: AddressInputProps<Fields>) {
-  const { store, state, inputRef } = useAddressAutosuggest(options);
+  const { store, state, inputRef, ids } = useAutosuggest(options);
+  const { clear, setAddressId } = ids;
+  const { defaultAddressId } = options;
+  useFormReset(inputRef, () => {
+    clear();
+    if (defaultAddressId) setAddressId(defaultAddressId);
+  });
 
   const byKey = useMemo(
     () => new Map(state.suggestions.map((suggestion) => [suggestionKey(suggestion), suggestion])),
@@ -117,8 +152,8 @@ function AddressInputRoot<Fields extends AddressFields = AddressFields>({
   );
   const [control, setControl] = useState<HTMLElement | null>(null);
   const context = useMemo(
-    () => ({ store, state, inputRef, control, setControl }),
-    [store, state, inputRef, control],
+    () => ({ store, state, clear, inputRef, control, setControl }),
+    [store, state, clear, inputRef, control],
   );
 
   const highlightedRef = useRef<string | null>(null);
@@ -153,7 +188,12 @@ function AddressInputRoot<Fields extends AddressFields = AddressFields>({
             return;
           }
           if (details.reason === "clear-press") {
-            store.clear();
+            clear();
+            return;
+          }
+          if (details.reason === "reset") {
+            // ui-sdk would put back no text; `useFormReset` puts back `defaultAddressId`.
+            details.cancel();
             return;
           }
           if (details.reason === "escape-key") {
@@ -181,6 +221,7 @@ function AddressInputRoot<Fields extends AddressFields = AddressFields>({
         }}
       >
         {children}
+        {idName && <input type="hidden" name={idName} value={addressIdOf(state)} />}
       </Autocomplete>
     </AddressInputContext>
   );
@@ -362,13 +403,13 @@ export interface UseAddressInputResult {
 
 /** Read the state and act on it from anywhere inside `<AddressInput>`. */
 export function useAddressInput(): UseAddressInputResult {
-  const { store, state } = useAddressInputContext("useAddressInput");
+  const { store, state, clear } = useAddressInputContext("useAddressInput");
   return {
     state,
     select: store.select,
     selectById: store.selectById,
     expand: store.expand,
-    clear: store.clear,
+    clear,
   };
 }
 

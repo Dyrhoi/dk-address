@@ -115,17 +115,23 @@ const bindings = new WeakMap<HTMLElement, Binding>();
 /** `addressId`s set before the element connected, for when it does. */
 const pendingIds = new WeakMap<HTMLElement, string>();
 
-/** Fill the field from `id`, or empty it for `""`, unless it already shows or is fetching that id. */
+/**
+ * Fill the field from `id`, or empty it for `""`, unless that id was the last one set or reported.
+ * So a framework that writes `addressidchange` back doesn't empty the text being edited.
+ */
 function setAddressId(binding: Binding, id: string) {
   const { state, store } = binding;
-  if (!id) {
-    binding.wantedId = "";
-    if (state.value || state.selection) store.clear();
-    return;
-  }
-  if (id === binding.wantedId || id === state.selection?.suggestion.id) return;
+  if (id === binding.wantedId) return;
   binding.wantedId = id;
-  void store.selectById(id);
+  // Clearing an empty field still stops a lookup for the id set before.
+  if (!id) store.clear();
+  else if (id !== state.selection?.suggestion.id) void store.selectById(id);
+}
+
+/** Empty the field. A lookup for a set id stops too, so setting that id again starts a new one. */
+function clearField(binding: Binding) {
+  binding.store.clear();
+  binding.wantedId = "";
 }
 
 /** Our attributes, beside the ones ui-sdk's Autocomplete takes (name, required, disabled and so on). */
@@ -361,7 +367,7 @@ function bind(el: DkAddressElement): Binding {
           pick(detail.item?.value);
           return;
         case "clear-press":
-          store.clear();
+          clearField(binding);
           return;
         case "escape-key":
           // ui-sdk puts back the text last typed, which is stale once a pick rewrote it.
@@ -407,7 +413,7 @@ function bind(el: DkAddressElement): Binding {
       if (!form || event.target !== form) return;
       // A reset button's form resets its controls after this event, and after its microtasks.
       setTimeout(() => {
-        store.clear();
+        clearField(binding);
         if (el.defaultAddressId) setAddressId(binding, el.defaultAddressId);
       });
     },
@@ -516,7 +522,8 @@ if (Root) {
     },
     clear: {
       value(this: DkAddressElement) {
-        bindings.get(this)?.store.clear();
+        const binding = bindings.get(this);
+        if (binding) clearField(binding);
       },
     },
   });

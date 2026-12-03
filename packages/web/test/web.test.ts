@@ -296,6 +296,23 @@ describe("<dk-address>", () => {
     expect(field.addressId).toBe("");
   });
 
+  // Like Vue's `:address-id` with `@addressidchange`: the id comes back a tick after it's reported.
+  test("writing addressidchange back into addressId keeps the text being edited", async () => {
+    const { field } = mount(fieldMarkup('fetch-details="false"'), ["search-vesterbrogade-28"]);
+    field.addEventListener("addressidchange", (event) => {
+      const { value } = event.detail;
+      setTimeout(() => (field.addressId = value));
+    });
+    await enter(input(), "Vesterbrogade 28, 1620 København V");
+    await expect.element(options().nth(1)).toHaveTextContent(addressLabel);
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}{Enter}");
+    await expect.poll(() => field.addressId).toBe(addressId);
+    await userEvent.keyboard("{Backspace}");
+    await expect.poll(() => field.addressId).toBe("");
+    await sleep(50);
+    await expect.element(input()).toHaveValue(addressLabel.slice(0, -1));
+  });
+
   test("selectById() and clear() drive the field from outside", async () => {
     const { field } = mount(fieldMarkup(), ["address"]);
     const selection = await field.selectById(addressId);

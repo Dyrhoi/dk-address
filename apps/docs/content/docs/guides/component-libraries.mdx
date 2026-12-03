@@ -37,7 +37,7 @@ Library autocompletes assume they own the text and the popup. That clashes with 
 - **Ignore the library closing the popup after a pick.** When a pick only refines the text (a street, a house number), the store keeps the list open. The library's request to close can come a render later, not in the same tick.
 - **Listen for the pick, not the text change.** Picking a suggestion whose text matches the current text may not change the text at all.
 - **Find the real input.** Use the library's ref, a slot for input props (`inputProps`, `renderInput`) or `nativeElement.querySelector("input")`, and set it on `inputRef.current`.
-- **Use the address id as the form's value.** Report the id once a whole address is picked, and `undefined` when the text is edited. Prefill from an id with `store.selectById(id)`.
+- **Use the address id as the form's value.** Pass the form's value to the hook as `addressId`, and call the form's `onChange` from `onAddressIdChange`. The hook fills the field when the value changes and reports a pick, and `""` once the text is edited. An id the hook just reported comes back without touching the text.
 
 ## Start from a block
 

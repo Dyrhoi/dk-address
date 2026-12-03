@@ -61,6 +61,7 @@ export {
 } from "./address-input.tsx";
 export {
   useAddressAutosuggest,
+  type UseAddressAutosuggestOptions,
   type UseAddressAutosuggestResult,
 } from "./use-address-autosuggest.ts";
 export { suggestionKey } from "@dk-address/client";

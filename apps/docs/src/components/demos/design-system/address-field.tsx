@@ -5,17 +5,13 @@ import {
   type Suggestion,
 } from "@dk-address/react";
 import { Building2, House, MapPin, Signpost, X } from "lucide-react";
-import { useEffect, useId, type ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
 export interface AddressFieldProps extends Omit<AddressInputProps, "children"> {
   label: string;
   description?: string;
   error?: string;
   placeholder?: string;
-  /** Also submit the selected address id under this name. */
-  idName?: string;
-  /** Prefill from a stored address id, e.g. in an edit form. */
-  defaultAddressId?: string;
 }
 
 const icons: Record<Suggestion["type"], ReactNode> = {
@@ -46,8 +42,6 @@ export function AddressField({
   description,
   error,
   placeholder,
-  idName,
-  defaultAddressId,
   ...props
 }: AddressFieldProps) {
   const descriptionId = useId();
@@ -119,9 +113,6 @@ export function AddressField({
           )}
         </AddressInput.List>
       </AddressInput.Popup>
-
-      {idName && <SelectedId name={idName} />}
-      {defaultAddressId && <Prefill id={defaultAddressId} />}
     </AddressInput>
   );
 }
@@ -140,19 +131,4 @@ function GapHint() {
       {text}
     </p>
   );
-}
-
-/** Submits the selected address id next to the text. Empty until an address is picked. */
-function SelectedId({ name }: { name: string }) {
-  const { state } = useAddressInput();
-  const id = state.selection?.status === "success" ? (state.selection.details?.id ?? "") : "";
-  return <input type="hidden" name={name} value={id} />;
-}
-
-function Prefill({ id }: { id: string }) {
-  const { selectById } = useAddressInput();
-  useEffect(() => {
-    void selectById(id);
-  }, [id, selectById]);
-  return null;
 }

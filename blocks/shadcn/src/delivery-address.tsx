@@ -2,12 +2,7 @@
 // Needs the block in components/ui/address-input.tsx, and shadcn/ui's Input and Label.
 "use client";
 
-import {
-  addressFields,
-  useAddressFields,
-  useAddressInput,
-  type AddressInputProps,
-} from "@dk-address/react";
+import { addressFields, useAddressFields, type AddressInputProps } from "@dk-address/react";
 import { MapPinIcon } from "lucide-react";
 import { useId } from "react";
 import {
@@ -68,18 +63,11 @@ function DeliveryFields() {
   );
 }
 
-/** The picked address's id, while the fields still hold it. */
-function AddressId() {
-  const { state } = useAddressInput();
-  const id = state.selection?.status === "success" ? (state.selection.details?.id ?? "") : "";
-  return <input type="hidden" name="addressId" value={id} />;
-}
-
 export function DeliveryAddress(
   props: Omit<AddressInputProps<typeof delivery>, "fields" | "searchField" | "children">,
 ) {
   return (
-    <AddressInput fields={delivery} searchField="street" required {...props}>
+    <AddressInput fields={delivery} searchField="street" idName="addressId" required {...props}>
       <div className="grid gap-2">
         <AddressInputLabel>Vej og husnummer</AddressInputLabel>
         <AddressInputControl>
@@ -95,7 +83,6 @@ export function DeliveryAddress(
         <AddressInputList />
       </AddressInputContent>
       <DeliveryFields />
-      <AddressId />
     </AddressInput>
   );
 }

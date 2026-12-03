@@ -103,7 +103,7 @@ Each part merges your `className` over its own with `cn`, so `className="h-10"` 
 With [`fields`](/docs/guides/fields), the address is split when it's picked: street and house number stay in the search input, and floor, door, postcode and city each get an `Input`. The example uses the block with shadcn/ui's `Input` and `Label`. Copy the **Code** tab into a file such as `components/delivery-address.tsx`, and change the fields to suit your form.
 
 - The fields show after a pick. When the search fails, or the address can't be found, the button shows them so the address can be typed by hand.
-- The form submits each field under its name, and the address id as `addressId` as long as the fields are as the pick filled them. Editing a field empties `addressId`.
+- The form submits each field under its name. `idName="addressId"` adds the address id, as long as the fields are as the pick filled them. Editing a field empties `addressId`.
 - You choose the split with [`addressFields()`](/docs/reference/core#addressfields), for example `.field("addressLine", "street houseNumber floor door")` for a single address line.
 
 ## Validate it in a form

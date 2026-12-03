@@ -106,16 +106,17 @@ describe("AddressAutoComplete (Ant Design)", () => {
     await expect.poll(addressId).toBeNull();
   });
 
-  test("an id from initialValues prefills the text", async () => {
-    const { input, addressId } = await renderInForm({
+  test("an id from initialValues prefills the text, without touching the field", async () => {
+    const { input, addressId, form } = await renderInForm({
       fixtures: ["address"],
       initialValues: { addressId: "0a3f50a1-919f-32b8-e044-0003ba298018" },
     });
     await expect.element(input).toHaveValue("Vesterbrogade 28, st. 1, 1620 København V");
     expect(addressId()).toBe("0a3f50a1-919f-32b8-e044-0003ba298018");
+    expect(form().isFieldTouched("addressId")).toBe(false);
   });
 
-  test("resetting the form clears the field", async () => {
+  test("setting the value to undefined clears the field, and resetFields fills it in again", async () => {
     const { input, form } = await renderInForm({
       fixtures: ["address"],
       initialValues: { addressId: "0a3f50a1-919f-32b8-e044-0003ba298018" },
@@ -123,5 +124,7 @@ describe("AddressAutoComplete (Ant Design)", () => {
     await expect.element(input).not.toHaveValue("");
     form().setFieldsValue({ addressId: undefined });
     await expect.element(input).toHaveValue("");
+    form().resetFields();
+    await expect.element(input).toHaveValue("Vesterbrogade 28, st. 1, 1620 København V");
   });
 });
