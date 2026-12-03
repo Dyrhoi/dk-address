@@ -2,7 +2,7 @@
 title: "DAWA er lukket: sådan flytter du dit adressefelt til KDS Adressevælger"
 description: dawa-autocomplete2 giver ikke længere forslag. Her er, hvad der er anderledes i KDS Adressevælger, og hvordan du skifter dit adressefelt ud.
 date: 2026-12-01
-updated: 2026-12-02
+updated: 2026-12-03
 readingTime: 7
 authors: [dyrhoi]
 references:
@@ -95,7 +95,7 @@ Så kan du hente feltet fra et CDN med ét script-tag og bruge det som webkompon
 | `select(selected)`               | `onSelect(selection)`, med adressen i `selection.details` |
 | `adgangsadresserOnly: true`      | `kind: "accessAddress"`                                   |
 | `params: { kommunekode: "101" }` | `municipalityCodes: ["0101"]`, med fire cifre             |
-| `id: "…"`                        | `selectById(id)` fra `useAddressInput()`                  |
+| `id: "…"`                        | `defaultAddressId="…"`                                    |
 | `fuzzy`                          | Ingen indstilling: Adressevælgeren søger altid fonetisk   |
 | `selected()`                     | `useAddressInput().state.selection`                       |
 | `destroy()`                      | Ikke nødvendig: feltet rydder op, når det unmountes       |
@@ -125,33 +125,25 @@ Med `kind: "accessAddress"` er `selection.details` selve adgangsadressen, så fe
 
 ## Gemte DAWA-id'er
 
-Id'erne er de samme, så du kan beholde dem i din database. I en redigeringsformular udfylder `selectById` feltet fra et gemt id. Med webkomponenten nedenfor gør attributten `default-address-id` det samme. Listen åbner ikke, og fokus flytter sig ikke:
+Id'erne er de samme, så du kan beholde dem i din database. I en redigeringsformular udfylder `defaultAddressId` feltet fra et gemt id, og `idName` sender id'et med formularen. Med webkomponenten nedenfor gør attributterne `default-address-id` og `id-name` det samme. Listen åbner ikke, og fokus flytter sig ikke:
 
 ```tsx
-import { AddressInput, useAddressInput } from "@dk-address/react";
-import { useEffect } from "react";
-
-function Prefill({ id }: { id: string }) {
-  const { selectById } = useAddressInput();
-  useEffect(() => {
-    void selectById(id);
-  }, [id, selectById]);
-  return null;
-}
+import { AddressInput } from "@dk-address/react";
 
 export function EditAddress({ savedId }: { savedId: string }) {
   return (
-    <AddressInput onSelect={(selection) => save(selection.details)}>
+    <AddressInput name="adresse" idName="adresse_id" defaultAddressId={savedId}>
       <AddressInput.Label>Adresse</AddressInput.Label>
       <AddressInput.Input />
       <AddressInput.Popup>
         <AddressInput.List />
       </AddressInput.Popup>
-      <Prefill id={savedId} />
     </AddressInput>
   );
 }
 ```
+
+Bruger du et formularbibliotek, binder du id'et med `addressId` og `onAddressIdChange` i stedet. [Use it in a form](/docs/guides/forms#with-a-form-library) viser hvordan.
 
 På serveren slår du et gemt id op med `@dk-address/client`. `getAddress` giver `null`, hvis KDS ikke kender id'et:
 

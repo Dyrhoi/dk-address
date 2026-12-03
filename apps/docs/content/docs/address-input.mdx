@@ -166,7 +166,22 @@ The parts of the state you'll use most:
 
 ## In a form
 
-The text submits under `name`, and `required` stops an empty submit. Most forms also want the address id, a real pick rather than any text, and a way to prefill an edit form. [Use it in a form](/docs/guides/forms) covers those, and [Split the address into fields](/docs/guides/fields) fills separate floor, door, postcode and city inputs.
+The text submits under `name`, and `required` stops an empty submit. Most forms want the address id too:
+
+- **`idName`** submits the picked address's id from a hidden input. It's empty before a pick and once the text is edited.
+- **`defaultAddressId`** fills the field from a saved id on mount, and again when the form resets.
+- **`addressId`** and **`onAddressIdChange`** bind the id to your state or a form library. A new `addressId` fills the field without opening the list or taking focus. `onAddressIdChange` reports a pick, a set id once it's filled in, and `""` once the text is edited.
+
+<DemoPreview
+  name="address-id"
+  caption='Press Load a saved id to fill the field, and Set it to "" to empty it. Fill it again and delete a character: addressId turns empty, and the text stays as you typed it.'
+>
+
+<include>../../src/components/demos/address-input/address-id-demo.tsx</include>
+
+</DemoPreview>
+
+The field only applies an `addressId` that differs from the last one it set or reported, so passing back the id it reported never touches what's being typed. [Use it in a form](/docs/guides/forms) has a React Hook Form example, and [Split the address into fields](/docs/guides/fields) fills separate floor, door, postcode and city inputs.
 
 ## Styling
 

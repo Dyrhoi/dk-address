@@ -24,7 +24,10 @@ export function DeliveryAddressForm({
   onFinish,
   ...options
 }: Pick<FormProps<DeliveryAddress>, "onFinish"> &
-  Omit<AddressAutoCompleteProps<typeof delivery>, "fields" | "searchField" | "onChange">) {
+  Omit<
+    AddressAutoCompleteProps<typeof delivery>,
+    "fields" | "searchField" | "onChange" | "onAddressIdChange"
+  >) {
   const [form] = Form.useForm<DeliveryAddress>();
   return (
     <Form form={form} layout="vertical" onFinish={onFinish} style={{ maxWidth: 520 }}>
@@ -37,7 +40,7 @@ export function DeliveryAddressForm({
           fields={delivery}
           searchField="street"
           placeholder="Vesterbrogade 28"
-          onChange={(_, details) => form.setFieldValue("addressId", details?.id)}
+          onAddressIdChange={(addressId) => form.setFieldValue("addressId", addressId || undefined)}
           {...options}
         />
       </Form.Item>

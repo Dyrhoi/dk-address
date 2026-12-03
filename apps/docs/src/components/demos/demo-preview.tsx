@@ -1,6 +1,7 @@
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 import type { ReactNode } from "react";
 import { useLocale } from "@/lib/use-locale";
+import { AddressIdDemo } from "./address-input/address-id-demo";
 import { DemoField } from "./address-input/demo-field";
 import { KindDemo } from "./address-input/kind-demo";
 import { StateDemo } from "./address-input/state-demo";
@@ -16,6 +17,7 @@ const demos = {
   "address-input": () => <DemoField />,
   kind: KindDemo,
   state: StateDemo,
+  "address-id": AddressIdDemo,
   steps: StepsDemo,
   "design-system": DesignSystemDemo,
   fields: FieldsDemo,

@@ -49,9 +49,9 @@ import { AddressAutoComplete } from "./address-auto-complete";
 ```
 
 - **The value is the address id.** Picking a whole address sets it. Editing or clearing the text makes it `undefined`, so `required` means an address was picked, not that something was typed.
-- **Prefill and reset go through the form.** An id from `initialValues` or `setFieldsValue` fills in the text, and a reset clears it.
-- **The details** come as the second argument to `onChange(id, details)`: floor, door, municipality, postcode and position.
-- **Props:** every core option (`kind`, `municipalityCodes`, `limit`, `includeProvisional`, `debounceMs`, `client`, `fields`, `searchField`), plus `placeholder`, `disabled`, `status`, `className`, `style` and `id`. `Form.Item` sets `id` and `status`, so the label and the error state work as on any other Ant Design control.
+- **Prefill and reset go through the form.** An id from `initialValues` or `setFieldsValue` fills in the text, `undefined` clears it, and `resetFields` fills in the initial id again.
+- **The details** come to `onSelect(selection)` once they're fetched: floor, door, municipality, postcode and position.
+- **Props:** every core option (`kind`, `municipalityCodes`, `limit`, `includeProvisional`, `debounceMs`, `client`, `fields`, `searchField`, `onSelect`), plus `onAddressIdChange`, `placeholder`, `disabled`, `status`, `className`, `style` and `id`. `Form.Item` sets `id` and `status`, so the label and the error state work as on any other Ant Design control.
 
 ## Split the address into fields
 
@@ -68,8 +68,8 @@ import { AddressAutoComplete } from "./address-auto-complete";
 
 Give `AddressAutoComplete` [`fields`](/docs/guides/fields) and `searchField`, and a pick fills the form's other fields that have the same names. They're plain `Form.Item`s with Ant Design's `Input`, so `rules`, `onFinish` and reset work as always.
 
-- **The value is the text.** With `fields`, the field's value is its text, like an `Input`, not the address id. The id comes as the second argument to `onChange(text, details)` while the fields are as the pick filled them; the example keeps it in a hidden `addressId`.
-- **Editing a field** makes the block call `onChange` again without `details`, so `addressId` empties.
+- **The value is the text.** With `fields`, the field's value is its text, like an `Input`, not the address id. The id comes to `onAddressIdChange`, and the example keeps it in a hidden `addressId`.
+- **Editing a field** drops the picked address, so `onAddressIdChange` gets `""` and `addressId` empties.
 - **The names must match.** Each `Form.Item` needs the same `name` as its field in the [`addressFields()`](/docs/reference/core#addressfields) definition.
 - **The fields show all the time**, as in most Ant Design forms. Required fields only report errors when the form is submitted.
 
@@ -81,6 +81,7 @@ The block is [`useAddressAutosuggest()`](/docs/reference/hooks#useaddressautosug
 - **Filtering is off.** `showSearch.filterOption` is `false`, since KDS has already filtered the results.
 - **The store controls `open`.** Ant Design asks to close the popup after every pick. The block ignores that, so the list stays open while the address is refined.
 - **The real `<input>` goes to `inputRef`.** That's how the caret moves into the gap after a pick.
-- **With `fields`, `useFormFields` keeps the store and the form in step.** A pick writes the fields into the form, and an edit in the form goes back to the store, which then drops the picked address.
+- **The form's value goes to the hook as `addressId`.** The hook fills the field when it changes, and `onAddressIdChange` reports back. The block skips reporting the id the form already holds, so a prefill doesn't touch the field.
+- **With `fields`, the form holds the text and the fields.** Typing, a pick and a clear write them into the form, and an edit in one of the form's fields goes back to the store, which then drops the picked address.
 
 To change how the popup looks, edit `popupRender`, which shows the gap hint above the suggestions, and the suggestions' label, which shows an icon and a hint for each type.

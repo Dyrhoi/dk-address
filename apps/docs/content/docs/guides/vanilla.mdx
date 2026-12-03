@@ -158,7 +158,7 @@ From a script, `field.selectById(id)` fills the field from a saved id, like `def
 
 A form library, or your framework's state, keeps the value itself and often sets it after the page has loaded, like an edit form that fetches the record first. Bind it to `addressId`, the picked address's id. `default-address-id` is only read when the field appears and when its form resets.
 
-- **Setting `addressId`**, or the `address-id` attribute, fills the field from KDS without opening the list or moving focus. `""` empties it.
+- **Setting `addressId`**, or the `address-id` attribute, fills the field from KDS without opening the list or moving focus. `""` empties it. An id equal to the last one set or reported does nothing, so writing back the `""` that `addressidchange` just reported leaves the text being typed alone.
 - **Reading `addressId`** gives the picked address's id, or `""` before a pick and once the text is edited. While a set id is being looked up, it still reads the one before.
 - **`addressidchange`** fires whenever `addressId` changes, with the new id in `event.detail.value` and the selection in `event.detail.selection`: after a pick, once a set id is filled in, and with `""` when the text is edited. It bubbles.
 

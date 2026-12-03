@@ -43,8 +43,9 @@ For an accepted ADR, first ask whether it recorded the decision badly, or record
 
 ## All decisions
 
-| ADR                                      | Decision                                                     | Area     |
-| ---------------------------------------- | ------------------------------------------------------------ | -------- |
-| [0001](0001-english-docs-danish-blog.md) | Write the docs in English, and keep a Danish blog for search | Docs     |
-| [0002](0002-one-page-per-component.md)   | Give a component one docs page, with a demo for each feature | Docs     |
-| [0003](0003-web-components-package.md)   | Ship the field as web components in `@dk-address/web`        | Packages |
+| ADR                                              | Decision                                                                   | Area     |
+| ------------------------------------------------ | -------------------------------------------------------------------------- | -------- |
+| [0001](0001-english-docs-danish-blog.md)         | Write the docs in English, and keep a Danish blog for search               | Docs     |
+| [0002](0002-one-page-per-component.md)           | Give a component one docs page, with a demo for each feature               | Docs     |
+| [0003](0003-web-components-package.md)           | Ship the field as web components in `@dk-address/web`                      | Packages |
+| [0004](0004-apply-address-id-when-it-changes.md) | Apply an address id only when it differs from the last one set or reported | Packages |
