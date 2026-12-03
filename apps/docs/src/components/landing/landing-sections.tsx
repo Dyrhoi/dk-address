@@ -193,7 +193,7 @@ export function LandingSections() {
           >
             KDS Adressevælger
           </a>{" "}
-          hos Klimadatastyrelsen.
+          hos DMI, Kort og Grunddata (tidligere Klimadatastyrelsen).
         </p>
       </footer>
     </>
