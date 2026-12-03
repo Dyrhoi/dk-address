@@ -1,5 +1,17 @@
 # @dk-address/web
 
+## 0.1.4
+
+### Patch Changes
+
+- [#26](https://github.com/Dyrhoi/dk-address/pull/26) [`3a5b936`](https://github.com/Dyrhoi/dk-address/commit/3a5b9362b7dc839a53c7062596cd40820fab7f8b) Thanks [@Dyrhoi](https://github.com/Dyrhoi)! - `AddressInput` gets the address id API of `<dk-address>`. `defaultAddressId` fills the field from a saved id on mount and again when its form resets, `idName` submits the picked address's id from a hidden input, and `addressId` with `onAddressIdChange(id, selection)` binds the id to a form library. `useAddressAutosuggest` takes `addressId`, `defaultAddressId` and `onAddressIdChange` too.
+
+  `<dk-address>` no longer empties the text being typed when a framework writes back the `""` that `addressidchange` just reported. Both now apply an id only when it differs from the last one set or reported.
+
+- Updated dependencies []:
+  - @dk-address/client@0.1.4
+  - @dk-address/core@0.1.4
+
 ## 0.1.3
 
 ### Patch Changes

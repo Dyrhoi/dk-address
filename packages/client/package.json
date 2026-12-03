@@ -1,6 +1,6 @@
 {
   "name": "@dk-address/client",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Typed client for KDS Adressevælger, the Danish address search that replaces DAWA's autocomplete.",
   "keywords": [
     "address",

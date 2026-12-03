@@ -1,6 +1,6 @@
 {
   "name": "@dk-address/core",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Framework-free state machine for Danish address autocomplete on KDS Adressevælger, with caret placement.",
   "keywords": [
     "address",
