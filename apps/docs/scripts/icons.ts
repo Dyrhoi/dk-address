@@ -1,23 +1,41 @@
-// Draws the favicons and the social card (og.png) in public/ from the pixel logo in
-// src/components/brand/pixel-logo.ts. Run it with `bun run icons` after changing the logo.
+// Draws the favicons and the social card (og.png) in public/ from the mark in
+// src/components/brand/mark.ts. Run it with `bun run icons` after changing the logo.
 // Local development serves the muted variant straight from that module, so it has no file here.
 import { deflateSync } from "node:zlib";
-import { logoRects, logoSvg, TILE, type LogoRect } from "../src/components/brand/pixel-logo";
+import { logoShapes, logoSvg, TILE, type Shape } from "../src/components/brand/mark";
 
 const publicDir = new URL("../public/", import.meta.url);
 
 /** Samples per pixel along each axis, for anti-aliased edges. */
 const SUPERSAMPLE = 8;
 
-function covers(rect: LogoRect, x: number, y: number): boolean {
-  const halfW = rect.width / 2;
-  const halfH = rect.height / 2;
-  const dx = Math.abs(x - (rect.x + halfW));
-  const dy = Math.abs(y - (rect.y + halfH));
+function covers(shape: Shape, x: number, y: number): boolean {
+  if (shape.kind === "capsule") {
+    // Within r of the nearest point on the segment.
+    const { x1, y1, x2, y2, r } = shape;
+    const length2 = (x2 - x1) ** 2 + (y2 - y1) ** 2;
+    const t = length2
+      ? Math.min(Math.max(((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / length2, 0), 1)
+      : 0;
+    return (x - (x1 + t * (x2 - x1))) ** 2 + (y - (y1 + t * (y2 - y1))) ** 2 <= r * r;
+  }
+  const halfW = shape.width / 2;
+  const halfH = shape.height / 2;
+  const dx = Math.abs(x - (shape.x + halfW));
+  const dy = Math.abs(y - (shape.y + halfH));
   if (dx > halfW || dy > halfH) return false;
-  const cornerX = Math.max(dx - (halfW - rect.radius), 0);
-  const cornerY = Math.max(dy - (halfH - rect.radius), 0);
-  return cornerX * cornerX + cornerY * cornerY <= rect.radius * rect.radius;
+  const cornerX = Math.max(dx - (halfW - shape.radius), 0);
+  const cornerY = Math.max(dy - (halfH - shape.radius), 0);
+  return cornerX * cornerX + cornerY * cornerY <= shape.radius * shape.radius;
+}
+
+/** The box a shape stays inside. */
+function bounds(shape: Shape) {
+  if (shape.kind === "rect") return shape;
+  const { x1, y1, x2, y2, r } = shape;
+  const x = Math.min(x1, x2) - r;
+  const y = Math.min(y1, y2) - r;
+  return { x, y, width: Math.max(x1, x2) + r - x, height: Math.max(y1, y2) + r - y };
 }
 
 /** Which part of the logo's coordinate space the image shows: its top-left corner and scale. */
@@ -27,9 +45,9 @@ interface View {
   unitsPerPixel: number;
 }
 
-/** RGBA pixels, painted rect by rect with source-over. By default the tile fills the width. */
+/** RGBA pixels, painted shape by shape with source-over. By default the tile fills the width. */
 function rasterize(
-  rects: LogoRect[],
+  shapes: Shape[],
   width: number,
   height: number,
   view: View = { x: 0, y: 0, unitsPerPixel: TILE / width },
@@ -37,18 +55,21 @@ function rasterize(
   const pixels = new Uint8Array(width * height * 4);
   const scale = view.unitsPerPixel;
   const samples = SUPERSAMPLE * SUPERSAMPLE;
+  const boxes = shapes.map((shape) => ({ shape, box: bounds(shape) }));
   for (let py = 0; py < height; py++) {
     for (let px = 0; px < width; px++) {
-      // Only rects that reach into this pixel can cover its samples.
+      // Only shapes that reach into this pixel can cover its samples.
       const left = view.x + px * scale;
       const top = view.y + py * scale;
-      const hits = rects.filter(
-        (rect) =>
-          rect.x < left + scale &&
-          rect.x + rect.width > left &&
-          rect.y < top + scale &&
-          rect.y + rect.height > top,
-      );
+      const hits = boxes
+        .filter(
+          ({ box }) =>
+            box.x < left + scale &&
+            box.x + box.width > left &&
+            box.y < top + scale &&
+            box.y + box.height > top,
+        )
+        .map(({ shape }) => shape);
       // Premultiplied sums over the samples.
       let r = 0;
       let g = 0;
@@ -62,9 +83,9 @@ function rasterize(
           let sg = 0;
           let sb = 0;
           let sa = 0;
-          for (const rect of hits) {
-            if (!covers(rect, x, y)) continue;
-            const [cr, cg, cb, ca] = rect.fill;
+          for (const shape of hits) {
+            if (!covers(shape, x, y)) continue;
+            const [cr, cg, cb, ca] = shape.fill;
             sr = cr * ca + sr * (1 - ca);
             sg = cg * ca + sg * (1 - ca);
             sb = cb * ca + sb * (1 - ca);
@@ -148,39 +169,46 @@ function ico(images: { size: number; data: Uint8Array }[]): Uint8Array {
   return Buffer.concat([header, ...images.map((image) => image.data)]);
 }
 
-const pngOf = (rects: LogoRect[], size: number) => png(rasterize(rects, size, size), size, size);
+const pngOf = (shapes: Shape[], size: number) => png(rasterize(shapes, size, size), size, size);
 
 await Bun.write(new URL("favicon.svg", publicDir), `${logoSvg("brand")}\n`);
 await Bun.write(
   new URL("favicon.ico", publicDir),
-  ico([16, 32, 48].map((size) => ({ size, data: pngOf(logoRects("brand"), size) }))),
+  ico([16, 32, 48].map((size) => ({ size, data: pngOf(logoShapes("brand"), size) }))),
 );
 // iOS rounds the corners itself and turns transparency black, so this one fills the square.
 await Bun.write(
   new URL("apple-touch-icon.png", publicDir),
-  pngOf(logoRects("brand", { bleed: true }), 180),
+  pngOf(logoShapes("brand", { bleed: true }), 180),
 );
 
-// The social card for link previews: the map large in the middle, on the tile's colour
+// The social card for link previews: the mark large in the middle, on the tile's colour
 // stretched to fill the card.
 const OG_WIDTH = 1200;
 const OG_HEIGHT = 630;
-/** The 32-unit tile is 448 px tall, so the map takes about 60% of the card's height. */
+const [tile, ...mark] = logoShapes("brand", { bleed: true });
+if (tile?.kind !== "rect") throw new Error("logoShapes() starts with the tile");
+const boxes = mark.map(bounds);
+const markTop = Math.min(...boxes.map((box) => box.y));
+const markBottom = Math.max(...boxes.map((box) => box.y + box.height));
+const markLeft = Math.min(...boxes.map((box) => box.x));
+const markRight = Math.max(...boxes.map((box) => box.x + box.width));
+/** The mark takes 55% of the card's height, centred on its own box rather than the tile. */
+const ogScale = (markBottom - markTop) / (OG_HEIGHT * 0.55);
 const ogView: View = {
-  x: TILE / 2 - (OG_WIDTH / 2) * (TILE / 448),
-  y: TILE / 2 - (OG_HEIGHT / 2) * (TILE / 448),
-  unitsPerPixel: TILE / 448,
+  x: (markLeft + markRight) / 2 - (OG_WIDTH / 2) * ogScale,
+  y: (markTop + markBottom) / 2 - (OG_HEIGHT / 2) * ogScale,
+  unitsPerPixel: ogScale,
 };
-const [tile, ...cells] = logoRects("brand", { bleed: true });
-const card: LogoRect = {
-  ...tile!,
+const card: Shape = {
+  ...tile,
   x: ogView.x,
   y: ogView.y,
-  width: OG_WIDTH * ogView.unitsPerPixel,
-  height: OG_HEIGHT * ogView.unitsPerPixel,
+  width: OG_WIDTH * ogScale,
+  height: OG_HEIGHT * ogScale,
 };
 await Bun.write(
   new URL("og.png", publicDir),
-  png(rasterize([card, ...cells], OG_WIDTH, OG_HEIGHT, ogView), OG_WIDTH, OG_HEIGHT),
+  png(rasterize([card, ...mark], OG_WIDTH, OG_HEIGHT, ogView), OG_WIDTH, OG_HEIGHT),
 );
 console.log("Wrote favicon.svg, favicon.ico, apple-touch-icon.png and og.png");

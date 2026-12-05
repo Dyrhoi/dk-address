@@ -12,7 +12,8 @@
  * Ruby's structure (borders, accents and secondary surfaces) in our colours: neutral paper and
  * near-black ink with no hue in the surfaces, and an indigo violet as the one colour, instead of
  * Ruby's crimson. Text colours keep at least 4.5:1 against the background and the card.
- * The logo's tile in components/brand/pixel-logo.ts is the light theme's primary.
+ * The logo in components/brand/mark.ts is the primary in the nav, and a violet between the two
+ * themes' primaries on its near-black favicon tile.
  */
 /* The spacious layout paints the page card with fd-background and the frame around it with fd-card. */
 @theme {

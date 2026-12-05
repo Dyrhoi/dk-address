@@ -3,7 +3,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import * as React from "react";
 import { logoVariant } from "@/components/brand/logo";
-import { logoSvg } from "@/components/brand/pixel-logo";
+import { logoSvg } from "@/components/brand/mark";
 import { appDescription, pageTitle } from "@/lib/shared";
 import { translations } from "@/lib/translations";
 import { useLocale } from "@/lib/use-locale";
