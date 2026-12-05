@@ -157,6 +157,22 @@ describe("createAddressAutosuggest with fields", () => {
     expect(searchedFor(fetch).at(-1)).toBe("Vesterbrogade 28, st. 3");
   });
 
+  test("long text makes room for the picked postal code in KDS's 73 characters", async () => {
+    const fetch = fixtureFetch("address");
+    const store = createAddressAutosuggest<AddressFields>({
+      client: createClient({ fetch }),
+      fields: simple,
+      searchField: "addressLine",
+      debounceMs: 0,
+    });
+    await store.select(st1);
+    store.setInput("Vesterbrogade 28, st. 1, bag ved gården til venstre for cykelskuret i porten");
+    await waitFor(() => searchedFor(fetch).length === 1);
+    expect(searchedFor(fetch)).toEqual([
+      "Vesterbrogade 28, st. 1, bag ved gården til venstre for cykelskuret, 1620",
+    ]);
+  });
+
   test("a failed search shows the fields with what was typed", async () => {
     const store = createAddressAutosuggest({
       client: createClient({ fetch: fixtureFetch("error-token") }),
@@ -183,6 +199,27 @@ describe("createAddressAutosuggest with fields", () => {
       selection: { status: "error" },
       expanded: true,
       fields: { line1: st1.label, floor: "", door: "", postal: "" },
+    });
+  });
+
+  test("a prefill that fails or finds nothing shows the fields so the address can be typed", async () => {
+    const offline = createAddressAutosuggest({
+      client: createClient({ fetch: fixtureFetch() }),
+      fields: delivery,
+      searchField: "line1",
+    });
+    expect(await offline.selectById(st1.id)).toBeNull();
+    expect(offline.getState()).toMatchObject({ status: "error", expanded: true });
+
+    const unknown = createAddressAutosuggest({
+      client: createClient({ fetch: fixtureFetch("error-not-found") }),
+      fields: delivery,
+      searchField: "line1",
+    });
+    expect(await unknown.selectById("00000000-0000-0000-0000-000000000000")).toBeNull();
+    expect(unknown.getState()).toMatchObject({
+      expanded: true,
+      fields: { line1: "", floor: "", door: "", postal: "" },
     });
   });
 

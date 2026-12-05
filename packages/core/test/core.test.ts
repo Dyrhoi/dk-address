@@ -2,11 +2,12 @@ import { describe, expect, test } from "vitest";
 import {
   createClient,
   type AccessAddressSuggestion,
+  type AddressSuggestion,
   type AdressevaelgerClient,
   type StreetSuggestion,
   type Suggestion,
 } from "@dk-address/client";
-import { fixtureFetch, sleep, type FixtureName } from "@repo/kds-fixtures";
+import { fixtureFetch, sleep, type FakeFetch, type FixtureName } from "@repo/kds-fixtures";
 import {
   createAddressAutosuggest,
   matchHouseNumbers,
@@ -33,6 +34,33 @@ const vesterbrogade28: AccessAddressSuggestion = {
   streetName: "Vesterbrogade",
   houseNumber: "28",
 };
+
+const st1: AddressSuggestion = {
+  type: "address",
+  id: "0a3f50a1-919f-32b8-e044-0003ba298018",
+  label: "Vesterbrogade 28, st. 1, 1620 København V",
+  accessAddressId: "0a3f507b-234e-32b8-e044-0003ba298018",
+};
+
+/** Holds every request until `release()`, like a slow network. Aborting one rejects it. */
+function held(fetch: FakeFetch) {
+  let released = false;
+  const waiting: (() => void)[] = [];
+  const slow = (input: string | URL | Request, init?: RequestInit) => {
+    if (released) return fetch(input, init);
+    return new Promise<Response>((resolve, reject) => {
+      init?.signal?.addEventListener("abort", () => reject(init.signal?.reason));
+      waiting.push(() => void fetch(input, init).then(resolve, reject));
+    });
+  };
+  return {
+    fetch: slow as typeof globalThis.fetch,
+    release() {
+      released = true;
+      for (const answer of waiting.splice(0)) answer();
+    },
+  };
+}
 
 async function waitFor(check: () => boolean, timeoutMs = 2000): Promise<void> {
   const started = Date.now();
@@ -378,6 +406,78 @@ describe("createAddressAutosuggest", () => {
       selection: null,
       open: false,
       caret: { position: 0 },
+    });
+  });
+
+  describe("a search or lookup cut short", () => {
+    test("a final pick settles a search that's still out, and keeps the list to reopen", async () => {
+      const answers: ((results: Suggestion[]) => void)[] = [];
+      const client = {
+        search: () => new Promise<Suggestion[]>((resolve) => answers.push(resolve)),
+      } as unknown as AdressevaelgerClient;
+      const store = createAddressAutosuggest({ client, debounceMs: 0, fetchDetails: false });
+      store.setInput("Vesterbrogade 28");
+      answers[0]!([st1]);
+      await waitFor(() => store.getState().status === "success");
+      store.setInput("Vesterbrogade 28, st");
+      expect(store.getState().status).toBe("loading");
+
+      await store.select(st1);
+      answers[1]!([]);
+      await sleep(10);
+      expect(store.getState()).toMatchObject({
+        status: "success",
+        suggestions: [st1],
+        open: false,
+      });
+    });
+
+    test("a prefill ends the search and closes the list, even when the id is unknown", async () => {
+      const fetch = fixtureFetch("search-vesterbrog", "error-not-found");
+      const store = createAddressAutosuggest({ client: createClient({ fetch }), debounceMs: 30 });
+      store.setInput("Vesterbrog");
+      await waitFor(() => store.getState().status === "success");
+      // This one's search is still waiting for the debounce.
+      store.setInput("Vesterbrogade 28, st");
+
+      expect(await store.selectById("00000000-0000-0000-0000-000000000000")).toBeNull();
+      await sleep(60);
+      expect(store.getState()).toMatchObject({
+        value: "Vesterbrogade 28, st",
+        status: "idle",
+        suggestions: [],
+        open: false,
+      });
+      expect(fetch.calls.filter((url) => url.includes("/soeg"))).toHaveLength(1);
+    });
+
+    test("a prefill replaces a pick whose details are still loading", async () => {
+      const kds = held(fixtureFetch());
+      const store = createAddressAutosuggest({ client: createClient({ fetch: kds.fetch }) });
+      const pick = store.select(st1);
+      const prefill = store.selectById(st1.id);
+      expect(store.getState().selection).toBeNull();
+
+      // KDS can't be reached, so the prefill fails too.
+      kds.release();
+      await Promise.all([pick, prefill]);
+      expect(store.getState()).toMatchObject({ status: "error", selection: null });
+    });
+
+    test("destroy settles a search and a pick that are still out", async () => {
+      const kds = held(fixtureFetch());
+      const store = createAddressAutosuggest({
+        client: createClient({ fetch: kds.fetch }),
+        debounceMs: 0,
+      });
+      store.setInput("Vesterbrog");
+      store.destroy();
+      expect(store.getState()).toMatchObject({ status: "idle", open: false });
+
+      const pick = store.select(st1);
+      store.destroy();
+      await pick;
+      expect(store.getState().selection).toBeNull();
     });
   });
 });

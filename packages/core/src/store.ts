@@ -1,6 +1,7 @@
 import {
   createClient,
   isAbortError,
+  MAX_QUERY_LENGTH,
   sanitizeQuery,
   type AccessAddress,
   type AccessAddressSuggestion,
@@ -275,7 +276,12 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
     const postal = definition()?.fields.find((entry) => entry.parts.includes("postalCode"));
     if (!postal || postal.name === field) return value;
     if (state.fields[postal.name] !== picked.fields[postal.name]) return value;
-    return `${value}, ${picked.postalCode}`;
+    // Make room, or the client's cut to KDS's length takes the postal code instead.
+    const scope = `, ${picked.postalCode}`;
+    const text = sanitizeQuery(value)
+      .slice(0, MAX_QUERY_LENGTH - scope.length)
+      .trimEnd();
+    return `${text}${scope}`;
   }
 
   function moveCaret(position: number): Caret {
@@ -319,12 +325,26 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
       );
   }
 
-  function cancelSearch(): void {
+  /**
+   * Cancel any search. One that's still out never settles `status`, so this returns the status
+   * of the suggestions already showing, for the caller to set.
+   */
+  function cancelSearch(): Partial<AutosuggestState> {
     clearTimeout(timer);
     timer = undefined;
     searchController?.abort();
     searchController = undefined;
     searchSequence += 1;
+    if (state.status !== "loading") return {};
+    return { status: state.suggestions.length > 0 ? "success" : "idle" };
+  }
+
+  /** Cancel any search and empty and close the list, for the caller to set. */
+  function endSearch(): Partial<AutosuggestState> {
+    cancelSearch();
+    serverResults = [];
+    serverResultsFor = null;
+    return { suggestions: [], status: "idle", error: null, open: false };
   }
 
   function scheduleSearch(immediate: boolean): void {
@@ -332,10 +352,7 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
     timer = undefined;
     const value = state.value;
     if (!sanitizeQuery(value)) {
-      cancelSearch();
-      serverResults = [];
-      serverResultsFor = value;
-      setState({ suggestions: [], status: "idle", error: null, open: false });
+      setState(endSearch());
       return;
     }
     const debounceMs = rawOptions.debounceMs ?? 100;
@@ -461,7 +478,6 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
         return;
       }
       if (suggestion.type !== "address" && suggestion.type !== "accessAddress") return;
-      cancelSearch();
       template = null;
       picked = null;
       const fetchDetails = rawOptions.fetchDetails !== false;
@@ -471,8 +487,10 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
         details: null,
         error: null,
       };
-      // The input shows the whole address until the details split it into the fields.
+      // The list keeps its suggestions, so it can be reopened to pick another. The input shows
+      // the whole address until the details split it into the fields.
       setState({
+        ...cancelSearch(),
         value: plan.value,
         caret: moveCaret(plan.caret),
         slot: null,
@@ -489,18 +507,28 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
     },
 
     async selectById(id) {
-      cancelSearch();
       template = null;
       detailsController?.abort();
       const controller = new AbortController();
       detailsController = controller;
       const signal = controller.signal;
+      // A prefill ends the search, and replaces a pick whose details were still loading.
+      setState({
+        ...endSearch(),
+        slot: null,
+        selection: state.selection?.status === "loading" ? null : state.selection,
+      });
       try {
         const details =
           kind() === "address"
             ? await client().getAddress(id, { signal })
             : await client().getAccessAddress(id, { signal });
-        if (signal.aborted || !details) return null;
+        if (signal.aborted) return null;
+        if (!details) {
+          // Like a pick that can't be found: show the fields, so the address can be typed by hand.
+          setState({ expanded: state.expanded || definition() !== undefined });
+          return null;
+        }
         const suggestion: SelectedSuggestion =
           details.type === "address"
             ? {
@@ -517,18 +545,14 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
                 houseNumber: details.houseNumber,
               };
         const selection: Selection = { suggestion, status: "success", details, error: null };
-        serverResults = [];
-        serverResultsFor = null;
         picked = null;
         const fields = definition();
         setState({
+          // Again, in case an option change searched while the details loaded.
+          ...endSearch(),
           value: details.label,
           caret: moveCaret(details.label.length),
           slot: null,
-          suggestions: [],
-          status: "idle",
-          error: null,
-          open: false,
           selection,
           ...(fields && fillFields(details, fields)),
         });
@@ -536,7 +560,12 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
         return selection;
       } catch (error) {
         if (signal.aborted || isAbortError(error)) return null;
-        setState({ status: "error", error });
+        // Like a failed pick: show the fields, so the address can be typed by hand.
+        setState({
+          status: "error",
+          error,
+          expanded: state.expanded || definition() !== undefined,
+        });
         return null;
       }
     },
@@ -598,18 +627,20 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
     },
 
     clear() {
-      cancelSearch();
+      endSearch();
       detailsController?.abort();
       template = null;
       picked = null;
-      serverResults = [];
-      serverResultsFor = null;
       setState({ ...initialState, fields: emptyFields(definition()), caret: moveCaret(0) });
     },
 
     destroy() {
-      cancelSearch();
+      // The store stays usable afterwards, and nothing else will settle what this cancels.
+      const patch = cancelSearch();
       detailsController?.abort();
+      if (state.open) patch.open = false;
+      if (state.selection?.status === "loading") patch.selection = null;
+      if (Object.keys(patch).length > 0) setState(patch);
     },
   };
 
