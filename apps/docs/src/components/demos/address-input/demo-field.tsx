@@ -22,7 +22,7 @@ export function DemoField({ children, ...props }: AddressInputProps) {
         <AddressInput.Status className="sr-only">
           {(status) => (status.loading ? "Søger…" : `${status.count} forslag`)}
         </AddressInput.Status>
-        <AddressInput.Empty className="px-3 py-2 text-sm text-fd-muted-foreground">
+        <AddressInput.Empty className="px-3 py-2 text-sm text-fd-muted-foreground empty:hidden">
           {(empty) => (empty.empty && !empty.loading ? "Ingen adresser fundet." : null)}
         </AddressInput.Empty>
         <AddressInput.List>

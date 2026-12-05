@@ -1,0 +1,160 @@
+{/* A Snippet per tab of "Virker overalt". Labels, descriptions and links are in anywhere-section.tsx. Each is the smallest field that works in its stack, the same in all of them: a field labelled "Adresse" that logs the picked address. The blocks and guides the tabs link to have the rest. */}
+
+<Snippet id="react">
+
+```tsx
+import { AddressInput } from "@dk-address/react";
+
+export function AddressField() {
+  return (
+    <AddressInput onSelect={(selection) => console.log(selection.details)}>
+      <AddressInput.Label>Adresse</AddressInput.Label>
+      <AddressInput.Input />
+      <AddressInput.Popup>
+        <AddressInput.List />
+      </AddressInput.Popup>
+    </AddressInput>
+  );
+}
+```
+
+</Snippet>
+
+<Snippet id="shadcn">
+
+```tsx
+import {
+  AddressInput,
+  AddressInputContent,
+  AddressInputControl,
+  AddressInputInput,
+  AddressInputLabel,
+  AddressInputList,
+} from "@/components/ui/address-input";
+
+export function AddressField() {
+  return (
+    <AddressInput onSelect={(selection) => console.log(selection.details)}>
+      <AddressInputLabel>Adresse</AddressInputLabel>
+      <AddressInputControl>
+        <AddressInputInput />
+      </AddressInputControl>
+      <AddressInputContent>
+        <AddressInputList />
+      </AddressInputContent>
+    </AddressInput>
+  );
+}
+```
+
+</Snippet>
+
+<Snippet id="antd">
+
+```tsx
+import { Form } from "antd";
+import { AddressAutoComplete } from "./address-auto-complete";
+
+export function AddressField() {
+  return (
+    <Form layout="vertical">
+      <Form.Item label="Adresse" name="addressId">
+        <AddressAutoComplete onSelect={(selection) => console.log(selection.details)} />
+      </Form.Item>
+    </Form>
+  );
+}
+```
+
+</Snippet>
+
+<Snippet id="html">
+
+```html
+<script
+  type="module"
+  src="https://cdn.jsdelivr.net/npm/@dk-address/web@0.1/dist/dk-address.js"
+></script>
+
+<dk-address>
+  <dk-address-label>Adresse</dk-address-label>
+  <dk-address-input><input /></dk-address-input>
+  <dk-address-popup hidden>
+    <dk-address-list></dk-address-list>
+  </dk-address-popup>
+</dk-address>
+
+<script>
+  document
+    .querySelector("dk-address")
+    .addEventListener("addressselect", (event) => console.log(event.detail.details));
+</script>
+```
+
+</Snippet>
+
+<Snippet id="frameworks">
+
+```vue
+<script setup lang="ts">
+// Tell Vue the tags are custom elements, with compilerOptions.isCustomElement.
+import "@dk-address/web";
+</script>
+
+<template>
+  <dk-address @addressselect="console.log($event.detail.details)">
+    <dk-address-label>Adresse</dk-address-label>
+    <dk-address-input><input /></dk-address-input>
+    <dk-address-popup hidden>
+      <dk-address-list></dk-address-list>
+    </dk-address-popup>
+  </dk-address>
+</template>
+```
+
+</Snippet>
+
+<Snippet id="core">
+
+```ts
+import { createAddressAutosuggest } from "@dk-address/core";
+
+const store = createAddressAutosuggest({
+  onSelect: (selection) => console.log(selection.details),
+});
+
+input.addEventListener("input", () => store.setInput(input.value));
+
+store.subscribe(() => {
+  const state = store.getState();
+  input.value = state.value;
+  // After a pick, the caret goes into the gap for the next part.
+  if (state.caret) input.setSelectionRange(state.caret.position, state.caret.position);
+
+  list.hidden = !state.open;
+  list.replaceChildren(
+    ...state.suggestions.map((suggestion) => {
+      const item = document.createElement("li");
+      item.textContent = suggestion.label;
+      item.onclick = () => store.select(suggestion);
+      return item;
+    }),
+  );
+});
+```
+
+</Snippet>
+
+<Snippet id="server">
+
+```ts
+import { createClient } from "@dk-address/client";
+
+const kds = createClient();
+
+// An id the field gave you, or one you saved from DAWA.
+const address = await kds.getAddress(addressId);
+console.log(address?.label);
+```
+
+</Snippet>

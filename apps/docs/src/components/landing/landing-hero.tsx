@@ -1,34 +1,18 @@
-import {
-  createClient,
-  isAbortError,
-  type AccessAddressSuggestion,
-  type AddressSuggestion,
-  type Position,
-  type Street,
-  type StreetSuggestion,
-} from "@dk-address/client";
+import type { Position } from "@dk-address/client";
 import {
   AddressInput,
-  suggestionKey,
   useAddressInput,
   type Selection,
-  type Suggestion,
   type SuggestionType,
 } from "@dk-address/react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Copy, Search, X } from "lucide-react";
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-  useSyncExternalStore,
-  type ReactNode,
-} from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { DenmarkMap, distinctPlaces, type MapPoint } from "./denmark-map";
+import { codeBlocks, CopyButton, sourceOf } from "./code";
+import HeroSnippet from "./snippets/hero.mdx";
 
-/** Suggestions in the popup, and the most we look up positions for. */
+/** Suggestions in the popup. */
 const LIMIT = 8;
 const PACKAGE = "@dk-address/react";
 
@@ -44,22 +28,12 @@ const typeLabels: Record<SuggestionType, string> = {
 const pressable =
   "inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium transition-[transform,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fd-ring active:scale-[0.97]";
 
+/** The window's panes: the code wider than the field. */
+const columns = "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]";
+
 export function LandingHero() {
   return (
-    <AddressInput limit={LIMIT}>
-      <Hero />
-    </AddressInput>
-  );
-}
-
-function Hero() {
-  const { state } = useAddressInput();
-  const [highlighted, setHighlighted] = useState<string | null>(null);
-  const { points } = useSuggestionPoints(state.open ? state.suggestions : []);
-
-  return (
-    <section className="mx-auto w-full max-w-6xl px-4 pt-16 pb-12 sm:px-6 lg:pt-28 lg:pb-16">
-      {/* A wide headline, then the subline on the left and the actions on the right. */}
+    <section className="mx-auto w-full max-w-6xl px-4 pt-16 pb-12 sm:px-6 lg:pt-24 lg:pb-16">
       <Link
         to="/blog/$slug"
         params={{ slug: "skift-fra-dawa" }}
@@ -68,17 +42,16 @@ function Hero() {
         DAWA er lukket. Sådan skifter du
         <ArrowRight aria-hidden="true" className="size-3.5" />
       </Link>
-      <h1 className="max-w-4xl text-[2.75rem] leading-[1.05] font-semibold tracking-[-0.03em] text-balance sm:text-6xl lg:text-[3.5rem]">
-        Adresse-autocomplete til KDS Adressevælger
+
+      {/* One column: the title, what it's built on, then the actions. */}
+      <h1 className="text-[2.75rem] leading-[1.05] font-semibold tracking-[-0.03em] text-pretty sm:text-6xl lg:text-[3.5rem]">
+        Autocomplete til danske adresser
       </h1>
-      <div className="mt-6 flex flex-col gap-6 lg:mt-8 lg:flex-row lg:items-end lg:justify-between">
-        <p className="max-w-xl text-base text-pretty text-fd-muted-foreground sm:text-lg lg:max-w-md">
-          KDS Adressevælger har afløst DAWA&apos;s autocomplete.{" "}
-          <span className="whitespace-nowrap">dk-address</span> gør den til et dansk adressefelt i
-          React, fra vejnavn til etage og dør.
-        </p>
-        <div className="flex flex-wrap items-center gap-3 lg:justify-end">
-          <InstallCommand />
+      <p className="mt-5 max-w-3xl text-base text-pretty text-fd-foreground/80 sm:text-lg">
+        Bygget på KDS Adressevælger, der har afløst DAWA. Til React og som webkomponenter.
+      </p>
+      <div className="mt-8 flex flex-col items-start gap-5">
+        <div className="flex flex-wrap items-center gap-3">
           <Link
             to="/docs/$"
             params={{ _splat: "quickstart" }}
@@ -90,52 +63,75 @@ function Hero() {
             Kom i gang
             <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
+          <Link
+            to="/docs/$"
+            params={{ _splat: "" }}
+            // A solid fill like the primary's, no border: a faint border on a darker fill made
+            // it look smaller than the primary button, at the same size.
+            className={cn(
+              pressable,
+              "bg-fd-secondary text-fd-secondary-foreground hover:bg-fd-accent hover:text-fd-accent-foreground",
+            )}
+          >
+            Læs dokumentation
+          </Link>
+        </div>
+        {/* Nobody installs from a phone: there, the buttons are enough. */}
+        <div className="hidden sm:block">
+          <InstallCommand />
         </div>
       </div>
 
-      {/* Field and map side by side, so the open list never covers the markers. */}
-      <div className="mt-12 grid lg:mt-16 overflow-hidden rounded-2xl border bg-fd-card shadow-sm md:grid-cols-[minmax(0,1fr)_17rem] lg:grid-cols-[minmax(0,1fr)_21rem]">
-        <div className="p-5 sm:p-6">
-          <AddressField onHighlight={setHighlighted} />
-          <SelectionReadout />
+      {/* The code, and the field it makes, live. On phones the field comes first. */}
+      <AddressInput limit={LIMIT}>
+        <div
+          className={cn(
+            "mt-12 grid overflow-hidden rounded-2xl border bg-fd-card shadow-sm lg:mt-16",
+            columns,
+          )}
+        >
+          <div className="order-last min-w-0 border-t lg:order-first lg:border-t-0 lg:border-r">
+            <HeroSnippet components={{ HeroCode }} />
+          </div>
+          <div className="flex min-w-0 flex-col">
+            <p className="flex h-10 items-center gap-2 border-b px-4 text-xs text-fd-muted-foreground">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-fd-primary" />
+              Prøv feltet
+            </p>
+            <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
+              <AddressField />
+              <SelectionReadout />
+            </div>
+          </div>
         </div>
-        <div className="relative isolate border-t bg-fd-background/50 p-5 md:border-t-0 md:border-l">
-          <div aria-hidden="true" className="landing-dot-grid absolute inset-0 -z-10" />
-          <SuggestionMap points={points} highlighted={highlighted} />
-        </div>
-      </div>
+      </AddressInput>
     </section>
   );
 }
 
-function AddressField({ onHighlight }: { onHighlight: (key: string | null) => void }) {
-  // The highlighted suggestion isn't in the store, so read it from the items' data-highlighted.
-  const trackHighlight = useCallback(
-    (list: HTMLElement | null) => {
-      if (!list) return;
-      const read = () =>
-        onHighlight(
-          list.querySelector<HTMLElement>("[data-highlighted]")?.dataset.suggestionKey ?? null,
-        );
-      const observer = new MutationObserver(read);
-      observer.observe(list, {
-        subtree: true,
-        childList: true,
-        attributes: true,
-        attributeFilter: ["data-highlighted"],
-      });
-      read();
-      return () => {
-        observer.disconnect();
-        onHighlight(null);
-      };
-    },
-    [onHighlight],
+/** The code from snippets/hero.mdx, under a bar with its file name. */
+function HeroCode({ file, children }: { file: string; children?: ReactNode }) {
+  const [pre] = codeBlocks(children);
+  if (!pre) return null;
+  return (
+    <>
+      <div className="flex h-10 items-center justify-between border-b ps-4 pe-2">
+        <span className="font-mono text-xs text-fd-muted-foreground">{file}</span>
+        <CopyButton text={sourceOf(pre)} file={file} />
+      </div>
+      <div className="overflow-x-auto py-3 font-mono text-[0.8125rem] leading-5">
+        <pre className={cn(pre.props.className, "landing-code m-0")} style={pre.props.style}>
+          {pre.props.children}
+        </pre>
+      </div>
+    </>
   );
+}
 
+function AddressField() {
   return (
     <div className="flex flex-col gap-2">
-      <AddressInput.Label className="text-sm font-medium">Prøv en adresse</AddressInput.Label>
+      <AddressInput.Label className="text-sm font-medium">Adresse</AddressInput.Label>
       {/* The popup lines up with the input, so the input is the visible box and the icon
           and clear button sit on top of it. */}
       <AddressInput.Control className="relative">
@@ -155,23 +151,26 @@ function AddressField({ onHighlight }: { onHighlight: (key: string | null) => vo
           <X aria-hidden="true" className="size-4" />
         </AddressInput.Clear>
       </AddressInput.Control>
+      {/* Invisible until it holds a suggestion or the no-results line, so the first search
+          doesn't open an empty box. */}
       <AddressInput.Popup
         sideOffset={6}
-        className="z-50 max-h-[min(20rem,var(--available-height))] w-(--anchor-width) overflow-auto rounded-lg border bg-fd-popover p-1 shadow-lg"
+        className="z-50 max-h-[min(20rem,var(--available-height))] w-(--anchor-width) overflow-auto rounded-lg border bg-fd-popover p-1 shadow-lg not-has-[[role=option],[data-slot=autocomplete-empty]:not(:empty)]:invisible"
       >
         <AddressInput.Status className="sr-only">
           {(status) => (status.loading ? "Søger…" : `${status.count} forslag`)}
         </AddressInput.Status>
-        <AddressInput.Empty className="px-2 py-1.5 text-sm text-fd-muted-foreground">
+        {/* Rendered even when it says nothing, so without empty:hidden its padding pushes the
+            list down. */}
+        <AddressInput.Empty className="px-2 py-1.5 text-sm text-fd-muted-foreground empty:hidden">
           {(empty) =>
             empty.empty && !empty.loading ? "Ingen adresser passer. Tjek stavningen." : null
           }
         </AddressInput.Empty>
-        <AddressInput.List ref={trackHighlight}>
+        <AddressInput.List>
           {(suggestion) => (
             <AddressInput.Item
               suggestion={suggestion}
-              data-suggestion-key={suggestionKey(suggestion)}
               className="flex items-baseline justify-between gap-4 rounded-md px-2 py-1.5 text-sm data-[highlighted]:bg-fd-accent data-[highlighted]:text-fd-accent-foreground"
             >
               <span className="truncate">{suggestion.label}</span>
@@ -256,7 +255,7 @@ function SelectionReadout() {
 
   return (
     <div className="mt-4 border-t pt-4">
-      <p className="mb-2 font-mono text-xs text-fd-muted-foreground">onSelect(selection.details)</p>
+      <p className="mb-2 font-mono text-xs text-fd-muted-foreground">selection.details</p>
       {/* Fixed height, so the card doesn't jump when an address is picked. */}
       <div aria-live="polite" className="h-20">
         {body}
@@ -377,146 +376,5 @@ function InstallCommand() {
         )}
       </button>
     </div>
-  );
-}
-
-// ---- Positions for the suggestions on the map ----
-
-/** Suggestions KDS can place: they have an id to look up. Street names without a postal area can't. */
-type PlaceableSuggestion = AddressSuggestion | AccessAddressSuggestion | StreetSuggestion;
-
-const client = createClient();
-/** Keyed by suggestion key; `null` when KDS has no position. Shared across renders. */
-const positions = new Map<string, Position | null>();
-
-/** The middle vertex of a street's line, close enough to its middle at map scale. */
-function streetPosition(street: Street): Position | null {
-  const vertices = street.geometry?.coordinates.flat() ?? [];
-  const middle = vertices[Math.floor(vertices.length / 2)];
-  return middle ? { x: middle[0], y: middle[1], crs: "EPSG:25832" } : null;
-}
-
-async function lookUpPositions(suggestions: PlaceableSuggestion[], signal: AbortSignal) {
-  const ids = (type: PlaceableSuggestion["type"]) =>
-    suggestions.filter((suggestion) => suggestion.type === type).map((suggestion) => suggestion.id);
-  // Addresses and buildings take one request per kind. Streets have no batch lookup in
-  // KDS, so each takes its own (about 5 KB).
-  const [addresses, accessAddresses, streets] = await Promise.all([
-    client.getAddresses(ids("address"), { signal }),
-    client.getAccessAddresses(ids("accessAddress"), { signal }),
-    Promise.all(ids("street").map((id) => client.getStreet(id, { signal }))),
-  ]);
-  for (const address of addresses)
-    positions.set(`address:${address.id}`, address.accessAddress.position);
-  for (const accessAddress of accessAddresses)
-    positions.set(`accessAddress:${accessAddress.id}`, accessAddress.position);
-  for (const street of streets) {
-    if (street) positions.set(`street:${street.id}`, streetPosition(street));
-  }
-  for (const suggestion of suggestions) {
-    const key = suggestionKey(suggestion);
-    if (!positions.has(key)) positions.set(key, null);
-  }
-}
-
-function isPlaceable(suggestion: Suggestion): suggestion is PlaceableSuggestion {
-  return (
-    suggestion.type === "address" ||
-    suggestion.type === "accessAddress" ||
-    suggestion.type === "street"
-  );
-}
-
-/** Positions of the suggestions KDS can place, looked up once the list settles. */
-function useSuggestionPoints(suggestions: readonly Suggestion[]): {
-  points: MapPoint[];
-  lookingUp: boolean;
-} {
-  // Bumped when the cache fills in, to render the new positions.
-  const [, setLookups] = useState(0);
-  const placeable = useMemo(() => suggestions.filter(isPlaceable).slice(0, LIMIT), [suggestions]);
-
-  useEffect(() => {
-    const missing = placeable.filter((suggestion) => !positions.has(suggestionKey(suggestion)));
-    if (missing.length === 0) return;
-    const controller = new AbortController();
-    // Wait for typing to settle, so only the list someone stops on is looked up.
-    const timer = setTimeout(() => {
-      lookUpPositions(missing, controller.signal).then(
-        () => setLookups((count) => count + 1),
-        (error: unknown) => {
-          if (isAbortError(error)) return;
-          console.warn("Could not look up suggestion positions", error);
-          // Leave them off the map rather than retrying on every render.
-          for (const suggestion of missing) positions.set(suggestionKey(suggestion), null);
-          setLookups((count) => count + 1);
-        },
-      );
-    }, 250);
-    return () => {
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, [placeable]);
-
-  const points = placeable.flatMap((suggestion) => {
-    const key = suggestionKey(suggestion);
-    const position = positions.get(key);
-    return position ? [{ key, x: position.x, y: position.y }] : [];
-  });
-  // Every uncached suggestion has a lookup waiting or running.
-  const lookingUp = placeable.some((suggestion) => !positions.has(suggestionKey(suggestion)));
-
-  // Until a new list is placed, keep showing the last one, so the map doesn't blank out
-  // between searches.
-  const [settled, setSettled] = useState<MapPoint[]>([]);
-  const signature = points.map((point) => point.key).join("|");
-  if (!lookingUp && signature !== settled.map((point) => point.key).join("|")) {
-    setSettled(points);
-  }
-  return { points: lookingUp ? settled : points, lookingUp };
-}
-
-function SuggestionMap({
-  points,
-  highlighted,
-}: {
-  points: MapPoint[];
-  highlighted: string | null;
-}) {
-  const { state } = useAddressInput();
-  const position = positionOf(state.selection);
-  const pin =
-    position && state.selection
-      ? {
-          key: suggestionKey(state.selection.suggestion),
-          x: position.x,
-          y: position.y,
-        }
-      : null;
-  const label = pin
-    ? `Danmarkskort med ${state.selection?.details?.label ?? "den valgte adresse"}`
-    : "Danmarkskort, der viser, hvor forslagene ligger";
-  const places = distinctPlaces(points).length;
-  let caption = "Forslagene vises på kortet, mens du skriver.";
-  if (pin) {
-    caption = "Den valgte adresse.";
-  } else if (points.length > 0) {
-    const suggestions = `${points.length} forslag`;
-    caption = places > 1 ? `${suggestions} på ${places} steder` : `${suggestions} på ét sted`;
-  }
-
-  return (
-    <figure aria-label={label}>
-      <DenmarkMap
-        points={pin ? [] : points}
-        highlighted={highlighted}
-        pin={pin}
-        className="mx-auto h-56 w-auto"
-      />
-      <figcaption className="mt-1 h-4 text-center text-xs text-fd-muted-foreground">
-        {caption}
-      </figcaption>
-    </figure>
   );
 }

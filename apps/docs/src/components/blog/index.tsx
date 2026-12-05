@@ -7,6 +7,7 @@ import { DenmarkMap } from "@/components/landing/denmark-map";
 import type { BlogAuthor, BlogPost } from "@/lib/blog";
 import { cn } from "@/lib/cn";
 import { TOCProvider } from "../toc";
+import { blogCovers } from "./covers";
 import { BlogPanel, BlogSidebar } from "./panel";
 
 const dateFormat = new Intl.DateTimeFormat("da-DK", { dateStyle: "medium", timeZone: "UTC" });
@@ -65,8 +66,17 @@ export function BlogList({ posts }: { posts: BlogPost[] }) {
   );
 }
 
-/** The post's cover image, or the map of Denmark with a pin on Vesterbrogade 28. */
-function BlogCover({ post, className }: { post: BlogPost; className?: string }) {
+/** Whether the post has a cover of its own, an image or a drawing, rather than the map. */
+export function hasOwnCover(post: BlogPost): boolean {
+  return Boolean(post.image || post.cover);
+}
+
+/**
+ * The post's cover: its image, the drawing its `cover` names, or else the map of Denmark with a
+ * pin on Vesterbrogade 28.
+ */
+export function BlogCover({ post, className }: { post: BlogPost; className?: string }) {
+  const Drawing = post.cover && blogCovers[post.cover];
   return (
     <div
       className={cn(
@@ -82,6 +92,8 @@ function BlogCover({ post, className }: { post: BlogPost; className?: string }) 
           height={750}
           className="size-full object-cover"
         />
+      ) : Drawing ? (
+        <Drawing />
       ) : (
         <>
           <div

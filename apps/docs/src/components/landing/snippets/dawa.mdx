@@ -1,0 +1,42 @@
+{/* Before and after for the DAWA section. dawa-section.tsx diffs them line by line. */}
+
+<CodeDiff>
+
+```html
+<script src="https://cdn.dataforsyningen.dk/dawa/assets/dawa-autocomplete2/1.0.2/dawa-autocomplete2.min.js"></script>
+
+<div class="autocomplete-container">
+  <input id="adresse" type="search" />
+</div>
+
+<script>
+  dawaAutocomplete.dawaAutocomplete(document.getElementById("adresse"), {
+    select(selected) {
+      save(selected.data);
+    },
+  });
+</script>
+```
+
+```html
+<script
+  type="module"
+  src="https://cdn.jsdelivr.net/npm/@dk-address/web@0.1/dist/dk-address.js"
+></script>
+
+<dk-address name="adresse">
+  <dk-address-label>Adresse</dk-address-label>
+  <dk-address-input><input /></dk-address-input>
+  <dk-address-popup hidden>
+    <dk-address-list></dk-address-list>
+  </dk-address-popup>
+</dk-address>
+
+<script type="module">
+  document.querySelector("dk-address").addEventListener("addressselect", (event) => {
+    save(event.detail.details);
+  });
+</script>
+```
+
+</CodeDiff>
