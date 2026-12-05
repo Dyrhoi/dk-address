@@ -4,6 +4,7 @@ import { LandingHero } from "@/components/landing/landing-hero";
 import { LandingSections } from "@/components/landing/landing-sections";
 import { baseOptions, danishLinks } from "@/lib/layout.shared";
 import { pageHead, pageTitle } from "@/lib/shared";
+import { siteStructuredData } from "@/lib/structured-data";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/")({
       description:
         "DAWA er lukket. dk-address er et dansk adressefelt til React, bygget på KDS Adressevælger: vejnavn, husnummer, etage og dør, med TypeScript og færdige blokke.",
       path: "/",
+      structuredData: siteStructuredData(),
     }),
 });
 

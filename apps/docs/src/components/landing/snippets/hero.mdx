@@ -1,0 +1,21 @@
+{/* The code in the hero, next to the live field. The smallest field that works, as in the quickstart; the live one adds styling and a few parts. */}
+
+<HeroCode file="address-field.tsx">
+
+```tsx
+import { AddressInput } from "@dk-address/react";
+
+export function AddressField() {
+  return (
+    <AddressInput onSelect={(selection) => console.log(selection.details)}>
+      <AddressInput.Label>Adresse</AddressInput.Label>
+      <AddressInput.Input />
+      <AddressInput.Popup>
+        <AddressInput.List />
+      </AddressInput.Popup>
+    </AddressInput>
+  );
+}
+```
+
+</HeroCode>

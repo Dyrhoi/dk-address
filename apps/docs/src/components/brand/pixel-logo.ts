@@ -39,13 +39,14 @@ export interface LogoRect {
   fill: Rgba;
 }
 
-const LAND: Rgba = [250, 249, 245, 1];
-const SEA: Rgba = [250, 249, 245, 0.2];
+// White, like the light theme's --color-fd-primary-foreground.
+const LAND: Rgba = [255, 255, 255, 1];
+const SEA: Rgba = [255, 255, 255, 0.2];
 const tiles: Record<LogoVariant, Rgba> = {
-  // The light theme's --color-fd-primary.
-  brand: [171, 81, 48, 1],
-  // A warm near-black, like the dark theme's surfaces.
-  muted: [49, 46, 43, 1],
+  // The light theme's --color-fd-primary, hsl(252, 72%, 56%).
+  brand: [94, 62, 224, 1],
+  // A neutral near-black, like the dark theme's surfaces.
+  muted: [44, 44, 48, 1],
 };
 
 /**

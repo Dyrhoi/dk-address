@@ -5,9 +5,10 @@ import { siAntdesign, siShadcnui } from "simple-icons";
 import { cn } from "@/lib/cn";
 import type { ReferenceIconName } from "@/lib/reference-icons";
 
-function BrandIcon({ path }: { path: string }) {
+/** A brand's mark from simple-icons, in the text colour. */
+export function BrandIcon({ path, className }: { path: string; className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
       <path d={path} />
     </svg>
   );

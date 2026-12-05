@@ -5,30 +5,33 @@
 @import "fumadocs-ui/css/generated/spacious.css";
 /* The web component demos on Use it without React, in the docs' colours. */
 @import "../components/demos/web-component/field.css";
+/* The landing page's illustrations and code panels. */
+@import "../components/landing/landing.css";
 
 /*
- * Ruby's structure (tinted borders, accents and secondary surfaces) with warm colours:
- * ivory paper, warm near-black text and a clay orange, instead of Ruby's crimson.
- * Text colours keep at least 4.5:1 against the background.
+ * Ruby's structure (borders, accents and secondary surfaces) in our colours: neutral paper and
+ * near-black ink with no hue in the surfaces, and an indigo violet as the one colour, instead of
+ * Ruby's crimson. Text colours keep at least 4.5:1 against the background and the card.
+ * The logo's tile in components/brand/pixel-logo.ts is the light theme's primary.
  */
 /* The spacious layout paints the page card with fd-background and the frame around it with fd-card. */
 @theme {
-  --color-fd-background: hsl(48, 40%, 98.5%);
-  --color-fd-foreground: hsl(30, 12%, 12%);
-  --color-fd-primary: hsl(16, 56%, 43%);
-  --color-fd-primary-foreground: hsl(48, 33%, 97%);
-  --color-fd-border: hsla(30, 25%, 40%, 0.2);
-  --color-fd-ring: hsl(16, 56%, 43%);
-  --color-fd-accent: hsl(32, 48%, 91%);
-  --color-fd-accent-foreground: hsl(18, 55%, 26%);
-  --color-fd-muted: hsl(42, 22%, 93%);
-  --color-fd-muted-foreground: hsl(30, 10%, 37%);
-  --color-fd-secondary: hsl(38, 36%, 90%);
-  --color-fd-secondary-foreground: hsl(25, 28%, 18%);
-  --color-fd-card: hsl(44, 30%, 94%);
-  --color-fd-card-foreground: hsl(30, 12%, 12%);
-  --color-fd-popover: hsl(45, 40%, 99%);
-  --color-fd-popover-foreground: hsl(30, 12%, 12%);
+  --color-fd-background: hsl(0, 0%, 99%);
+  --color-fd-foreground: hsl(240, 6%, 10%);
+  --color-fd-primary: hsl(252, 72%, 56%);
+  --color-fd-primary-foreground: hsl(0, 0%, 100%);
+  --color-fd-border: hsla(240, 5%, 20%, 0.12);
+  --color-fd-ring: hsl(252, 72%, 56%);
+  --color-fd-accent: hsl(252, 90%, 96%);
+  --color-fd-accent-foreground: hsl(252, 60%, 38%);
+  --color-fd-muted: hsl(240, 5%, 95.5%);
+  --color-fd-muted-foreground: hsl(240, 4%, 42%);
+  --color-fd-secondary: hsl(240, 5%, 93%);
+  --color-fd-secondary-foreground: hsl(240, 6%, 10%);
+  --color-fd-card: hsl(240, 5%, 97%);
+  --color-fd-card-foreground: hsl(240, 6%, 10%);
+  --color-fd-popover: hsl(0, 0%, 100%);
+  --color-fd-popover-foreground: hsl(240, 6%, 10%);
 
   /* Strong ease-out: the pin starts moving at once and settles without a bounce. */
   --animate-pin-drop: pin-drop 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
@@ -46,33 +49,22 @@
 }
 
 .dark {
-  --color-fd-background: hsl(30, 8%, 10%);
-  --color-fd-foreground: hsl(40, 22%, 91%);
-  --color-fd-primary: hsl(18, 72%, 63%);
-  --color-fd-primary-foreground: hsl(30, 15%, 8%);
-  --color-fd-border: hsla(30, 25%, 60%, 0.16);
-  --color-fd-ring: hsl(18, 72%, 63%);
-  --color-fd-accent: hsl(24, 22%, 16%);
-  --color-fd-accent-foreground: hsl(24, 70%, 80%);
-  --color-fd-muted: hsl(30, 8%, 12%);
-  --color-fd-muted-foreground: hsl(35, 12%, 66%);
-  --color-fd-secondary: hsl(28, 10%, 14%);
-  --color-fd-secondary-foreground: hsl(40, 22%, 91%);
-  --color-fd-card: hsl(30, 8%, 7%);
-  --color-fd-card-foreground: hsl(40, 22%, 91%);
-  --color-fd-popover: hsl(30, 8%, 9%);
-  --color-fd-popover-foreground: hsl(40, 22%, 91%);
-}
-
-/* The landing map sits on dot paper, like a blueprint. */
-.landing-dot-grid {
-  background-image: radial-gradient(
-    circle,
-    color-mix(in oklab, var(--color-fd-muted-foreground) 40%, transparent) 1px,
-    transparent 1.5px
-  );
-  background-size: 14px 14px;
-  background-position: center;
+  --color-fd-background: hsl(240, 5%, 6%);
+  --color-fd-foreground: hsl(0, 0%, 96%);
+  --color-fd-primary: hsl(252, 95%, 77%);
+  --color-fd-primary-foreground: hsl(240, 6%, 8%);
+  --color-fd-border: hsla(0, 0%, 100%, 0.1);
+  --color-fd-ring: hsl(252, 95%, 77%);
+  --color-fd-accent: hsl(252, 30%, 16%);
+  --color-fd-accent-foreground: hsl(252, 95%, 85%);
+  --color-fd-muted: hsl(240, 4%, 9%);
+  --color-fd-muted-foreground: hsl(240, 4%, 64%);
+  --color-fd-secondary: hsl(240, 4%, 13%);
+  --color-fd-secondary-foreground: hsl(0, 0%, 96%);
+  --color-fd-card: hsl(240, 6%, 3.5%);
+  --color-fd-card-foreground: hsl(0, 0%, 96%);
+  --color-fd-popover: hsl(240, 5%, 8%);
+  --color-fd-popover-foreground: hsl(0, 0%, 96%);
 }
 
 /*

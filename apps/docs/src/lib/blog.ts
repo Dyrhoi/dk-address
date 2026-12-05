@@ -2,6 +2,10 @@ import { createGetUrl } from "fumadocs-core/source";
 import { pageSchema } from "fumadocs-core/source/schema";
 import { z } from "zod";
 
+/** Covers drawn in code, for `cover`. Each has its drawing in `blogCovers` (components/blog/covers.tsx). */
+export const blogCoverNames = ["rewire", "build"] as const;
+export type BlogCoverName = (typeof blogCoverNames)[number];
+
 export const blogPageSchema = pageSchema.extend({
   /** Publish date. Posts are sorted by it, and the newest is featured on `/blog`. */
   date: z.iso.date().or(z.date()).optional(),
@@ -11,8 +15,10 @@ export const blogPageSchema = pageSchema.extend({
   readingTime: z.number().int().positive().optional(),
   /** Keys in `blogAuthors`. */
   authors: z.array(z.string()).optional(),
-  /** Cover image URL. Without one, the featured post shows the map of Denmark. */
+  /** Cover image URL. Without one or a `cover`, the featured post shows the map of Denmark. */
   image: z.string().optional(),
+  /** A cover drawn in code, by name, in place of an image. */
+  cover: z.enum(blogCoverNames).optional(),
 });
 
 export interface BlogAuthor {
@@ -35,6 +41,8 @@ export interface BlogPost {
   readingTime?: number;
   /** Cover image URL. */
   image?: string;
+  /** A cover drawn in code. */
+  cover?: BlogCoverName;
   authors: BlogAuthor[];
 }
 
@@ -55,7 +63,8 @@ function githubAuthor(login: string, title?: string): BlogAuthor {
 
 /** The authors a post's `authors` frontmatter can name. */
 export const blogAuthors: Record<string, BlogAuthor> = {
-  dyrhoi: githubAuthor("Dyrhoi", "Vedligeholder"),
+  // "Maintainer" in English on purpose: it's the word developers know the role by.
+  dyrhoi: githubAuthor("Dyrhoi", "Maintainer"),
 };
 
 /** URL of a blog route, like `getBlogUrl(["skift-fra-dawa"])`. */
@@ -71,6 +80,7 @@ export function getPosts(pages: BlogPage[], authors: Record<string, BlogAuthor> 
     updated: data.updated === undefined ? undefined : new Date(data.updated),
     readingTime: data.readingTime,
     image: data.image,
+    cover: data.cover,
     authors: (data.authors ?? []).map((id) => authors[id] ?? { name: id }),
   }));
 

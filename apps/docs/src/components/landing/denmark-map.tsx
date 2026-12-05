@@ -157,7 +157,7 @@ function placeKey(point: { x: number; y: number }): string {
   return `${Math.round(point.x / 100)}:${Math.round(point.y / 100)}`;
 }
 
-/** A small clay dot in a hairline ring. The highlighted one opens its ring. */
+/** A small dot in the primary colour, in a hairline ring. The highlighted one opens its ring. */
 function Marker({
   place,
   delay,

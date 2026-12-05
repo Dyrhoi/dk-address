@@ -21,27 +21,52 @@ export function pageTitle(title?: string): string {
   return title ? `${title} | ${appName}` : appName;
 }
 
-/** A page's title, description, canonical link and social card. */
+/** A path on the site as a full URL, for links that leave it, like social cards and schema.org. */
+export function siteHref(path: string): string {
+  return new URL(path, siteUrl).href;
+}
+
+/** The logo's social card, drawn by `bun run icons`. A blog cover's card is drawn by `bun run covers`. */
+export const defaultCard = "/og.png";
+
+/** A blog post's dates and author, for Open Graph's `article` tags. */
+export interface ArticleMeta {
+  published?: Date;
+  modified?: Date;
+  /** The author's profile URL. */
+  author?: string;
+}
+
+/**
+ * A page's title, description, canonical link and social card. `image` is the card's path on the
+ * site, 1200 by 630. `article` makes it an Open Graph article, and `structuredData` adds
+ * schema.org JSON-LD.
+ */
 export function pageHead({
   title,
   description,
   path,
+  image = defaultCard,
+  article,
+  structuredData,
 }: {
   title: string;
   description?: string;
   path: string;
+  image?: string;
+  article?: ArticleMeta;
+  structuredData?: Record<string, unknown>;
 }) {
-  const url = new URL(path, siteUrl).href;
+  const url = siteHref(path);
   return {
     meta: [
       { title },
       { property: "og:title", content: title },
       { property: "og:site_name", content: appName },
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: article ? "article" : "website" },
       { property: "og:url", content: url },
       { property: "og:locale", content: localeOf(path) === "da" ? "da_DK" : "en_US" },
-      // Drawn by `bun run icons`.
-      { property: "og:image", content: new URL("/og.png", siteUrl).href },
+      { property: "og:image", content: siteHref(image) },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -51,7 +76,29 @@ export function pageHead({
             { property: "og:description", content: description },
           ]
         : []),
+      ...articleMeta(article),
+      // TanStack writes it as an escaped <script type="application/ld+json">.
+      ...(structuredData ? [{ "script:ld+json": structuredData }] : []),
     ],
     links: [{ rel: "canonical", href: url }],
   };
+}
+
+function articleMeta(article: ArticleMeta | undefined) {
+  if (!article) return [];
+  const meta: { property: string; content: string }[] = [];
+  if (article.published) {
+    meta.push({ property: "article:published_time", content: isoDate(article.published) });
+  }
+  if (article.modified) {
+    meta.push({ property: "article:modified_time", content: isoDate(article.modified) });
+  }
+  // One author: TanStack keeps a single meta tag per property.
+  if (article.author) meta.push({ property: "article:author", content: article.author });
+  return meta;
+}
+
+/** `2026-11-24`. Posts have dates, not times. */
+export function isoDate(date: Date | string): string {
+  return new Date(date).toISOString().slice(0, 10);
 }

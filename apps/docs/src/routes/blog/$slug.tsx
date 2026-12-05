@@ -6,17 +6,20 @@ import {
   BlogAuthors,
   BlogBackLink,
   BlogBody,
+  BlogCover,
   BlogMeta,
   BlogPage,
   BlogPostNav,
   BlogTitle,
+  hasOwnCover,
 } from "@/components/blog";
 import { useMDXComponents } from "@/components/mdx";
 import { ReferenceButtons } from "@/components/references";
 import { blogAuthors, findPost, getPosts } from "@/lib/blog";
 import { baseOptions, danishLinks } from "@/lib/layout.shared";
-import { pageHead, pageTitle } from "@/lib/shared";
+import { defaultCard, pageHead, pageTitle } from "@/lib/shared";
 import { blog, blogSource } from "@/lib/source";
+import { postStructuredData } from "@/lib/structured-data";
 
 /** Posts whose slug changed, by their old slug, so old links and search results keep working. */
 const moved: Record<string, string> = {
@@ -34,14 +37,20 @@ export const Route = createFileRoute("/blog/$slug")({
     await blog.get(data.path)?.preload();
     return data;
   },
-  head: ({ loaderData }) =>
-    loaderData
-      ? pageHead({
-          title: pageTitle(loaderData.post.title),
-          description: loaderData.post.description,
-          path: loaderData.post.url,
-        })
-      : {},
+  head: ({ loaderData }) => {
+    if (!loaderData) return {};
+    const { post } = loaderData;
+    // A drawn cover's card, from `bun run covers`.
+    const image = post.cover ? `/og/${post.cover}.png` : defaultCard;
+    return pageHead({
+      title: pageTitle(post.title),
+      description: post.description,
+      path: post.url,
+      image,
+      article: { published: post.date, modified: post.updated, author: post.authors[0]?.url },
+      structuredData: postStructuredData(post, image),
+    });
+  },
 });
 
 const loadPost = createServerFn({ method: "GET" })
@@ -75,6 +84,8 @@ function Content() {
           </div>
         )}
       </header>
+      {/* Only a cover of its own: the map says nothing about a particular post. */}
+      {hasOwnCover(post) && <BlogCover post={post} />}
       <BlogBody>
         <MDX components={useMDXComponents()} />
       </BlogBody>
