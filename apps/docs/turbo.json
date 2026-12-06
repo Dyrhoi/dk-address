@@ -8,7 +8,8 @@
         "@repo/block-antd#build",
         "@repo/block-shadcn#build",
         "@repo/block-html#build"
-      ]
+      ],
+      "outputs": ["$TURBO_EXTENDS$", ".vercel/output/**"]
     }
   }
 }
