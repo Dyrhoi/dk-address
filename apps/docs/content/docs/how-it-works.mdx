@@ -43,7 +43,7 @@ A finishing pick sets `state.selection`, with `status: "loading"` while the whol
 - the street, house number, postcode (`postal`), municipality code and position (EPSG:25832), and `accessAddressId`
 - `raw`, KDS' object as it came
 
-If KDS no longer has the address, `state.selection.status` turns `"not-found"`. If the lookup fails, it turns `"error"`, and `state.selection.error.reason` says why. Either way `onSelect` isn't called.
+If the lookup fails, `state.selection.status` turns `"error"`, `onSelect` isn't called, and `state.selection.error.reason` says why: `"not-found"` when KDS no longer has the address.
 
 Editing the text afterwards clears the selection, so your form never keeps an address that no longer matches the text.
 

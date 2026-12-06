@@ -13,15 +13,15 @@ import {
 declare const address: Address;
 const client = createClient();
 
-// Ids are plain strings, from a suggestion, a form or a database. A lookup that finds nothing is
-// `null` or `[]`, never an error.
+// Ids are plain strings, from a suggestion, a form or a database. A lookup of one item rejects
+// when KDS has nothing, so it never resolves `null`; a list comes back empty.
 expectTypeOf(
   client.getAddress("0a3f50a1-919f-32b8-e044-0003ba298018"),
-).resolves.toEqualTypeOf<Address | null>();
+).resolves.toEqualTypeOf<Address>();
 expectTypeOf(
   client.getAccessAddress(address.accessAddressId),
-).resolves.toEqualTypeOf<AccessAddress | null>();
-expectTypeOf(client.getStreet("")).resolves.toEqualTypeOf<Street | null>();
+).resolves.toEqualTypeOf<AccessAddress>();
+expectTypeOf(client.getStreet("")).resolves.toEqualTypeOf<Street>();
 expectTypeOf(client.getAddresses([address.id])).resolves.toEqualTypeOf<Address[]>();
 expectTypeOf(address.id).toEqualTypeOf<string>();
 

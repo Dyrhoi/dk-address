@@ -11,7 +11,6 @@ export {
   type FieldOptions,
   type LoadedSelection,
   type LoadingSelection,
-  type NotFoundSelection,
   type SearchStatus,
   type SelectByIdResult,
   type SelectedDetails,

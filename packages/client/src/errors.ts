@@ -1,7 +1,12 @@
-/** Why a request to KDS failed. Finding nothing isn't a failure: lookups resolve `null` or `[]`. */
+/**
+ * Why a call to KDS failed. A list that comes back empty isn't a failure: only a lookup of one
+ * item fails with `not-found`.
+ */
 export type AddressClientErrorReason =
   /** No answer: offline, blocked, or a custom `fetch` or client that threw. */
   | "network"
+  /** KDS has nothing with the id, or the id isn't a UUID, which the client doesn't send. */
+  | "not-found"
   /** KDS answered with an error, e.g. a bad token or a `limit` over 200. */
   | "rejected"
   /** KDS answered with something the client can't read, e.g. after a change in its API. */
@@ -21,11 +26,17 @@ interface ErrorOptions {
 export class AddressClientError extends Error {
   /** Always `"AddressClientError"`. */
   override readonly name = "AddressClientError";
-  /** What went wrong: `network`, `rejected` or `invalid-response`. */
+  /** What went wrong: `network`, `not-found`, `rejected` or `invalid-response`. */
   readonly reason: AddressClientErrorReason;
-  /** HTTP status, or `null` for `network`. `200` when KDS answered `{ status: "fejl" }`. */
+  /**
+   * HTTP status, or `null` without an answer: for `network`, and for an id that isn't a UUID.
+   * `200` when KDS answered `{ status: "fejl" }`.
+   */
   readonly status: number | null;
-  /** Request URL with the token redacted, or `null` for an error thrown by a client of your own. */
+  /**
+   * Request URL with the token redacted, or `null` when nothing was sent, or for an error thrown
+   * by a client of your own.
+   */
   readonly url: string | null;
 
   constructor(message: string, options: ErrorOptions) {

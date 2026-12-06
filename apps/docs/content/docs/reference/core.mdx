@@ -40,13 +40,13 @@ description: The types in @dk-address/core, the address field's behaviour withou
 
 ## Selection
 
-`Selection` says by its `status` which fields it has: `"loading"` while the details are looked up, `"success"` with `details`, `"not-found"` when KDS no longer has the address, and `"error"` with `error` when the lookup failed. The other fields are `null`.
+`Selection` says by its `status` which fields it has: `"loading"` while the details are looked up, `"success"` with `details`, and `"error"` with `error`, whose `reason` is `"not-found"` when KDS no longer has the address. The other fields are `null`.
 
 <auto-type-table path="../../../../../packages/core/src/store.ts" type="Selection" />
 
 ## SelectByIdResult
 
-`SelectByIdResult` is `"success"` with the `selection`, `"not-found"` when KDS has no address with the id (without a request when it isn't a UUID), `"error"` with the `error` when the lookup failed, or `"cancelled"` when another pick, edit or `selectById()` came first.
+`SelectByIdResult` is `"success"` with the `selection`, `"error"` with the `error` (`reason: "not-found"` when KDS has no address with the id, or without a request when it isn't a UUID), or `"cancelled"` when another pick, edit or `selectById()` came first.
 
 <auto-type-table path="../../../../../packages/core/src/store.ts" type="SelectByIdResult" />
 

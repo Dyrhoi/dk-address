@@ -217,10 +217,13 @@ function SelectionReadout() {
     );
   } else if (selection.status === "loading") {
     body = <Placeholder>Slår {selection.suggestion.label} op…</Placeholder>;
-  } else if (selection.status === "not-found") {
-    body = <Placeholder>KDS kender ikke længere adressen. Søg efter den igen.</Placeholder>;
   } else if (selection.status === "error") {
-    body = <Placeholder>KDS sendte ikke adressen. Vælg den igen for at prøve igen.</Placeholder>;
+    body =
+      selection.error.reason === "not-found" ? (
+        <Placeholder>KDS kender ikke længere adressen. Søg efter den igen.</Placeholder>
+      ) : (
+        <Placeholder>KDS sendte ikke adressen. Vælg den igen for at prøve igen.</Placeholder>
+      );
   } else {
     const { details } = selection;
     const { position } = details;

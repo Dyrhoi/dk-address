@@ -124,18 +124,28 @@ describe("errors", () => {
     });
   });
 
-  test("returns null for an unknown id", async () => {
+  test("rejects a lookup of one item KDS doesn't have with not-found", async () => {
     const client = createClient({ fetch: fixtureFetch("error-not-found") });
-    expect(await client.getAddress("00000000-0000-0000-0000-000000000000")).toBeNull();
+    const error = await client
+      .getAddress("00000000-0000-0000-0000-000000000000")
+      .catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(AddressClientError);
+    expect(error).toMatchObject({
+      reason: "not-found",
+      status: 404,
+      url: "https://adressevaelger.dk/adresser/00000000-0000-0000-0000-000000000000?token=***",
+    });
   });
 
   test("finds nothing for an id that isn't a UUID, without asking KDS", async () => {
     // KDS would answer these with a 400 (the fixture), not a 404.
     const fetch = fixtureFetch("error-invalid-uuid");
     const client = createClient({ fetch });
-    expect(await client.getAddress("not-a-uuid")).toBeNull();
-    expect(await client.getAccessAddress("")).toBeNull();
-    expect(await client.getStreet("Vesterbrogade")).toBeNull();
+    const notFound = { reason: "not-found", status: null, url: null };
+    await expect(client.getAddress("not-a-uuid")).rejects.toMatchObject(notFound);
+    await expect(client.getAccessAddress("")).rejects.toMatchObject(notFound);
+    await expect(client.getStreet("Vesterbrogade")).rejects.toMatchObject(notFound);
+    // Lists come back empty instead.
     expect(await client.getAccessAddressUnits("not-a-uuid")).toEqual([]);
     expect(await client.getStreetAccessAddresses("not-a-uuid")).toEqual([]);
     expect(await client.getAddresses(["not-a-uuid", ""])).toEqual([]);
@@ -221,8 +231,8 @@ describe("lookups", () => {
       supplementaryTownName: null,
       position: { x: 723695.38, y: 6175405.25, crs: "EPSG:25832" },
     });
-    expect(address?.raw.id_lokalid).toBe("0a3f50a1-919f-32b8-e044-0003ba298018");
-    expect(address?.raw.status).toBe("3");
+    expect(address.raw.id_lokalid).toBe("0a3f50a1-919f-32b8-e044-0003ba298018");
+    expect(address.raw.status).toBe("3");
   });
 
   test("rejects a municipality code it doesn't know", async () => {

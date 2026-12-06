@@ -196,7 +196,7 @@ describe("createAddressAutosuggest with fields", () => {
     });
     await store.select({ ...st1, id: "00000000-0000-0000-0000-000000000000" });
     expect(store.getState()).toMatchObject({
-      selection: { status: "not-found" },
+      selection: { status: "error", error: { reason: "not-found" } },
       expanded: true,
       fields: { line1: st1.label, floor: "", door: "", postal: "" },
     });
@@ -220,7 +220,8 @@ describe("createAddressAutosuggest with fields", () => {
       searchField: "line1",
     });
     expect(await unknown.selectById("00000000-0000-0000-0000-000000000000")).toMatchObject({
-      status: "not-found",
+      status: "error",
+      error: { reason: "not-found" },
     });
     expect(unknown.getState()).toMatchObject({
       expanded: true,

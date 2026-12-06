@@ -410,9 +410,9 @@ describe("createAddressAutosuggest", () => {
     });
     await notFound.select({ ...st1, id: "00000000-0000-0000-0000-000000000000" });
     expect(notFound.getState().selection).toMatchObject({
-      status: "not-found",
+      status: "error",
       details: null,
-      error: null,
+      error: { name: "AddressClientError", reason: "not-found", status: 404 },
     });
 
     const offline = createAddressAutosuggest({
@@ -495,10 +495,10 @@ describe("createAddressAutosuggest", () => {
       // This one's search is still waiting for the debounce.
       store.setInput("Vesterbrogade 28, st");
 
-      expect(await store.selectById("00000000-0000-0000-0000-000000000000")).toEqual({
-        status: "not-found",
+      expect(await store.selectById("00000000-0000-0000-0000-000000000000")).toMatchObject({
+        status: "error",
         selection: null,
-        error: null,
+        error: { reason: "not-found" },
       });
       await sleep(60);
       expect(store.getState()).toMatchObject({
@@ -513,7 +513,10 @@ describe("createAddressAutosuggest", () => {
     test("a stored id that isn't a UUID is not found, without a request", async () => {
       const fetch = fixtureFetch();
       const store = createAddressAutosuggest({ client: createClient({ fetch }) });
-      expect(await store.selectById("Vesterbrogade 28")).toMatchObject({ status: "not-found" });
+      expect(await store.selectById("Vesterbrogade 28")).toMatchObject({
+        status: "error",
+        error: { reason: "not-found", status: null },
+      });
       expect(fetch.calls).toEqual([]);
     });
 

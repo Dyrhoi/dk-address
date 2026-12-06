@@ -24,7 +24,6 @@ export type {
   FailedSelection,
   LoadedSelection,
   LoadingSelection,
-  NotFoundSelection,
   SearchStatus,
   SelectByIdResult,
   SelectedDetails,

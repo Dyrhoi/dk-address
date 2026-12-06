@@ -84,7 +84,8 @@ export interface SearchOptions extends RequestOptions {
 /**
  * Calls KDS Adressevælger. Every method rejects with an `AddressClientError` when the request
  * fails (`reason` is `network`, `rejected` or `invalid-response`), or with an `AbortError` when
- * its `signal` aborts. A client of your own should do the same.
+ * its `signal` aborts. A lookup of one item also rejects when KDS has nothing with its id
+ * (`not-found`), while a list comes back empty. A client of your own should do the same.
  */
 export interface AddressClient {
   /**
@@ -96,20 +97,20 @@ export interface AddressClient {
    */
   search(text: string, options?: SearchOptions): Promise<Suggestion[]>;
   /**
-   * One address from `/adresser/{id}`. `null` when KDS has no address with this id, and without
-   * a request when it isn't a UUID.
+   * One address from `/adresser/{id}`. Rejects with `not-found` when KDS has no address with
+   * this id, and without a request when it isn't a UUID.
    */
-  getAddress(id: string, options?: RequestOptions): Promise<Address | null>;
+  getAddress(id: string, options?: RequestOptions): Promise<Address>;
   /**
    * Several addresses from `/adresser?id_lokalids=`, in the order of `ids`. Unknown ids and ones
    * that aren't UUIDs are left out.
    */
   getAddresses(ids: readonly string[], options?: RequestOptions): Promise<Address[]>;
   /**
-   * One access address from `/husnumre/{id}`. `null` when KDS has no access address with this id,
-   * and without a request when it isn't a UUID.
+   * One access address from `/husnumre/{id}`. Rejects with `not-found` when KDS has no access
+   * address with this id, and without a request when it isn't a UUID.
    */
-  getAccessAddress(id: string, options?: RequestOptions): Promise<AccessAddress | null>;
+  getAccessAddress(id: string, options?: RequestOptions): Promise<AccessAddress>;
   /**
    * Several access addresses from `/husnumre?id_lokalids=`, in the order of `ids`. Unknown ids and
    * ones that aren't UUIDs are left out.
@@ -122,9 +123,9 @@ export interface AddressClient {
   getAccessAddressUnits(id: string, options?: RequestOptions): Promise<Address[]>;
   /**
    * A road within one postal area, from `/navngivenvejpostnumre/{id}`. KDS doesn't document this
-   * endpoint, but its own component uses it. `null` for an unknown id.
+   * endpoint, but its own component uses it. Rejects with `not-found` for an unknown id.
    */
-  getStreet(id: string, options?: RequestOptions): Promise<Street | null>;
+  getStreet(id: string, options?: RequestOptions): Promise<Street>;
   /**
    * Every access address on a road within one postal area, from
    * `/navngivenvejpostnumre/{id}/husnumre`. KDS doesn't document this endpoint; the address field
@@ -138,7 +139,7 @@ type Query = [key: string, value: string][];
 
 /**
  * A typed client for KDS Adressevælger. Works in browsers and on servers. Failed requests reject
- * with an `AddressClientError`; a lookup that finds nothing resolves `null` or `[]`.
+ * with an `AddressClientError`; a list that finds nothing comes back empty.
  *
  * ```ts
  * const kds = createClient();
@@ -153,7 +154,7 @@ export function createClient(options: ClientOptions = {}): AddressClient {
 
   /**
    * Call KDS and read its answer with `read`. `null` for a 404, which is how KDS says it has
-   * nothing with an id.
+   * nothing with an id: a list reads it as empty, and a lookup of one item as `not-found`.
    */
   async function request<T>(
     path: string,
@@ -220,6 +221,32 @@ export function createClient(options: ClientOptions = {}): AddressClient {
     }
   }
 
+  /** `id` as KDS writes it, or a `not-found` error for one that isn't a UUID, without asking KDS. */
+  function uuidOrThrow(id: string): string {
+    const uuid = parseUuid(id);
+    if (uuid) return uuid;
+    throw new AddressClientError(`Not a UUID: ${JSON.stringify(id)}`, {
+      reason: "not-found",
+      status: null,
+      url: null,
+    });
+  }
+
+  /** The one item at `path`, or a `not-found` error for KDS' 404. */
+  async function requestOne<T>(
+    path: string,
+    signal: AbortSignal | undefined,
+    read: (body: unknown) => T,
+  ): Promise<T> {
+    const item = await request(path, [], signal, read);
+    if (item !== null) return item;
+    throw new AddressClientError(`KDS has nothing at /${path}`, {
+      reason: "not-found",
+      status: 404,
+      url: `${baseUrl}/${path}?token=${token}`,
+    });
+  }
+
   /** `ids` as KDS writes them, leaving out any that aren't UUIDs. */
   function uuids(ids: readonly string[]): string[] {
     return ids.flatMap((id) => parseUuid(id) ?? []);
@@ -262,9 +289,8 @@ export function createClient(options: ClientOptions = {}): AddressClient {
     },
 
     async getAddress(id, { signal } = {}) {
-      const uuid = parseUuid(id);
-      if (!uuid) return null;
-      return request(`adresser/${uuid}`, [], signal, one("adresse", normalizeAddress));
+      const path = `adresser/${uuidOrThrow(id)}`;
+      return requestOne(path, signal, one("adresse", normalizeAddress));
     },
 
     async getAddresses(ids, { signal } = {}) {
@@ -282,9 +308,8 @@ export function createClient(options: ClientOptions = {}): AddressClient {
     },
 
     async getAccessAddress(id, { signal } = {}) {
-      const uuid = parseUuid(id);
-      if (!uuid) return null;
-      return request(`husnumre/${uuid}`, [], signal, one("husnummer", normalizeAccessAddress));
+      const path = `husnumre/${uuidOrThrow(id)}`;
+      return requestOne(path, signal, one("husnummer", normalizeAccessAddress));
     },
 
     async getAccessAddresses(ids, { signal } = {}) {
@@ -303,10 +328,8 @@ export function createClient(options: ClientOptions = {}): AddressClient {
     },
 
     async getStreet(id, { signal } = {}) {
-      const uuid = parseUuid(id);
-      if (!uuid) return null;
-      const read = one("navngivenvejpostnummer", normalizeStreet);
-      return request(`navngivenvejpostnumre/${uuid}`, [], signal, read);
+      const path = `navngivenvejpostnumre/${uuidOrThrow(id)}`;
+      return requestOne(path, signal, one("navngivenvejpostnummer", normalizeStreet));
     },
 
     async getStreetAccessAddresses(id, { signal } = {}) {

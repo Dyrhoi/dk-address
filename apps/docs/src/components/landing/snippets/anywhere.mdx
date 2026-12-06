@@ -152,9 +152,9 @@ import { createClient } from "@dk-address/client";
 
 const kds = createClient();
 
-// An id you saved from the field, or from DAWA. `null` when KDS doesn't know it.
+// An id you saved from the field, or from DAWA.
 const address = await kds.getAddress(savedId);
-console.log(address?.label);
+console.log(address.label);
 ```
 
 </Snippet>

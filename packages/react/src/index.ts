@@ -99,7 +99,6 @@ export type {
   FieldOptions,
   LoadedSelection,
   LoadingSelection,
-  NotFoundSelection,
   SearchStatus,
   SelectByIdResult,
   SelectedDetails,

@@ -27,5 +27,5 @@ The types `@dk-address/client` exports are our own, with English names, and `nor
 ## References
 
 - `packages/client/src/types.ts`, `raw.ts` and `normalize.ts`
-- The "Typet, og klar til næste skifte" feature on the landing page (`apps/docs/src/components/landing/landing-features.tsx`)
+- The "Typer, du kan stole på" feature on the landing page (`apps/docs/src/components/landing/landing-features.tsx`)
 - The DAWA-to-KDS field table in `apps/docs/content/blog/skift-fra-dawa.mdx`

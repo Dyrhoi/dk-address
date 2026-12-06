@@ -400,7 +400,7 @@ Each attribute has a property of the same name in camelCase, like `field.municip
     "selectById(id)": {
       type: "(id: string) => Promise<SelectByIdResult>",
       description:
-        'Fill the field from a saved id without opening the list or taking focus. Resolves with `status: "success"` and the `selection`, `status: "not-found"` for an unknown id, `status: "error"` and the `error`, or `status: "cancelled"` when another pick or edit came first.',
+        'Fill the field from a saved id without opening the list or taking focus. Resolves with `status: "success"` and the `selection`, `status: "error"` and the `error` (`reason: "not-found"` for an unknown id), or `status: "cancelled"` when another pick or edit came first.',
     },
     "clear()": { type: "() => void", description: "Empty the field and drop the pick." },
   }}

@@ -61,22 +61,13 @@ export interface LoadedSelection<Kind extends SearchKind = SearchKind> {
   error: null;
 }
 
-/** A pick whose address KDS no longer has, e.g. one removed since the search. */
-export interface NotFoundSelection<Kind extends SearchKind = SearchKind> {
-  /** The suggestion that was picked. */
-  suggestion: SelectedSuggestion<Kind>;
-  status: "not-found";
-  details: null;
-  error: null;
-}
-
-/** A pick whose lookup failed. */
+/** A pick whose lookup failed, or whose address KDS no longer has. */
 export interface FailedSelection<Kind extends SearchKind = SearchKind> {
   /** The suggestion that was picked. */
   suggestion: SelectedSuggestion<Kind>;
   status: "error";
   details: null;
-  /** Why the request failed, in its `reason`. */
+  /** Why, in its `reason`: `not-found` when KDS no longer has the address. */
   error: AddressClientError;
 }
 
@@ -87,7 +78,6 @@ export interface FailedSelection<Kind extends SearchKind = SearchKind> {
 export type Selection<Kind extends SearchKind = SearchKind> =
   | LoadingSelection<Kind>
   | LoadedSelection<Kind>
-  | NotFoundSelection<Kind>
   | FailedSelection<Kind>;
 
 /**
@@ -97,9 +87,10 @@ export type Selection<Kind extends SearchKind = SearchKind> =
 export type SelectByIdResult<Kind extends SearchKind = SearchKind> =
   /** The field is filled, and `selection` is its new selection. */
   | { status: "success"; selection: LoadedSelection<Kind>; error: null }
-  /** KDS has no address with the id, or it isn't a UUID. */
-  | { status: "not-found"; selection: null; error: null }
-  /** The request failed. */
+  /**
+   * The lookup failed. `error.reason` is `not-found` when KDS has no address with the id, or
+   * it isn't a UUID.
+   */
   | { status: "error"; selection: null; error: AddressClientError }
   /** Something newer took over first: a pick, another id, `clear()` or `destroy()`. */
   | { status: "cancelled"; selection: null; error: null };
@@ -260,7 +251,7 @@ export interface AddressAutosuggest<
   /**
    * Fill the field from a stored id: an address id, or an access address id when `kind` is
    * `accessAddress`. It takes the id as a string, as it comes from a form or a URL, and resolves
-   * `not-found` when KDS has no address with it.
+   * `error` with `reason: "not-found"` when KDS has no address with it.
    */
   selectById(id: string): Promise<SelectByIdResult<Kind>>;
   /** Open or close the suggestion list. */
@@ -375,8 +366,8 @@ export function createAddressAutosuggest<
   /** The field the input stands for, when there are fields. */
   const searchField = () => (rawOptions.fields ? rawOptions.searchField : undefined);
 
-  /** The address or access address with a stored `id`, or `null` when KDS has none. */
-  function lookUp(id: string, signal: AbortSignal): Promise<SelectedDetails | null> {
+  /** The address or access address with a stored `id`. Rejects with `not-found` when KDS has none. */
+  function lookUp(id: string, signal: AbortSignal): Promise<SelectedDetails> {
     return kind() === "address"
       ? client().getAddress(id, { signal })
       : client().getAccessAddress(id, { signal });
@@ -565,9 +556,6 @@ export function createAddressAutosuggest<
     detailsController = controller;
     const isCurrent = () =>
       !controller.signal.aborted && state.selection?.suggestion === suggestion;
-    // Either way, show the fields, so the address can be typed by hand.
-    const fail = (selection: NotFoundSelection | FailedSelection) =>
-      setState({ selection, expanded: state.expanded || definition() !== undefined });
     try {
       const { signal } = controller;
       const details =
@@ -575,17 +563,17 @@ export function createAddressAutosuggest<
           ? await client().getAddress(suggestion.id, { signal })
           : await client().getAccessAddress(suggestion.id, { signal });
       if (!isCurrent()) return;
-      if (!details) {
-        fail({ suggestion, status: "not-found", details: null, error: null });
-        return;
-      }
       const selection: LoadedSelection = { suggestion, status: "success", details, error: null };
       const fields = definition();
       setState({ selection, ...(fields && fillFields(details, fields)) });
       rawOptions.onSelect?.(selection);
     } catch (error) {
       if (!isCurrent() || isAbortError(error)) return;
-      fail({ suggestion, status: "error", details: null, error: toRequestError(error) });
+      // Show the fields, so the address can be typed by hand.
+      setState({
+        selection: { suggestion, status: "error", details: null, error: toRequestError(error) },
+        expanded: state.expanded || definition() !== undefined,
+      });
     }
   }
 
@@ -664,11 +652,6 @@ export function createAddressAutosuggest<
       try {
         const details = await lookUp(id, signal);
         if (signal.aborted) return { status: "cancelled", selection: null, error: null };
-        if (!details) {
-          // Like a pick that can't be found: show the fields, so the address can be typed by hand.
-          setState({ expanded: state.expanded || definition() !== undefined });
-          return { status: "not-found", selection: null, error: null };
-        }
         const selection: LoadedSelection = {
           suggestion: suggestionOf(details),
           status: "success",
@@ -692,12 +675,14 @@ export function createAddressAutosuggest<
         if (signal.aborted || isAbortError(error))
           return { status: "cancelled", selection: null, error: null };
         const requestError = toRequestError(error);
-        // Like a failed pick: show the fields, so the address can be typed by hand.
-        setState({
-          status: "error",
-          error: requestError,
-          expanded: state.expanded || definition() !== undefined,
-        });
+        // Like a failed pick: show the fields, so the address can be typed by hand. KDS having no
+        // address with the id says nothing about the search, so only a failed request marks it.
+        const expanded = state.expanded || definition() !== undefined;
+        setState(
+          requestError.reason === "not-found"
+            ? { expanded }
+            : { status: "error", error: requestError, expanded },
+        );
         return { status: "error", selection: null, error: requestError };
       }
     },

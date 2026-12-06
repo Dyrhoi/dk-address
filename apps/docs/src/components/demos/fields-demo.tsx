@@ -71,8 +71,7 @@ function ConnectionToggle({
 
 function FailureNote() {
   const { state } = useAddressInput();
-  const selection = state.selection?.status;
-  const failed = state.status === "error" || selection === "error" || selection === "not-found";
+  const failed = state.status === "error" || state.selection?.status === "error";
   return (
     <p aria-live="polite" className="text-sm text-fd-muted-foreground empty:hidden">
       {failed ? "Adressen kunne ikke hentes. Skriv den i felterne." : null}
