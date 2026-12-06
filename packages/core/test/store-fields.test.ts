@@ -157,6 +157,25 @@ describe("createAddressAutosuggest with fields", () => {
     expect(searchedFor(fetch).at(-1)).toBe("Vesterbrogade 28, st. 3");
   });
 
+  test("editing the house number in the search field matches the street's house numbers by prefix", async () => {
+    const fetch = fixtureFetch("address", "street-house-numbers", "search-vesterbrogade-2-1620");
+    const store = createAddressAutosuggest<"address", AddressFields>({
+      client: createClient({ fetch }),
+      fields: delivery,
+      searchField: "line1",
+      debounceMs: 0,
+    });
+    await store.select(st1);
+    expect(store.getState().value).toBe("Vesterbrogade 28");
+
+    store.setInput("Vesterbrogade 2");
+    expect(store.getState().slot).toMatchObject({ kind: "houseNumber", text: "2" });
+    await waitFor(
+      () => store.getState().status === "success" && store.getState().suggestions.length === 34,
+    );
+    expect(searchedFor(fetch)).toEqual(["Vesterbrogade 2, 1620"]);
+  });
+
   test("long text makes room for the picked postal code in KDS's 73 characters", async () => {
     const fetch = fixtureFetch("address");
     const store = createAddressAutosuggest<"address", AddressFields>({

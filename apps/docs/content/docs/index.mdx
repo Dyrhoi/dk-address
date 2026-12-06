@@ -80,7 +80,7 @@ There's no sign-up. KDS asks everyone to use the same shared token until user ma
 KDS returns suggestions, but a field people can fill in needs more than a list. dk-address adds:
 
 - **Caret placement**: after a street, the caret waits where the house number goes (`Vesterbrogade |, 1620 København V`), and after a house number, where the floor and door go. KDS' own component does neither.
-- **House numbers by prefix**: KDS only matches whole house numbers, so `2` finds nothing on the way to `28`. Once a street is picked, dk-address matches the street's house numbers as people type.
+- **House numbers by prefix**: KDS only matches whole house numbers, so `2` finds nothing on the way to `28`. Once a street is picked, or a picked address's house number is edited, dk-address matches the street's house numbers as people type.
 - **Typed results**: one `Suggestion` type with English field names instead of KDS' five response shapes, and errors you can catch instead of Danish error text.
 - **Your UI**: unstyled parts that take your `className`, ready-made blocks for shadcn/ui and Ant Design, or a hook for any other autocomplete.
 

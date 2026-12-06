@@ -20,7 +20,7 @@ import {
 } from "@dk-address/client/internal";
 import type { AddressFields, AddressFieldValues, AddressStreetField } from "./fields.ts";
 import { matchHouseNumbers, mergeSuggestions } from "./house-numbers.ts";
-import { planSelection, type SlotTemplate } from "./refine.ts";
+import { pickedHouseNumber, planSelection, type SlotTemplate } from "./refine.ts";
 import { readSlot, type Slot } from "./slot.ts";
 
 export type AutosuggestStatus = "idle" | "loading" | "success" | "error";
@@ -126,7 +126,10 @@ export interface AutosuggestFields<
   value: string;
   /** Set when the store wants the caret moved (after a pick). `null` while the user types. */
   caret: Caret | null;
-  /** The gap a refinement left, while the user is filling it. */
+  /**
+   * The gap a refinement left, while the user is filling it. Editing a picked address's house
+   * number opens one around it too.
+   */
   slot: Slot | null;
   /** Suggestions for the current text. */
   suggestions: readonly Suggestion[];
@@ -191,8 +194,9 @@ export interface AutosuggestBaseOptions<Kind extends SearchKind = SearchKind> {
    */
   includeProvisional?: boolean;
   /**
-   * Fetch the street's house numbers after a street is picked and match them by prefix
-   * (KDS itself only matches whole house numbers). About 20 KB gzipped per street.
+   * Fetch the street's house numbers after a street is picked, or once a picked address's house
+   * number is edited, and match them by prefix (KDS itself only matches whole house numbers).
+   * About 20 KB gzipped per street.
    * @defaultValue `true`
    */
   houseNumberPrefix?: boolean;
@@ -566,6 +570,7 @@ export function createAddressAutosuggest<
       const selection: LoadedSelection = { suggestion, status: "success", details, error: null };
       const fields = definition();
       setState({ selection, ...(fields && fillFields(details, fields)) });
+      template = pickedHouseNumber(state.value, details);
       rawOptions.onSelect?.(selection);
     } catch (error) {
       if (!isCurrent() || isAbortError(error)) return;
@@ -591,6 +596,13 @@ export function createAddressAutosuggest<
       if (template) {
         slot = readSlot(value, template);
         if (!slot) template = null;
+      }
+      if (
+        slot?.kind === "houseNumber" &&
+        template?.streetId &&
+        rawOptions.houseNumberPrefix !== false
+      ) {
+        prefetchStreet(template.streetId);
       }
       const selection = selectionHolds(value) ? state.selection : null;
       if (!selection) detailsController?.abort();
@@ -669,6 +681,7 @@ export function createAddressAutosuggest<
           selection,
           ...(fields && fillFields(details, fields)),
         });
+        template = pickedHouseNumber(state.value, details);
         rawOptions.onSelect?.(selection);
         return { status: "success", selection, error: null };
       } catch (error) {
@@ -721,6 +734,7 @@ export function createAddressAutosuggest<
         const details = state.selection?.details;
         if (definitionNow && details) {
           setState(fillFields(details, definitionNow));
+          template = pickedHouseNumber(state.value, details);
         } else {
           picked = null;
           setState({
