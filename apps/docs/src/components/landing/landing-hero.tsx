@@ -1,10 +1,4 @@
-import type { Position } from "@dk-address/client";
-import {
-  AddressInput,
-  useAddressInput,
-  type Selection,
-  type SuggestionType,
-} from "@dk-address/react";
+import { AddressInput, useAddressInput, type SuggestionType } from "@dk-address/react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Copy, Search, X } from "lucide-react";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
@@ -202,12 +196,6 @@ function GapHint() {
   );
 }
 
-function positionOf(selection: Selection | null): Position | null {
-  const details = selection?.details;
-  if (!details) return null;
-  return details.type === "address" ? details.accessAddress.position : details.position;
-}
-
 /** 724352.4 → "724 352", with thin spaces. */
 function metres(value: number): string {
   return Math.round(value)
@@ -229,16 +217,20 @@ function SelectionReadout() {
     );
   } else if (selection.status === "loading") {
     body = <Placeholder>Slår {selection.suggestion.label} op…</Placeholder>;
-  } else if (selection.status === "error" || !selection.details) {
-    body = <Placeholder>KDS sendte ikke adressen. Vælg den igen for at prøve igen.</Placeholder>;
+  } else if (selection.status === "error") {
+    body =
+      selection.error.reason === "not-found" ? (
+        <Placeholder>KDS kender ikke længere adressen. Søg efter den igen.</Placeholder>
+      ) : (
+        <Placeholder>KDS sendte ikke adressen. Vælg den igen for at prøve igen.</Placeholder>
+      );
   } else {
     const { details } = selection;
-    const building = details.type === "address" ? details.accessAddress : details;
-    const position = positionOf(selection);
+    const { position } = details;
     const rows: [string, string | null][] = [
       ["id", details.id],
-      ["postalCode", `${building.postalCode.code} ${building.postalCode.name}`],
-      ["municipalityCode", building.municipalityCode],
+      ["postal", `${details.postal.code} ${details.postal.name}`],
+      ["municipalityCode", details.municipalityCode],
       ["position", position ? `E ${metres(position.x)}, N ${metres(position.y)} (UTM 32N)` : null],
     ];
     body = (

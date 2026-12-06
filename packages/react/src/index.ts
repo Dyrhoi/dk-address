@@ -53,25 +53,33 @@ export {
   type AddressInputItemProps,
   type AddressInputLabelProps,
   type AddressInputListProps,
+  type AddressInputOwnProps,
   type AddressInputPopupProps,
   type AddressInputProps,
+  type AddressInputShape,
   type AddressInputStatusProps,
   type UseAddressFieldsResult,
   type UseAddressInputResult,
 } from "./address-input.tsx";
 export {
+  addressInputOptions,
+  type AddressInputOptionsWithFields,
+  type AddressInputOptionsWithoutFields,
+} from "./options.ts";
+export {
   useAddressAutosuggest,
   type UseAddressAutosuggestOptions,
   type UseAddressAutosuggestResult,
 } from "./use-address-autosuggest.ts";
-export { suggestionKey } from "@dk-address/client";
-export type {
-  AccessAddress,
-  Address,
-  SearchKind,
-  Suggestion,
-  SuggestionType,
+export type { AddressIdOptions } from "./use-address-id.ts";
+// Everything the props, hooks and results refer to, so an app imports from this package alone.
+export {
+  AddressClientError,
+  createClient,
+  isMunicipalityCode,
+  suggestionKey,
 } from "@dk-address/client";
+export type * from "@dk-address/client";
 export { addressFields } from "@dk-address/core";
 export type {
   AddressAutosuggest,
@@ -81,7 +89,21 @@ export type {
   AddressFieldValues,
   AddressPart,
   AddressStreetField,
+  AutosuggestBaseOptions,
+  AutosuggestFields,
   AutosuggestOptions,
   AutosuggestState,
+  AutosuggestStatus,
+  Caret,
+  FailedSelection,
+  FieldOptions,
+  LoadedSelection,
+  LoadingSelection,
+  SearchStatus,
+  SelectByIdResult,
+  SelectedDetails,
+  SelectedSuggestion,
   Selection,
+  Slot,
+  SlotKind,
 } from "@dk-address/core";

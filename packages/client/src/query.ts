@@ -17,12 +17,3 @@ export function sanitizeQuery(text: string): string {
     .slice(0, MAX_QUERY_LENGTH)
     .trimEnd();
 }
-
-/** KDS wants 4-digit municipality codes. Accepts `"101"` or `101` and pads to `"0101"`. */
-export function normalizeMunicipalityCode(code: string | number): string {
-  const text = String(code).trim();
-  if (!/^\d{1,4}$/.test(text)) {
-    throw new RangeError(`Municipality code must be 1 to 4 digits, got "${text}"`);
-  }
-  return text.padStart(4, "0");
-}

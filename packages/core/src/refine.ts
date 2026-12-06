@@ -63,7 +63,7 @@ export function planSelection(suggestion: Suggestion, kind: SearchKind): Selecti
     case "street":
       return refine(
         `${suggestion.streetName} `,
-        `, ${suggestion.postalCode} ${suggestion.postalDistrict}`,
+        `, ${suggestion.postal.code} ${suggestion.postal.name}`,
         "houseNumber",
         suggestion.id,
       );

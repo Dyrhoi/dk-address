@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useState, useSyncExternalStore, type RefObject } from "react";
+import type { SearchKind } from "@dk-address/client";
 import {
   createAddressAutosuggest,
   type AddressAutosuggest,
@@ -12,11 +13,11 @@ import {
 } from "@dk-address/core";
 
 /** Create one store for the component's lifetime, keep its options in sync and subscribe to it. */
-export function useAutosuggestStore<Fields extends AddressFields = AddressFields>(
-  options: AutosuggestOptions<Fields>,
+export function useAutosuggestStore<Kind extends SearchKind, Fields extends AddressFields>(
+  options: AutosuggestOptions<Kind, Fields>,
 ): {
-  store: AddressAutosuggest<Fields>;
-  state: AutosuggestState<AddressFieldValues<Fields>>;
+  store: AddressAutosuggest<Kind, Fields>;
+  state: AutosuggestState<Kind, AddressFieldValues<Fields>>;
 } {
   const {
     onSelect,
@@ -27,31 +28,27 @@ export function useAutosuggestStore<Fields extends AddressFields = AddressFields
     municipalityCodes,
     includeProvisional,
     houseNumberPrefix,
-    fetchDetails,
     fields,
     searchField,
   } = options;
 
-  const [store] = useState(() => createAddressAutosuggest(options));
+  const [store] = useState(() => createAddressAutosuggest<Kind, Fields>(options));
 
   useLayoutEffect(() => {
     store.setOptions({ onSelect });
   }, [store, onSelect]);
 
-  const municipalityKey = municipalityCodes?.join(",") ?? "";
-  // An inline `fields` definition is a new object every render; the store ignores an equal one.
+  // Inline `fields` and `municipalityCodes` are new every render; the store ignores equal ones.
   useEffect(() => {
     store.setOptions({
       client,
       kind,
       debounceMs,
       limit,
-      municipalityCodes: municipalityKey ? municipalityKey.split(",") : undefined,
+      municipalityCodes: municipalityCodes?.length ? municipalityCodes : undefined,
       includeProvisional,
       houseNumberPrefix,
-      fetchDetails,
-      fields,
-      searchField,
+      ...(fields ? { fields, searchField } : { fields: undefined }),
     });
   }, [
     store,
@@ -59,10 +56,9 @@ export function useAutosuggestStore<Fields extends AddressFields = AddressFields
     kind,
     debounceMs,
     limit,
-    municipalityKey,
+    municipalityCodes,
     includeProvisional,
     houseNumberPrefix,
-    fetchDetails,
     fields,
     searchField,
   ]);

@@ -2,7 +2,7 @@
 title: "DAWA er lukket: sådan flytter du dit adressefelt til KDS Adressevælger"
 description: dawa-autocomplete2 giver ikke længere forslag. Her er, hvad der er anderledes i KDS Adressevælger, og hvordan du skifter dit adressefelt ud.
 date: 2026-12-01
-updated: 2026-12-03
+updated: 2026-12-06
 readingTime: 7
 authors: [dyrhoi]
 cover: rewire
@@ -104,25 +104,25 @@ Så kan du hente feltet fra et CDN med ét script-tag og bruge det som webkompon
 
 ### Felterne i den valgte adresse
 
-`selected.data` fra DAWA svarer til `selection.details`. Som standard er det en hel adresse, og vej, husnummer og postnummer ligger på `accessAddress`:
+`selected.data` fra DAWA svarer til `selection.details`. Som standard er det en hel adresse, med vej, husnummer og postnummer på samme niveau som etage og dør:
 
-| DAWA, `selected.data` | `selection.details`                   |
-| --------------------- | ------------------------------------- |
-| `id`                  | `id`                                  |
-| `vejnavn`             | `accessAddress.streetName`            |
-| `husnr`               | `accessAddress.houseNumber`           |
-| `etage`               | `floor`                               |
-| `dør`                 | `door`                                |
-| `postnr`              | `accessAddress.postalCode.code`       |
-| `postnrnavn`          | `accessAddress.postalCode.name`       |
-| `supplerendebynavn`   | `accessAddress.supplementaryTownName` |
-| `kommunekode`         | `accessAddress.municipalityCode`      |
-| `vejkode`             | `accessAddress.roadCode`              |
-| `adgangsadresseid`    | `accessAddress.id`                    |
-| `x`, `y` (WGS84)      | `accessAddress.position` (EPSG:25832) |
-| `selected.tekst`      | `label`                               |
+| DAWA, `selected.data` | `selection.details`     |
+| --------------------- | ----------------------- |
+| `id`                  | `id`                    |
+| `vejnavn`             | `streetName`            |
+| `husnr`               | `houseNumber`           |
+| `etage`               | `floor`                 |
+| `dør`                 | `door`                  |
+| `postnr`              | `postal.code`           |
+| `postnrnavn`          | `postal.name`           |
+| `supplerendebynavn`   | `supplementaryTownName` |
+| `kommunekode`         | `municipalityCode`      |
+| `vejkode`             | `roadCode`              |
+| `adgangsadresseid`    | `accessAddressId`       |
+| `x`, `y` (WGS84)      | `position` (EPSG:25832) |
+| `selected.tekst`      | `label`                 |
 
-Med `kind: "accessAddress"` er `selection.details` selve adgangsadressen, så felterne ligger direkte på den: `streetName`, `houseNumber`, `postalCode` og så videre. Mangler du et felt, ligger KDS' svar uændret i `raw`.
+Med `kind: "accessAddress"` er `selection.details` selve adgangsadressen, med de samme felter undtagen etage og dør, og dens `id` er adgangsadressens. Mangler du et felt, ligger KDS' svar uændret i `raw`.
 
 ## Gemte DAWA-id'er
 
@@ -146,13 +146,16 @@ export function EditAddress({ savedId }: { savedId: string }) {
 
 Bruger du et formularbibliotek, binder du id'et med `addressId` og `onAddressIdChange` i stedet. [Use it in a form](/docs/guides/forms#with-a-form-library) viser hvordan.
 
-På serveren slår du et gemt id op med `@dk-address/client`. `getAddress` giver `null`, hvis KDS ikke kender id'et:
+På serveren slår du et gemt id op med `@dk-address/client`. `getAddress` afviser med en `AddressClientError` med `reason: "not-found"`, hvis KDS ikke kender id'et, eller hvis det slet ikke er et UUID:
 
 ```ts
-import { createClient } from "@dk-address/client";
+import { AddressClientError, createClient } from "@dk-address/client";
 
 const client = createClient();
-const address = await client.getAddress(savedId);
+const address = await client.getAddress(savedId).catch((error) => {
+  if (error instanceof AddressClientError && error.reason === "not-found") return null;
+  throw error;
+});
 ```
 
 ## Kort og koordinater
@@ -167,7 +170,7 @@ proj4.defs(
   "+proj=utm +zone=32 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs",
 );
 
-const position = address.accessAddress.position;
+const position = address.position;
 if (position) {
   const [longitude, latitude] = proj4("EPSG:25832", "EPSG:4326", [position.x, position.y]);
 }

@@ -1,15 +1,18 @@
 ---
 title: Hooks
-description: The types of the hooks in @dk-address/react.
+description: The types of the hooks in @dk-address/react, and addressInputOptions() to type them.
 ---
 
 | Hook                                                       | What it does                                                          |
 | ---------------------------------------------------------- | --------------------------------------------------------------------- |
-| [`useAddressInput()`](#useaddressinput)                    | Reads and acts on the state of the `AddressInput` around it           |
-| [`useAddressFields(definition)`](#useaddressfields)        | Gives props for your own inputs when the address is split into fields |
+| [`useAddressInput(options?)`](#useaddressinput)            | Reads and acts on the state of the `AddressInput` around it           |
+| [`useAddressFields(options)`](#useaddressfields)           | Gives props for your own inputs when the address is split into fields |
 | [`useAddressAutosuggest(options)`](#useaddressautosuggest) | Runs the search without any UI, to drive another autocomplete         |
+| [`addressInputOptions(options)`](#addressinputoptions)     | Keeps a field's options in one object, so the hooks are typed by them |
 
 ## useAddressInput
+
+`useAddressInput()` types the state for any `kind` and `fields`. `useAddressInput(options)`, given the field's options from [`addressInputOptions()`](#addressinputoptions), types it by them, and throws when they aren't the options of the `AddressInput` around it.
 
 <auto-type-table
   path="../../../../../packages/react/src/address-input.tsx"
@@ -24,6 +27,8 @@ description: The types of the hooks in @dk-address/react.
 />
 
 ## useAddressFields
+
+`useAddressFields()` takes the field's options from [`addressInputOptions()`](#addressinputoptions), with `fields`, and throws when they aren't the options of the `AddressInput` around it.
 
 <auto-type-table
   path="../../../../../packages/react/src/address-input.tsx"
@@ -56,4 +61,24 @@ description: The types of the hooks in @dk-address/react.
 <auto-type-table
   path="../../../../../packages/react/src/use-address-autosuggest.ts"
   name="UseAddressAutosuggestResult"
+/>
+
+## addressInputOptions
+
+`addressInputOptions()` returns the options as they are, typed by their `kind` and `fields`. Spread them on `AddressInput` and pass them to `useAddressInput()` and `useAddressFields()` inside it.
+
+```tsx
+const delivery = addressInputOptions({
+  fields: addressFields().field("street", "street houseNumber").field("postal", "postalCode city"),
+  searchField: "street",
+});
+
+<AddressInput {...delivery}>…</AddressInput>;
+
+const { field } = useAddressFields(delivery); // field("street"), field("postal")
+```
+
+<auto-type-table
+  path="../../../../../packages/react/src/options.ts"
+  type="Pick<typeof import('./options.ts'), 'addressInputOptions'>"
 />

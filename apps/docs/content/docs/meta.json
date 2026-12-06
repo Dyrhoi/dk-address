@@ -22,6 +22,8 @@
     "reference/client",
     "---[Library]KDS---",
     "kds-api",
-    "guides/client"
+    "guides/client",
+    "---[Tag]Releases---",
+    "migration"
   ]
 }

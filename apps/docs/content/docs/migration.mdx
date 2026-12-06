@@ -1,0 +1,179 @@
+---
+title: Migration
+description: What to change in your code when a release breaks the API, starting with 0.1 to 0.2.
+---
+
+While the packages are at 0.x, a minor release, like 0.1 to 0.2, can break the API, and a patch release never does. This page lists everything a breaking release changes, with the code before and after, so you can upgrade without reading the source. `@dk-address/client`, `core`, `react` and `web` share one version: upgrade the ones you use together.
+
+## 0.1 to 0.2
+
+0.2 makes the types say what the code knows, and nothing more. The pick is typed by the field's `kind`, a value that depends on a status is a union on it, and the client checks what KDS answers instead of passing it on as it came.
+
+Most of the changes below show up as a type error on the line to change, so upgrade first, then run `tsc` and work through the list:
+
+```npm
+npm i @dk-address/react@0.2
+```
+
+With the web component, install `@dk-address/web@0.2`, and with the client alone, `@dk-address/client@0.2`.
+
+### Addresses are flat
+
+`Address` no longer nests its access address. The street, house number, postcode, municipality and position sit on the address itself, as they do on `AccessAddress`, so you read them the same way on either:
+
+```ts
+// 0.1
+const place = details.type === "address" ? details.accessAddress : details;
+save(place.streetName, place.houseNumber, place.postalCode.code);
+
+// 0.2
+save(details.streetName, details.houseNumber, details.postal.code);
+```
+
+| 0.1                                                                                                                                                   | 0.2                                                                                                   |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `address.accessAddress.streetName`, and `houseNumber`, `position`, `municipalityCode`, `roadCode`, `streetId`, `namedRoadId`, `supplementaryTownName` | The same names on `address`                                                                           |
+| `address.accessAddress.id`                                                                                                                            | `address.accessAddressId`                                                                             |
+| The rest of `address.accessAddress`                                                                                                                   | `address.raw.husnummer`, or `getAccessAddress(address.accessAddressId)`                               |
+| `postalCode.code` and `postalCode.name`, and `postalCode` and `postalDistrict` on `Street` and `StreetSuggestion`                                     | `postal.code` and `postal.name`                                                                       |
+| `postalCode.id`                                                                                                                                       | `raw.postnummer.id_lokalid` on an access address, `raw.husnummer.postnummer.id_lokalid` on an address |
+| `street.postalCodeId`                                                                                                                                 | `street.raw.postnummer`                                                                               |
+| `statusCode`                                                                                                                                          | `raw.status`                                                                                          |
+| `validFrom`, `validTo`, `registeredFrom`, `registeredTo`                                                                                              | `raw.virkningfra`, `raw.virkningtil`, `raw.registreringfra`, `raw.registreringtil`                    |
+
+The `PostalCode` type is now `PostalArea`, without the id, and `Validity` is gone. `Place` is the new type for what an `Address` and an `AccessAddress` share.
+
+### The pick is typed by `kind`
+
+`onSelect` runs once the address is looked up, so its `selection.details` is always set: an `Address`, or an `AccessAddress` with `kind="accessAddress"`. Drop the null checks and the narrowing:
+
+```tsx
+// 0.1
+onSelect={(selection) => {
+  if (selection.details?.type === "address") save(selection.details);
+}}
+
+// 0.2
+onSelect={(selection) => save(selection.details)}
+```
+
+`state.selection` is a union on `status`: `"loading"`, `"success"` with `details`, or `"error"` with `error`. Check `status` before you read `details`:
+
+```tsx
+// 0.1
+if (state.selection?.details) show(state.selection.details);
+
+// 0.2
+if (state.selection?.status === "success") show(state.selection.details);
+```
+
+The types that carry the selection take `kind` as their first type parameter: `Selection<Kind>`, `AutosuggestState<Kind, Values>`, `AutosuggestOptions<Kind, Fields>` and `AddressAutosuggest<Kind, Fields>`, and in React `AddressInputProps`, `UseAddressAutosuggestOptions` and `UseAddressAutosuggestResult`. Where you wrote `AutosuggestState<Values>`, write `AutosuggestState<"address", Values>`.
+
+### `fetchDetails` is gone
+
+A pick always looks up its address now, which is what lets `onSelect` promise `details`. Remove `fetchDetails` from the options, and `fetch-details` from `<dk-address>`.
+
+### `selectById()` says what happened
+
+In 0.1, `selectById()` resolved with the selection, or with `null` for an unknown id, a failed request and a newer pick alike. It now resolves with a `status`:
+
+```ts
+// 0.1
+const selection = await selectById(savedId);
+if (!selection) showError();
+
+// 0.2
+const result = await selectById(savedId);
+if (result.status === "error") {
+  if (result.error.reason === "not-found") forgetSavedId();
+  else showError(result.error);
+}
+```
+
+`"success"` comes with the `selection`, and `"cancelled"` means another pick, edit or `selectById()` came first. On a `<dk-address>` that isn't in the page yet, it resolves `"cancelled"`.
+
+### Errors have a reason
+
+`AdressevaelgerError` is now `AddressClientError`, with a `reason`:
+
+- `network`: KDS didn't answer. In 0.1 a failed `fetch` rejected with its own `TypeError`; now that error is the `cause`.
+- `not-found`: KDS has nothing with the id.
+- `rejected`: KDS answered with an error, like a bad token.
+- `invalid-response`: KDS answered in a shape the client can't read. In 0.1 the client passed it on, and a missing field read as `undefined`.
+
+`status` is `null` when there was no answer, and `url` is `null` for an error your own client throws. `state.error` and `state.selection.error` are `AddressClientError` instead of `unknown`.
+
+A lookup of one item, `getAddress`, `getAccessAddress` or `getStreet`, now rejects with `not-found` when KDS has nothing with the id, instead of resolving `null`. What it resolves with is the item itself:
+
+```ts
+// 0.1
+const address = await kds.getAddress(savedId);
+if (address) save(address.label);
+
+// 0.2
+const address = await kds.getAddress(savedId);
+save(address.label);
+```
+
+An id that isn't a UUID rejects with `not-found` too, without a request. In 0.1 KDS answered it with a 400. A list that finds nothing is still `[]`: a search, `getAddresses()` and the other lookups that return a list. Ids are still strings, and one in upper case now finds its address.
+
+### Municipality codes are four digits
+
+`municipalityCodes` and `municipality-codes` take the 99 four-digit codes KDS answers with, as DAR writes them: `"0101"` works, while `"101"` and `101` don't, and `normalizeMunicipalityCode()` is gone. The `MunicipalityCode` type lists them, and `isMunicipalityCode()` checks a code from elsewhere:
+
+```ts
+import { isMunicipalityCode } from "@dk-address/react";
+
+const codes = saved.map((code) => String(code).padStart(4, "0")).filter(isMunicipalityCode);
+```
+
+A code it doesn't know, or a `limit` that isn't a whole number from 1 to 200, throws a `RangeError` when you set it, instead of failing the search later.
+
+### The fields hooks take the field's options
+
+In React, `useAddressFields()` took the fields definition. It now takes the field's options, which `addressInputOptions()` keeps in one typed object, and which you also spread on `<AddressInput>`:
+
+```tsx
+// 0.1
+const delivery = addressFields()
+  .field("line1", "street houseNumber")
+  .field("postal", "postalCode city");
+
+<AddressInput fields={delivery} searchField="line1">
+  …
+</AddressInput>;
+const { field } = useAddressFields(delivery);
+
+// 0.2
+const delivery = addressInputOptions({
+  fields: addressFields().field("line1", "street houseNumber").field("postal", "postalCode city"),
+  searchField: "line1",
+});
+
+<AddressInput {...delivery}>…</AddressInput>;
+const { field } = useAddressFields(delivery);
+```
+
+`useAddressInput()` still works without arguments. Pass it the same options to type its `state` by them. Both hooks throw when the options aren't their `AddressInput`'s. `searchField` without `fields` is now a type error. [Split the address into fields](/docs/guides/fields) has the whole example.
+
+### Imports
+
+- `AdressevaelgerClient` is now `AddressClient`, and `AdressevaelgerError` is `AddressClientError`.
+- `@dk-address/react` and `@dk-address/web` export `createClient`, `AddressClientError`, `isMunicipalityCode` and every type their API refers to, so an app needs only one of them.
+- `@dk-address/client` no longer exports its request helpers: `DEFAULT_BASE_URL`, `DEFAULT_TOKEN`, `MAX_LIMIT`, `MAX_QUERY_LENGTH`, `isAbortError`, `sanitizeQuery`, `normalizeMunicipalityCode`, `normalizeAddress`, `normalizeAccessAddress`, `normalizeStreet` and `normalizeSuggestion`. The client still sends KDS' shared token to `https://adressevaelger.dk` when you don't pass your own. In place of `isAbortError(error)`, check `error.name === "AbortError"`.
+- `@dk-address/core` no longer exports its house number matching and text slots: `matchHouseNumbers`, `mergeSuggestions`, `planSelection`, `readSlot`, `SelectionPlan` and `SlotTemplate`. Import `suggestionKey` from `@dk-address/client`, `react` or `web` instead.
+
+### `<dk-address>` events
+
+The element's events are typed on the element, in `DkAddressElementEventMap`. `addressselect` and `addressidchange`, which bubble, are still typed on every element, but `statechange` isn't: listen for it on the field itself. `addressselect`'s detail is a `LoadedSelection`, so `event.detail.details` is always set.
+
+### Blocks
+
+A block is copied into your app, so it doesn't change when you upgrade the package. Copy the [shadcn/ui](/docs/blocks/shadcn), [Ant Design](/docs/blocks/antd) or [plain HTML](/docs/blocks/html) block again, or make the changes above in your copy.
+
+### What changes without a change from you
+
+- An id stored in upper case finds its address.
+- A pick while a search is still out no longer leaves `status` at `"loading"`.
+- `selectById()` closes the list and ends the search, even when it fails. With `fields`, a `selectById()` that fails shows them, like a failed pick.
+- After a pick, long text in the search field no longer cuts off the postal code it searches in.

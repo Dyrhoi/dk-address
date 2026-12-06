@@ -10,6 +10,7 @@ description: The types in @dk-address/core, the address field's behaviour withou
 | [`AddressAutosuggest`](#addressautosuggest)             | The store's methods                                                       |
 | [`AutosuggestState`](#autosuggeststate)                 | What the store holds: text, caret, gap, suggestions, status and selection |
 | [`Selection`](#selection)                               | A picked suggestion and the address fetched for it                        |
+| [`SelectByIdResult`](#selectbyidresult)                 | What `selectById()` resolves with                                         |
 | [`Caret`](#caret)                                       | Where the input's caret should go after a pick                            |
 | [`Slot`](#slot)                                         | The gap a pick left in the text, while someone fills it                   |
 | [`addressFields`](#addressfields)                       | Starts a definition for splitting the address into fields                 |
@@ -25,7 +26,9 @@ description: The types in @dk-address/core, the address field's behaviour withou
 
 ## AutosuggestOptions
 
-<auto-type-table path="../../../../../packages/core/src/store.ts" name="AutosuggestOptions" />
+`AutosuggestOptions` is typed by `kind` and `fields`: `onSelect` gets an `Address` by default and an `AccessAddress` with `kind: "accessAddress"`, and `searchField` only comes with `fields`. A `limit` that isn't an integer from 1 to 200, or a code in `municipalityCodes` that isn't a [`MunicipalityCode`](/docs/reference/client#municipalitycode), throws a `RangeError` when the options are set.
+
+<auto-type-table path="../../../../../packages/core/src/store.ts" type="AutosuggestOptions" />
 
 ## AddressAutosuggest
 
@@ -33,11 +36,19 @@ description: The types in @dk-address/core, the address field's behaviour withou
 
 ## AutosuggestState
 
-<auto-type-table path="../../../../../packages/core/src/store.ts" name="AutosuggestState" />
+<auto-type-table path="../../../../../packages/core/src/store.ts" type="AutosuggestState" />
 
 ## Selection
 
-<auto-type-table path="../../../../../packages/core/src/store.ts" name="Selection" />
+`Selection` says by its `status` which fields it has: `"loading"` while the details are looked up, `"success"` with `details`, and `"error"` with `error`, whose `reason` is `"not-found"` when KDS no longer has the address. The other fields are `null`.
+
+<auto-type-table path="../../../../../packages/core/src/store.ts" type="Selection" />
+
+## SelectByIdResult
+
+`SelectByIdResult` is `"success"` with the `selection`, `"error"` with the `error` (`reason: "not-found"` when KDS has no address with the id, or without a request when it isn't a UUID), or `"cancelled"` when another pick, edit or `selectById()` came first.
+
+<auto-type-table path="../../../../../packages/core/src/store.ts" type="SelectByIdResult" />
 
 ## Caret
 

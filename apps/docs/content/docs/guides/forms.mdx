@@ -69,7 +69,7 @@ reset({ addressId: order.addressId });
 
 ## Use the rest of the address
 
-`onSelect` gets all the details once they're fetched: `id`, `floor`, `door`, `accessAddress.municipalityCode`, `postalCode`, `position` (EPSG:25832) and `raw`, KDS' object as it came. `onAddressIdChange` comes earlier, as soon as there's an id, so it may come before the details.
+`onSelect` gets all the details once they're fetched: `id`, `floor`, `door`, `streetName`, `houseNumber`, `postal`, `municipalityCode`, `position` (EPSG:25832) and `raw`, KDS' object as it came. `onAddressIdChange` comes earlier, as soon as there's an id, so it may come before the details.
 
 ## Server components
 

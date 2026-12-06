@@ -13,15 +13,15 @@ import {
   useAddressAutosuggest,
   type AddressFields,
   type AutosuggestOptions,
+  type SearchKind,
   type Selection,
   type Suggestion,
 } from "@dk-address/react";
 import { AutoComplete, Flex, Form, Spin, Typography } from "antd";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
-export interface AddressAutoCompleteProps<
-  Fields extends AddressFields = AddressFields,
-> extends AutosuggestOptions<Fields> {
+/** The block's own props, beside the options it passes to `useAddressAutosuggest`. */
+export interface AddressAutoCompleteOwnProps<Kind extends SearchKind = SearchKind> {
   /**
    * The picked address's id, set by `Form.Item`: an id from `initialValues` or `setFieldsValue`
    * fills in the field. With `fields`, the text instead, like any other input.
@@ -33,7 +33,7 @@ export interface AddressAutoCompleteProps<
    */
   onChange?: (value: string | undefined) => void;
   /** Called when the picked address's id changes, with `""` once it's edited. Use it with `fields`. */
-  onAddressIdChange?: (id: string, selection: Selection | null) => void;
+  onAddressIdChange?(id: string, selection: Selection<Kind> | null): void;
   id?: string;
   placeholder?: string;
   disabled?: boolean;
@@ -41,6 +41,12 @@ export interface AddressAutoCompleteProps<
   className?: string;
   style?: CSSProperties;
 }
+
+/** Typed by `kind` and `fields`, like `useAddressAutosuggest`'s options. */
+export type AddressAutoCompleteProps<
+  Kind extends SearchKind = SearchKind,
+  Fields extends AddressFields = AddressFields,
+> = AutosuggestOptions<Kind, Fields> & AddressAutoCompleteOwnProps<Kind>;
 
 const icons: Record<Suggestion["type"], ReactNode> = {
   streetName: <AimOutlined />,
@@ -65,7 +71,10 @@ function hint(suggestion: Suggestion): string | null {
   }
 }
 
-export function AddressAutoComplete<Fields extends AddressFields = AddressFields>({
+export function AddressAutoComplete<
+  Kind extends SearchKind = "address",
+  Fields extends AddressFields = AddressFields,
+>({
   value,
   onChange,
   onAddressIdChange,
@@ -77,11 +86,11 @@ export function AddressAutoComplete<Fields extends AddressFields = AddressFields
   className,
   style,
   ...options
-}: AddressAutoCompleteProps<Fields>) {
+}: AddressAutoCompleteProps<Kind, Fields>) {
   const form = Form.useFormInstance();
   const split = options.fields !== undefined;
 
-  const { state, store, inputRef } = useAddressAutosuggest<Fields>({
+  const { state, store, inputRef } = useAddressAutosuggest<Kind, Fields>({
     ...options,
     // Without fields, the Form's value is the address id.
     addressId: split ? undefined : (value ?? ""),

@@ -50,3 +50,4 @@ For an accepted ADR, first ask whether it recorded the decision badly, or record
 | [0003](0003-web-components-package.md)           | Ship the field as web components in `@dk-address/web`                      | Packages |
 | [0004](0004-apply-address-id-when-it-changes.md) | Apply an address id only when it differs from the last one set or reported | Packages |
 | [0005](0005-own-types-whatever-the-provider.md)  | Keep the public types our own, whatever the provider                       | Packages |
+| [0006](0006-type-the-pick-by-kind.md)            | Type the pick by its search kind, and check what every type promises       | Packages |

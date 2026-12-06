@@ -6,13 +6,22 @@ import { describe, expect, test } from "vitest";
 import { render } from "vitest-browser-react";
 import { createClient } from "@dk-address/client";
 import { fixtureFetch, type FixtureName } from "@repo/kds-fixtures";
-import { AddressInput, addressFields, useAddressFields, useAddressInput } from "../src/index.ts";
+import {
+  AddressInput,
+  addressFields,
+  addressInputOptions,
+  useAddressFields,
+  useAddressInput,
+} from "../src/index.ts";
 
-const delivery = addressFields()
-  .field("line1", "street houseNumber")
-  .field("floor", "floor")
-  .field("door", "door")
-  .field("postal", "postalCode city");
+const delivery = addressInputOptions({
+  fields: addressFields()
+    .field("line1", "street houseNumber")
+    .field("floor", "floor")
+    .field("door", "door")
+    .field("postal", "postalCode city"),
+  searchField: "line1",
+});
 
 const units: FixtureName[] = ["search-vesterbrogade-28-st", "address"];
 
@@ -61,8 +70,7 @@ function DeliveryForm({
       <AddressInput
         client={createClient({ fetch: fixtureFetch(...fixtures) })}
         debounceMs={0}
-        fields={delivery}
-        searchField="line1"
+        {...delivery}
         idName={idName}
         defaultAddressId={defaultAddressId}
       >

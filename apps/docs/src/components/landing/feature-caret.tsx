@@ -125,7 +125,7 @@ export function CaretVisual() {
             <pre className="landing-fade-in absolute inset-x-0 top-full mt-2 mb-0 w-fit rounded-lg border border-dashed px-3 py-2 font-mono text-xs leading-5 whitespace-pre-wrap text-fd-muted-foreground">
               <span className="text-fd-foreground">onSelect(selection.details)</span>
               {"\n"}floor: &quot;1&quot;, door: &quot;th&quot;
-              {"\n"}postalCode: &quot;1620&quot;
+              {"\n"}postal.code: &quot;1620&quot;
             </pre>
           )}
 

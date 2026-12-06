@@ -47,14 +47,16 @@ const features: Feature[] = [
     Visual: RoutingVisual,
   },
   {
-    title: "Typet, og klar til næste skifte",
+    title: "Typer, du kan stole på",
     body: (
       <>
-        Din kode læser vores typer, ikke KDS&apos; svarformat. Skal der skiftes udbyder igen, som
-        fra DAWA til KDS, sker det i en opdatering af pakken.
+        Tjek <code>status</code>, og TypeScript ved, om <code>details</code> er sat.{" "}
+        <code>kind</code> afgør, om det er en <code>Address</code> eller en{" "}
+        <code>AccessAddress</code>. Svarene fra KDS tjekkes og bliver til vores egne typer, så din
+        kode ikke afhænger af udbyderen.
       </>
     ),
-    link: { label: "Typerne", page: "reference/client", hash: "address" },
+    link: { label: "Typerne", page: "reference/core", hash: "selection" },
     Visual: TypesVisual,
   },
   {
@@ -233,8 +235,10 @@ function Cell({
   return (
     <article
       ref={ref}
+      // Two rows of the grid, illustration and text, so the text in a row of cells starts at
+      // the same height whatever the length of the text or the illustration beside it.
       className={cn(
-        "flex flex-col",
+        "flex flex-col lg:row-span-2 lg:grid lg:grid-rows-subgrid",
         index > 0 && "border-t",
         index === 1 && "lg:border-t-0",
         index % 2 === 1 && "lg:border-l",

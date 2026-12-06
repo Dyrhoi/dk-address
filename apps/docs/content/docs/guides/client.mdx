@@ -24,11 +24,17 @@ There's no sign-up: the client sends KDS' shared token until user management arr
 
 ## Suggestions and lookups
 
-`search` returns suggestions of five types, told apart by `type`. Two of them have no id, so use `suggestionKey(suggestion)` as the key in a list. A lookup returns `null` for an unknown id, and a lookup of several ids returns the results in the order you asked for. Every result has `raw`, KDS' object as it came.
+`search` returns suggestions of five types, told apart by `type`. Two of them have no id, so use `suggestionKey(suggestion)` as the key in a list. Every result has `raw`, KDS' object as it came.
+
+`municipalityCodes` narrows a search to some municipalities, with the four-digit codes DAR uses, like `"0101"` for Copenhagen. `isMunicipalityCode()` checks a code from elsewhere.
+
+## Ids
+
+Ids are strings: pass one straight from a form, a URL or your database, in upper or lower case. A lookup of one item rejects with `reason: "not-found"` when KDS has nothing with the id, and without asking KDS when it isn't a UUID, so what it resolves with is never `null`. A list comes back empty instead: a lookup of several ids leaves out the ones KDS doesn't know and returns the rest in the order you asked for.
 
 ## Errors
 
-A failed call throws an `AdressevaelgerError` with the HTTP `status`, KDS' Danish error text as `message`, and the `url` with the token hidden. Cancel a call with a `signal` from an `AbortController`.
+A failed call throws an `AddressClientError` with a `reason` (`network`, `not-found`, `rejected` or `invalid-response`), the HTTP `status`, KDS' Danish error text as `message`, and the `url` with the token hidden. Cancel a call with a `signal` from an `AbortController`.
 
 ## In tests
 

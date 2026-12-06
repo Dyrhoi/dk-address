@@ -28,7 +28,8 @@ export interface RawSearchHit {
 export interface RawSearchResponse {
   status: "ok" | "fejl" | (string & {});
   beskrivelse: string;
-  fund: RawSearchHit[];
+  /** Left out when nothing matches. */
+  fund?: RawSearchHit[];
 }
 
 export interface RawValidity {

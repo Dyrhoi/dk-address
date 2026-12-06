@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { SearchKind } from "@dk-address/client";
 import type { AddressAutosuggest, AutosuggestState, Selection } from "@dk-address/core";
 
 /** Bind the field to an address id, for form libraries. */
-export interface AddressIdOptions {
+export interface AddressIdOptions<Kind extends SearchKind = SearchKind> {
   /**
    * The id of a saved address, filled in on mount. `AddressInput` also fills it in again when its
    * form resets. Ignored when `addressId` is set.
@@ -20,7 +21,8 @@ export interface AddressIdOptions {
    * Called when the picked address's id changes: after a pick, once a set id is filled in, and
    * with `""` when the text is edited or cleared.
    */
-  onAddressIdChange?: (id: string, selection: Selection | null) => void;
+  // A method, so props typed for one kind still fit the general types, as `onSelect` does.
+  onAddressIdChange?(id: string, selection: Selection<Kind> | null): void;
 }
 
 export interface AddressIdControls {
