@@ -204,7 +204,7 @@ describe("<dk-address>", () => {
   });
 
   test("searches only the municipalities in municipality-codes", async () => {
-    const { fetch } = mount(fieldMarkup('municipality-codes="101"'), [
+    const { fetch } = mount(fieldMarkup('municipality-codes="0101"'), [
       "search-vesterbrog-kommune-0101",
     ]);
     await enter(input(), "Vesterbrog");

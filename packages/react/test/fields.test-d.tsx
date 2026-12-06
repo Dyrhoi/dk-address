@@ -87,10 +87,17 @@ export function Checks() {
         onSelect={(selection) => {
           expectTypeOf(selection.details).toEqualTypeOf<AccessAddress>();
         }}
-        onAddressIdChange={(_id, selection) => {
+        onAddressIdChange={(id, selection) => {
+          expectTypeOf(id).toEqualTypeOf<string>();
           expectTypeOf(selection).toEqualTypeOf<Selection<"accessAddress"> | null>();
         }}
       />
+      <AddressInput
+        onAddressIdChange={(id) => expectTypeOf(id).toEqualTypeOf<string>()}
+        addressId="0a3f50a1-919f-32b8-e044-0003ba298018"
+      />
+      {/* @ts-expect-error codes have four digits, as DAR writes them */}
+      <AddressInput municipalityCodes={["101"]} />
     </>
   );
 }

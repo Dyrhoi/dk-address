@@ -97,4 +97,4 @@ Most apps install only `@dk-address/react` or `@dk-address/web`, which bring `co
 | `@dk-address/core`   | Drive your own input with the same behaviour           |
 | `@dk-address/client` | Call KDS yourself, with English types and typed errors |
 
-To import from `core` or `client` in a React app, for example `createClient()` in your tests, add that package to your dependencies too.
+`@dk-address/react` and `@dk-address/web` also export `createClient` and every type they use, so your tests and types need nothing else. Install `@dk-address/client` on its own to call KDS where there's no field, like on a server.

@@ -1,10 +1,6 @@
 import { describe, expect, test } from "vitest";
-import {
-  createClient,
-  normalizeAccessAddress,
-  type AccessAddress,
-  type Address,
-} from "@dk-address/client";
+import { createClient, type AccessAddress, type Address } from "@dk-address/client";
+import { normalizeAccessAddress } from "@dk-address/client/internal";
 import { fixtureFetch } from "@repo/kds-fixtures";
 import { addressFields } from "../src/index.ts";
 

@@ -1,6 +1,12 @@
 import { describe, expect, test } from "vitest";
-import { fixtureFetch, staticFetch } from "@repo/kds-fixtures";
-import { AdressevaelgerError, createClient, isAbortError, sanitizeQuery } from "../src/index.ts";
+import { fixtureFetch, loadFixture, staticFetch } from "@repo/kds-fixtures";
+import {
+  AddressClientError,
+  createClient,
+  isMunicipalityCode,
+  type MunicipalityCode,
+} from "../src/index.ts";
+import { isAbortError, sanitizeQuery } from "../src/internal.ts";
 
 const EMPTY = { status: "ok", beskrivelse: "", fund: [] };
 
@@ -54,7 +60,7 @@ describe("search", () => {
     await client.search("Vesterbrog", {
       kind: "accessAddress",
       limit: 5,
-      municipalityCodes: ["101", 147],
+      municipalityCodes: ["0101", "0147"],
       includeProvisional: true,
     });
     expect(fetch.calls[0]).toBe(
@@ -77,7 +83,18 @@ describe("search", () => {
   test("validates limit and municipality codes before sending", async () => {
     const client = createClient({ fetch: staticFetch(EMPTY) });
     await expect(client.search("a", { limit: 500 })).rejects.toThrow(RangeError);
-    await expect(client.search("a", { municipalityCodes: ["abc"] })).rejects.toThrow(RangeError);
+    const unpadded = ["101"] as unknown as MunicipalityCode[];
+    await expect(client.search("a", { municipalityCodes: unpadded })).rejects.toThrow(RangeError);
+  });
+});
+
+describe("municipality codes", () => {
+  test("knows the municipality codes as DAR writes them", () => {
+    expect(isMunicipalityCode("0101")).toBe(true);
+    expect(isMunicipalityCode("0411")).toBe(true);
+    expect(isMunicipalityCode("101")).toBe(false);
+    expect(isMunicipalityCode(101)).toBe(false);
+    expect(isMunicipalityCode("0100")).toBe(false);
   });
 });
 
@@ -95,10 +112,10 @@ describe("sanitizeQuery", () => {
 });
 
 describe("errors", () => {
-  test("turns plain-text 400s into AdressevaelgerError with the token redacted", async () => {
+  test("turns plain-text 400s into AddressClientError with the token redacted", async () => {
     const client = createClient({ fetch: fixtureFetch("error-token"), token: "short" });
     const error = await client.search("Vesterbrog").catch((e: unknown) => e);
-    expect(error).toBeInstanceOf(AdressevaelgerError);
+    expect(error).toBeInstanceOf(AddressClientError);
     expect(error).toMatchObject({
       reason: "rejected",
       status: 400,
@@ -107,21 +124,22 @@ describe("errors", () => {
     });
   });
 
-  test("reports KDS's message and status", async () => {
-    const fetch = fixtureFetch("error-invalid-uuid");
-    const client = createClient({ fetch });
-    const error = await client.getAddress("not-a-uuid").catch((e: unknown) => e);
-    expect(error).toBeInstanceOf(AdressevaelgerError);
-    expect(error).toMatchObject({
-      status: 400,
-      message: "id skal være en gyldig uuid (not-a-uuid)",
-      url: "https://adressevaelger.dk/adresser/not-a-uuid?token=***",
-    });
-  });
-
   test("returns null for an unknown id", async () => {
     const client = createClient({ fetch: fixtureFetch("error-not-found") });
     expect(await client.getAddress("00000000-0000-0000-0000-000000000000")).toBeNull();
+  });
+
+  test("finds nothing for an id that isn't a UUID, without asking KDS", async () => {
+    // KDS would answer these with a 400 (the fixture), not a 404.
+    const fetch = fixtureFetch("error-invalid-uuid");
+    const client = createClient({ fetch });
+    expect(await client.getAddress("not-a-uuid")).toBeNull();
+    expect(await client.getAccessAddress("")).toBeNull();
+    expect(await client.getStreet("Vesterbrogade")).toBeNull();
+    expect(await client.getAccessAddressUnits("not-a-uuid")).toEqual([]);
+    expect(await client.getStreetAccessAddresses("not-a-uuid")).toEqual([]);
+    expect(await client.getAddresses(["not-a-uuid", ""])).toEqual([]);
+    expect(fetch.calls).toEqual([]);
   });
 
   test("treats a JSON status of fejl as an error", async () => {
@@ -141,7 +159,7 @@ describe("errors", () => {
     };
     const client = createClient({ fetch: offline as unknown as typeof fetch });
     const error = await client.search("Vesterbrog").catch((e: unknown) => e);
-    expect(error).toBeInstanceOf(AdressevaelgerError);
+    expect(error).toBeInstanceOf(AddressClientError);
     expect(error).toMatchObject({ reason: "network", status: null, message: "Failed to fetch" });
     expect((error as Error).cause).toBeInstanceOf(TypeError);
 
@@ -155,12 +173,21 @@ describe("errors", () => {
   });
 
   test("rejects a response it can't read instead of typing it wrong", async () => {
-    const hit = { type: "adresse", id: "x", titel: "Vesterbrogade 28, st. 1, 1620 København V" };
+    const hit = {
+      type: "adresse",
+      id: "0a3f50a1-919f-32b8-e044-0003ba298018",
+      titel: "Vesterbrogade 28, st. 1, 1620 København V",
+    };
     const client = createClient({ fetch: staticFetch({ status: "ok", fund: [hit] }) });
     const error = await client.search("Vesterbrog").catch((e: unknown) => e);
-    expect(error).toBeInstanceOf(AdressevaelgerError);
+    expect(error).toBeInstanceOf(AddressClientError);
     expect(error).toMatchObject({ reason: "invalid-response", status: 200 });
     expect((error as Error).message).toContain("fund[0].husnummerId isn't a string");
+
+    const badId = createClient({
+      fetch: staticFetch({ status: "ok", fund: [{ ...hit, id: 42, husnummerId: "y" }] }),
+    });
+    await expect(badId.search("Vesterbrog")).rejects.toThrow("fund[0].id isn't a string");
 
     const notJson = createClient({ fetch: staticFetch("<html>") });
     await expect(notJson.search("Vesterbrog")).rejects.toMatchObject({
@@ -184,7 +211,6 @@ describe("lookups", () => {
       label: "Vesterbrogade 28, st. 1, 1620 København V",
       floor: "st",
       door: "1",
-      statusCode: "3",
       accessAddressId: "0a3f507b-234e-32b8-e044-0003ba298018",
       houseNumber: "28",
       streetName: "Vesterbrogade",
@@ -196,6 +222,19 @@ describe("lookups", () => {
       position: { x: 723695.38, y: 6175405.25, crs: "EPSG:25832" },
     });
     expect(address?.raw.id_lokalid).toBe("0a3f50a1-919f-32b8-e044-0003ba298018");
+    expect(address?.raw.status).toBe("3");
+  });
+
+  test("rejects a municipality code it doesn't know", async () => {
+    const { body } = loadFixture("address");
+    const changed = JSON.parse(
+      JSON.stringify(body).replaceAll('"kommune":"0101"', '"kommune":"0100"'),
+    );
+    const client = createClient({ fetch: staticFetch(changed) });
+    await expect(client.getAddress("0a3f50a1-919f-32b8-e044-0003ba298018")).rejects.toMatchObject({
+      reason: "invalid-response",
+      message: expect.stringContaining('isn\'t a municipality code: "0100"'),
+    });
   });
 
   test("returns [] when a multi-id lookup knows none of the ids", async () => {
@@ -203,13 +242,14 @@ describe("lookups", () => {
     expect(await client.getAddresses(["00000000-0000-0000-0000-000000000000"])).toEqual([]);
   });
 
-  test("returns multi-id lookups in the requested order", async () => {
+  test("returns multi-id lookups in the requested order, ids in any case", async () => {
     const client = createClient({
       fetch: fixtureFetch("addresses-multi", "access-addresses-multi"),
     });
     const addresses = await client.getAddresses([
       "0a3f50a1-91a0-32b8-e044-0003ba298018",
-      "0a3f50a1-919f-32b8-e044-0003ba298018",
+      "not-a-uuid",
+      " 0A3F50A1-919F-32B8-E044-0003BA298018 ",
     ]);
     expect(addresses.map((a) => a.label)).toEqual([
       "Vesterbrogade 28, st. 2, 1620 København V",
@@ -224,26 +264,26 @@ describe("lookups", () => {
 
   test("lists the units of an access address", async () => {
     const client = createClient({ fetch: fixtureFetch("access-address", "access-address-units") });
-    expect(await client.getAccessAddress("0a3f507b-234e-32b8-e044-0003ba298018")).toMatchObject({
+    const id = "0a3f507b-234e-32b8-e044-0003ba298018";
+    expect(await client.getAccessAddress(id)).toMatchObject({
       label: "Vesterbrogade 28, 1620 København V",
     });
-    const units = await client.getAccessAddressUnits("0a3f507b-234e-32b8-e044-0003ba298018");
+    const units = await client.getAccessAddressUnits(id);
     expect(units).toHaveLength(14);
     expect(units.every((unit) => unit.houseNumber === "28")).toBe(true);
   });
 
   test("reads a street and its access addresses", async () => {
     const client = createClient({ fetch: fixtureFetch("street", "street-house-numbers") });
-    expect(await client.getStreet("60c6e9dd-9655-4d19-8df8-648ad40c1baf")).toMatchObject({
+    const id = "60c6e9dd-9655-4d19-8df8-648ad40c1baf";
+    expect(await client.getStreet(id)).toMatchObject({
       type: "street",
       label: "Vesterbrogade 1620 København V",
       postal: { code: "1620", name: "København V" },
       accessAddressCount: 343,
       geometry: { type: "MultiLineString", crs: "EPSG:25832" },
     });
-    const accessAddresses = await client.getStreetAccessAddresses(
-      "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
-    );
+    const accessAddresses = await client.getStreetAccessAddresses(id);
     expect(accessAddresses.map((a) => a.houseNumber)).toContain("29H");
   });
 });

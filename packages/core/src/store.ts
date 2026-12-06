@@ -1,21 +1,23 @@
 import {
-  AdressevaelgerError,
+  AddressClientError,
   createClient,
-  isAbortError,
-  MAX_LIMIT,
-  MAX_QUERY_LENGTH,
-  normalizeMunicipalityCode,
-  sanitizeQuery,
-  toRequestError,
+  isMunicipalityCode,
   type AccessAddress,
   type AccessAddressSuggestion,
   type Address,
+  type AddressClient,
   type AddressSuggestion,
-  type AdressevaelgerClient,
-  type RequestErrorReason,
+  type MunicipalityCode,
   type SearchKind,
   type Suggestion,
 } from "@dk-address/client";
+import {
+  isAbortError,
+  MAX_LIMIT,
+  MAX_QUERY_LENGTH,
+  sanitizeQuery,
+  toRequestError,
+} from "@dk-address/client/internal";
 import type { AddressFields, AddressFieldValues, AddressStreetField } from "./fields.ts";
 import { matchHouseNumbers, mergeSuggestions } from "./house-numbers.ts";
 import { planSelection, type SlotTemplate } from "./refine.ts";
@@ -59,14 +61,23 @@ export interface LoadedSelection<Kind extends SearchKind = SearchKind> {
   error: null;
 }
 
+/** A pick whose address KDS no longer has, e.g. one removed since the search. */
+export interface NotFoundSelection<Kind extends SearchKind = SearchKind> {
+  /** The suggestion that was picked. */
+  suggestion: SelectedSuggestion<Kind>;
+  status: "not-found";
+  details: null;
+  error: null;
+}
+
 /** A pick whose lookup failed. */
 export interface FailedSelection<Kind extends SearchKind = SearchKind> {
   /** The suggestion that was picked. */
   suggestion: SelectedSuggestion<Kind>;
   status: "error";
   details: null;
-  /** Why: `not-found` when KDS no longer has the address, otherwise the failed request's `reason`. */
-  error: AdressevaelgerError;
+  /** Why the request failed, in its `reason`. */
+  error: AddressClientError;
 }
 
 /**
@@ -76,6 +87,7 @@ export interface FailedSelection<Kind extends SearchKind = SearchKind> {
 export type Selection<Kind extends SearchKind = SearchKind> =
   | LoadingSelection<Kind>
   | LoadedSelection<Kind>
+  | NotFoundSelection<Kind>
   | FailedSelection<Kind>;
 
 /**
@@ -85,8 +97,10 @@ export type Selection<Kind extends SearchKind = SearchKind> =
 export type SelectByIdResult<Kind extends SearchKind = SearchKind> =
   /** The field is filled, and `selection` is its new selection. */
   | { status: "success"; selection: LoadedSelection<Kind>; error: null }
-  /** KDS has no address with the id (`reason` is `not-found`), or the request failed. */
-  | { status: "error"; selection: null; error: AdressevaelgerError }
+  /** KDS has no address with the id, or it isn't a UUID. */
+  | { status: "not-found"; selection: null; error: null }
+  /** The request failed. */
+  | { status: "error"; selection: null; error: AddressClientError }
   /** Something newer took over first: a pick, another id, `clear()` or `destroy()`. */
   | { status: "cancelled"; selection: null; error: null };
 
@@ -109,7 +123,7 @@ export type SearchStatus =
       /** KDS couldn't be reached, or answered with an error. */
       status: "error";
       /** Why the search failed. */
-      error: AdressevaelgerError<RequestErrorReason>;
+      error: AddressClientError;
     };
 
 /** Everything in the state apart from the search's status. */
@@ -155,7 +169,7 @@ export interface AutosuggestBaseOptions<Kind extends SearchKind = SearchKind> {
    * is used from the next search and doesn't search again itself, so it's safe to create inline.
    * @defaultValue `createClient()`
    */
-  client?: AdressevaelgerClient;
+  client?: AddressClient;
   /**
    * `address` leads down to floor and door; `accessAddress` stops at the house number. It decides
    * what a pick finishes on, and so the type of `selection.details`.
@@ -174,10 +188,12 @@ export interface AutosuggestBaseOptions<Kind extends SearchKind = SearchKind> {
    */
   limit?: number;
   /**
-   * Only suggest addresses in these municipalities, e.g. `["0101", "0147"]`. A code that isn't 1
-   * to 4 digits throws a `RangeError` when the options are set.
+   * Only suggest addresses in these municipalities, e.g. `["0101", "0147"]`. Anything else throws
+   * a `RangeError` when the options are set.
+   * @remarks `MunicipalityCode[]`
+   * @fumadocsType `readonly MunicipalityCode[]`
    */
-  municipalityCodes?: readonly (string | number)[];
+  municipalityCodes?: readonly MunicipalityCode[];
   /**
    * Include provisional addresses (DAR's "foreløbige").
    * @defaultValue `false`
@@ -241,7 +257,11 @@ export interface AddressAutosuggest<
   setInput(value: string): void;
   /** Pick a suggestion: refines the text or finishes the search depending on its type. */
   select(suggestion: Suggestion): Promise<void>;
-  /** Fill the field from a stored id: an address id, or an access address id when `kind` is `accessAddress`. */
+  /**
+   * Fill the field from a stored id: an address id, or an access address id when `kind` is
+   * `accessAddress`. It takes the id as a string, as it comes from a form or a URL, and resolves
+   * `not-found` when KDS has no address with it.
+   */
   selectById(id: string): Promise<SelectByIdResult<Kind>>;
   /** Open or close the suggestion list. */
   setOpen(open: boolean): void;
@@ -289,7 +309,12 @@ function checkOptions(options: AutosuggestOptions): void {
   if (limit !== undefined && (!Number.isInteger(limit) || limit < 1 || limit > MAX_LIMIT)) {
     throw new RangeError(`limit must be an integer from 1 to ${MAX_LIMIT}, got ${limit}`);
   }
-  municipalityCodes?.forEach(normalizeMunicipalityCode);
+  const unknown = municipalityCodes?.find((code) => !isMunicipalityCode(code));
+  if (unknown !== undefined) {
+    throw new RangeError(
+      `municipalityCodes takes four-digit codes like "0101", got ${JSON.stringify(unknown)}`,
+    );
+  }
 }
 
 /** Every field of `fields` empty, or with the text it had in `keep`. */
@@ -298,15 +323,6 @@ function emptyFields(
   keep: Record<string, string> = {},
 ): Record<string, string> {
   return Object.fromEntries((fields?.fields ?? []).map(({ name }) => [name, keep[name] ?? ""]));
-}
-
-function notFound(suggestion: { type: SearchKind; id: string }): AdressevaelgerError<"not-found"> {
-  const what = suggestion.type === "address" ? "address" : "access address";
-  return new AdressevaelgerError(`KDS has no ${what} with id ${suggestion.id}`, {
-    reason: "not-found",
-    status: 404,
-    url: null,
-  });
 }
 
 /** The suggestion a looked-up address would have been picked as. */
@@ -352,12 +368,19 @@ export function createAddressAutosuggest<
   // above tie them to the options, so `as` here only drops what the compiler already checked.
   let rawOptions = initialOptions as unknown as AutosuggestOptions;
   checkOptions(rawOptions);
-  let defaultClient: AdressevaelgerClient | undefined;
+  let defaultClient: AddressClient | undefined;
   const client = () => rawOptions.client ?? (defaultClient ??= createClient());
   const kind = (): SearchKind => rawOptions.kind ?? "address";
   const definition = () => rawOptions.fields;
   /** The field the input stands for, when there are fields. */
   const searchField = () => (rawOptions.fields ? rawOptions.searchField : undefined);
+
+  /** The address or access address with a stored `id`, or `null` when KDS has none. */
+  function lookUp(id: string, signal: AbortSignal): Promise<SelectedDetails | null> {
+    return kind() === "address"
+      ? client().getAddress(id, { signal })
+      : client().getAccessAddress(id, { signal });
+  }
 
   let state: AutosuggestState = { ...initialState, fields: emptyFields(rawOptions.fields) };
   let picked: Picked | null = null;
@@ -542,11 +565,9 @@ export function createAddressAutosuggest<
     detailsController = controller;
     const isCurrent = () =>
       !controller.signal.aborted && state.selection?.suggestion === suggestion;
-    const fail = (error: AdressevaelgerError) =>
-      setState({
-        selection: { suggestion, status: "error", details: null, error },
-        expanded: state.expanded || definition() !== undefined,
-      });
+    // Either way, show the fields, so the address can be typed by hand.
+    const fail = (selection: NotFoundSelection | FailedSelection) =>
+      setState({ selection, expanded: state.expanded || definition() !== undefined });
     try {
       const { signal } = controller;
       const details =
@@ -555,7 +576,7 @@ export function createAddressAutosuggest<
           : await client().getAccessAddress(suggestion.id, { signal });
       if (!isCurrent()) return;
       if (!details) {
-        fail(notFound(suggestion));
+        fail({ suggestion, status: "not-found", details: null, error: null });
         return;
       }
       const selection: LoadedSelection = { suggestion, status: "success", details, error: null };
@@ -564,7 +585,7 @@ export function createAddressAutosuggest<
       rawOptions.onSelect?.(selection);
     } catch (error) {
       if (!isCurrent() || isAbortError(error)) return;
-      fail(toRequestError(error));
+      fail({ suggestion, status: "error", details: null, error: toRequestError(error) });
     }
   }
 
@@ -640,17 +661,13 @@ export function createAddressAutosuggest<
         slot: null,
         selection: state.selection?.status === "loading" ? null : state.selection,
       });
-      const lookingFor = { type: kind(), id };
       try {
-        const details =
-          lookingFor.type === "address"
-            ? await client().getAddress(id, { signal })
-            : await client().getAccessAddress(id, { signal });
+        const details = await lookUp(id, signal);
         if (signal.aborted) return { status: "cancelled", selection: null, error: null };
         if (!details) {
           // Like a pick that can't be found: show the fields, so the address can be typed by hand.
           setState({ expanded: state.expanded || definition() !== undefined });
-          return { status: "error", selection: null, error: notFound(lookingFor) };
+          return { status: "not-found", selection: null, error: null };
         }
         const selection: LoadedSelection = {
           suggestion: suggestionOf(details),

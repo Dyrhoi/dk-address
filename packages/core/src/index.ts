@@ -11,6 +11,7 @@ export {
   type FieldOptions,
   type LoadedSelection,
   type LoadingSelection,
+  type NotFoundSelection,
   type SearchStatus,
   type SelectByIdResult,
   type SelectedDetails,
@@ -26,7 +27,5 @@ export {
   type AddressPart,
   type AddressStreetField,
 } from "./fields.ts";
-export { matchHouseNumbers, mergeSuggestions } from "./house-numbers.ts";
-export { planSelection, type SelectionPlan, type SlotKind, type SlotTemplate } from "./refine.ts";
-export { readSlot, type Slot } from "./slot.ts";
-export { suggestionKey } from "@dk-address/client";
+export type { SlotKind } from "./refine.ts";
+export type { Slot } from "./slot.ts";

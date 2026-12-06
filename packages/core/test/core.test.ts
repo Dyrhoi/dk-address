@@ -2,21 +2,18 @@ import { describe, expect, test } from "vitest";
 import {
   createClient,
   type AccessAddressSuggestion,
+  type AddressClient,
   type AddressSuggestion,
-  type AdressevaelgerClient,
+  type MunicipalityCode,
   type SearchKind,
   type StreetSuggestion,
   type Suggestion,
 } from "@dk-address/client";
 import { fixtureFetch, sleep, type FakeFetch, type FixtureName } from "@repo/kds-fixtures";
-import {
-  createAddressAutosuggest,
-  matchHouseNumbers,
-  mergeSuggestions,
-  planSelection,
-  readSlot,
-  type Selection,
-} from "../src/index.ts";
+import { matchHouseNumbers, mergeSuggestions } from "../src/house-numbers.ts";
+import { createAddressAutosuggest, type Selection } from "../src/index.ts";
+import { planSelection } from "../src/refine.ts";
+import { readSlot } from "../src/slot.ts";
 
 const vesterbrogade: StreetSuggestion = {
   type: "street",
@@ -329,7 +326,7 @@ describe("createAddressAutosuggest", () => {
     const pending = new Map<string, (results: Suggestion[]) => void>();
     const client = {
       search: (text: string) => new Promise<Suggestion[]>((resolve) => pending.set(text, resolve)),
-    } as unknown as AdressevaelgerClient;
+    } as unknown as AddressClient;
     const store = createAddressAutosuggest({ client, debounceMs: 0 });
     const label = (text: string): Suggestion[] => [
       { type: "streetName", label: text, streetName: text },
@@ -351,7 +348,7 @@ describe("createAddressAutosuggest", () => {
         searched.push(text);
         return [];
       },
-    } as unknown as AdressevaelgerClient;
+    } as unknown as AddressClient;
     const store = createAddressAutosuggest({ client, debounceMs: 30 });
     store.setInput("V");
     store.setInput("Ve");
@@ -407,15 +404,15 @@ describe("createAddressAutosuggest", () => {
     expect(store.getState().value).toBe("Vesterbrogade 28, st. 1, 1620 København V");
   });
 
-  test("a pick whose lookup fails says why", async () => {
+  test("a pick whose address is gone, or whose lookup fails, says so", async () => {
     const notFound = createAddressAutosuggest({
       client: createClient({ fetch: fixtureFetch("error-not-found") }),
     });
     await notFound.select({ ...st1, id: "00000000-0000-0000-0000-000000000000" });
     expect(notFound.getState().selection).toMatchObject({
-      status: "error",
+      status: "not-found",
       details: null,
-      error: { name: "AdressevaelgerError", reason: "not-found", status: 404 },
+      error: null,
     });
 
     const offline = createAddressAutosuggest({
@@ -444,7 +441,8 @@ describe("createAddressAutosuggest", () => {
 
   test("throws for options KDS wouldn't take when they're set, not on the next search", () => {
     expect(() => createAddressAutosuggest({ limit: 0 })).toThrow(RangeError);
-    expect(() => createAddressAutosuggest({ municipalityCodes: ["abc"] })).toThrow(RangeError);
+    const unpadded = ["101"] as unknown as MunicipalityCode[];
+    expect(() => createAddressAutosuggest({ municipalityCodes: unpadded })).toThrow(RangeError);
     const store = createAddressAutosuggest();
     expect(() => store.setOptions({ limit: 201 })).toThrow(RangeError);
   });
@@ -468,7 +466,7 @@ describe("createAddressAutosuggest", () => {
   describe("a search or lookup cut short", () => {
     test("a final pick settles a search that's still out, and keeps the list to reopen", async () => {
       const answers: ((results: Suggestion[]) => void)[] = [];
-      const client: AdressevaelgerClient = {
+      const client: AddressClient = {
         ...createClient({ fetch: fixtureFetch("address") }),
         search: () => new Promise<Suggestion[]>((resolve) => answers.push(resolve)),
       };
@@ -497,9 +495,10 @@ describe("createAddressAutosuggest", () => {
       // This one's search is still waiting for the debounce.
       store.setInput("Vesterbrogade 28, st");
 
-      expect(await store.selectById("00000000-0000-0000-0000-000000000000")).toMatchObject({
-        status: "error",
-        error: { reason: "not-found" },
+      expect(await store.selectById("00000000-0000-0000-0000-000000000000")).toEqual({
+        status: "not-found",
+        selection: null,
+        error: null,
       });
       await sleep(60);
       expect(store.getState()).toMatchObject({
@@ -509,6 +508,13 @@ describe("createAddressAutosuggest", () => {
         open: false,
       });
       expect(fetch.calls.filter((url) => url.includes("/soeg"))).toHaveLength(1);
+    });
+
+    test("a stored id that isn't a UUID is not found, without a request", async () => {
+      const fetch = fixtureFetch();
+      const store = createAddressAutosuggest({ client: createClient({ fetch }) });
+      expect(await store.selectById("Vesterbrogade 28")).toMatchObject({ status: "not-found" });
+      expect(fetch.calls).toEqual([]);
     });
 
     test("a prefill replaces a pick whose details are still loading", async () => {

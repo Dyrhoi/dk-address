@@ -1,27 +1,12 @@
 export {
   createClient,
-  DEFAULT_BASE_URL,
-  DEFAULT_TOKEN,
-  MAX_LIMIT,
-  type AdressevaelgerClient,
+  type AddressClient,
   type ClientOptions,
   type RequestOptions,
   type SearchOptions,
 } from "./client.ts";
-export {
-  AdressevaelgerError,
-  isAbortError,
-  toRequestError,
-  type AdressevaelgerErrorReason,
-  type RequestErrorReason,
-} from "./errors.ts";
-export {
-  normalizeAccessAddress,
-  normalizeAddress,
-  normalizeStreet,
-  normalizeSuggestion,
-  suggestionKey,
-} from "./normalize.ts";
-export { MAX_QUERY_LENGTH, normalizeMunicipalityCode, sanitizeQuery } from "./query.ts";
+export { AddressClientError, type AddressClientErrorReason } from "./errors.ts";
+export { isMunicipalityCode, type MunicipalityCode } from "./municipalities.ts";
+export { suggestionKey } from "./normalize.ts";
 export type * from "./raw.ts";
 export type * from "./types.ts";

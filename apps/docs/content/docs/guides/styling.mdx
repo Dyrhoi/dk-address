@@ -150,16 +150,16 @@ The form around the field, with the id, validation and prefilling from a saved i
 
 ## 6. Test your wrapper
 
-Give it a `client` from `@dk-address/client` with a fake `fetch`, so tests never call KDS:
+Give it a `client` with a fake `fetch`, so tests never call KDS:
 
 ```tsx
-import { createClient } from "@dk-address/client";
+import { createClient } from "@dk-address/react";
 
 const client = createClient({ fetch: fakeFetch });
 
 <AddressField label="Leveringsadresse" client={client} debounceMs={0} />;
 ```
 
-Record a few real KDS responses once (the [Client reference](/docs/reference/client#adressevaelgerclient) lists the endpoints), and have `fakeFetch` return them by URL. The tests stay fast and don't change when KDS' data does.
+Record a few real KDS responses once (the [Client reference](/docs/reference/client#addressclient) lists the endpoints), and have `fakeFetch` return them by URL. The tests stay fast and don't change when KDS' data does.
 
 Run the tests in a real browser, with Playwright or Vitest browser mode, rather than a DOM emulation like jsdom. Caret placement, focus and the popup depend on real input events and layout, which an emulation only approximates. Find the field by its role and name (`combobox`, "Leveringsadresse"), as a screen reader would.

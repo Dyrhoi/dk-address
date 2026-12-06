@@ -26,7 +26,7 @@ description: The types in @dk-address/core, the address field's behaviour withou
 
 ## AutosuggestOptions
 
-`AutosuggestOptions` is typed by `kind` and `fields`: `onSelect` gets an `Address` by default and an `AccessAddress` with `kind: "accessAddress"`, and `searchField` only comes with `fields`. A `limit` that isn't an integer from 1 to 200, or a municipality code that isn't 1 to 4 digits, throws a `RangeError` when the options are set.
+`AutosuggestOptions` is typed by `kind` and `fields`: `onSelect` gets an `Address` by default and an `AccessAddress` with `kind: "accessAddress"`, and `searchField` only comes with `fields`. A `limit` that isn't an integer from 1 to 200, or a code in `municipalityCodes` that isn't a [`MunicipalityCode`](/docs/reference/client#municipalitycode), throws a `RangeError` when the options are set.
 
 <auto-type-table path="../../../../../packages/core/src/store.ts" type="AutosuggestOptions" />
 
@@ -40,13 +40,13 @@ description: The types in @dk-address/core, the address field's behaviour withou
 
 ## Selection
 
-`Selection` says by its `status` which fields it has: `"loading"` while the details are looked up, `"success"` with `details`, and `"error"` with `error`. The other two are `null`.
+`Selection` says by its `status` which fields it has: `"loading"` while the details are looked up, `"success"` with `details`, `"not-found"` when KDS no longer has the address, and `"error"` with `error` when the lookup failed. The other fields are `null`.
 
 <auto-type-table path="../../../../../packages/core/src/store.ts" type="Selection" />
 
 ## SelectByIdResult
 
-`SelectByIdResult` is `"success"` with the `selection`, `"error"` with the `error` (`reason: "not-found"` when KDS doesn't know the id), or `"cancelled"` when another pick, edit or `selectById()` came first.
+`SelectByIdResult` is `"success"` with the `selection`, `"not-found"` when KDS has no address with the id (without a request when it isn't a UUID), `"error"` with the `error` when the lookup failed, or `"cancelled"` when another pick, edit or `selectById()` came first.
 
 <auto-type-table path="../../../../../packages/core/src/store.ts" type="SelectByIdResult" />
 

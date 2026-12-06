@@ -5,8 +5,7 @@ import type {
   AccessAddress,
   AccessAddressSuggestion,
   Address,
-  AdressevaelgerError,
-  RequestErrorReason,
+  AddressClientError,
 } from "@dk-address/client";
 import {
   addressFields,
@@ -94,14 +93,17 @@ if (selection.status === "success") {
   expectTypeOf(selection.error).toEqualTypeOf<null>();
 } else if (selection.status === "error") {
   expectTypeOf(selection.details).toEqualTypeOf<null>();
-  expectTypeOf(selection.error).toEqualTypeOf<AdressevaelgerError>();
+  expectTypeOf(selection.error).toEqualTypeOf<AddressClientError>();
+} else if (selection.status === "not-found") {
+  expectTypeOf(selection.details).toEqualTypeOf<null>();
+  expectTypeOf(selection.error).toEqualTypeOf<null>();
 }
 expectTypeOf(selection.details).toEqualTypeOf<SelectedDetails<"address"> | null>();
 
-// The search's error is set exactly when its status is `error`, and is never `not-found`.
+// The search's error is set exactly when its status is `error`.
 const state = plain.getState();
 if (state.status === "error") {
-  expectTypeOf(state.error).toEqualTypeOf<AdressevaelgerError<RequestErrorReason>>();
+  expectTypeOf(state.error).toEqualTypeOf<AddressClientError>();
 } else {
   expectTypeOf(state.error).toEqualTypeOf<null>();
 }
@@ -109,5 +111,7 @@ if (state.status === "error") {
 // selectById says what happened instead of `null`.
 void plain.selectById("id").then((result) => {
   if (result.status === "success") expectTypeOf(result.selection.details).toEqualTypeOf<Address>();
-  if (result.status === "error") expectTypeOf(result.error).toEqualTypeOf<AdressevaelgerError>();
+  if (result.status === "error") expectTypeOf(result.error).toEqualTypeOf<AddressClientError>();
+  if (result.status === "not-found") expectTypeOf(result.selection).toEqualTypeOf<null>();
+  expectTypeOf(result.status).toEqualTypeOf<"success" | "not-found" | "error" | "cancelled">();
 });

@@ -98,7 +98,7 @@ By default the field leads people down to a floor and door. With `kind="accessAd
 
 ## Narrow the search
 
-`municipality-codes` limits suggestions to some municipalities, as a comma-separated list of codes like `0101` for Copenhagen. `limit` caps the suggestions per search at a number from 1 to 200; KDS' default is 100. `include-provisional` adds provisional addresses (DAR's _foreløbige_).
+`municipality-codes` limits suggestions to some municipalities, as a comma-separated list of four-digit codes like `0101` for Copenhagen, as DAR writes them. The field throws a `RangeError` for a code it doesn't know, like `101`. `limit` caps the suggestions per search at a number from 1 to 200; KDS' default is 100. `include-provisional` adds provisional addresses (DAR's _foreløbige_).
 
 ```html
 <dk-address municipality-codes="0101,0147" limit="20">…</dk-address>
@@ -315,7 +315,7 @@ Each attribute has a property of the same name in camelCase, like `field.municip
     "municipality-codes": {
       type: "string",
       description:
-        "Only suggest addresses in these municipalities, comma-separated, like `0101,0147`.",
+        "Only suggest addresses in these municipalities: four-digit codes, comma-separated, like `0101,0147`.",
     },
     limit: {
       type: "number",
@@ -377,7 +377,7 @@ Each attribute has a property of the same name in camelCase, like `field.municip
 <TypeTable
   type={{
     client: {
-      type: "AdressevaelgerClient",
+      type: "AddressClient",
       description:
         "The client that calls KDS. Set your own, made with `createClient`, for a proxy, a custom `fetch` or tests.",
       default: "createClient()",
@@ -400,7 +400,7 @@ Each attribute has a property of the same name in camelCase, like `field.municip
     "selectById(id)": {
       type: "(id: string) => Promise<SelectByIdResult>",
       description:
-        'Fill the field from a saved id without opening the list or taking focus. Resolves with `status: "success"` and the `selection`, `status: "error"` and the `error`, or `status: "cancelled"` when another pick or edit came first.',
+        'Fill the field from a saved id without opening the list or taking focus. Resolves with `status: "success"` and the `selection`, `status: "not-found"` for an unknown id, `status: "error"` and the `error`, or `status: "cancelled"` when another pick or edit came first.',
     },
     "clear()": { type: "() => void", description: "Empty the field and drop the pick." },
   }}
@@ -467,4 +467,4 @@ Each attribute has a property of the same name in camelCase, like `field.municip
 
 ### Types
 
-With npm, the types come with the package: `DkAddressElement`, `AddressSelectEvent`, `AddressIdChangeEvent`, `StateChangeEvent`, `Selection`, `LoadedSelection`, `SelectByIdResult` and `AutosuggestState`. `document.querySelector("dk-address")` is typed as a `DkAddressElement`, and `addEventListener("addressselect", …)` knows the event's detail.
+With npm, the types come with the package: `DkAddressElement` and its `DkAddressElementEventMap`, the events `AddressSelectEvent`, `AddressIdChangeEvent` and `StateChangeEvent`, and every type they refer to, like `Selection` and `AutosuggestState`. `document.querySelector("dk-address")` is typed as a `DkAddressElement`, and its `addEventListener` knows each event's detail. `addressselect` and `addressidchange` bubble, so they're typed on every element, like a `form` around the field.

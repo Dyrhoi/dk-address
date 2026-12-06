@@ -1,3 +1,4 @@
+import { isMunicipalityCode, type MunicipalityCode } from "./municipalities.ts";
 import type { RawAdresse, RawHusnummer, RawNavngivenvejpostnummer } from "./raw.ts";
 import type {
   AccessAddress,
@@ -7,14 +8,13 @@ import type {
   Street,
   StreetGeometry,
   Suggestion,
-  Validity,
 } from "./types.ts";
 
 // KDS' responses are checked here, field by field, before they become our types: a response that
 // has changed shape is an error, never a value typed wrong. Only what we read is checked; `raw`
 // stays KDS' object as it came (ADR-0005, ADR-0006).
 
-/** A response without the shape the client reads. The client turns it into an `AdressevaelgerError`. */
+/** A response without the shape the client reads. The client turns it into an `AddressClientError`. */
 export class ShapeError extends Error {
   override readonly name = "ShapeError";
 }
@@ -58,6 +58,14 @@ function number(value: unknown, path: string): number {
     throw new ShapeError(`${path} isn't a number`);
   }
   return value;
+}
+
+function municipalityCode(value: unknown, path: string): MunicipalityCode | null {
+  const code = optionalString(value, path);
+  if (code !== null && !isMunicipalityCode(code)) {
+    throw new ShapeError(`${path} isn't a municipality code: ${JSON.stringify(code)}`);
+  }
+  return code;
 }
 
 const crs = "EPSG:25832";
@@ -121,15 +129,6 @@ export function normalizeSearchResponse(body: unknown): Suggestion[] {
   return hits.flatMap((hit, index) => normalizeSuggestion(hit, `fund[${index}]`) ?? []);
 }
 
-function validity(raw: Json, path: string): Validity {
-  return {
-    validFrom: optionalString(raw.virkningfra, `${path}.virkningfra`),
-    validTo: optionalString(raw.virkningtil, `${path}.virkningtil`),
-    registeredFrom: optionalString(raw.registreringfra, `${path}.registreringfra`),
-    registeredTo: optionalString(raw.registreringtil, `${path}.registreringtil`),
-  };
-}
-
 function position(raw: Json, path: string): Position | null {
   const point = optionalObject(raw.adgangspunkt, `${path}.adgangspunkt`);
   const at = `${path}.adgangspunkt.koordinater`;
@@ -155,7 +154,7 @@ function place(raw: Json, path: string): Place {
       name: string(postnummer.navn, at("postnummer.navn")),
     },
     municipalityCode: kommunedel
-      ? optionalString(kommunedel.kommune, at("navngivenvejkommunedel.kommune"))
+      ? municipalityCode(kommunedel.kommune, at("navngivenvejkommunedel.kommune"))
       : null,
     roadCode: kommunedel
       ? optionalString(kommunedel.vejkode, at("navngivenvejkommunedel.vejkode"))
@@ -176,8 +175,6 @@ export function normalizeAccessAddress(raw: unknown, path = "husnummer"): Access
     id: string(husnummer.id_lokalid, `${path}.id_lokalid`),
     label: string(husnummer.adgangsadressebetegnelse, `${path}.adgangsadressebetegnelse`),
     ...place(husnummer, path),
-    statusCode: string(husnummer.status, `${path}.status`),
-    ...validity(husnummer, path),
     raw: husnummer as unknown as RawHusnummer,
   };
 }
@@ -198,8 +195,6 @@ export function normalizeAddress(raw: unknown, path = "adresse"): Address {
     door: optionalString(adresse.doerbetegnelse, at("doerbetegnelse")),
     ...rest,
     accessAddressId: string(husnummer.id_lokalid, at("husnummer.id_lokalid")),
-    statusCode: string(adresse.status, at("status")),
-    ...validity(adresse, path),
     raw: adresse as unknown as RawAdresse,
   };
 }

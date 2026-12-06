@@ -1,6 +1,8 @@
 import {
+  isMunicipalityCode,
   suggestionKey,
-  type AdressevaelgerClient,
+  type AddressClient,
+  type MunicipalityCode,
   type SearchKind,
   type Suggestion,
 } from "@dk-address/client";
@@ -23,8 +25,12 @@ import { createParts, wrappedButton, wrappedChild } from "@ui-sdk/web";
 export interface DkAddressElement extends HTMLElement {
   /** `address` leads down to floor and door; `accessAddress` stops at the house number. */
   kind: SearchKind | null;
-  /** Only suggest addresses in these municipalities, like `["0101", "0147"]`. */
-  municipalityCodes: string[] | null;
+  /**
+   * Only suggest addresses in these municipalities, like `["0101", "0147"]`. Reading it gives the
+   * attribute's codes as written; the field throws a `RangeError` for one it doesn't know.
+   */
+  get municipalityCodes(): string[] | null;
+  set municipalityCodes(codes: readonly MunicipalityCode[] | null);
   /** The most suggestions per search, from 1 to 200. */
   limit: number | null;
   /** Delay in milliseconds before searching while typing. */
@@ -55,7 +61,7 @@ export interface DkAddressElement extends HTMLElement {
   /** Arrow keys wrap from the last suggestion to the first. */
   loop: boolean;
   /** The client that calls KDS. Set your own for a custom `fetch`, a proxy or tests. */
-  client: AdressevaelgerClient | undefined;
+  client: AddressClient | undefined;
   /** The text in the input. */
   readonly value: string;
   /** The pick, with its details once looked up (`status`), or `null` before a pick and after the text is edited. */
@@ -69,6 +75,26 @@ export interface DkAddressElement extends HTMLElement {
   selectById(id: string): Promise<SelectByIdResult>;
   /** Empty the field and drop the pick. */
   clear(): void;
+  addEventListener<Type extends keyof DkAddressElementEventMap>(
+    type: Type,
+    listener: (this: DkAddressElement, event: DkAddressElementEventMap[Type]) => unknown,
+    options?: boolean | AddEventListenerOptions,
+  ): void;
+  addEventListener(
+    type: string,
+    listener: EventListenerOrEventListenerObject,
+    options?: boolean | AddEventListenerOptions,
+  ): void;
+  removeEventListener<Type extends keyof DkAddressElementEventMap>(
+    type: Type,
+    listener: (this: DkAddressElement, event: DkAddressElementEventMap[Type]) => unknown,
+    options?: boolean | EventListenerOptions,
+  ): void;
+  removeEventListener(
+    type: string,
+    listener: EventListenerOrEventListenerObject,
+    options?: boolean | EventListenerOptions,
+  ): void;
 }
 
 /** `addressselect` on `<dk-address>`: a whole address was picked and its details looked up. */
@@ -77,16 +103,29 @@ export type AddressSelectEvent = CustomEvent<LoadedSelection>;
 /** `statechange` on `<dk-address>`: the field's state changed. It doesn't bubble. */
 export type StateChangeEvent = CustomEvent<AutosuggestState>;
 
-/** `addressidchange` on `<dk-address>`: `addressId` changed, to `value`. It bubbles. */
-export type AddressIdChangeEvent = CustomEvent<{ value: string; selection: Selection | null }>;
+/**
+ * `addressidchange` on `<dk-address>`: `addressId` changed, to `value`: the picked address's id,
+ * or `""`. It bubbles.
+ */
+export type AddressIdChangeEvent = CustomEvent<{
+  value: string;
+  selection: Selection | null;
+}>;
+
+/** The events of `<dk-address>`, by name, for its `addEventListener`. */
+export interface DkAddressElementEventMap extends HTMLElementEventMap {
+  addressselect: AddressSelectEvent;
+  statechange: StateChangeEvent;
+  addressidchange: AddressIdChangeEvent;
+}
 
 declare global {
   interface HTMLElementTagNameMap {
     "dk-address": DkAddressElement;
   }
+  // Only the events that bubble, which a form or other element around the field hears too.
   interface HTMLElementEventMap {
     addressselect: AddressSelectEvent;
-    statechange: StateChangeEvent;
     addressidchange: AddressIdChangeEvent;
   }
 }
@@ -172,11 +211,24 @@ function isListShown(state: AutosuggestState): boolean {
   return state.open && state.status !== "idle";
 }
 
+/** The `municipality-codes` attribute's codes. Throws a `RangeError`, as the store would, for one it doesn't know. */
+function municipalityCodesOf(el: DkAddressElement): MunicipalityCode[] | undefined {
+  const codes = el.municipalityCodes ?? [];
+  const known = codes.filter(isMunicipalityCode);
+  if (known.length !== codes.length) {
+    const unknown = codes.filter((code) => !isMunicipalityCode(code));
+    throw new RangeError(
+      `municipality-codes takes four-digit codes like "0101", got "${unknown.join(",")}"`,
+    );
+  }
+  return known.length ? known : undefined;
+}
+
 function optionsOf(el: DkAddressElement): AutosuggestOptions {
   return {
     client: el.client,
     kind: el.kind === "accessAddress" ? "accessAddress" : "address",
-    municipalityCodes: el.municipalityCodes?.length ? el.municipalityCodes : undefined,
+    municipalityCodes: municipalityCodesOf(el),
     limit: el.limit ?? undefined,
     debounceMs: el.debounceMs ?? undefined,
     includeProvisional: el.includeProvisional,

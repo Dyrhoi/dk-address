@@ -38,15 +38,14 @@ export function useAutosuggestStore<Kind extends SearchKind, Fields extends Addr
     store.setOptions({ onSelect });
   }, [store, onSelect]);
 
-  const municipalityKey = municipalityCodes?.join(",") ?? "";
-  // An inline `fields` definition is a new object every render; the store ignores an equal one.
+  // Inline `fields` and `municipalityCodes` are new every render; the store ignores equal ones.
   useEffect(() => {
     store.setOptions({
       client,
       kind,
       debounceMs,
       limit,
-      municipalityCodes: municipalityKey ? municipalityKey.split(",") : undefined,
+      municipalityCodes: municipalityCodes?.length ? municipalityCodes : undefined,
       includeProvisional,
       houseNumberPrefix,
       ...(fields ? { fields, searchField } : { fields: undefined }),
@@ -57,7 +56,7 @@ export function useAutosuggestStore<Kind extends SearchKind, Fields extends Addr
     kind,
     debounceMs,
     limit,
-    municipalityKey,
+    municipalityCodes,
     includeProvisional,
     houseNumberPrefix,
     fields,

@@ -1,4 +1,4 @@
-import { AdressevaelgerError, isAbortError } from "./errors.ts";
+import { AddressClientError, isAbortError } from "./errors.ts";
 import {
   list,
   normalizeAccessAddress,
@@ -8,7 +8,9 @@ import {
   object,
   ShapeError,
 } from "./normalize.ts";
-import { normalizeMunicipalityCode, sanitizeQuery } from "./query.ts";
+import { parseUuid } from "./ids.ts";
+import { isMunicipalityCode, type MunicipalityCode } from "./municipalities.ts";
+import { sanitizeQuery } from "./query.ts";
 import type { AccessAddress, Address, SearchKind, Street, Suggestion } from "./types.ts";
 
 /** KDS asks everyone to use this token until user management launches (expected around 2027). */
@@ -66,8 +68,12 @@ export interface SearchOptions extends RequestOptions {
    * @defaultValue `100`, KDS's own default
    */
   limit?: number;
-  /** Limit results to these municipalities, e.g. `["0101", "0147"]`. `101` is padded to `"0101"`. */
-  municipalityCodes?: readonly (string | number)[];
+  /**
+   * Limit results to these municipalities, e.g. `["0101", "0147"]`.
+   * @remarks `MunicipalityCode[]`
+   * @fumadocsType `readonly MunicipalityCode[]`
+   */
+  municipalityCodes?: readonly MunicipalityCode[];
   /**
    * Include provisional (foreløbige) addresses.
    * @defaultValue `false`
@@ -76,11 +82,11 @@ export interface SearchOptions extends RequestOptions {
 }
 
 /**
- * Calls KDS Adressevælger. Every method rejects with an `AdressevaelgerError` when the request
+ * Calls KDS Adressevælger. Every method rejects with an `AddressClientError` when the request
  * fails (`reason` is `network`, `rejected` or `invalid-response`), or with an `AbortError` when
  * its `signal` aborts. A client of your own should do the same.
  */
-export interface AdressevaelgerClient {
+export interface AddressClient {
   /**
    * Free-text phonetic search on `/adresser/soeg`, or `/husnumre/soeg` for `kind: "accessAddress"`.
    * The text is cleaned first: characters other than letters, digits, spaces and `.,'-` become
@@ -89,25 +95,41 @@ export interface AdressevaelgerClient {
    * municipality code KDS wouldn't take.
    */
   search(text: string, options?: SearchOptions): Promise<Suggestion[]>;
-  /** One address from `/adresser/{id}`. `null` when KDS has no address with this id. */
+  /**
+   * One address from `/adresser/{id}`. `null` when KDS has no address with this id, and without
+   * a request when it isn't a UUID.
+   */
   getAddress(id: string, options?: RequestOptions): Promise<Address | null>;
-  /** Several addresses from `/adresser?id_lokalids=`, in the order of `ids`. Unknown ids are left out. */
+  /**
+   * Several addresses from `/adresser?id_lokalids=`, in the order of `ids`. Unknown ids and ones
+   * that aren't UUIDs are left out.
+   */
   getAddresses(ids: readonly string[], options?: RequestOptions): Promise<Address[]>;
-  /** One access address from `/husnumre/{id}`. `null` when KDS has no access address with this id. */
+  /**
+   * One access address from `/husnumre/{id}`. `null` when KDS has no access address with this id,
+   * and without a request when it isn't a UUID.
+   */
   getAccessAddress(id: string, options?: RequestOptions): Promise<AccessAddress | null>;
-  /** Several access addresses from `/husnumre?id_lokalids=`, in the order of `ids`. Unknown ids are left out. */
+  /**
+   * Several access addresses from `/husnumre?id_lokalids=`, in the order of `ids`. Unknown ids and
+   * ones that aren't UUIDs are left out.
+   */
   getAccessAddresses(ids: readonly string[], options?: RequestOptions): Promise<AccessAddress[]>;
-  /** Every address (floor and door) of one access address, from `/husnumre/{id}/adresser`. */
+  /**
+   * Every address (floor and door) of one access address, from `/husnumre/{id}/adresser`. `[]`
+   * for an unknown id.
+   */
   getAccessAddressUnits(id: string, options?: RequestOptions): Promise<Address[]>;
   /**
    * A road within one postal area, from `/navngivenvejpostnumre/{id}`. KDS doesn't document this
-   * endpoint, but its own component uses it.
+   * endpoint, but its own component uses it. `null` for an unknown id.
    */
   getStreet(id: string, options?: RequestOptions): Promise<Street | null>;
   /**
    * Every access address on a road within one postal area, from
    * `/navngivenvejpostnumre/{id}/husnumre`. KDS doesn't document this endpoint; the address field
    * uses it to match house numbers by prefix, and falls back to KDS's own matches when it fails.
+   * `[]` for an unknown id.
    */
   getStreetAccessAddresses(id: string, options?: RequestOptions): Promise<AccessAddress[]>;
 }
@@ -116,7 +138,7 @@ type Query = [key: string, value: string][];
 
 /**
  * A typed client for KDS Adressevælger. Works in browsers and on servers. Failed requests reject
- * with an `AdressevaelgerError`.
+ * with an `AddressClientError`; a lookup that finds nothing resolves `null` or `[]`.
  *
  * ```ts
  * const kds = createClient();
@@ -124,7 +146,7 @@ type Query = [key: string, value: string][];
  * const address = await kds.getAddress("0a3f50a1-919f-32b8-e044-0003ba298018");
  * ```
  */
-export function createClient(options: ClientOptions = {}): AdressevaelgerClient {
+export function createClient(options: ClientOptions = {}): AddressClient {
   const token = options.token ?? DEFAULT_TOKEN;
   const baseUrl = (options.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
   const fetchImpl = options.fetch ?? ((input, init) => globalThis.fetch(input, init));
@@ -150,7 +172,7 @@ export function createClient(options: ClientOptions = {}): AdressevaelgerClient 
       text = await response.text();
     } catch (error) {
       if (isAbortError(error)) throw error;
-      throw new AdressevaelgerError(messageOf(error), {
+      throw new AddressClientError(messageOf(error), {
         reason: "network",
         status: null,
         url,
@@ -159,7 +181,7 @@ export function createClient(options: ClientOptions = {}): AdressevaelgerClient 
     }
     const { status } = response;
     if (!response.ok) {
-      throw new AdressevaelgerError(text.trim() || response.statusText || `HTTP ${status}`, {
+      throw new AddressClientError(text.trim() || response.statusText || `HTTP ${status}`, {
         reason: "rejected",
         status,
         url,
@@ -169,7 +191,7 @@ export function createClient(options: ClientOptions = {}): AdressevaelgerClient 
     try {
       body = JSON.parse(text);
     } catch {
-      throw new AdressevaelgerError(`Expected JSON from KDS, got: ${text.slice(0, 200)}`, {
+      throw new AddressClientError(`Expected JSON from KDS, got: ${text.slice(0, 200)}`, {
         reason: "invalid-response",
         status,
         url,
@@ -177,7 +199,7 @@ export function createClient(options: ClientOptions = {}): AdressevaelgerClient 
     }
     if (typeof body === "object" && body !== null && "status" in body && body.status === "fejl") {
       const description = "beskrivelse" in body ? body.beskrivelse : undefined;
-      throw new AdressevaelgerError(
+      throw new AddressClientError(
         typeof description === "string" ? description : "KDS returned an error",
         { reason: "rejected", status, url },
       );
@@ -186,7 +208,7 @@ export function createClient(options: ClientOptions = {}): AdressevaelgerClient 
       return read(body);
     } catch (error) {
       if (!(error instanceof ShapeError)) throw error;
-      throw new AdressevaelgerError(
+      throw new AddressClientError(
         `KDS answered in a shape the client can't read: ${error.message}`,
         {
           reason: "invalid-response",
@@ -196,6 +218,11 @@ export function createClient(options: ClientOptions = {}): AdressevaelgerClient 
         },
       );
     }
+  }
+
+  /** `ids` as KDS writes them, leaving out any that aren't UUIDs. */
+  function uuids(ids: readonly string[]): string[] {
+    return ids.flatMap((id) => parseUuid(id) ?? []);
   }
 
   function orderByIds<T extends { id: string }>(items: T[], ids: readonly string[]): T[] {
@@ -216,10 +243,12 @@ export function createClient(options: ClientOptions = {}): AdressevaelgerClient 
         query.push(["maksimum", String(limit)]);
       }
       if (searchOptions.municipalityCodes?.length) {
-        query.push([
-          "kommunekode",
-          searchOptions.municipalityCodes.map(normalizeMunicipalityCode).join(","),
-        ]);
+        const codes = searchOptions.municipalityCodes;
+        const unknown = codes.find((code) => !isMunicipalityCode(code));
+        if (unknown !== undefined) {
+          throw new RangeError(`Not a municipality code: ${JSON.stringify(unknown)}`);
+        }
+        query.push(["kommunekode", codes.join(",")]);
       }
       if (searchOptions.includeProvisional) query.push(["medtagforeloebige", "true"]);
       const collection = (searchOptions.kind ?? "address") === "address" ? "adresser" : "husnumre";
@@ -233,13 +262,15 @@ export function createClient(options: ClientOptions = {}): AdressevaelgerClient 
     },
 
     async getAddress(id, { signal } = {}) {
-      const path = `adresser/${encodeURIComponent(id)}`;
-      return request(path, [], signal, one("adresse", normalizeAddress));
+      const uuid = parseUuid(id);
+      if (!uuid) return null;
+      return request(`adresser/${uuid}`, [], signal, one("adresse", normalizeAddress));
     },
 
     async getAddresses(ids, { signal } = {}) {
-      if (ids.length === 0) return [];
-      const query: Query = [["id_lokalids", ids.join(",")]];
+      const wanted = uuids(ids);
+      if (wanted.length === 0) return [];
+      const query: Query = [["id_lokalids", wanted.join(",")]];
       const addresses = await request(
         "adresser",
         query,
@@ -247,34 +278,42 @@ export function createClient(options: ClientOptions = {}): AdressevaelgerClient 
         many("adresser", normalizeAddress),
       );
       // KDS answers 404 when it knows none of the ids.
-      return orderByIds(addresses ?? [], ids);
+      return orderByIds(addresses ?? [], wanted);
     },
 
     async getAccessAddress(id, { signal } = {}) {
-      const path = `husnumre/${encodeURIComponent(id)}`;
-      return request(path, [], signal, one("husnummer", normalizeAccessAddress));
+      const uuid = parseUuid(id);
+      if (!uuid) return null;
+      return request(`husnumre/${uuid}`, [], signal, one("husnummer", normalizeAccessAddress));
     },
 
     async getAccessAddresses(ids, { signal } = {}) {
-      if (ids.length === 0) return [];
-      const query: Query = [["id_lokalids", ids.join(",")]];
+      const wanted = uuids(ids);
+      if (wanted.length === 0) return [];
+      const query: Query = [["id_lokalids", wanted.join(",")]];
       const read = many("husnumre", normalizeAccessAddress);
-      return orderByIds((await request("husnumre", query, signal, read)) ?? [], ids);
+      return orderByIds((await request("husnumre", query, signal, read)) ?? [], wanted);
     },
 
     async getAccessAddressUnits(id, { signal } = {}) {
-      const path = `husnumre/${encodeURIComponent(id)}/adresser`;
-      return (await request(path, [], signal, many("adresser", normalizeAddress))) ?? [];
+      const uuid = parseUuid(id);
+      if (!uuid) return [];
+      const read = many("adresser", normalizeAddress);
+      return (await request(`husnumre/${uuid}/adresser`, [], signal, read)) ?? [];
     },
 
     async getStreet(id, { signal } = {}) {
-      const path = `navngivenvejpostnumre/${encodeURIComponent(id)}`;
-      return request(path, [], signal, one("navngivenvejpostnummer", normalizeStreet));
+      const uuid = parseUuid(id);
+      if (!uuid) return null;
+      const read = one("navngivenvejpostnummer", normalizeStreet);
+      return request(`navngivenvejpostnumre/${uuid}`, [], signal, read);
     },
 
     async getStreetAccessAddresses(id, { signal } = {}) {
-      const path = `navngivenvejpostnumre/${encodeURIComponent(id)}/husnumre`;
-      return (await request(path, [], signal, many("husnumre", normalizeAccessAddress))) ?? [];
+      const uuid = parseUuid(id);
+      if (!uuid) return [];
+      const read = many("husnumre", normalizeAccessAddress);
+      return (await request(`navngivenvejpostnumre/${uuid}/husnumre`, [], signal, read)) ?? [];
     },
   };
 }

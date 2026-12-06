@@ -95,10 +95,10 @@ The fields are the way forward when the search can't help:
 
 - **No connection**: if the search fails, the fields show, and what was typed stays in the street field.
 - **The lookup fails**: if the picked address can't be fetched, the fields show empty, and the search input keeps the whole address so it can be corrected.
-- **A prefill fails**: when `selectById(id)` can't fetch the address, or KDS has no address with that id, it resolves with `status: "error"` and the fields show.
+- **A prefill fails**: when `selectById(id)` can't fetch the address, it resolves with `status: "error"`, and when KDS has no address with that id, with `status: "not-found"`. Either way the fields show.
 - **The address doesn't exist yet**: KDS only finds a new address the day after it's registered. Give people a button that calls `expand()`, so they can type it themselves.
 
-Show a message when it happens. `state.status === "error"` means the search failed, and `state.selection?.status === "error"` means the lookup failed. Read both with [`useAddressInput()`](/docs/reference/hooks#useaddressinput).
+Show a message when it happens. `state.status === "error"` means the search failed, `state.selection?.status === "error"` means the lookup failed, and `"not-found"` that KDS no longer has the picked address. Read both with [`useAddressInput()`](/docs/reference/hooks#useaddressinput).
 
 ## When the fields are edited
 

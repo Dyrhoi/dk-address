@@ -10,21 +10,22 @@ references:
     icon: kds
 ---
 
-| Export                                          | What it is                                                                 |
-| ----------------------------------------------- | -------------------------------------------------------------------------- |
-| [`createClient`](#createclient)                 | Creates a client for KDS' search and lookup endpoints                      |
-| [`ClientOptions`](#clientoptions)               | The client's options: token, `fetch` and base URL                          |
-| [`AdressevaelgerClient`](#adressevaelgerclient) | The client's methods: `search` and the lookups by id                       |
-| [`SearchOptions`](#searchoptions)               | The options a search takes                                                 |
-| [`suggestionKey`](#suggestionkey)               | A stable key for a suggestion, since two of the five types have no id      |
-| [`Suggestion`](#suggestion)                     | What a search returns, one of five types                                   |
-| [`Address`](#address)                           | A whole address, down to floor and door                                    |
-| [`AccessAddress`](#accessaddress)               | A house number, or entrance                                                |
-| [`Place`](#place)                               | What an `Address` and an `AccessAddress` share: street, postcode, position |
-| [`Street`](#street)                             | A street in one postcode                                                   |
-| [`PostalArea`](#postalarea)                     | A postcode and its name                                                    |
-| [`Position`](#position)                         | A point in ETRS89 / UTM zone 32N                                           |
-| [`AdressevaelgerError`](#adressevaelgererror)   | What a failed call throws, with the `reason`                               |
+| Export                                      | What it is                                                                 |
+| ------------------------------------------- | -------------------------------------------------------------------------- |
+| [`createClient`](#createclient)             | Creates a client for KDS' search and lookup endpoints                      |
+| [`ClientOptions`](#clientoptions)           | The client's options: token, `fetch` and base URL                          |
+| [`AddressClient`](#addressclient)           | The client's methods: `search` and the lookups by id                       |
+| [`SearchOptions`](#searchoptions)           | The options a search takes                                                 |
+| [`MunicipalityCode`](#municipalitycode)     | A municipality's four-digit code, like `"0101"`                            |
+| [`suggestionKey`](#suggestionkey)           | A stable key for a suggestion, since two of the five types have no id      |
+| [`Suggestion`](#suggestion)                 | What a search returns, one of five types                                   |
+| [`Address`](#address)                       | A whole address, down to floor and door                                    |
+| [`AccessAddress`](#accessaddress)           | A house number, or entrance                                                |
+| [`Place`](#place)                           | What an `Address` and an `AccessAddress` share: street, postcode, position |
+| [`Street`](#street)                         | A street in one postcode                                                   |
+| [`PostalArea`](#postalarea)                 | A postcode and its name                                                    |
+| [`Position`](#position)                     | A point in ETRS89 / UTM zone 32N                                           |
+| [`AddressClientError`](#addressclienterror) | What a failed call throws, with the `reason`                               |
 
 ## createClient
 
@@ -37,13 +38,22 @@ references:
 
 <auto-type-table path="../../../../../packages/client/src/client.ts" name="ClientOptions" />
 
-## AdressevaelgerClient
+## AddressClient
 
-<auto-type-table path="../../../../../packages/client/src/client.ts" name="AdressevaelgerClient" />
+<auto-type-table path="../../../../../packages/client/src/client.ts" name="AddressClient" />
 
 ## SearchOptions
 
 <auto-type-table path="../../../../../packages/client/src/client.ts" name="SearchOptions" />
+
+## MunicipalityCode
+
+`MunicipalityCode` is one of the 99 four-digit codes KDS answers with, as DAR writes them: `"0101"` for Copenhagen, `"0751"` for Aarhus, and `"0411"` for Christiansø, which belongs to no municipality. `municipalityCodes` takes only these, and `Place.municipalityCode` is one of them.
+
+<auto-type-table
+  path="../../../../../packages/client/src/municipalities.ts"
+  type="Pick<typeof import('./municipalities.ts'), 'isMunicipalityCode'>"
+/>
 
 ## suggestionKey
 
@@ -104,9 +114,9 @@ references:
 
 <auto-type-table path="../../../../../packages/client/src/types.ts" name="Position" />
 
-## AdressevaelgerError
+## AddressClientError
 
 <auto-type-table
   path="../../../../../packages/client/src/errors.ts"
-  type="Pick<AdressevaelgerError, 'name' | 'reason' | 'message' | 'status' | 'url'>"
+  type="Pick<AddressClientError, 'name' | 'reason' | 'message' | 'status' | 'url'>"
 />

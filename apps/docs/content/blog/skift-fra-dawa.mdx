@@ -146,7 +146,7 @@ export function EditAddress({ savedId }: { savedId: string }) {
 
 Bruger du et formularbibliotek, binder du id'et med `addressId` og `onAddressIdChange` i stedet. [Use it in a form](/docs/guides/forms#with-a-form-library) viser hvordan.
 
-På serveren slår du et gemt id op med `@dk-address/client`. `getAddress` giver `null`, hvis KDS ikke kender id'et:
+På serveren slår du et gemt id op med `@dk-address/client`. `getAddress` giver `null`, hvis KDS ikke kender id'et, eller hvis det slet ikke er et UUID:
 
 ```ts
 import { createClient } from "@dk-address/client";

@@ -1,3 +1,4 @@
+import type { MunicipalityCode } from "./municipalities.ts";
 import type { RawAdresse, RawHusnummer, RawNavngivenvejpostnummer } from "./raw.ts";
 
 /**
@@ -41,7 +42,7 @@ export interface StreetNameNumberSuggestion {
 export interface StreetSuggestion {
   /** Tells the types apart. */
   type: "street";
-  /** The road's id within its postal area. Matches `Street.id` and `Place.streetId`. */
+  /** The road's id within its postal area, for `getStreet`. Matches `Street.id` and `Place.streetId`. */
   id: string;
   /** The text to show, e.g. `Vesterbrogade 1620 København V`. */
   label: string;
@@ -89,18 +90,6 @@ export type Suggestion =
 
 export type SuggestionType = Suggestion["type"];
 
-/** Start and end of an object's current version, as registered in DAR. */
-export interface Validity {
-  /** When this version took effect, as an ISO date-time. */
-  validFrom: string | null;
-  /** When this version stopped being in effect, or `null` while it is. */
-  validTo: string | null;
-  /** When DAR registered this version. */
-  registeredFrom: string | null;
-  /** When DAR registered its end, or `null` while it's current. */
-  registeredTo: string | null;
-}
-
 /** A point in ETRS89 / UTM zone 32N, the only coordinate system KDS returns. */
 export interface Position {
   /** Easting in metres. */
@@ -124,8 +113,12 @@ export interface Place {
   supplementaryTownName: string | null;
   /** The postal code and its name. */
   postal: PostalArea;
-  /** 4-digit municipality code, e.g. `"0101"`. */
-  municipalityCode: string | null;
+  /**
+   * The municipality's code, e.g. `"0101"`.
+   * @remarks `MunicipalityCode | null`
+   * @fumadocsType `MunicipalityCode | null`
+   */
+  municipalityCode: MunicipalityCode | null;
   /** 4-digit road code within the municipality. */
   roadCode: string | null;
   /** Id of the road within its postal area. Matches `Street.id` and `StreetSuggestion.id`. */
@@ -137,21 +130,19 @@ export interface Place {
 }
 
 /** A house number / entrance (DAR "husnummer", also called "adgangsadresse"). */
-export interface AccessAddress extends Place, Validity {
+export interface AccessAddress extends Place {
   /** Tells the types apart. */
   type: "accessAddress";
   /** DAR's id for the access address, for `getAccessAddress`. */
   id: string;
   /** e.g. `Vesterbrogade 28, 1620 København V` */
   label: string;
-  /** DAR status code, e.g. `"3"`. KDS does not document the values. */
-  statusCode: string;
   /** KDS's object, as it came. */
   raw: RawHusnummer;
 }
 
 /** A full address down to floor and door (DAR "adresse"). */
-export interface Address extends Place, Validity {
+export interface Address extends Place {
   /** Tells the types apart. */
   type: "address";
   /** DAR's id for the address. Store it to look the address up again, or to fill the field with `selectById`. */
@@ -164,8 +155,6 @@ export interface Address extends Place, Validity {
   door: string | null;
   /** The id of the access address (house number) the address belongs to, for `getAccessAddress`. */
   accessAddressId: string;
-  /** DAR status code, e.g. `"3"`. KDS does not document the values. */
-  statusCode: string;
   /** KDS's object, as it came. The access address is in `raw.husnummer`. */
   raw: RawAdresse;
 }
@@ -181,7 +170,7 @@ export interface StreetGeometry {
 export interface Street {
   /** Tells the types apart. */
   type: "street";
-  /** Matches `StreetSuggestion.id` and `Place.streetId`. */
+  /** The road's id within its postal area. Matches `StreetSuggestion.id` and `Place.streetId`. */
   id: string;
   /** e.g. `Vesterbrogade 1620 København V` */
   label: string;

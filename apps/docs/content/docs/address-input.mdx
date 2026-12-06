@@ -147,7 +147,7 @@ The parts of the state you'll use most:
 | `state.status`      | `"idle"`, `"loading"`, `"success"` or `"error"` for the search, with the reason in `state.error` |
 | `state.selection`   | The picked address, with its own `status` and `details`, or `null`                               |
 
-`useAddressInput()` also returns `selectById(id)`, which fills the field from a saved id, and `clear()`. `selectById()` resolves with `status: "success"` and the `selection`, `status: "error"` and the `error` (with `reason: "not-found"` for an id KDS doesn't know), or `status: "cancelled"` when another pick or edit came first. Outside `AddressInput`, it throws.
+`useAddressInput()` also returns `selectById(id)`, which fills the field from a saved id, and `clear()`. `selectById()` resolves with `status: "success"` and the `selection`, `status: "not-found"` for an id KDS doesn't know, `status: "error"` and the `error` when the lookup failed, or `status: "cancelled"` when another pick or edit came first. Outside `AddressInput`, it throws.
 
 ### Type the state by the field's options
 
