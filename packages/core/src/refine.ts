@@ -1,4 +1,4 @@
-import type { SearchKind, Suggestion } from "@dk-address/client";
+import type { Place, SearchKind, Suggestion } from "@dk-address/client";
 
 /** What the empty gap at the caret is waiting for. */
 export type SlotKind = "houseNumber" | "unit";
@@ -76,4 +76,18 @@ export function planSelection(suggestion: Suggestion, kind: SearchKind): Selecti
     case "address":
       return complete(suggestion.label);
   }
+}
+
+/**
+ * The house-number gap around a picked address's house number, as in
+ * `Vesterbrogade |28|, st. 1, 1620 København V`. Editing the number then matches the street's
+ * house numbers by prefix, as after a street pick, where KDS would only match whole numbers.
+ * `null` when `value` doesn't start with the street and house number.
+ */
+export function pickedHouseNumber(value: string, place: Place): SlotTemplate | null {
+  const before = `${place.streetName} `;
+  const rest = value.slice(before.length + place.houseNumber.length);
+  if (!place.streetId || !value.startsWith(before + place.houseNumber)) return null;
+  if (rest !== "" && !rest.startsWith(",")) return null;
+  return { before, after: rest, kind: "houseNumber", streetId: place.streetId };
 }

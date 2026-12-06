@@ -33,6 +33,8 @@ While someone types in a gap, `state.slot` describes it: what's missing (`houseN
 
 KDS only matches whole house numbers, so `Vesterbrogade 2, 1620` finds nothing on the way to `28`. Once a street is picked, the field fetches the street's house numbers once (about 20 KB) and matches them by prefix as people type, after KDS' own results. Turn it off with `houseNumberPrefix: false`. If the house numbers can't be fetched, the field shows KDS' own matches only.
 
+A finished pick leaves a gap around its house number too. Change `28` to `2` in `Vesterbrogade 28, st. 1, 1620 København V`, and the field lists the street's house numbers from `2A` again, where KDS alone would find nothing.
+
 Floors and doors match by prefix in KDS itself: `st` finds the ground-floor flats, and `2. t` finds `2. tv` and `2. th`.
 
 ## When the field is finished

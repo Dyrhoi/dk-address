@@ -19,7 +19,7 @@ When a search returns something unexpected, it's usually down to how KDS Adresse
 
 ## How the text matches
 
-- **House numbers must match whole.** `Vesterbrogade 2 1620` returns nothing: the street has `2A` to `2Z` and `20` to `29H`, but no `2`. The field matches by prefix once a street is picked; see [Filling a gap](/docs/how-it-works#filling-a-gap).
+- **House numbers must match whole.** `Vesterbrogade 2 1620` returns nothing: the street has `2A` to `2Z` and `20` to `29H`, but no `2`. The field matches by prefix once a street is picked, and when the house number of a picked address is edited; see [Filling a gap](/docs/how-it-works#filling-a-gap).
 - **The house number has to come before the postcode.** `Vesterbrogade 1620 28` returns the street's house numbers from 1A, as if the 28 weren't there. After a street is picked, the field leaves the gap for the house number right after the street name.
 - **Floors and doors match by prefix.** `28, st,` returns the five ground-floor flats, and `28, 2. t,` returns `2. tv` and `2. th`.
 - **The phonetic search is modest.** `Sanct Keld` finds Sankt Kjelds Plads, but `vesterbrougade` finds nothing.

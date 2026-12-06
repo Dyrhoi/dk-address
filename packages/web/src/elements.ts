@@ -37,7 +37,10 @@ export interface DkAddressElement extends HTMLElement {
   debounceMs: number | null;
   /** Include provisional addresses (DAR's "foreløbige"). */
   includeProvisional: boolean;
-  /** Match house numbers by prefix after a street is picked. On unless set to `false`. */
+  /**
+   * Match house numbers by prefix after a street is picked, or once a picked address's house
+   * number is edited. On unless set to `false`.
+   */
   houseNumberPrefix: boolean;
   /** The id of a saved address, filled in when the field connects and when its form resets. */
   defaultAddressId: string | null;

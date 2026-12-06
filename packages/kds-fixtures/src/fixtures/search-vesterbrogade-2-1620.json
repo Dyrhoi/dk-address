@@ -1,0 +1,9 @@
+{
+  "url": "https://adressevaelger.dk/adresser/soeg?tekst=Vesterbrogade%202%2C%201620&token=adressevaelger123",
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "beskrivelse": "",
+    "fund": []
+  }
+}

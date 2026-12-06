@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import {
   createClient,
   type AccessAddressSuggestion,
+  type Place,
   type AddressClient,
   type AddressSuggestion,
   type MunicipalityCode,
@@ -12,7 +13,7 @@ import {
 import { fixtureFetch, sleep, type FakeFetch, type FixtureName } from "@repo/kds-fixtures";
 import { matchHouseNumbers, mergeSuggestions } from "../src/house-numbers.ts";
 import { createAddressAutosuggest, type Selection } from "../src/index.ts";
-import { planSelection } from "../src/refine.ts";
+import { pickedHouseNumber, planSelection } from "../src/refine.ts";
 import { readSlot } from "../src/slot.ts";
 
 const vesterbrogade: StreetSuggestion = {
@@ -187,6 +188,41 @@ describe("readSlot", () => {
   });
 });
 
+describe("pickedHouseNumber", () => {
+  const place: Place = {
+    streetName: "Vesterbrogade",
+    houseNumber: "28",
+    supplementaryTownName: null,
+    postal: { code: "1620", name: "København V" },
+    municipalityCode: "0101",
+    roadCode: "8040",
+    streetId: vesterbrogade.id,
+    namedRoadId: null,
+    position: null,
+  };
+
+  test("leaves a house-number gap around the picked number, tied to its street", () => {
+    const template = pickedHouseNumber(st1.label, place)!;
+    expect(template).toEqual({
+      before: "Vesterbrogade ",
+      after: ", st. 1, 1620 København V",
+      kind: "houseNumber",
+      streetId: vesterbrogade.id,
+    });
+    expect(readSlot("Vesterbrogade 2, st. 1, 1620 København V", template)).toMatchObject({
+      text: "2",
+    });
+    // A search field holding only the street and house number.
+    expect(pickedHouseNumber("Vesterbrogade 28", place)).toMatchObject({ after: "" });
+  });
+
+  test("leaves none when the text doesn't start with the street and house number", () => {
+    expect(pickedHouseNumber("Vesterbrogade", place)).toBeNull();
+    expect(pickedHouseNumber("Vesterbrogade 28A, 1620 København V", place)).toBeNull();
+    expect(pickedHouseNumber(st1.label, { ...place, streetId: null })).toBeNull();
+  });
+});
+
 describe("house-number prefix", () => {
   test("matches the street's house numbers by prefix in natural order", async () => {
     const client = createClient({ fetch: fixtureFetch("street-house-numbers") });
@@ -307,6 +343,25 @@ describe("createAddressAutosuggest", () => {
     expect(selections).toHaveLength(1);
     expect(fetch.calls.filter((url) => url.includes("/navngivenvejpostnumre/"))).toHaveLength(1);
   });
+
+  test.each(["pick", "prefill"] as const)(
+    "editing the house number after a %s matches the street's house numbers by prefix again",
+    async (how) => {
+      const fetch = fixtureFetch("address", "street-house-numbers", "search-vesterbrogade-2-st-1");
+      const store = createAddressAutosuggest({ client: createClient({ fetch }), debounceMs: 0 });
+      const state = () => store.getState();
+      if (how === "pick") await store.select(st1);
+      else await store.selectById(st1.id);
+      expect(state()).toMatchObject({ value: st1.label, selection: { status: "success" } });
+
+      // KDS finds nothing for "2": the street has 2A to 2Z and 20 to 29H, but no plain 2.
+      store.setInput("Vesterbrogade 2, st. 1, 1620 København V");
+      expect(state()).toMatchObject({ selection: null, slot: { kind: "houseNumber", text: "2" } });
+      await waitFor(() => state().status === "success" && state().suggestions.length === 34);
+      expect(state().suggestions[0]).toMatchObject({ type: "accessAddress", houseNumber: "2A" });
+      expect(fetch.calls.filter((url) => url.includes("/navngivenvejpostnumre/"))).toHaveLength(1);
+    },
+  );
 
   test("finishes on a house number when searching access addresses", async () => {
     const fetch = fixtureFetch("access-address");
