@@ -1,25 +1,24 @@
-import { AddressInput, type Selection } from "@dk-address/react";
+import { AddressInput, type Address } from "@dk-address/react";
 import { useState } from "react";
 
-function summary(details: NonNullable<Selection["details"]>) {
-  const accessAddress = details.type === "address" ? details.accessAddress : details;
+function summary(address: Address) {
   return {
-    id: details.id,
-    label: details.label,
-    floor: details.type === "address" ? details.floor : undefined,
-    door: details.type === "address" ? details.door : undefined,
-    postalCode: accessAddress.postalCode.code,
-    municipalityCode: accessAddress.municipalityCode,
-    position: accessAddress.position,
+    id: address.id,
+    label: address.label,
+    floor: address.floor,
+    door: address.door,
+    postalCode: address.postal.code,
+    municipalityCode: address.municipalityCode,
+    position: address.position,
   };
 }
 
 export function QuickstartDemo() {
-  const [selection, setSelection] = useState<Selection | null>(null);
+  const [address, setAddress] = useState<Address | null>(null);
 
   return (
     <div className="not-prose flex flex-col gap-3">
-      <AddressInput onSelect={setSelection}>
+      <AddressInput onSelect={(selection) => setAddress(selection.details)}>
         <div className="flex flex-col gap-1">
           <AddressInput.Label className="text-sm font-medium">Adresse</AddressInput.Label>
           <AddressInput.Input
@@ -41,9 +40,9 @@ export function QuickstartDemo() {
           </AddressInput.List>
         </AddressInput.Popup>
       </AddressInput>
-      {selection?.details && (
+      {address && (
         <pre className="overflow-auto rounded-lg border bg-fd-muted p-3 text-xs">
-          {JSON.stringify(summary(selection.details), null, 2)}
+          {JSON.stringify(summary(address), null, 2)}
         </pre>
       )}
     </div>

@@ -1,17 +1,14 @@
-import { AdressevaelgerError } from "./errors.ts";
+import { AdressevaelgerError, isAbortError } from "./errors.ts";
 import {
+  list,
   normalizeAccessAddress,
   normalizeAddress,
+  normalizeSearchResponse,
   normalizeStreet,
-  normalizeSuggestion,
+  object,
+  ShapeError,
 } from "./normalize.ts";
 import { normalizeMunicipalityCode, sanitizeQuery } from "./query.ts";
-import type {
-  RawAdresse,
-  RawHusnummer,
-  RawNavngivenvejpostnummer,
-  RawSearchResponse,
-} from "./raw.ts";
 import type { AccessAddress, Address, SearchKind, Street, Suggestion } from "./types.ts";
 
 /** KDS asks everyone to use this token until user management launches (expected around 2027). */
@@ -43,6 +40,21 @@ export interface RequestOptions {
   signal?: AbortSignal;
 }
 
+/** Read the field `key` of a response with `read`. */
+function one<T>(key: string, read: (raw: unknown, path: string) => T) {
+  return (body: unknown) => read(object(body, "response")[key], key);
+}
+
+/** Read each item of the list `key` of a response with `read`. */
+function many<T>(key: string, read: (raw: unknown, path: string) => T) {
+  return (body: unknown) =>
+    list(object(body, "response")[key], key).map((item, index) => read(item, `${key}[${index}]`));
+}
+
+function messageOf(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
 export interface SearchOptions extends RequestOptions {
   /**
    * `address` searches full addresses down to floor and door; `accessAddress` stops at house numbers.
@@ -63,12 +75,18 @@ export interface SearchOptions extends RequestOptions {
   includeProvisional?: boolean;
 }
 
+/**
+ * Calls KDS Adressevælger. Every method rejects with an `AdressevaelgerError` when the request
+ * fails (`reason` is `network`, `rejected` or `invalid-response`), or with an `AbortError` when
+ * its `signal` aborts. A client of your own should do the same.
+ */
 export interface AdressevaelgerClient {
   /**
    * Free-text phonetic search on `/adresser/soeg`, or `/husnumre/soeg` for `kind: "accessAddress"`.
    * The text is cleaned first: characters other than letters, digits, spaces and `.,'-` become
    * spaces (KDS answers nothing for `&` or HTML), and it's cut to KDS's 73 characters. Returns
-   * `[]` without a request when nothing is left.
+   * `[]` without a request when nothing is left. Rejects with a `RangeError` for a `limit` or
+   * municipality code KDS wouldn't take.
    */
   search(text: string, options?: SearchOptions): Promise<Suggestion[]>;
   /** One address from `/adresser/{id}`. `null` when KDS has no address with this id. */
@@ -111,47 +129,73 @@ export function createClient(options: ClientOptions = {}): AdressevaelgerClient 
   const baseUrl = (options.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
   const fetchImpl = options.fetch ?? ((input, init) => globalThis.fetch(input, init));
 
+  /**
+   * Call KDS and read its answer with `read`. `null` for a 404, which is how KDS says it has
+   * nothing with an id.
+   */
   async function request<T>(
     path: string,
     query: Query,
     signal: AbortSignal | undefined,
+    read: (body: unknown) => T,
   ): Promise<T | null> {
     const withToken: Query = [...query, ["token", token]];
     const params = withToken.map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join("&");
     const url = `${baseUrl}/${path}?${params}`;
-    const response = await fetchImpl(url, { signal, headers: { accept: "application/json" } });
-    if (response.status === 404) return null;
-    const text = await response.text();
+    let response: Response;
+    let text: string;
+    try {
+      response = await fetchImpl(url, { signal, headers: { accept: "application/json" } });
+      if (response.status === 404) return null;
+      text = await response.text();
+    } catch (error) {
+      if (isAbortError(error)) throw error;
+      throw new AdressevaelgerError(messageOf(error), {
+        reason: "network",
+        status: null,
+        url,
+        cause: error,
+      });
+    }
+    const { status } = response;
     if (!response.ok) {
-      throw new AdressevaelgerError(
-        text.trim() || response.statusText || `HTTP ${response.status}`,
-        {
-          status: response.status,
-          url,
-        },
-      );
+      throw new AdressevaelgerError(text.trim() || response.statusText || `HTTP ${status}`, {
+        reason: "rejected",
+        status,
+        url,
+      });
     }
     let body: unknown;
     try {
       body = JSON.parse(text);
     } catch {
       throw new AdressevaelgerError(`Expected JSON from KDS, got: ${text.slice(0, 200)}`, {
-        status: response.status,
+        reason: "invalid-response",
+        status,
         url,
       });
     }
-    const status = (body as { status?: unknown }).status;
-    if (status === "fejl") {
-      const description = (body as { beskrivelse?: unknown }).beskrivelse;
+    if (typeof body === "object" && body !== null && "status" in body && body.status === "fejl") {
+      const description = "beskrivelse" in body ? body.beskrivelse : undefined;
       throw new AdressevaelgerError(
         typeof description === "string" ? description : "KDS returned an error",
+        { reason: "rejected", status, url },
+      );
+    }
+    try {
+      return read(body);
+    } catch (error) {
+      if (!(error instanceof ShapeError)) throw error;
+      throw new AdressevaelgerError(
+        `KDS answered in a shape the client can't read: ${error.message}`,
         {
-          status: response.status,
+          reason: "invalid-response",
+          status,
           url,
+          cause: error,
         },
       );
     }
-    return body as T;
   }
 
   function orderByIds<T extends { id: string }>(items: T[], ids: readonly string[]): T[] {
@@ -179,77 +223,58 @@ export function createClient(options: ClientOptions = {}): AdressevaelgerClient 
       }
       if (searchOptions.includeProvisional) query.push(["medtagforeloebige", "true"]);
       const collection = (searchOptions.kind ?? "address") === "address" ? "adresser" : "husnumre";
-      const body = await request<RawSearchResponse>(
+      const suggestions = await request(
         `${collection}/soeg`,
         query,
         searchOptions.signal,
+        normalizeSearchResponse,
       );
-      return (body?.fund ?? []).flatMap((hit) => normalizeSuggestion(hit) ?? []);
+      return suggestions ?? [];
     },
 
-    async getAddress(id, requestOptions = {}) {
-      const body = await request<{ adresse: RawAdresse }>(
-        `adresser/${encodeURIComponent(id)}`,
-        [],
-        requestOptions.signal,
-      );
-      return body ? normalizeAddress(body.adresse) : null;
+    async getAddress(id, { signal } = {}) {
+      const path = `adresser/${encodeURIComponent(id)}`;
+      return request(path, [], signal, one("adresse", normalizeAddress));
     },
 
-    async getAddresses(ids, requestOptions = {}) {
+    async getAddresses(ids, { signal } = {}) {
       if (ids.length === 0) return [];
-      const body = await request<{ adresser: RawAdresse[] }>(
+      const query: Query = [["id_lokalids", ids.join(",")]];
+      const addresses = await request(
         "adresser",
-        [["id_lokalids", ids.join(",")]],
-        requestOptions.signal,
+        query,
+        signal,
+        many("adresser", normalizeAddress),
       );
-      return orderByIds((body?.adresser ?? []).map(normalizeAddress), ids);
+      // KDS answers 404 when it knows none of the ids.
+      return orderByIds(addresses ?? [], ids);
     },
 
-    async getAccessAddress(id, requestOptions = {}) {
-      const body = await request<{ husnummer: RawHusnummer }>(
-        `husnumre/${encodeURIComponent(id)}`,
-        [],
-        requestOptions.signal,
-      );
-      return body ? normalizeAccessAddress(body.husnummer) : null;
+    async getAccessAddress(id, { signal } = {}) {
+      const path = `husnumre/${encodeURIComponent(id)}`;
+      return request(path, [], signal, one("husnummer", normalizeAccessAddress));
     },
 
-    async getAccessAddresses(ids, requestOptions = {}) {
+    async getAccessAddresses(ids, { signal } = {}) {
       if (ids.length === 0) return [];
-      const body = await request<{ husnumre: RawHusnummer[] }>(
-        "husnumre",
-        [["id_lokalids", ids.join(",")]],
-        requestOptions.signal,
-      );
-      return orderByIds((body?.husnumre ?? []).map(normalizeAccessAddress), ids);
+      const query: Query = [["id_lokalids", ids.join(",")]];
+      const read = many("husnumre", normalizeAccessAddress);
+      return orderByIds((await request("husnumre", query, signal, read)) ?? [], ids);
     },
 
-    async getAccessAddressUnits(id, requestOptions = {}) {
-      const body = await request<{ adresser: RawAdresse[] }>(
-        `husnumre/${encodeURIComponent(id)}/adresser`,
-        [],
-        requestOptions.signal,
-      );
-      return (body?.adresser ?? []).map(normalizeAddress);
+    async getAccessAddressUnits(id, { signal } = {}) {
+      const path = `husnumre/${encodeURIComponent(id)}/adresser`;
+      return (await request(path, [], signal, many("adresser", normalizeAddress))) ?? [];
     },
 
-    async getStreet(id, requestOptions = {}) {
-      const body = await request<{ navngivenvejpostnummer: RawNavngivenvejpostnummer }>(
-        `navngivenvejpostnumre/${encodeURIComponent(id)}`,
-        [],
-        requestOptions.signal,
-      );
-      return body ? normalizeStreet(body.navngivenvejpostnummer) : null;
+    async getStreet(id, { signal } = {}) {
+      const path = `navngivenvejpostnumre/${encodeURIComponent(id)}`;
+      return request(path, [], signal, one("navngivenvejpostnummer", normalizeStreet));
     },
 
-    async getStreetAccessAddresses(id, requestOptions = {}) {
-      const body = await request<{ husnumre: RawHusnummer[] }>(
-        `navngivenvejpostnumre/${encodeURIComponent(id)}/husnumre`,
-        [],
-        requestOptions.signal,
-      );
-      return (body?.husnumre ?? []).map(normalizeAccessAddress);
+    async getStreetAccessAddresses(id, { signal } = {}) {
+      const path = `navngivenvejpostnumre/${encodeURIComponent(id)}/husnumre`;
+      return (await request(path, [], signal, many("husnumre", normalizeAccessAddress))) ?? [];
     },
   };
 }

@@ -4,6 +4,7 @@ import {
   type AccessAddressSuggestion,
   type AddressSuggestion,
   type AdressevaelgerClient,
+  type SearchKind,
   type StreetSuggestion,
   type Suggestion,
 } from "@dk-address/client";
@@ -22,8 +23,7 @@ const vesterbrogade: StreetSuggestion = {
   id: "60c6e9dd-9655-4d19-8df8-648ad40c1baf",
   label: "Vesterbrogade 1620 København V",
   streetName: "Vesterbrogade",
-  postalCode: "1620",
-  postalDistrict: "København V",
+  postal: { code: "1620", name: "København V" },
   accessAddressCount: 343,
 };
 
@@ -373,24 +373,80 @@ describe("createAddressAutosuggest", () => {
 
   test("searches again when the kind changes", async () => {
     const fetch = fixtureFetch("search-vesterbrogade-street", "search-access-vesterbrogade-street");
-    const store = createAddressAutosuggest({ client: createClient({ fetch }), debounceMs: 0 });
+    // A kind that changes at runtime is typed as either.
+    const store = createAddressAutosuggest<SearchKind>({
+      client: createClient({ fetch }),
+      debounceMs: 0,
+    });
     store.setInput("Vesterbrogade , 1620 København V");
     await waitFor(() => store.getState().status === "success");
+    const address = store.getState().suggestions.find((s) => s.type === "address")!;
     store.setOptions({ kind: "accessAddress" });
     await waitFor(() => fetch.calls.some((url) => url.includes("/husnumre/soeg")));
     await waitFor(() => store.getState().status === "success");
     expect(store.getState().suggestions.every((s) => s.type === "accessAddress")).toBe(true);
+
+    // A full address left from the address search can't finish an access address search.
+    await store.select(address);
+    expect(store.getState().selection).toBeNull();
   });
 
   test("prefills from an id", async () => {
     const store = createAddressAutosuggest({
       client: createClient({ fetch: fixtureFetch("address") }),
     });
-    const selection = await store.selectById("0a3f50a1-919f-32b8-e044-0003ba298018");
-    expect(selection?.details).toMatchObject({
-      label: "Vesterbrogade 28, st. 1, 1620 København V",
+    const result = await store.selectById("0a3f50a1-919f-32b8-e044-0003ba298018");
+    expect(result).toMatchObject({
+      status: "success",
+      selection: {
+        status: "success",
+        suggestion: { type: "address", accessAddressId: "0a3f507b-234e-32b8-e044-0003ba298018" },
+        details: { label: "Vesterbrogade 28, st. 1, 1620 København V" },
+      },
     });
     expect(store.getState().value).toBe("Vesterbrogade 28, st. 1, 1620 København V");
+  });
+
+  test("a pick whose lookup fails says why", async () => {
+    const notFound = createAddressAutosuggest({
+      client: createClient({ fetch: fixtureFetch("error-not-found") }),
+    });
+    await notFound.select({ ...st1, id: "00000000-0000-0000-0000-000000000000" });
+    expect(notFound.getState().selection).toMatchObject({
+      status: "error",
+      details: null,
+      error: { name: "AdressevaelgerError", reason: "not-found", status: 404 },
+    });
+
+    const offline = createAddressAutosuggest({
+      client: createClient({ fetch: fixtureFetch() }),
+    });
+    await offline.select(st1);
+    expect(offline.getState().selection).toMatchObject({
+      status: "error",
+      error: { reason: "network", status: null },
+    });
+  });
+
+  test("a failed search reports a request error", async () => {
+    const store = createAddressAutosuggest({
+      client: createClient({ fetch: fixtureFetch("error-token") }),
+      debounceMs: 0,
+    });
+    store.setInput("Vesterbrog");
+    await waitFor(() => store.getState().status === "error");
+    const state = store.getState();
+    expect(state.status === "error" && state.error).toMatchObject({
+      reason: "rejected",
+      status: 400,
+    });
+  });
+
+  test("throws for options KDS wouldn't take when they're set, not on the next search", () => {
+    expect(() => createAddressAutosuggest({ limit: 0 })).toThrow(RangeError);
+    expect(() => createAddressAutosuggest({ municipalityCodes: ["abc"] })).toThrow(RangeError);
+    const store = createAddressAutosuggest();
+    expect(() => store.setOptions({ limit: 201 })).toThrow(RangeError);
   });
 
   test("clear resets everything and moves the caret to the start", async () => {
@@ -412,10 +468,11 @@ describe("createAddressAutosuggest", () => {
   describe("a search or lookup cut short", () => {
     test("a final pick settles a search that's still out, and keeps the list to reopen", async () => {
       const answers: ((results: Suggestion[]) => void)[] = [];
-      const client = {
+      const client: AdressevaelgerClient = {
+        ...createClient({ fetch: fixtureFetch("address") }),
         search: () => new Promise<Suggestion[]>((resolve) => answers.push(resolve)),
-      } as unknown as AdressevaelgerClient;
-      const store = createAddressAutosuggest({ client, debounceMs: 0, fetchDetails: false });
+      };
+      const store = createAddressAutosuggest({ client, debounceMs: 0 });
       store.setInput("Vesterbrogade 28");
       answers[0]!([st1]);
       await waitFor(() => store.getState().status === "success");
@@ -440,7 +497,10 @@ describe("createAddressAutosuggest", () => {
       // This one's search is still waiting for the debounce.
       store.setInput("Vesterbrogade 28, st");
 
-      expect(await store.selectById("00000000-0000-0000-0000-000000000000")).toBeNull();
+      expect(await store.selectById("00000000-0000-0000-0000-000000000000")).toMatchObject({
+        status: "error",
+        error: { reason: "not-found" },
+      });
       await sleep(60);
       expect(store.getState()).toMatchObject({
         value: "Vesterbrogade 28, st",
@@ -460,7 +520,8 @@ describe("createAddressAutosuggest", () => {
 
       // KDS can't be reached, so the prefill fails too.
       kds.release();
-      await Promise.all([pick, prefill]);
+      const [, result] = await Promise.all([pick, prefill]);
+      expect(result).toMatchObject({ status: "error", error: { reason: "network" } });
       expect(store.getState()).toMatchObject({ status: "error", selection: null });
     });
 

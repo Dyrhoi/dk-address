@@ -311,7 +311,7 @@ export function DawaSection() {
                 <pre className="landing-fade-in m-0 w-fit rounded-lg border border-dashed px-3 py-2 font-mono text-[0.6875rem] leading-5 whitespace-pre-wrap text-fd-muted-foreground">
                   <span className="text-fd-foreground">addressselect</span>
                   {"\n"}floor: &quot;1&quot;, door: &quot;th&quot;
-                  {"\n"}postalCode: &quot;1620&quot;
+                  {"\n"}postal.code: &quot;1620&quot;
                 </pre>
               )}
               {/* The list opens over the hint, under the input. */}

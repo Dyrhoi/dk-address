@@ -15,7 +15,7 @@ This block is written and re-added by `turbo` before repository-scoped commands 
 
 `@dk-address/client`, `@dk-address/core`, `@dk-address/react` and `@dk-address/web` (`packages/client`, `packages/core`, `packages/react`, `packages/web`) are the packages we publish; `react` and `web` depend on `core`, which depends on `client`. Everything else is private and named `@repo/*`. `client` and `core` stay framework-free: React and ui-sdk code goes in `@dk-address/react`, custom elements and ui-sdk code in `@dk-address/web` (ADR-0003).
 
-The types `@dk-address/client` exports are our own, with English names: `normalize.ts` maps KDS' responses to them, and KDS' shapes (`raw.ts`) reach users only through `raw` (ADR-0005).
+The types `@dk-address/client` exports are our own, with English names: `normalize.ts` maps KDS' responses to them, and KDS' shapes (`raw.ts`) reach users only through `raw` (ADR-0005). No type promises more than the code checks: `normalize.ts` validates what it reads, with no casts or `""` fallbacks, and the pick is typed by `kind` (ADR-0006).
 
 `AddressInput` and `<dk-address>` share one address id API: `defaultAddressId`, `addressId`, the change callback or event, and `idName` (`useAddressAutosuggest` takes all but `idName`). Each applies a new `addressId` only when it differs from the last id it set or reported, `""` included. Change them together (ADR-0004).
 

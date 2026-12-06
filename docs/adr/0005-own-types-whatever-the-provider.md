@@ -14,7 +14,7 @@ The types `@dk-address/client` exports are our own, with English names, and `nor
 
 ## Consequences
 
-- A change in KDS' responses, or a move to another provider, is handled in `normalize.ts` and ships as a package update. Code that reads `floor`, `door` or `accessAddress.postalCode` keeps working.
+- A change in KDS' responses, or a move to another provider, is handled in `normalize.ts` and ships as a package update. Code that reads `floor`, `door` or `postal.code` keeps working.
 - A field goes into the public types only if we'd fill it from any provider. A field only KDS has stays in `raw` until we decide it belongs there.
 - `raw` isn't covered: code that reads it reads KDS' format and changes with it. The docs call it "KDS' object as it came".
 - Every response goes through a mapping layer, with fixtures and tests to keep it right.

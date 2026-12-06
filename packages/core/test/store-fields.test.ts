@@ -130,7 +130,7 @@ describe("createAddressAutosuggest with fields", () => {
 
   test("a search after the split stays in the picked postal code until it's changed", async () => {
     const fetch = fixtureFetch("address", "search-vesterbrogade-28-st-2-1620");
-    const store = createAddressAutosuggest<AddressFields>({
+    const store = createAddressAutosuggest<"address", AddressFields>({
       client: createClient({ fetch }),
       fields: simple,
       searchField: "addressLine",
@@ -159,7 +159,7 @@ describe("createAddressAutosuggest with fields", () => {
 
   test("long text makes room for the picked postal code in KDS's 73 characters", async () => {
     const fetch = fixtureFetch("address");
-    const store = createAddressAutosuggest<AddressFields>({
+    const store = createAddressAutosuggest<"address", AddressFields>({
       client: createClient({ fetch }),
       fields: simple,
       searchField: "addressLine",
@@ -208,7 +208,10 @@ describe("createAddressAutosuggest with fields", () => {
       fields: delivery,
       searchField: "line1",
     });
-    expect(await offline.selectById(st1.id)).toBeNull();
+    expect(await offline.selectById(st1.id)).toMatchObject({
+      status: "error",
+      error: { reason: "network" },
+    });
     expect(offline.getState()).toMatchObject({ status: "error", expanded: true });
 
     const unknown = createAddressAutosuggest({
@@ -216,7 +219,10 @@ describe("createAddressAutosuggest with fields", () => {
       fields: delivery,
       searchField: "line1",
     });
-    expect(await unknown.selectById("00000000-0000-0000-0000-000000000000")).toBeNull();
+    expect(await unknown.selectById("00000000-0000-0000-0000-000000000000")).toMatchObject({
+      status: "error",
+      error: { reason: "not-found" },
+    });
     expect(unknown.getState()).toMatchObject({
       expanded: true,
       fields: { line1: "", floor: "", door: "", postal: "" },
@@ -257,7 +263,7 @@ describe("createAddressAutosuggest with fields", () => {
   });
 
   test("an equal definition changes nothing; another splits the picked address again", async () => {
-    const store = createAddressAutosuggest<AddressFields>({
+    const store = createAddressAutosuggest<"address", AddressFields>({
       client: createClient({ fetch: fixtureFetch("address") }),
       fields: delivery,
       searchField: "line1",

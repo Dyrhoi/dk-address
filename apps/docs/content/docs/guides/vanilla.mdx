@@ -115,11 +115,11 @@ const field = document.querySelector("dk-address");
 
 field.addEventListener("addressselect", (event) => {
   const address = event.detail.details;
-  console.log(address.id, address.accessAddress.postalCode.code);
+  console.log(address.id, address.postal.code);
 });
 ```
 
-`details` has the `id`, `floor`, `door`, the street, postcode and municipality on `accessAddress`, its `position` (EPSG:25832) and `raw`, KDS' object as it came. With `kind="accessAddress"`, `details` is the access address itself. The event bubbles, so a form can listen for every field in it.
+`details` has the `id`, `floor`, `door`, `streetName`, `houseNumber`, `postal`, `municipalityCode`, its `position` (EPSG:25832) and `raw`, KDS' object as it came. With `kind="accessAddress"`, `details` is the access address itself. The event bubbles, so a form can listen for every field in it.
 
 `field.selection` holds the same selection until the text is edited, and `null` before a pick and after an edit.
 
@@ -339,11 +339,6 @@ Each attribute has a property of the same name in camelCase, like `field.municip
         'Fetch the street\'s house numbers after a street is picked and match them by prefix. Set it to `"false"` to turn it off.',
       default: "true",
     },
-    "fetch-details": {
-      type: "boolean",
-      description: 'Look up the whole address after a pick. Set it to `"false"` to turn it off.',
-      default: "true",
-    },
     "address-id": {
       type: "string",
       description:
@@ -399,11 +394,13 @@ Each attribute has a property of the same name in camelCase, like `field.municip
     },
     selection: {
       type: "Selection | null",
-      description: "The finished pick, or `null` before a pick and after the text is edited.",
+      description:
+        "The pick, with its details once looked up (`status`), or `null` before a pick and after the text is edited.",
     },
     "selectById(id)": {
-      type: "(id: string) => Promise<Selection | null>",
-      description: "Fill the field from a saved id without opening the list or taking focus.",
+      type: "(id: string) => Promise<SelectByIdResult>",
+      description:
+        'Fill the field from a saved id without opening the list or taking focus. Resolves with `status: "success"` and the `selection`, `status: "error"` and the `error`, or `status: "cancelled"` when another pick or edit came first.',
     },
     "clear()": { type: "() => void", description: "Empty the field and drop the pick." },
   }}
@@ -414,8 +411,9 @@ Each attribute has a property of the same name in camelCase, like `field.municip
 <TypeTable
   type={{
     addressselect: {
-      type: "CustomEvent<Selection>",
-      description: "A whole address was picked, and its details are fetched. It bubbles.",
+      type: "CustomEvent<LoadedSelection>",
+      description:
+        "A whole address was picked, and its details are fetched, so `event.detail.details` is always set. It bubbles.",
     },
     addressidchange: {
       type: "CustomEvent<{ value: string; selection: Selection | null }>",
@@ -469,4 +467,4 @@ Each attribute has a property of the same name in camelCase, like `field.municip
 
 ### Types
 
-With npm, the types come with the package: `DkAddressElement`, `AddressSelectEvent`, `AddressIdChangeEvent`, `StateChangeEvent`, `Selection` and `AutosuggestState`. `document.querySelector("dk-address")` is typed as a `DkAddressElement`, and `addEventListener("addressselect", …)` knows the event's detail.
+With npm, the types come with the package: `DkAddressElement`, `AddressSelectEvent`, `AddressIdChangeEvent`, `StateChangeEvent`, `Selection`, `LoadedSelection`, `SelectByIdResult` and `AutosuggestState`. `document.querySelector("dk-address")` is typed as a `DkAddressElement`, and `addEventListener("addressselect", …)` knows the event's detail.

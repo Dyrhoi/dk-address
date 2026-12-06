@@ -1,18 +1,20 @@
 import {
   AddressInput,
   useAddressInput,
-  type AddressInputProps,
+  type AddressInputOwnProps,
   type Suggestion,
+  type UseAddressAutosuggestOptions,
 } from "@dk-address/react";
 import { Building2, House, MapPin, Signpost, X } from "lucide-react";
 import { useId, type ReactNode } from "react";
 
-export interface AddressFieldProps extends Omit<AddressInputProps, "children"> {
-  label: string;
-  description?: string;
-  error?: string;
-  placeholder?: string;
-}
+export type AddressFieldProps = UseAddressAutosuggestOptions &
+  Omit<AddressInputOwnProps, "children"> & {
+    label: string;
+    description?: string;
+    error?: string;
+    placeholder?: string;
+  };
 
 const icons: Record<Suggestion["type"], ReactNode> = {
   streetName: <Signpost className="size-4" />,

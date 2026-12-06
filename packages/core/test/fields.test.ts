@@ -1,5 +1,10 @@
 import { describe, expect, test } from "vitest";
-import { createClient, type AccessAddress, type Address } from "@dk-address/client";
+import {
+  createClient,
+  normalizeAccessAddress,
+  type AccessAddress,
+  type Address,
+} from "@dk-address/client";
 import { fixtureFetch } from "@repo/kds-fixtures";
 import { addressFields } from "../src/index.ts";
 
@@ -45,7 +50,8 @@ describe("addressFields", () => {
     expect(addresses).toHaveLength(16);
     for (const address of addresses) {
       expect(whole.format(address).address).toBe(address.label);
-      expect(whole.format(address.accessAddress).address).toBe(address.accessAddress.label);
+      const accessAddress = normalizeAccessAddress(address.raw.husnummer);
+      expect(whole.format(accessAddress).address).toBe(accessAddress.label);
     }
   });
 

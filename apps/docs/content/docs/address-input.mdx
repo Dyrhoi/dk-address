@@ -97,7 +97,7 @@ By default the field leads people down to a floor and door. With `kind="accessAd
 
 </DemoPreview>
 
-With `accessAddress`, `selection.details` is the access address itself, and `selectById()` takes an access address id. [How it works](/docs/how-it-works#search-access-addresses-instead) shows each step for both kinds.
+With `accessAddress`, `selection.details` is the access address itself, and `selectById()` takes an access address id. `onSelect` is typed by the `kind` you pass: an `Address` by default, an `AccessAddress` with `kind="accessAddress"`. [How it works](/docs/how-it-works#search-access-addresses-instead) shows each step for both kinds.
 
 ## Narrow the search
 
@@ -128,7 +128,7 @@ import { AddressInput, useAddressInput } from "@dk-address/react";
 function SelectedAddress() {
   const { state } = useAddressInput();
   if (state.selection?.status !== "success") return null;
-  return <p>{state.selection.details?.label}</p>;
+  return <p>{state.selection.details.label}</p>;
 }
 
 <AddressInput>
@@ -139,15 +139,39 @@ function SelectedAddress() {
 
 The parts of the state you'll use most:
 
-| Field               | Holds                                                                                  |
-| ------------------- | -------------------------------------------------------------------------------------- |
-| `state.value`       | The text in the input                                                                  |
-| `state.slot`        | The gap a street or house number left, while someone fills it: `houseNumber` or `unit` |
-| `state.suggestions` | The suggestions for the current text                                                   |
-| `state.status`      | `"idle"`, `"loading"` or `"error"` for the search                                      |
-| `state.selection`   | The picked address, with its own `status` and `details`, or `null`                     |
+| Field               | Holds                                                                                            |
+| ------------------- | ------------------------------------------------------------------------------------------------ |
+| `state.value`       | The text in the input                                                                            |
+| `state.slot`        | The gap a street or house number left, while someone fills it: `houseNumber` or `unit`           |
+| `state.suggestions` | The suggestions for the current text                                                             |
+| `state.status`      | `"idle"`, `"loading"`, `"success"` or `"error"` for the search, with the reason in `state.error` |
+| `state.selection`   | The picked address, with its own `status` and `details`, or `null`                               |
 
-`useAddressInput()` also returns `selectById(id)`, which fills the field from a saved id, and `clear()`. Outside `AddressInput`, it throws. [Hooks](/docs/reference/hooks#useaddressinput) lists everything it returns.
+`useAddressInput()` also returns `selectById(id)`, which fills the field from a saved id, and `clear()`. `selectById()` resolves with `status: "success"` and the `selection`, `status: "error"` and the `error` (with `reason: "not-found"` for an id KDS doesn't know), or `status: "cancelled"` when another pick or edit came first. Outside `AddressInput`, it throws.
+
+### Type the state by the field's options
+
+On its own, `useAddressInput()` doesn't know which `kind` its field searches, so `details` is an `Address` or an `AccessAddress`. Both have `label`, `streetName`, `houseNumber`, `postal` and `position`; check `details.type` before you read `floor` or `door`. To type the state by the field's own `kind` and `fields`, keep its options in `addressInputOptions()`, spread them on `AddressInput`, and pass them to the hook:
+
+```tsx
+import { AddressInput, addressInputOptions, useAddressInput } from "@dk-address/react";
+
+const building = addressInputOptions({ kind: "accessAddress" });
+
+function SelectedBuilding() {
+  const { state } = useAddressInput(building);
+  if (state.selection?.status !== "success") return null;
+  // An AccessAddress, so there's no floor or door to check for.
+  return <p>{state.selection.details.label}</p>;
+}
+
+<AddressInput {...building}>
+  {/* …the parts… */}
+  <SelectedBuilding />
+</AddressInput>;
+```
+
+`useAddressInput(building)` throws when its `AddressInput` has another `kind` or other `fields`, so the types can't claim more than the field gives. [Hooks](/docs/reference/hooks#useaddressinput) lists everything it returns.
 
 ## Loading, no results and errors
 
@@ -162,7 +186,7 @@ The parts of the state you'll use most:
 </AddressInput.Empty>
 ```
 
-`Status` is a live region, so hide it visually and screen readers still hear it. `Empty` shows while a search has found nothing. When KDS can't be reached, `state.status` is `"error"` and `state.error` holds the error, so show your own message next to the field.
+`Status` is a live region, so hide it visually and screen readers still hear it. `Empty` shows while a search has found nothing. When a search fails, `state.status` is `"error"` and `state.error.reason` says why: `network` when KDS can't be reached, `rejected` when it turns the request down, `invalid-response` when its answer isn't what we expect. Show your own message next to the field.
 
 ## In a form
 
@@ -213,7 +237,7 @@ With `autoHighlight`, the first suggestion is highlighted while people type, so 
 
 ### AddressInput
 
-<auto-type-table path="../../../../packages/react/src/address-input.tsx" name="AddressInputProps" />
+<auto-type-table path="../../../../packages/react/src/address-input.tsx" type="AddressInputProps" />
 
 ### Parts
 

@@ -37,11 +37,13 @@ Floors and doors match by prefix in KDS itself: `st` finds the ground-floor flat
 
 ## When the field is finished
 
-A finishing pick sets `state.selection`. With the default `fetchDetails: true`, the whole address is fetched first, and then `onSelect` gets it:
+A finishing pick sets `state.selection`, with `status: "loading"` while the whole address is fetched. Then `onSelect` gets it:
 
 - `id`, `label`, `floor` and `door`
-- the access address (`accessAddress`) with the house number, street, postcode, municipality code and position (EPSG:25832)
+- the street, house number, postcode (`postal`), municipality code and position (EPSG:25832), and `accessAddressId`
 - `raw`, KDS' object as it came
+
+If the lookup fails, `state.selection.status` turns `"error"`, `onSelect` isn't called, and `state.selection.error.reason` says why.
 
 Editing the text afterwards clears the selection, so your form never keeps an address that no longer matches the text.
 

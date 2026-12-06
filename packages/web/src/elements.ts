@@ -9,6 +9,8 @@ import {
   type AddressAutosuggest,
   type AutosuggestOptions,
   type AutosuggestState,
+  type LoadedSelection,
+  type SelectByIdResult,
   type Selection,
 } from "@dk-address/core";
 import { autocomplete } from "@ui-sdk/core/autocomplete";
@@ -31,8 +33,6 @@ export interface DkAddressElement extends HTMLElement {
   includeProvisional: boolean;
   /** Match house numbers by prefix after a street is picked. On unless set to `false`. */
   houseNumberPrefix: boolean;
-  /** Look up the full address after a final pick. On unless set to `false`. */
-  fetchDetails: boolean;
   /** The id of a saved address, filled in when the field connects and when its form resets. */
   defaultAddressId: string | null;
   /**
@@ -58,18 +58,21 @@ export interface DkAddressElement extends HTMLElement {
   client: AdressevaelgerClient | undefined;
   /** The text in the input. */
   readonly value: string;
-  /** The finished pick, or `null` until a whole address is picked and after the text is edited. */
+  /** The pick, with its details once looked up (`status`), or `null` before a pick and after the text is edited. */
   readonly selection: Selection | null;
   /** The field's state: the text, gap, suggestions, search status and selection. `null` until it connects. */
   readonly state: AutosuggestState | null;
-  /** Fill the field from a saved id without opening the list or taking focus. */
-  selectById(id: string): Promise<Selection | null>;
+  /**
+   * Fill the field from a saved id without opening the list or taking focus. Resolves
+   * `cancelled` when the field isn't connected, or when another pick or edit came first.
+   */
+  selectById(id: string): Promise<SelectByIdResult>;
   /** Empty the field and drop the pick. */
   clear(): void;
 }
 
-/** `addressselect` on `<dk-address>`: a whole address was picked, with its details once looked up. */
-export type AddressSelectEvent = CustomEvent<Selection>;
+/** `addressselect` on `<dk-address>`: a whole address was picked and its details looked up. */
+export type AddressSelectEvent = CustomEvent<LoadedSelection>;
 
 /** `statechange` on `<dk-address>`: the field's state changed. It doesn't bubble. */
 export type StateChangeEvent = CustomEvent<AutosuggestState>;
@@ -142,7 +145,6 @@ const kinds = {
   debounceMs: "number",
   includeProvisional: "boolean",
   houseNumberPrefix: "boolean",
-  fetchDetails: "boolean",
   defaultAddressId: "string",
   idName: "string",
   // The store decides these, so they get no attribute.
@@ -164,7 +166,6 @@ const ownAttributes = [
   "debounce-ms",
   "include-provisional",
   "house-number-prefix",
-  "fetch-details",
 ];
 
 function isListShown(state: AutosuggestState): boolean {
@@ -180,7 +181,6 @@ function optionsOf(el: DkAddressElement): AutosuggestOptions {
     debounceMs: el.debounceMs ?? undefined,
     includeProvisional: el.includeProvisional,
     houseNumberPrefix: el.houseNumberPrefix,
-    fetchDetails: el.fetchDetails,
   };
 }
 
@@ -452,7 +452,7 @@ const parts = createParts(autocomplete, {
     display: "block",
     kinds,
     // Our own options aren't in the Autocomplete's type, which `defaults` is keyed by.
-    defaults: { houseNumberPrefix: true, fetchDetails: true } as object,
+    defaults: { houseNumberPrefix: true } as object,
     properties: ["client"],
     options: () => ({ filter: false }),
     render: (host) => {
@@ -517,7 +517,13 @@ if (Root) {
     selectById: {
       value(this: DkAddressElement, id: string) {
         const binding = bindings.get(this);
-        return binding ? binding.store.selectById(id) : Promise.resolve(null);
+        return binding
+          ? binding.store.selectById(id)
+          : Promise.resolve({
+              status: "cancelled",
+              selection: null,
+              error: null,
+            } satisfies SelectByIdResult);
       },
     },
     clear: {

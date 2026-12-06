@@ -28,7 +28,9 @@ KDS's own documentation (in Danish) describes the parameters: [search](https://c
 - An address's `adressebetegnelse` is `{street} {house number}, {floor}. {door}, {supplementary town name}, {postal code} {district}`, leaving out what it doesn't have: `Vesterbrogade 28, st., 1620 København V`, `Vesterbrogade 2, Humlum, 7600 Struer`. `addressFields` in core writes multi-part fields the same way, and its tests check that against the fixtures. None of them has a door without a floor yet.
 - `vejnavn` and `vejnavnhusnummer` hits have no `id` and use `vejNavn` / `husNummer`, while the other types use `vejnavn` / `husnummer`.
 - Errors are plain Danish text with `content-type: text/html`, e.g. `maksimum skal være <= 200 (500)` or `Ugyldigt token (short)`. An unknown id is a 404 with an empty body.
-- `id_lokalids` lookups (comma-separated) return results in a different order than requested.
+- `id_lokalids` lookups (comma-separated) return results in a different order than requested. When KDS knows none of the ids, the lookup is a 404, like a single unknown id, not an empty list.
+- A search with no hits answers `{ "status": "ok", "beskrivelse": "" }`, with no `fund` at all. The client reads a missing list as empty.
+- `/husnumre/soeg` only returns `husnummer` hits (and streets on the way), never an `adresse`.
 - Coordinates are only `EPSG:25832`.
 - `antal_husnumre` on a street can differ slightly from the number of house numbers its list returns (343 against 341 for Vesterbrogade 1620).
 

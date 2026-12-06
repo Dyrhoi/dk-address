@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type RefObject } from "react";
+import type { SearchKind } from "@dk-address/client";
 import type {
   AddressAutosuggest,
   AddressFields,
@@ -12,22 +13,27 @@ import { useAddressId, type AddressIdControls, type AddressIdOptions } from "./u
 import { useAutosuggestStore, useCaretPlacement } from "./use-autosuggest-store.ts";
 
 /** The store's options, plus the address id to bind a form library to. */
-export interface UseAddressAutosuggestOptions<Fields extends AddressFields = AddressFields>
-  extends AutosuggestOptions<Fields>, AddressIdOptions {}
+export type UseAddressAutosuggestOptions<
+  Kind extends SearchKind = SearchKind,
+  Fields extends AddressFields = AddressFields,
+> = AutosuggestOptions<Kind, Fields> & AddressIdOptions<Kind>;
 
-export interface UseAddressAutosuggestResult<Fields extends AddressFields = AddressFields> {
+export interface UseAddressAutosuggestResult<
+  Kind extends SearchKind = SearchKind,
+  Fields extends AddressFields = AddressFields,
+> {
   /**
    * The store's state.
    * @remarks `AutosuggestState`
    * @fumadocsType `AutosuggestState`
    */
-  state: AutosuggestState<AddressFieldValues<Fields>>;
+  state: AutosuggestState<Kind, AddressFieldValues<Fields>>;
   /**
    * Call `setInput` on typing, `select` on a pick, `setOpen` when your popup opens or closes.
    * @remarks `AddressAutosuggest`
    * @fumadocsType `AddressAutosuggest`
    */
-  store: AddressAutosuggest<Fields>;
+  store: AddressAutosuggest<Kind, Fields>;
   /**
    * Point this at the DOM input your component library renders, so the caret moves into the gap
    * after a pick (e.g. `ref={(antd) => { inputRef.current = antd?.input ?? null }}`). The caret
@@ -37,22 +43,14 @@ export interface UseAddressAutosuggestResult<Fields extends AddressFields = Addr
 }
 
 /** `useAddressAutosuggest`, plus the id controls `AddressInput` needs for its form. */
-export function useAutosuggest<Fields extends AddressFields = AddressFields>({
-  addressId,
-  defaultAddressId,
-  onAddressIdChange,
-  ...options
-}: UseAddressAutosuggestOptions<Fields>): UseAddressAutosuggestResult<Fields> & {
-  ids: AddressIdControls;
-} {
-  const { store, state } = useAutosuggestStore(options);
+export function useAutosuggest<Kind extends SearchKind, Fields extends AddressFields>(
+  options: UseAddressAutosuggestOptions<Kind, Fields>,
+): UseAddressAutosuggestResult<Kind, Fields> & { ids: AddressIdControls } {
+  const { addressId, defaultAddressId, onAddressIdChange, ...storeOptions } = options;
+  const { store, state } = useAutosuggestStore<Kind, Fields>(storeOptions);
   const inputRef = useRef<HTMLInputElement | null>(null);
   useCaretPlacement(inputRef, state.caret, state.value);
-  const ids = useAddressId(store as AddressAutosuggest, state, {
-    addressId,
-    defaultAddressId,
-    onAddressIdChange,
-  });
+  const ids = useAddressId(store, state, { addressId, defaultAddressId, onAddressIdChange });
   return { state, store, inputRef, ids };
 }
 
@@ -62,9 +60,12 @@ export function useAutosuggest<Fields extends AddressFields = AddressFields>({
  * component provides those. Takes the same options as `<AddressInput>`.
  * @fumadocsType `(options?: UseAddressAutosuggestOptions) => UseAddressAutosuggestResult`
  */
-export function useAddressAutosuggest<Fields extends AddressFields = AddressFields>(
-  options: UseAddressAutosuggestOptions<Fields> = {},
-): UseAddressAutosuggestResult<Fields> {
+export function useAddressAutosuggest<
+  Kind extends SearchKind = "address",
+  Fields extends AddressFields = AddressFields,
+>(
+  options: UseAddressAutosuggestOptions<Kind, Fields> = {},
+): UseAddressAutosuggestResult<Kind, Fields> {
   const { state, store, inputRef } = useAutosuggest(options);
   return { state, store, inputRef };
 }

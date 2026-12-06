@@ -1,13 +1,22 @@
 import { createClient, type AdressevaelgerClient } from "@dk-address/client";
-import { AddressInput, addressFields, useAddressFields, useAddressInput } from "@dk-address/react";
+import {
+  AddressInput,
+  addressFields,
+  addressInputOptions,
+  useAddressFields,
+  useAddressInput,
+} from "@dk-address/react";
 import { useId, useState } from "react";
 
-const delivery = addressFields()
-  .field("street", "street houseNumber")
-  .field("floor", "floor")
-  .field("door", "door")
-  .field("postalCode", "postalCode")
-  .field("city", "city");
+const delivery = addressInputOptions({
+  fields: addressFields()
+    .field("street", "street houseNumber")
+    .field("floor", "floor")
+    .field("door", "door")
+    .field("postalCode", "postalCode")
+    .field("city", "city"),
+  searchField: "street",
+});
 
 type Connection = "online" | "offline" | "lookup";
 
@@ -107,7 +116,7 @@ function DeliveryFields() {
 
 function Values() {
   const { state } = useAddressInput();
-  const addressId = state.selection?.status === "success" ? state.selection.details?.id : null;
+  const addressId = state.selection?.status === "success" ? state.selection.details.id : null;
   return (
     <pre className="overflow-auto rounded-lg border bg-fd-muted p-3 text-xs">
       {JSON.stringify({ ...state.fields, addressId }, null, 2)}
@@ -121,12 +130,7 @@ export function FieldsDemo() {
   return (
     <div className="not-prose @container flex flex-col gap-4">
       <ConnectionToggle value={connection} onChange={setConnection} />
-      <AddressInput
-        key={connection}
-        client={clients[connection]}
-        fields={delivery}
-        searchField="street"
-      >
+      <AddressInput key={connection} client={clients[connection]} {...delivery}>
         <div className="flex flex-col gap-1">
           <AddressInput.Label className="text-sm font-medium">Vej og husnummer</AddressInput.Label>
           <AddressInput.Control className="flex items-center rounded-md border px-2 data-[open]:ring-2 data-[open]:ring-fd-primary/40">

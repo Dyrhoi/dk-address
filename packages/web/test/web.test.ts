@@ -6,7 +6,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import { page, userEvent, type Locator } from "vitest/browser";
 import { createClient } from "@dk-address/client";
 import { fixtureFetch, sleep, type FakeFetch, type FixtureName } from "@repo/kds-fixtures";
-import type { DkAddressElement, Selection } from "../src/index.ts";
+import type { DkAddressElement, LoadedSelection } from "../src/index.ts";
 import "../src/index.ts";
 
 const streetFlow: FixtureName[] = [
@@ -93,7 +93,7 @@ describe("<dk-address>", () => {
   // ui-sdk reports no text change for a suggestion whose label is already the text. A tap, unlike
   // a mouse, doesn't hover the suggestion first, so nothing is highlighted when it lands.
   test("tapping a suggestion whose label is already the text picks it", async () => {
-    const { field } = mount(fieldMarkup('fetch-details="false"'), ["search-vesterbrogade-28"]);
+    const { field } = mount(fieldMarkup(), ["search-vesterbrogade-28", "address-vesterbrogade-28"]);
     await enter(input(), "Vesterbrogade 28, 1620 København V");
     await expect.element(options().first()).toHaveTextContent("Vesterbrogade 28, 1620 København V");
     (options().first().element() as HTMLElement).click();
@@ -108,14 +108,14 @@ describe("<dk-address>", () => {
       "search-access-vesterbrogade-28",
       "access-address",
     ]);
-    const selections: Selection[] = [];
+    const selections: LoadedSelection[] = [];
     field.addEventListener("addressselect", (event) => selections.push(event.detail));
     await enter(input(), "Vesterbrogade 28, 1620 København V");
     await expect.poll(() => options().elements()).toHaveLength(1);
     await userEvent.keyboard("{ArrowDown}{Enter}");
     await expect.poll(() => selections).toHaveLength(1);
     expect(selections[0]?.status).toBe("success");
-    expect(selections[0]?.details?.label).toBe("Vesterbrogade 28, 1620 København V");
+    expect(selections[0]?.details.label).toBe("Vesterbrogade 28, 1620 København V");
     expect(field.selection).toBe(selections[0]);
     await expect.element(input()).toHaveAttribute("aria-expanded", "false");
   });
@@ -126,7 +126,7 @@ describe("<dk-address>", () => {
     const onError = (event: ErrorEvent) => errors.push(event.message);
     window.addEventListener("error", onError);
     try {
-      const { field } = mount(fieldMarkup('fetch-details="false"'), ["search-vesterbrogade-28"]);
+      const { field } = mount(fieldMarkup(), ["search-vesterbrogade-28", "address"]);
       await enter(input(), "Vesterbrogade 28, 1620 København V");
       await expect.element(options().nth(1)).toHaveTextContent(addressLabel);
       await userEvent.keyboard("{ArrowDown}{ArrowDown}{Enter}");
@@ -284,7 +284,7 @@ describe("<dk-address>", () => {
   });
 
   test("addressidchange reports a pick, and an empty id once the text is edited", async () => {
-    const { field } = mount(fieldMarkup('fetch-details="false"'), ["search-vesterbrogade-28"]);
+    const { field } = mount(fieldMarkup(), ["search-vesterbrogade-28", "address"]);
     const ids: string[] = [];
     field.addEventListener("addressidchange", (event) => ids.push(event.detail.value));
     await enter(input(), "Vesterbrogade 28, 1620 København V");
@@ -298,7 +298,7 @@ describe("<dk-address>", () => {
 
   // Like Vue's `:address-id` with `@addressidchange`: the id comes back a tick after it's reported.
   test("writing addressidchange back into addressId keeps the text being edited", async () => {
-    const { field } = mount(fieldMarkup('fetch-details="false"'), ["search-vesterbrogade-28"]);
+    const { field } = mount(fieldMarkup(), ["search-vesterbrogade-28", "address"]);
     field.addEventListener("addressidchange", (event) => {
       const { value } = event.detail;
       setTimeout(() => (field.addressId = value));
@@ -315,8 +315,8 @@ describe("<dk-address>", () => {
 
   test("selectById() and clear() drive the field from outside", async () => {
     const { field } = mount(fieldMarkup(), ["address"]);
-    const selection = await field.selectById(addressId);
-    expect(selection?.details?.id).toBe(addressId);
+    const result = await field.selectById(addressId);
+    expect(result.status === "success" && result.selection.details.id).toBe(addressId);
     await expect.element(input()).toHaveValue(addressLabel);
     field.clear();
     await expect.element(input()).toHaveValue("");

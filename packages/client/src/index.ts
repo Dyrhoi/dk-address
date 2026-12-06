@@ -8,7 +8,13 @@ export {
   type RequestOptions,
   type SearchOptions,
 } from "./client.ts";
-export { AdressevaelgerError, isAbortError } from "./errors.ts";
+export {
+  AdressevaelgerError,
+  isAbortError,
+  toRequestError,
+  type AdressevaelgerErrorReason,
+  type RequestErrorReason,
+} from "./errors.ts";
 export {
   normalizeAccessAddress,
   normalizeAddress,

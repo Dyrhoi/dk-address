@@ -14,35 +14,31 @@ type Provider = "dawa" | "kds" | "next";
  * thing. The field names are DAWA's and KDS', as in the "Skift fra DAWA" post's table.
  */
 const rows: {
-  field: string;
+  /** Your field, or none for a row only KDS has. */
+  field?: string;
   value?: string;
-  /** Nested under accessAddress. */
-  nested?: boolean;
   names: Record<Provider, string>;
   /** Indented under KDS' husnummer. */
   kdsNested?: boolean;
 }[] = [
   { field: "floor", value: '"1"', names: { dawa: "etage", kds: "etagebetegnelse", next: "" } },
   { field: "door", value: '"th"', names: { dawa: "dør", kds: "doerbetegnelse", next: "" } },
-  { field: "accessAddress", names: { dawa: "", kds: "husnummer", next: "" } },
+  { names: { dawa: "", kds: "husnummer", next: "" } },
   {
     field: "streetName",
     value: '"Vesterbrogade"',
-    nested: true,
     names: { dawa: "vejnavn", kds: "vejnavn", next: "" },
     kdsNested: true,
   },
   {
     field: "houseNumber",
     value: '"28"',
-    nested: true,
     names: { dawa: "husnr", kds: "husnummertekst", next: "" },
     kdsNested: true,
   },
   {
-    field: "postalCode.code",
+    field: "postal.code",
     value: '"1620"',
-    nested: true,
     names: { dawa: "postnr", kds: "postnummer.postnr", next: "" },
     kdsNested: true,
   },
@@ -142,15 +138,16 @@ export function TypesVisual() {
           </div>
 
           {rows.map((row, index) => (
-            <Row key={row.field} row={row} index={index} frame={frame} />
+            <Row key={row.field ?? row.names.kds} row={row} index={index} frame={frame} />
           ))}
           <div className="col-span-3 h-2" />
         </div>
       </figure>
       <figcaption className="sr-only">
-        Adressens felter, som din kode læser dem: floor, door og accessAddress med streetName,
-        houseNumber og postnummer. Ved siden af står, hvad DAWA kaldte dem, og hvad KDS kalder dem.
-        DAWA lukker, KDS overtager, og typen i din kode er uændret.
+        Adressens felter, som din kode læser dem: floor, door, streetName, houseNumber og
+        postal.code. Ved siden af står, hvad DAWA kaldte dem, og hvad KDS kalder dem, med vejnavn,
+        husnummer og postnummer samlet under husnummer. DAWA lukker, KDS overtager, og typen i din
+        kode er uændret.
       </figcaption>
     </Stage>
   );
@@ -176,30 +173,28 @@ function Row({ row, index, frame }: { row: (typeof rows)[number]; index: number;
               transition: `opacity 200ms ease-out ${index * 40}ms`,
             }}
           >
-            {provider === "next" ? "···" : row.names[provider] || " "}
+            {provider === "next" ? (row.field ? "···" : " ") : row.names[provider] || " "}
           </span>
         ))}
       </span>
-      {/* Only where the provider has a field for it: DAWA had no husnummer to group by. */}
+      {/* Only where both sides have the field: your side has no husnummer to group by. */}
       <span
         className="text-fd-muted-foreground/50"
         style={{
-          opacity: frame.provider === "next" || row.names[frame.provider] ? 1 : 0,
+          opacity: row.field && (frame.provider === "next" || row.names[frame.provider]) ? 1 : 0,
           transition: `opacity 200ms ease-out ${index * 40}ms`,
         }}
       >
         <ArrowRight className="size-3 translate-y-1.5" />
       </span>
       {/* Your side never moves. */}
-      <span className={cn("truncate pe-3", row.nested && "ps-3")}>
-        {row.field}
-        {row.value ? (
+      <span className="truncate pe-3">
+        {row.field && (
           <>
+            {row.field}
             <span className="text-fd-muted-foreground">:</span>{" "}
             <span className="hidden text-fd-primary sm:inline">{row.value}</span>
           </>
-        ) : (
-          <span className="text-fd-muted-foreground">: {"{"}</span>
         )}
       </span>
     </>

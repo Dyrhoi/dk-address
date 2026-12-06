@@ -15,7 +15,7 @@ import {
   type AddressAutoCompleteProps,
 } from "../src/address-auto-complete.tsx";
 
-type InFormProps = Omit<AddressAutoCompleteProps, "client"> & {
+type InFormProps = AddressAutoCompleteProps & {
   fixtures: FixtureName[];
   initialValues?: object;
 };
@@ -32,9 +32,9 @@ function InForm({
     <Form form={form} initialValues={initialValues} style={{ maxWidth: 520, padding: 16 }}>
       <Form.Item label="Adresse" name="addressId">
         <AddressAutoComplete
-          client={createClient({ fetch: fixtureFetch(...fixtures) })}
           debounceMs={0}
           {...props}
+          client={createClient({ fetch: fixtureFetch(...fixtures) })}
         />
       </Form.Item>
     </Form>

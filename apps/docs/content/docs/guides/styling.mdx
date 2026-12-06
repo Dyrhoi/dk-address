@@ -20,15 +20,20 @@ By the end you'll have an `AddressField` like the one below. If you use shadcn/u
 
 You can wrap the parts in two ways. Start with the first, unless product teams need to rearrange the parts.
 
-**One field component.** A single `AddressField` with your props (`label`, `description`, `error`) and the parts put together inside. App code can't put the parts together wrong, and the design system owns every detail. The example above has this shape. Pass `AddressInputProps` through, so `kind`, `onSelect`, `municipalityCodes` and the rest still work:
+**One field component.** A single `AddressField` with your props (`label`, `description`, `error`) and the parts put together inside. App code can't put the parts together wrong, and the design system owns every detail. The example above has this shape. Pass the options through, so `kind`, `onSelect`, `municipalityCodes` and the rest still work:
 
 ```tsx
-export interface AddressFieldProps extends Omit<AddressInputProps, "children"> {
-  label: string;
-  description?: string;
-  error?: string;
-}
+import type { AddressInputOwnProps, UseAddressAutosuggestOptions } from "@dk-address/react";
+
+export type AddressFieldProps = UseAddressAutosuggestOptions &
+  Omit<AddressInputOwnProps, "children"> & {
+    label: string;
+    description?: string;
+    error?: string;
+  };
 ```
+
+`UseAddressAutosuggestOptions` holds the options `AddressInput` shares with the hooks, and `AddressInputOwnProps` the rest of its props. `AddressInputProps` is a union, with and without `fields`, and `Omit` on a union merges its members, so take `children` out of `AddressInputOwnProps` instead.
 
 **Styled parts.** Export each part again with your classes, the way shadcn does, so product teams can rearrange them. A part's `className` can be a string or a function of its state, so merge yours with the caller's in a small helper:
 

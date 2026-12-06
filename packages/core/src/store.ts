@@ -1,43 +1,94 @@
 import {
+  AdressevaelgerError,
   createClient,
   isAbortError,
+  MAX_LIMIT,
   MAX_QUERY_LENGTH,
+  normalizeMunicipalityCode,
   sanitizeQuery,
+  toRequestError,
   type AccessAddress,
   type AccessAddressSuggestion,
   type Address,
   type AddressSuggestion,
   type AdressevaelgerClient,
+  type RequestErrorReason,
   type SearchKind,
   type Suggestion,
 } from "@dk-address/client";
-import type {
-  AddressFields,
-  AddressFieldValues,
-  AddressStreetField,
-  IsAddressFieldsDefinition,
-} from "./fields.ts";
+import type { AddressFields, AddressFieldValues, AddressStreetField } from "./fields.ts";
 import { matchHouseNumbers, mergeSuggestions } from "./house-numbers.ts";
 import { planSelection, type SlotTemplate } from "./refine.ts";
 import { readSlot, type Slot } from "./slot.ts";
 
 export type AutosuggestStatus = "idle" | "loading" | "success" | "error";
 
-/** The suggestion types that finish a search. */
-export type SelectedSuggestion = AddressSuggestion | AccessAddressSuggestion;
-export type SelectedDetails = Address | AccessAddress;
+/**
+ * The suggestion that finishes a search of `Kind`: an `AddressSuggestion` for `address`, an
+ * `AccessAddressSuggestion` for `accessAddress`.
+ */
+export type SelectedSuggestion<Kind extends SearchKind = SearchKind> = {
+  address: AddressSuggestion;
+  accessAddress: AccessAddressSuggestion;
+}[Kind];
 
-/** A finished pick, and the full address once it's looked up. */
-export interface Selection {
+/** What a search of `Kind` finishes on: an `Address` for `address`, an `AccessAddress` for `accessAddress`. */
+export type SelectedDetails<Kind extends SearchKind = SearchKind> = {
+  address: Address;
+  accessAddress: AccessAddress;
+}[Kind];
+
+/** A pick whose address is still being looked up. */
+export interface LoadingSelection<Kind extends SearchKind = SearchKind> {
   /** The suggestion that was picked. */
-  suggestion: SelectedSuggestion;
-  /** `loading` while details are fetched. Always `success` when `fetchDetails` is off. */
-  status: "loading" | "success" | "error";
-  /** The full address from KDS, or `null` until it's loaded, when it failed, or without `fetchDetails`. */
-  details: SelectedDetails | null;
-  /** Why looking up the details failed, while `status` is `error`. */
-  error: unknown;
+  suggestion: SelectedSuggestion<Kind>;
+  /** The lookup is still out. */
+  status: "loading";
+  /** Not loaded yet. */
+  details: null;
+  error: null;
 }
+
+/** A pick with its address looked up: what `onSelect` gets. */
+export interface LoadedSelection<Kind extends SearchKind = SearchKind> {
+  /** The suggestion that was picked. */
+  suggestion: SelectedSuggestion<Kind>;
+  status: "success";
+  /** The full address from KDS: an `Address` for `kind: "address"`, an `AccessAddress` for `accessAddress`. */
+  details: SelectedDetails<Kind>;
+  error: null;
+}
+
+/** A pick whose lookup failed. */
+export interface FailedSelection<Kind extends SearchKind = SearchKind> {
+  /** The suggestion that was picked. */
+  suggestion: SelectedSuggestion<Kind>;
+  status: "error";
+  details: null;
+  /** Why: `not-found` when KDS no longer has the address, otherwise the failed request's `reason`. */
+  error: AdressevaelgerError;
+}
+
+/**
+ * A finished pick, and its address once it's looked up. `details` is set exactly when `status`
+ * is `success`, and `error` exactly when it's `error`.
+ */
+export type Selection<Kind extends SearchKind = SearchKind> =
+  | LoadingSelection<Kind>
+  | LoadedSelection<Kind>
+  | FailedSelection<Kind>;
+
+/**
+ * What `selectById` comes to. Like `Selection`, `status` says which of `selection` and `error`
+ * is set; the other is `null`.
+ */
+export type SelectByIdResult<Kind extends SearchKind = SearchKind> =
+  /** The field is filled, and `selection` is its new selection. */
+  | { status: "success"; selection: LoadedSelection<Kind>; error: null }
+  /** KDS has no address with the id (`reason` is `not-found`), or the request failed. */
+  | { status: "error"; selection: null; error: AdressevaelgerError }
+  /** Something newer took over first: a pick, another id, `clear()` or `destroy()`. */
+  | { status: "cancelled"; selection: null; error: null };
 
 /** Where the input's caret should go. `revision` changes every time the store moves it. */
 export interface Caret {
@@ -47,7 +98,25 @@ export interface Caret {
   revision: number;
 }
 
-export interface AutosuggestState<Values extends Record<string, string> = Record<string, string>> {
+/** The search's progress. `error` is set exactly when `status` is `error`. */
+export type SearchStatus =
+  | {
+      /** `idle` before a search, `loading` while one is out, `success` once it answered. */
+      status: "idle" | "loading" | "success";
+      error: null;
+    }
+  | {
+      /** KDS couldn't be reached, or answered with an error. */
+      status: "error";
+      /** Why the search failed. */
+      error: AdressevaelgerError<RequestErrorReason>;
+    };
+
+/** Everything in the state apart from the search's status. */
+export interface AutosuggestFields<
+  Kind extends SearchKind = SearchKind,
+  Values extends Record<string, string> = Record<string, string>,
+> {
   /** The text in the input. */
   value: string;
   /** Set when the store wants the caret moved (after a pick). `null` while the user types. */
@@ -56,17 +125,13 @@ export interface AutosuggestState<Values extends Record<string, string> = Record
   slot: Slot | null;
   /** Suggestions for the current text. */
   suggestions: readonly Suggestion[];
-  /** The search's progress. `error` when KDS couldn't be reached or answered with an error. */
-  status: AutosuggestStatus;
-  /** The search's error while `status` is `error`. */
-  error: unknown;
   /** Whether the suggestion list should show. Bindings also hide it when it is empty. */
   open: boolean;
   /**
    * Set after a final pick. With `fields`, it stays only while every field still holds what the
    * pick wrote: editing one clears it.
    */
-  selection: Selection | null;
+  selection: Selection<Kind> | null;
   /**
    * Each field's text when the store splits addresses into `fields`; `{}` without them.
    * @remarks `Record<string, string>`
@@ -77,7 +142,14 @@ export interface AutosuggestState<Values extends Record<string, string> = Record
   expanded: boolean;
 }
 
-export interface AutosuggestOptions<Fields extends AddressFields = AddressFields> {
+/** The store's state. Narrow it on `status` to read `error`. */
+export type AutosuggestState<
+  Kind extends SearchKind = SearchKind,
+  Values extends Record<string, string> = Record<string, string>,
+> = AutosuggestFields<Kind, Values> & SearchStatus;
+
+/** The options that don't depend on `fields`. */
+export interface AutosuggestBaseOptions<Kind extends SearchKind = SearchKind> {
   /**
    * The client that calls KDS. Pass your own for a custom `fetch`, a proxy or tests. A new client
    * is used from the next search and doesn't search again itself, so it's safe to create inline.
@@ -85,21 +157,26 @@ export interface AutosuggestOptions<Fields extends AddressFields = AddressFields
    */
   client?: AdressevaelgerClient;
   /**
-   * `address` leads down to floor and door; `accessAddress` stops at the house number.
+   * `address` leads down to floor and door; `accessAddress` stops at the house number. It decides
+   * what a pick finishes on, and so the type of `selection.details`.
    * @defaultValue `"address"`
    */
-  kind?: SearchKind;
+  kind?: Kind;
   /**
    * Delay in milliseconds before searching while typing. Picks search immediately.
    * @defaultValue `100`
    */
   debounceMs?: number;
   /**
-   * The most suggestions per search, from 1 to 200.
+   * The most suggestions per search, an integer from 1 to 200. Anything else throws a `RangeError`
+   * when the options are set.
    * @defaultValue `100`, KDS's own default
    */
   limit?: number;
-  /** Only suggest addresses in these municipalities, e.g. `["0101", "0147"]`. */
+  /**
+   * Only suggest addresses in these municipalities, e.g. `["0101", "0147"]`. A code that isn't 1
+   * to 4 digits throws a `RangeError` when the options are set.
+   */
   municipalityCodes?: readonly (string | number)[];
   /**
    * Include provisional addresses (DAR's "foreløbige").
@@ -112,47 +189,68 @@ export interface AutosuggestOptions<Fields extends AddressFields = AddressFields
    * @defaultValue `true`
    */
   houseNumberPrefix?: boolean;
-  /**
-   * Look up the full address after a final pick. `fields` are filled from it, so it can't be
-   * turned off with them.
-   * @defaultValue `true`
-   * @remarks `boolean`
-   * @fumadocsType `boolean`
-   */
-  fetchDetails?: IsAddressFieldsDefinition<Fields> extends true ? true : boolean;
-  /** Called after a final pick, once details are loaded (or straight away without `fetchDetails`). */
-  onSelect?: (selection: Selection) => void;
-  /**
-   * Split a picked address into these fields, made with `addressFields()`. A failed search or
-   * lookup shows them empty, so the address can be typed by hand.
-   * @remarks `AddressFields`
-   * @fumadocsType `AddressFields`
-   */
-  fields?: Fields;
-  /**
-   * The field the input turns into after a pick: the one holding `street`. Without it the input
-   * keeps the whole address and works as a search above the fields.
-   * @remarks `string`
-   * @fumadocsType `string`
-   */
-  searchField?: AddressStreetField<Fields>;
+  /** Called after a final pick, once its address is looked up. */
+  // A method, so options and stores typed for one kind still fit the general types (TypeScript
+  // checks a method's parameters both ways, a function property's only one way).
+  onSelect?(selection: LoadedSelection<Kind>): void;
 }
 
-export interface AddressAutosuggest<Fields extends AddressFields = AddressFields> {
+/** `fields`, and `searchField`, which only works with them. */
+export type FieldOptions<Fields extends AddressFields = AddressFields> =
+  | {
+      /** No fields: the input holds the whole address. */
+      fields?: undefined;
+      /** Only with `fields`. */
+      searchField?: undefined;
+    }
+  | {
+      /**
+       * Split a picked address into these fields, made with `addressFields()`. A failed search or
+       * lookup shows them empty, so the address can be typed by hand.
+       * @remarks `AddressFields`
+       * @fumadocsType `AddressFields`
+       */
+      fields: Fields;
+      /**
+       * The field the input turns into after a pick: the one holding `street`. Without it the
+       * input keeps the whole address and works as a search above the fields.
+       * @remarks `string`
+       * @fumadocsType `string`
+       */
+      searchField?: AddressStreetField<Fields>;
+    };
+
+/**
+ * The store's options. `Kind` follows `kind`, and `Fields` the `fields` definition, so the state
+ * and callbacks are typed by them.
+ */
+export type AutosuggestOptions<
+  Kind extends SearchKind = SearchKind,
+  Fields extends AddressFields = AddressFields,
+> = AutosuggestBaseOptions<Kind> & FieldOptions<Fields>;
+
+export interface AddressAutosuggest<
+  Kind extends SearchKind = SearchKind,
+  Fields extends AddressFields = AddressFields,
+> {
   /** The current state. */
-  getState(): AutosuggestState<AddressFieldValues<Fields>>;
+  getState(): AutosuggestState<Kind, AddressFieldValues<Fields>>;
   /** Call `listener` on every change. Returns a function that unsubscribes. */
   subscribe(listener: () => void): () => void;
   /** Call on every input change. */
   setInput(value: string): void;
   /** Pick a suggestion: refines the text or finishes the search depending on its type. */
   select(suggestion: Suggestion): Promise<void>;
-  /** Prefill from a stored id (an address id, or an access address id when `kind` is `accessAddress`). */
-  selectById(id: string): Promise<Selection | null>;
+  /** Fill the field from a stored id: an address id, or an access address id when `kind` is `accessAddress`. */
+  selectById(id: string): Promise<SelectByIdResult<Kind>>;
   /** Open or close the suggestion list. */
   setOpen(open: boolean): void;
-  /** Change options. Changing `kind`, `limit`, `municipalityCodes` or `includeProvisional` searches again. */
-  setOptions(options: AutosuggestOptions<Fields>): void;
+  /**
+   * Change some options; the ones left out stay as they are. `fields` and `searchField` change
+   * together: passing `fields` (`undefined` to drop them) also sets `searchField`. Changing
+   * `kind`, `limit`, `municipalityCodes` or `includeProvisional` searches again.
+   */
+  setOptions(options: AutosuggestOptions<Kind, Fields>): void;
   /**
    * Set one field's text, as when someone types in it. Typing in the `searchField` searches, like
    * `setInput`. Once a field no longer holds what a pick wrote, `selection` is cleared.
@@ -168,6 +266,10 @@ export interface AddressAutosuggest<Fields extends AddressFields = AddressFields
 
 const DEFAULT_LIMIT = 100;
 
+/** A change to the state. `status` and `error` change together, or not at all. */
+type StatePatch = Partial<AutosuggestFields> &
+  ({ status?: undefined; error?: undefined } | SearchStatus);
+
 const initialState: AutosuggestState = {
   value: "",
   caret: null,
@@ -181,6 +283,15 @@ const initialState: AutosuggestState = {
   expanded: false,
 };
 
+/** Throw a `RangeError` for options KDS wouldn't take, before any search uses them. */
+function checkOptions(options: AutosuggestOptions): void {
+  const { limit, municipalityCodes } = options;
+  if (limit !== undefined && (!Number.isInteger(limit) || limit < 1 || limit > MAX_LIMIT)) {
+    throw new RangeError(`limit must be an integer from 1 to ${MAX_LIMIT}, got ${limit}`);
+  }
+  municipalityCodes?.forEach(normalizeMunicipalityCode);
+}
+
 /** Every field of `fields` empty, or with the text it had in `keep`. */
 function emptyFields(
   fields: AddressFields | undefined,
@@ -189,8 +300,31 @@ function emptyFields(
   return Object.fromEntries((fields?.fields ?? []).map(({ name }) => [name, keep[name] ?? ""]));
 }
 
-function postalCodeOf(details: SelectedDetails): string {
-  return (details.type === "address" ? details.accessAddress : details).postalCode.code;
+function notFound(suggestion: { type: SearchKind; id: string }): AdressevaelgerError<"not-found"> {
+  const what = suggestion.type === "address" ? "address" : "access address";
+  return new AdressevaelgerError(`KDS has no ${what} with id ${suggestion.id}`, {
+    reason: "not-found",
+    status: 404,
+    url: null,
+  });
+}
+
+/** The suggestion a looked-up address would have been picked as. */
+function suggestionOf(details: SelectedDetails): SelectedSuggestion {
+  return details.type === "address"
+    ? {
+        type: "address",
+        id: details.id,
+        label: details.label,
+        accessAddressId: details.accessAddressId,
+      }
+    : {
+        type: "accessAddress",
+        id: details.id,
+        label: details.label,
+        streetName: details.streetName,
+        houseNumber: details.houseNumber,
+      };
 }
 
 /** What a pick wrote into the fields, and the address's postal code. */
@@ -201,7 +335,7 @@ interface Picked {
 
 /**
  * The address field's behaviour without a framework: search, refining with the caret in a gap,
- * and the details lookup. Connect it to your own input.
+ * and the lookup of the picked address. Connect it to your own input.
  *
  * ```ts
  * const store = createAddressAutosuggest({ onSelect: (selection) => save(selection.details) });
@@ -210,15 +344,17 @@ interface Picked {
  * ```
  * @fumadocsType `(options?: AutosuggestOptions) => AddressAutosuggest`
  */
-export function createAddressAutosuggest<Fields extends AddressFields = AddressFields>(
-  initialOptions: AutosuggestOptions<Fields> = {},
-): AddressAutosuggest<Fields> {
-  // Inside, fields are plain strings by name. The types above check the names against the
-  // definition, so `as` here only drops what the compiler already checked.
+export function createAddressAutosuggest<
+  Kind extends SearchKind = "address",
+  Fields extends AddressFields = AddressFields,
+>(initialOptions: AutosuggestOptions<Kind, Fields> = {}): AddressAutosuggest<Kind, Fields> {
+  // Inside, the kind is whichever the options say and fields are plain strings by name. The types
+  // above tie them to the options, so `as` here only drops what the compiler already checked.
   let rawOptions = initialOptions as unknown as AutosuggestOptions;
+  checkOptions(rawOptions);
   let defaultClient: AdressevaelgerClient | undefined;
   const client = () => rawOptions.client ?? (defaultClient ??= createClient());
-  const kind = () => rawOptions.kind ?? "address";
+  const kind = (): SearchKind => rawOptions.kind ?? "address";
   const definition = () => rawOptions.fields;
   /** The field the input stands for, when there are fields. */
   const searchField = () => (rawOptions.fields ? rawOptions.searchField : undefined);
@@ -237,7 +373,7 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
   let caretRevision = 0;
   const streets = new Map<string, readonly AccessAddress[] | "loading">();
 
-  function setState(patch: Partial<AutosuggestState>): void {
+  function setState(patch: StatePatch): void {
     state = { ...state, ...patch };
     // The input is the search field: its text is the field's text.
     const field = searchField();
@@ -255,9 +391,9 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
   }
 
   /** Fill the fields from a picked address; the input becomes the search field. */
-  function fillFields(details: SelectedDetails, fields: AddressFields): Partial<AutosuggestState> {
+  function fillFields(details: SelectedDetails, fields: AddressFields): StatePatch {
     const values = fields.format(details);
-    picked = { fields: values, postalCode: postalCodeOf(details) };
+    picked = { fields: values, postalCode: details.postal.code };
     const field = searchField();
     const text = field === undefined ? undefined : values[field];
     return text === undefined
@@ -329,18 +465,18 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
    * Cancel any search. One that's still out never settles `status`, so this returns the status
    * of the suggestions already showing, for the caller to set.
    */
-  function cancelSearch(): Partial<AutosuggestState> {
+  function cancelSearch(): StatePatch {
     clearTimeout(timer);
     timer = undefined;
     searchController?.abort();
     searchController = undefined;
     searchSequence += 1;
     if (state.status !== "loading") return {};
-    return { status: state.suggestions.length > 0 ? "success" : "idle" };
+    return { status: state.suggestions.length > 0 ? "success" : "idle", error: null };
   }
 
   /** Cancel any search and empty and close the list, for the caller to set. */
-  function endSearch(): Partial<AutosuggestState> {
+  function endSearch(): StatePatch {
     cancelSearch();
     serverResults = [];
     serverResultsFor = null;
@@ -382,7 +518,7 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
       if (sequence !== searchSequence || value !== state.value) return;
       serverResults = results;
       serverResultsFor = value;
-      setState({ status: "success", suggestions: currentSuggestions() });
+      setState({ status: "success", error: null, suggestions: currentSuggestions() });
     } catch (error) {
       if (sequence !== searchSequence || isAbortError(error) || value !== state.value) return;
       serverResults = [];
@@ -390,7 +526,7 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
       // Without search, the fields are how the address gets typed.
       setState({
         status: "error",
-        error,
+        error: toRequestError(error),
         suggestions: currentSuggestions(),
         expanded: state.expanded || definition() !== undefined,
       });
@@ -399,40 +535,36 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
     }
   }
 
+  /** Look up a picked address and finish its selection. */
   async function loadDetails(suggestion: SelectedSuggestion): Promise<void> {
     detailsController?.abort();
     const controller = new AbortController();
     detailsController = controller;
     const isCurrent = () =>
       !controller.signal.aborted && state.selection?.suggestion === suggestion;
+    const fail = (error: AdressevaelgerError) =>
+      setState({
+        selection: { suggestion, status: "error", details: null, error },
+        expanded: state.expanded || definition() !== undefined,
+      });
     try {
+      const { signal } = controller;
       const details =
         suggestion.type === "address"
-          ? await client().getAddress(suggestion.id, { signal: controller.signal })
-          : await client().getAccessAddress(suggestion.id, { signal: controller.signal });
+          ? await client().getAddress(suggestion.id, { signal })
+          : await client().getAccessAddress(suggestion.id, { signal });
       if (!isCurrent()) return;
       if (!details) {
-        setState({
-          selection: {
-            suggestion,
-            status: "error",
-            details: null,
-            error: new Error(`KDS has no ${suggestion.type} with id ${suggestion.id}`),
-          },
-          expanded: state.expanded || definition() !== undefined,
-        });
+        fail(notFound(suggestion));
         return;
       }
-      const selection: Selection = { suggestion, status: "success", details, error: null };
+      const selection: LoadedSelection = { suggestion, status: "success", details, error: null };
       const fields = definition();
       setState({ selection, ...(fields && fillFields(details, fields)) });
       rawOptions.onSelect?.(selection);
     } catch (error) {
       if (!isCurrent() || isAbortError(error)) return;
-      setState({
-        selection: { suggestion, status: "error", details: null, error },
-        expanded: state.expanded || definition() !== undefined,
-      });
+      fail(toRequestError(error));
     }
   }
 
@@ -477,16 +609,12 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
         scheduleSearch(true);
         return;
       }
+      // Only the kind's own type finishes it. Another can be left in the list from before `kind`
+      // changed, and picking it would finish on the wrong type.
+      if (suggestion.type !== kind()) return;
       if (suggestion.type !== "address" && suggestion.type !== "accessAddress") return;
       template = null;
       picked = null;
-      const fetchDetails = rawOptions.fetchDetails !== false;
-      const selection: Selection = {
-        suggestion,
-        status: fetchDetails ? "loading" : "success",
-        details: null,
-        error: null,
-      };
       // The list keeps its suggestions, so it can be reopened to pick another. The input shows
       // the whole address until the details split it into the fields.
       setState({
@@ -495,15 +623,9 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
         caret: moveCaret(plan.caret),
         slot: null,
         open: false,
-        selection,
+        selection: { suggestion, status: "loading", details: null, error: null },
       });
-      if (fetchDetails) {
-        await loadDetails(suggestion);
-      } else {
-        // Only reachable from JavaScript: the types require `fetchDetails` with `fields`.
-        if (definition()) setState({ expanded: true });
-        rawOptions.onSelect?.(selection);
-      }
+      await loadDetails(suggestion);
     },
 
     async selectById(id) {
@@ -518,33 +640,24 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
         slot: null,
         selection: state.selection?.status === "loading" ? null : state.selection,
       });
+      const lookingFor = { type: kind(), id };
       try {
         const details =
-          kind() === "address"
+          lookingFor.type === "address"
             ? await client().getAddress(id, { signal })
             : await client().getAccessAddress(id, { signal });
-        if (signal.aborted) return null;
+        if (signal.aborted) return { status: "cancelled", selection: null, error: null };
         if (!details) {
           // Like a pick that can't be found: show the fields, so the address can be typed by hand.
           setState({ expanded: state.expanded || definition() !== undefined });
-          return null;
+          return { status: "error", selection: null, error: notFound(lookingFor) };
         }
-        const suggestion: SelectedSuggestion =
-          details.type === "address"
-            ? {
-                type: "address",
-                id: details.id,
-                label: details.label,
-                accessAddressId: details.accessAddress.id,
-              }
-            : {
-                type: "accessAddress",
-                id: details.id,
-                label: details.label,
-                streetName: details.streetName,
-                houseNumber: details.houseNumber,
-              };
-        const selection: Selection = { suggestion, status: "success", details, error: null };
+        const selection: LoadedSelection = {
+          suggestion: suggestionOf(details),
+          status: "success",
+          details,
+          error: null,
+        };
         picked = null;
         const fields = definition();
         setState({
@@ -557,16 +670,18 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
           ...(fields && fillFields(details, fields)),
         });
         rawOptions.onSelect?.(selection);
-        return selection;
+        return { status: "success", selection, error: null };
       } catch (error) {
-        if (signal.aborted || isAbortError(error)) return null;
+        if (signal.aborted || isAbortError(error))
+          return { status: "cancelled", selection: null, error: null };
+        const requestError = toRequestError(error);
         // Like a failed pick: show the fields, so the address can be typed by hand.
         setState({
           status: "error",
-          error,
+          error: requestError,
           expanded: state.expanded || definition() !== undefined,
         });
-        return null;
+        return { status: "error", selection: null, error: requestError };
       }
     },
 
@@ -576,7 +691,15 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
 
     setOptions(next) {
       const before = rawOptions;
-      rawOptions = { ...rawOptions, ...next };
+      const { fields, searchField, ...rest } = next;
+      // The two change together, so a `searchField` can't outlive the `fields` it named.
+      const pair =
+        "fields" in next
+          ? { fields, searchField }
+          : { fields: before.fields, searchField: before.searchField };
+      const after = { ...before, ...rest, ...pair } as AutosuggestOptions;
+      checkOptions(after);
+      rawOptions = after;
       const kindChanged = (before.kind ?? "address") !== kind();
       // A new client is used from the next search on. Searching again here would loop in
       // React components that create their client inline on every render.
@@ -592,15 +715,15 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
       }
       // React components may define their fields inline, so only a different split counts.
       if (JSON.stringify(before.fields?.fields) !== JSON.stringify(rawOptions.fields?.fields)) {
-        const fields = rawOptions.fields;
+        const definitionNow = rawOptions.fields;
         const details = state.selection?.details;
-        if (fields && details) {
-          setState(fillFields(details, fields));
+        if (definitionNow && details) {
+          setState(fillFields(details, definitionNow));
         } else {
           picked = null;
           setState({
-            fields: emptyFields(fields, state.fields),
-            expanded: fields ? state.expanded : false,
+            fields: emptyFields(definitionNow, state.fields),
+            expanded: definitionNow ? state.expanded : false,
           });
         }
       }
@@ -636,7 +759,7 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
 
     destroy() {
       // The store stays usable afterwards, and nothing else will settle what this cancels.
-      const patch = cancelSearch();
+      const patch: StatePatch = { ...cancelSearch() };
       detailsController?.abort();
       if (state.open) patch.open = false;
       if (state.selection?.status === "loading") patch.selection = null;
@@ -644,5 +767,5 @@ export function createAddressAutosuggest<Fields extends AddressFields = AddressF
     },
   };
 
-  return store as unknown as AddressAutosuggest<Fields>;
+  return store as unknown as AddressAutosuggest<Kind, Fields>;
 }

@@ -25,14 +25,14 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { suggestionKey, type Suggestion } from "@dk-address/client";
+import { suggestionKey, type SearchKind, type Suggestion } from "@dk-address/client";
 import type {
   AddressAutosuggest,
   AddressFields,
   AddressFieldValues,
   AddressPart,
   AutosuggestState,
-  Selection,
+  SelectByIdResult,
 } from "@dk-address/core";
 import { useAutosuggest, type UseAddressAutosuggestOptions } from "./use-address-autosuggest.ts";
 import { addressIdOf } from "./use-address-id.ts";
@@ -43,6 +43,9 @@ import { addressIdOf } from "./use-address-id.ts";
 interface AddressInputContextValue {
   store: AddressAutosuggest;
   state: AutosuggestState;
+  /** The field's `kind` and `fields`, which the hooks check their options against. */
+  kind: SearchKind;
+  fields: AddressFields | undefined;
   /** `store.clear()`, also forgetting an id still being looked up. */
   clear: () => void;
   inputRef: RefObject<HTMLInputElement | null>;
@@ -94,9 +97,8 @@ function useFormReset(inputRef: RefObject<HTMLInputElement | null>, onReset: () 
   }, [inputRef]);
 }
 
-export interface AddressInputProps<
-  Fields extends AddressFields = AddressFields,
-> extends UseAddressAutosuggestOptions<Fields> {
+/** `AddressInput`'s own props, beside the options it shares with `useAddressAutosuggest`. */
+export interface AddressInputOwnProps {
   /** The parts: `Label`, `Control`, `Input`, `Popup` and the rest, and your own components. */
   children?: ReactNode;
   /**
@@ -127,7 +129,19 @@ export interface AddressInputProps<
   loop?: boolean;
 }
 
-function AddressInputRoot<Fields extends AddressFields = AddressFields>({
+/**
+ * `AddressInput`'s props: the options it shares with `useAddressAutosuggest`, typed by `kind`
+ * and `fields`, and its own.
+ */
+export type AddressInputProps<
+  Kind extends SearchKind = SearchKind,
+  Fields extends AddressFields = AddressFields,
+> = UseAddressAutosuggestOptions<Kind, Fields> & AddressInputOwnProps;
+
+function AddressInputRoot<
+  Kind extends SearchKind = "address",
+  Fields extends AddressFields = AddressFields,
+>({
   children,
   name,
   idName,
@@ -137,8 +151,8 @@ function AddressInputRoot<Fields extends AddressFields = AddressFields>({
   autoHighlight,
   loop,
   ...options
-}: AddressInputProps<Fields>) {
-  const { store, state, inputRef, ids } = useAutosuggest(options);
+}: AddressInputProps<Kind, Fields>) {
+  const { store, state, inputRef, ids } = useAutosuggest<Kind, Fields>(options);
   const { clear, setAddressId } = ids;
   const { defaultAddressId } = options;
   useFormReset(inputRef, () => {
@@ -151,9 +165,11 @@ function AddressInputRoot<Fields extends AddressFields = AddressFields>({
     [state.suggestions],
   );
   const [control, setControl] = useState<HTMLElement | null>(null);
-  const context = useMemo(
-    () => ({ store, state, clear, inputRef, control, setControl }),
-    [store, state, clear, inputRef, control],
+  const kind = options.kind ?? "address";
+  const { fields } = options;
+  const context = useMemo<AddressInputContextValue>(
+    () => ({ store, state, kind, fields, clear, inputRef, control, setControl }),
+    [store, state, kind, fields, clear, inputRef, control],
   );
 
   const highlightedRef = useRef<string | null>(null);
@@ -388,22 +404,74 @@ function Item({ suggestion, children, ref, ...props }: AddressInputItemProps) {
   );
 }
 
-export interface UseAddressInputResult {
-  /** The store's state: the text, caret, gap, suggestions, status and selection. */
-  state: AutosuggestState;
+export interface UseAddressInputResult<
+  Kind extends SearchKind = SearchKind,
+  Fields extends AddressFields = AddressFields,
+> {
+  /**
+   * The store's state: the text, caret, gap, suggestions, status and selection.
+   * @remarks `AutosuggestState`
+   * @fumadocsType `AutosuggestState`
+   */
+  state: AutosuggestState<Kind, AddressFieldValues<Fields>>;
   /** Pick a suggestion, as if it was clicked. */
   select(suggestion: Suggestion): Promise<void>;
-  /** Prefill from a stored id. Fills the text without opening the list or taking focus. */
-  selectById(id: string): Promise<Selection | null>;
+  /**
+   * Prefill from a stored id. Fills the text without opening the list or taking focus.
+   * @remarks `Promise<SelectByIdResult>`
+   * @fumadocsType `(id: string) => Promise<SelectByIdResult>`
+   */
+  selectById(id: string): Promise<SelectByIdResult<Kind>>;
   /** Show the `fields` without a pick, so the address can be typed by hand. */
   expand(): void;
   /** Empty the input, the selection and the fields. */
   clear(): void;
 }
 
-/** Read the state and act on it from anywhere inside `<AddressInput>`. */
-export function useAddressInput(): UseAddressInputResult {
-  const { store, state, clear } = useAddressInputContext("useAddressInput");
+/** What the hooks need from `addressInputOptions()` to type what they return. */
+export interface AddressInputShape<Kind extends SearchKind, Fields extends AddressFields> {
+  kind?: Kind;
+  fields?: Fields;
+}
+
+function sameFields(a: AddressFields, b: AddressFields | undefined): boolean {
+  return JSON.stringify(a.fields) === JSON.stringify(b?.fields);
+}
+
+/**
+ * The context, once `options` are checked against the field it belongs to, so the types they
+ * give the hook hold.
+ */
+function useCheckedContext(
+  hook: string,
+  options: AddressInputShape<SearchKind, AddressFields> | undefined,
+): AddressInputContextValue {
+  const context = useAddressInputContext(hook);
+  if (!options) return context;
+  const kind = options.kind ?? "address";
+  if (kind !== context.kind) {
+    throw new Error(`${hook}() got kind "${kind}", but its <AddressInput> has "${context.kind}"`);
+  }
+  if (options.fields && !sameFields(options.fields, context.fields)) {
+    throw new Error(`${hook}() got other fields than its <AddressInput> has`);
+  }
+  return context;
+}
+
+/**
+ * Read the state and act on it from anywhere inside `<AddressInput>`. Pass the options made
+ * with `addressInputOptions()` to type the selection by `kind` and the fields by `fields`.
+ * @fumadocsType `(options?: UseAddressAutosuggestOptions) => UseAddressInputResult`
+ */
+export function useAddressInput(): UseAddressInputResult;
+export function useAddressInput<
+  Kind extends SearchKind = "address",
+  Fields extends AddressFields = AddressFields,
+>(options: AddressInputShape<Kind, Fields>): UseAddressInputResult<Kind, Fields>;
+export function useAddressInput(
+  options?: AddressInputShape<SearchKind, AddressFields>,
+): UseAddressInputResult {
+  const { store, state, clear } = useCheckedContext("useAddressInput", options);
   return {
     state,
     select: store.select,
@@ -457,21 +525,24 @@ function autoCompleteFor(parts: readonly AddressPart[]): string | undefined {
 }
 
 /**
- * The fields of `<AddressInput fields={…}>`, for your own inputs. Pass the same definition,
- * so `field()` only takes its names.
+ * The fields of an `<AddressInput>`, for your own inputs. Pass the options made with
+ * `addressInputOptions()` that the field has, so `field()` only takes their names. Other fields
+ * than the field's own throw.
  *
  * ```tsx
  * const { expanded, field } = useAddressFields(delivery);
  * if (expanded) return <input {...field("floor")} />;
  * ```
- * @fumadocsType `(fields: AddressFields) => UseAddressFieldsResult`
+ * @fumadocsType `(options: UseAddressAutosuggestOptions) => UseAddressFieldsResult`
  */
 export function useAddressFields<Fields extends AddressFields>(
-  fields: Fields,
+  options: AddressInputShape<SearchKind, Fields> & { fields: Fields },
 ): UseAddressFieldsResult<AddressFieldValues<Fields>> {
-  const { store, state } = useAddressInputContext("useAddressFields");
+  const { store, state } = useCheckedContext("useAddressFields", options);
+  const { fields } = options;
   return {
     expanded: state.expanded,
+    // Checked against the field's own fields above, so its values have these names.
     values: state.fields as AddressFieldValues<Fields>,
     field: (name) => ({
       name,

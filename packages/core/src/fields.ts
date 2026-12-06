@@ -219,27 +219,17 @@ export type AddressStreetField<Fields extends AddressFields> = Fields extends {
     : StreetName<Field>
   : never;
 
-/** `true` for a definition made with `addressFields()`, `false` for the general `AddressFields`. */
-export type IsAddressFieldsDefinition<Fields extends AddressFields> = Fields extends {
-  fields: readonly (infer Field)[];
-}
-  ? string extends NameOf<Field>
-    ? false
-    : true
-  : false;
-
 type Values = Record<AddressPart, string | null>;
 
 function values(details: Address | AccessAddress): Values {
-  const accessAddress = details.type === "address" ? details.accessAddress : details;
   return {
-    street: accessAddress.streetName,
-    houseNumber: accessAddress.houseNumber,
+    street: details.streetName,
+    houseNumber: details.houseNumber,
     floor: details.type === "address" ? details.floor : null,
     door: details.type === "address" ? details.door : null,
-    supplementaryTownName: accessAddress.supplementaryTownName,
-    postalCode: accessAddress.postalCode.code,
-    city: accessAddress.postalCode.name,
+    supplementaryTownName: details.supplementaryTownName,
+    postalCode: details.postal.code,
+    city: details.postal.name,
   };
 }
 

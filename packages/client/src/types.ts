@@ -7,6 +7,14 @@ import type { RawAdresse, RawHusnummer, RawNavngivenvejpostnummer } from "./raw.
  */
 export type SearchKind = "address" | "accessAddress";
 
+/** A postal code and its name, e.g. `1620 København V`. */
+export interface PostalArea {
+  /** 4-digit postal code, e.g. `"1620"`. */
+  code: string;
+  /** The postal code's name, e.g. `"København V"`. */
+  name: string;
+}
+
 /** A road name with no postal area yet (KDS `vejnavn`). Has no id. */
 export interface StreetNameSuggestion {
   /** Tells the types apart. */
@@ -33,16 +41,14 @@ export interface StreetNameNumberSuggestion {
 export interface StreetSuggestion {
   /** Tells the types apart. */
   type: "street";
-  /** The road's id within its postal area. Matches `Street.id` and `AccessAddress.streetId`. */
+  /** The road's id within its postal area. Matches `Street.id` and `Place.streetId`. */
   id: string;
   /** The text to show, e.g. `Vesterbrogade 1620 København V`. */
   label: string;
   /** The street's name, e.g. `"Vesterbrogade"`. */
   streetName: string;
-  /** 4-digit postal code, e.g. `"1620"`. */
-  postalCode: string;
-  /** The postal code's name, e.g. `"København V"`. */
-  postalDistrict: string;
+  /** The postal code and its name. */
+  postal: PostalArea;
   /** How many access addresses the road has, as KDS counts them. */
   accessAddressCount: number;
 }
@@ -105,33 +111,19 @@ export interface Position {
   crs: "EPSG:25832";
 }
 
-export interface PostalCode {
-  /** DAR's id for the postal code. */
-  id: string;
-  /** 4-digit postal code, e.g. `"1620"`. */
-  code: string;
-  /** The postal code's name, e.g. `"København V"`. */
-  name: string;
-}
-
-/** A house number / entrance (DAR "husnummer", also called "adgangsadresse"). */
-export interface AccessAddress extends Validity {
-  /** Tells the types apart. */
-  type: "accessAddress";
-  /** DAR's id for the access address, for `getAccessAddress`. */
-  id: string;
-  /** e.g. `Vesterbrogade 28, 1620 København V` */
-  label: string;
-  /** The house number with its letter, e.g. `"28"` or `"2A"`. */
-  houseNumber: string;
+/**
+ * Where an address is: what an `Address` and an `AccessAddress` have in common. Read these on
+ * either without checking `type` first.
+ */
+export interface Place {
   /** The street's name, e.g. `"Vesterbrogade"`. */
   streetName: string;
-  /** DAR status code, e.g. `"3"`. KDS does not document the values. */
-  statusCode: string;
-  /** The entrance's position, or `null` when DAR has none. */
-  position: Position | null;
+  /** The house number with its letter, e.g. `"28"` or `"2A"`. */
+  houseNumber: string;
+  /** A village or area name some addresses carry between the street and the postal code, e.g. `"Humlum"`. */
+  supplementaryTownName: string | null;
   /** The postal code and its name. */
-  postalCode: PostalCode;
+  postal: PostalArea;
   /** 4-digit municipality code, e.g. `"0101"`. */
   municipalityCode: string | null;
   /** 4-digit road code within the municipality. */
@@ -140,17 +132,29 @@ export interface AccessAddress extends Validity {
   streetId: string | null;
   /** Id of the named road across postal areas (DAR NavngivenVej). */
   namedRoadId: string | null;
-  /** A village or area name some addresses carry between the street and the postal code, e.g. `"Humlum"`. */
-  supplementaryTownName: string | null;
+  /** The entrance's position, or `null` when DAR has none. */
+  position: Position | null;
+}
+
+/** A house number / entrance (DAR "husnummer", also called "adgangsadresse"). */
+export interface AccessAddress extends Place, Validity {
+  /** Tells the types apart. */
+  type: "accessAddress";
+  /** DAR's id for the access address, for `getAccessAddress`. */
+  id: string;
+  /** e.g. `Vesterbrogade 28, 1620 København V` */
+  label: string;
+  /** DAR status code, e.g. `"3"`. KDS does not document the values. */
+  statusCode: string;
   /** KDS's object, as it came. */
   raw: RawHusnummer;
 }
 
 /** A full address down to floor and door (DAR "adresse"). */
-export interface Address extends Validity {
+export interface Address extends Place, Validity {
   /** Tells the types apart. */
   type: "address";
-  /** DAR's id for the address. Store it to look the address up again, or to prefill the field with `selectById`. */
+  /** DAR's id for the address. Store it to look the address up again, or to fill the field with `selectById`. */
   id: string;
   /** e.g. `Vesterbrogade 28, st. 1, 1620 København V` */
   label: string;
@@ -158,38 +162,37 @@ export interface Address extends Validity {
   floor: string | null;
   /** e.g. `"tv"`, `"th"`, `"1"`. */
   door: string | null;
+  /** The id of the access address (house number) the address belongs to, for `getAccessAddress`. */
+  accessAddressId: string;
   /** DAR status code, e.g. `"3"`. KDS does not document the values. */
   statusCode: string;
-  /** The house number the address belongs to, with the street, postal code and position. */
-  accessAddress: AccessAddress;
-  /** KDS's object, as it came. */
+  /** KDS's object, as it came. The access address is in `raw.husnummer`. */
   raw: RawAdresse;
+}
+
+/** The road's line, in the same coordinate system as `Position`. */
+export interface StreetGeometry {
+  type: "MultiLineString";
+  coordinates: [number, number][][];
+  crs: "EPSG:25832";
 }
 
 /** A road within one postal area (DAR "navngivenvejpostnummer"). */
 export interface Street {
   /** Tells the types apart. */
   type: "street";
-  /** Matches `StreetSuggestion.id` and `AccessAddress.streetId`. */
+  /** Matches `StreetSuggestion.id` and `Place.streetId`. */
   id: string;
   /** e.g. `Vesterbrogade 1620 København V` */
   label: string;
   /** The street's name, e.g. `"Vesterbrogade"`. */
   streetName: string;
-  /** 4-digit postal code, e.g. `"1620"`. */
-  postalCode: string;
-  /** The postal code's name, e.g. `"København V"`. */
-  postalDistrict: string;
-  /** DAR's id for the postal code. */
-  postalCodeId: string;
+  /** The postal code and its name. */
+  postal: PostalArea;
   /** How many access addresses the road has, as KDS counts them. */
   accessAddressCount: number;
-  /** The road's line, in the same coordinate system as `Position`. */
-  geometry: {
-    type: "MultiLineString";
-    coordinates: [number, number][][];
-    crs: "EPSG:25832";
-  } | null;
+  /** The road's line, or `null` when DAR has none. */
+  geometry: StreetGeometry | null;
   /** KDS's object, as it came. */
   raw: RawNavngivenvejpostnummer;
 }

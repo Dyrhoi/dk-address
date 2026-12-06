@@ -53,21 +53,38 @@ export {
   type AddressInputItemProps,
   type AddressInputLabelProps,
   type AddressInputListProps,
+  type AddressInputOwnProps,
   type AddressInputPopupProps,
   type AddressInputProps,
+  type AddressInputShape,
   type AddressInputStatusProps,
   type UseAddressFieldsResult,
   type UseAddressInputResult,
 } from "./address-input.tsx";
 export {
+  addressInputOptions,
+  type AddressInputOptionsWithFields,
+  type AddressInputOptionsWithoutFields,
+} from "./options.ts";
+export {
   useAddressAutosuggest,
   type UseAddressAutosuggestOptions,
   type UseAddressAutosuggestResult,
 } from "./use-address-autosuggest.ts";
+export type { AddressIdOptions } from "./use-address-id.ts";
 export { suggestionKey } from "@dk-address/client";
 export type {
   AccessAddress,
+  AccessAddressSuggestion,
   Address,
+  AddressSuggestion,
+  AdressevaelgerClient,
+  AdressevaelgerError,
+  AdressevaelgerErrorReason,
+  Place,
+  Position,
+  PostalArea,
+  RequestErrorReason,
   SearchKind,
   Suggestion,
   SuggestionType,
@@ -81,7 +98,16 @@ export type {
   AddressFieldValues,
   AddressPart,
   AddressStreetField,
+  AutosuggestBaseOptions,
   AutosuggestOptions,
   AutosuggestState,
+  FailedSelection,
+  FieldOptions,
+  LoadedSelection,
+  LoadingSelection,
+  SearchStatus,
+  SelectByIdResult,
+  SelectedDetails,
+  SelectedSuggestion,
   Selection,
 } from "@dk-address/core";

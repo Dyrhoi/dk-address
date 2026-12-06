@@ -28,6 +28,6 @@ export function mount(root: HTMLElement) {
     status.textContent = search === "loading" ? "Søger…" : `${suggestions.length} forslag`;
   });
   field.addEventListener("addressselect", (event) => {
-    output.textContent = event.detail.details?.label ?? event.detail.suggestion.label;
+    output.textContent = event.detail.details.label;
   });
 }

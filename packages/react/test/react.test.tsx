@@ -11,8 +11,11 @@ import { createClient } from "@dk-address/client";
 import { fixtureFetch, sleep, type FixtureName } from "@repo/kds-fixtures";
 import {
   AddressInput,
+  addressFields,
+  addressInputOptions,
   suggestionKey,
   useAddressAutosuggest,
+  useAddressFields,
   useAddressInput,
   type AddressInputProps,
   type Selection,
@@ -34,15 +37,14 @@ function SelectionReadout() {
   );
 }
 
-function Field({
-  fixtures,
-  ...props
-}: Omit<AddressInputProps, "client"> & { fixtures: FixtureName[] }) {
+type FieldProps = AddressInputProps & { fixtures: FixtureName[] };
+
+function Field({ fixtures, ...props }: FieldProps) {
   return (
     <AddressInput
-      client={createClient({ fetch: fixtureFetch(...fixtures) })}
       debounceMs={0}
       {...props}
+      client={createClient({ fetch: fixtureFetch(...fixtures) })}
     >
       <AddressInput.Label>Address</AddressInput.Label>
       <AddressInput.Control data-testid="control">
@@ -165,7 +167,7 @@ describe("AddressInput", () => {
   // a mouse, doesn't hover the suggestion first, so nothing is highlighted when it lands.
   test("tapping a suggestion whose label is already the text picks it", async () => {
     const screen = await render(
-      <Field fixtures={["search-vesterbrogade-28"]} fetchDetails={false} />,
+      <Field fixtures={["search-vesterbrogade-28", "address-vesterbrogade-28"]} />,
     );
     const input = screen.getByRole("combobox", { name: "Address" });
     const options = screen.getByRole("option");
@@ -232,9 +234,7 @@ describe("AddressInput", () => {
     const onError = (event: ErrorEvent) => errors.push(event.message);
     window.addEventListener("error", onError);
     try {
-      const screen = await render(
-        <Field fixtures={["search-vesterbrogade-28"]} fetchDetails={false} />,
-      );
+      const screen = await render(<Field fixtures={["search-vesterbrogade-28", "address"]} />);
       const input = screen.getByRole("combobox", { name: "Address" });
       const options = screen.getByRole("option");
       const picked = "Vesterbrogade 28, st. 1, 1620 København V";
@@ -358,6 +358,44 @@ describe("AddressInput", () => {
       .toHaveTextContent("<AddressInput.Input> must be inside <AddressInput>");
   });
 
+  test("hooks given another field's options explain what is wrong", async () => {
+    const access = addressInputOptions({ kind: "accessAddress" });
+    const delivery = addressInputOptions({
+      fields: addressFields().field("line1", "street houseNumber"),
+    });
+    function ReadsAccess() {
+      useAddressInput(access);
+      return null;
+    }
+    function EditsDelivery() {
+      useAddressFields(delivery);
+      return null;
+    }
+    const screen = await render(
+      <>
+        <ErrorBoundary>
+          <AddressInput>
+            <ReadsAccess />
+          </AddressInput>
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <AddressInput fields={addressFields().field("postal", "postalCode city")}>
+            <EditsDelivery />
+          </AddressInput>
+        </ErrorBoundary>
+      </>,
+    );
+    const alerts = screen.getByRole("alert");
+    await expect
+      .element(alerts.first())
+      .toHaveTextContent(
+        'useAddressInput() got kind "accessAddress", but its <AddressInput> has "address"',
+      );
+    await expect
+      .element(alerts.nth(1))
+      .toHaveTextContent("useAddressFields() got other fields than its <AddressInput> has");
+  });
+
   test("the open list's accessibility tree", async () => {
     const screen = await render(
       <Field
@@ -382,7 +420,7 @@ const otherId = "0a3f50be-ebf7-32b8-e044-0003ba298018";
 const otherLabel = "Vesterbrogade 2, Humlum, 7600 Struer";
 
 /** A field whose id lives in state, as a form library keeps it, with buttons that set it. */
-function BoundField(props: Omit<AddressInputProps, "client"> & { fixtures: FixtureName[] }) {
+function BoundField(props: FieldProps) {
   const [id, setId] = useState(props.addressId ?? "");
   return (
     <>
@@ -515,8 +553,7 @@ describe("AddressInput address id", () => {
     const changes: [string, Selection | null][] = [];
     const screen = await render(
       <Field
-        fixtures={["search-vesterbrogade-28"]}
-        fetchDetails={false}
+        fixtures={["search-vesterbrogade-28", "address"]}
         onAddressIdChange={(id, selection) => changes.push([id, selection])}
       />,
     );
@@ -542,9 +579,7 @@ describe("AddressInput address id", () => {
   });
 
   test("passing the reported id back keeps the text being edited", async () => {
-    const screen = await render(
-      <BoundField fixtures={["search-vesterbrogade-28"]} fetchDetails={false} />,
-    );
+    const screen = await render(<BoundField fixtures={["search-vesterbrogade-28", "address"]} />);
     const input = screen.getByRole("combobox", { name: "Address" });
     await enter(input, "Vesterbrogade 28, 1620 København V");
     await expect.element(screen.getByRole("option").nth(1)).toHaveTextContent(savedLabel);

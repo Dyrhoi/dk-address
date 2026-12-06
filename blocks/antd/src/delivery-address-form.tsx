@@ -25,8 +25,8 @@ export function DeliveryAddressForm({
   ...options
 }: Pick<FormProps<DeliveryAddress>, "onFinish"> &
   Omit<
-    AddressAutoCompleteProps<typeof delivery>,
-    "fields" | "searchField" | "onChange" | "onAddressIdChange"
+    AddressAutoCompleteProps<"address", typeof delivery>,
+    "kind" | "fields" | "searchField" | "onChange" | "onAddressIdChange"
   >) {
   const [form] = Form.useForm<DeliveryAddress>();
   return (

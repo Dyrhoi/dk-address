@@ -16,6 +16,7 @@ import {
   type AddressInputProps,
   type AddressInputStatusProps,
   type AddressFields,
+  type SearchKind,
   type Suggestion,
 } from "@dk-address/react";
 import { Building2Icon, HouseIcon, MapPinIcon, SignpostIcon, XIcon } from "lucide-react";
@@ -31,9 +32,10 @@ function withClassName<State>(base: string, className: ClassName<State>): ClassN
     : cn(base, className);
 }
 
-function AddressInput<Fields extends AddressFields = AddressFields>(
-  props: AddressInputProps<Fields>,
-) {
+function AddressInput<
+  Kind extends SearchKind = "address",
+  Fields extends AddressFields = AddressFields,
+>(props: AddressInputProps<Kind, Fields>) {
   return <AddressInputPrimitive {...props} />;
 }
 

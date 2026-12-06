@@ -2,7 +2,12 @@
 // Needs the block in components/ui/address-input.tsx, and shadcn/ui's Input and Label.
 "use client";
 
-import { addressFields, useAddressFields, type AddressInputProps } from "@dk-address/react";
+import {
+  addressFields,
+  addressInputOptions,
+  useAddressFields,
+  type AddressInputProps,
+} from "@dk-address/react";
 import { MapPinIcon } from "lucide-react";
 import { useId } from "react";
 import {
@@ -20,12 +25,15 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-const delivery = addressFields()
-  .field("street", "street houseNumber")
-  .field("floor", "floor")
-  .field("door", "door")
-  .field("postalCode", "postalCode")
-  .field("city", "city");
+const delivery = addressInputOptions({
+  fields: addressFields()
+    .field("street", "street houseNumber")
+    .field("floor", "floor")
+    .field("door", "door")
+    .field("postalCode", "postalCode")
+    .field("city", "city"),
+  searchField: "street",
+});
 
 function DeliveryFields() {
   const id = useId();
@@ -64,10 +72,13 @@ function DeliveryFields() {
 }
 
 export function DeliveryAddress(
-  props: Omit<AddressInputProps<typeof delivery>, "fields" | "searchField" | "children">,
+  props: Omit<
+    AddressInputProps<"address", typeof delivery.fields>,
+    "kind" | "fields" | "searchField" | "children"
+  >,
 ) {
   return (
-    <AddressInput fields={delivery} searchField="street" idName="addressId" required {...props}>
+    <AddressInput {...delivery} idName="addressId" required {...props}>
       <div className="grid gap-2">
         <AddressInputLabel>Vej og husnummer</AddressInputLabel>
         <AddressInputControl>
