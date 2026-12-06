@@ -129,7 +129,7 @@
     },
     "packages/client": {
       "name": "@dk-address/client",
-      "version": "0.1.4",
+      "version": "0.2.0",
       "devDependencies": {
         "@repo/kds-fixtures": "workspace:*",
         "@repo/oxlint-config": "workspace:*",
@@ -140,7 +140,7 @@
     },
     "packages/core": {
       "name": "@dk-address/core",
-      "version": "0.1.4",
+      "version": "0.2.0",
       "dependencies": {
         "@dk-address/client": "workspace:*",
       },
@@ -167,7 +167,7 @@
     },
     "packages/react": {
       "name": "@dk-address/react",
-      "version": "0.1.4",
+      "version": "0.2.0",
       "dependencies": {
         "@dk-address/client": "workspace:*",
         "@dk-address/core": "workspace:*",
@@ -212,7 +212,7 @@
     },
     "packages/web": {
       "name": "@dk-address/web",
-      "version": "0.1.4",
+      "version": "0.2.0",
       "dependencies": {
         "@dk-address/client": "workspace:*",
         "@dk-address/core": "workspace:*",

@@ -1,5 +1,13 @@
 # @dk-address/web
 
+## 0.2.0
+
+### Patch Changes
+
+- Updated dependencies [[`37ff2e1`](https://github.com/Dyrhoi/dk-address/commit/37ff2e161ccb54a84dfae9b15d27801fa239482e), [`286fea1`](https://github.com/Dyrhoi/dk-address/commit/286fea13576f4d08e13bdb0f86eab198bfe90403), [`291de1e`](https://github.com/Dyrhoi/dk-address/commit/291de1ee4be204836c94e48f08374330ca2b5684), [`291de1e`](https://github.com/Dyrhoi/dk-address/commit/291de1ee4be204836c94e48f08374330ca2b5684)]:
+  - @dk-address/core@0.2.0
+  - @dk-address/client@0.2.0
+
 ## 0.1.4
 
 ### Patch Changes

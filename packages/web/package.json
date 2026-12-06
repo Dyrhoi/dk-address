@@ -1,6 +1,6 @@
 {
   "name": "@dk-address/web",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "description": "Danish address autocomplete as web components, built on KDS Adressevælger. For plain HTML and any framework.",
   "keywords": [
     "address",
