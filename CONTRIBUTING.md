@@ -131,6 +131,8 @@ To add a block, copy `blocks/antd`, swap the library and give its dev server a f
 2. Merging to `main` opens or updates one "Version Packages" PR. It bumps the versions in each `package.json`, writes the `CHANGELOG.md` entries and refreshes `bun.lock`. Every changeset merged since the last release goes into it, and the largest bump wins.
 3. Merging the Version Packages PR publishes to npm, with provenance, through [trusted publishing](https://docs.npmjs.com/trusted-publishers). It then pushes a tag per package (`@dk-address/react@0.2.0`) and creates its GitHub release, linked to the version on npm.
 
+The docs site deploys from `main`, but goes to production only when no changesets are pending, so it describes what's on npm ([ADR-0007](docs/adr/0007-deploy-docs-with-the-release.md)). A PR merged while a release is pending, docs-only or not, goes live with the Version Packages PR. PR previews build as usual. The check is Vercel's Ignored Build Step, in [`apps/docs/vercel.json`](apps/docs/vercel.json).
+
 We're in 0.x: use `patch` for fixes and new features, and `minor` for breaking changes. Don't pick `major` until we mean 1.0.0.
 
 ### How publishing works
