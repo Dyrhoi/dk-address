@@ -50,6 +50,8 @@ Before relying on how the KDS API behaves, check it with the probe CLI. It calls
 
 Known quirks are in `docs/kds-api.md`. Add new ones there. When a quirk changes what people see while typing, also update the docs site's "How KDS searches" page (`apps/docs/content/docs/kds-api.mdx`), which is written for users of the packages.
 
+The packages don't wrap KDS' Adressevask (`/vask/`): text becomes an address only through search (ADR-0008).
+
 ## Docs site
 
 `apps/docs` is for people using the packages, not for contributors. Keep repo layout, internal dependencies (ui-sdk), test setup and how a block was built out of it; those go in `CONTRIBUTING.md` or `docs/`.
