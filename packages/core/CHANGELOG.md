@@ -1,5 +1,22 @@
 # @dk-address/core
 
+## 0.2.0
+
+### Patch Changes
+
+- [#33](https://github.com/Dyrhoi/dk-address/pull/33) [`37ff2e1`](https://github.com/Dyrhoi/dk-address/commit/37ff2e161ccb54a84dfae9b15d27801fa239482e) Thanks [@Dyrhoi](https://github.com/Dyrhoi)! - Match house numbers by prefix again when the house number of a picked address is edited. Changing `28` to `2` in `Vesterbrogade 28, st. 1, 1620 København V` used to find nothing, since KDS only matches whole house numbers; now the field lists the street's house numbers from `2A`, as it does after a street is picked. The same goes for an address filled in with `selectById()`, and for the search field after a pick splits the address into `fields`. `state.slot` describes the house number while it's edited. Also update ui-sdk, which `@dk-address/react` and `@dk-address/web` are built on, to 0.1.0-beta.24.
+
+- [#30](https://github.com/Dyrhoi/dk-address/pull/30) [`286fea1`](https://github.com/Dyrhoi/dk-address/commit/286fea13576f4d08e13bdb0f86eab198bfe90403) Thanks [@Dyrhoi](https://github.com/Dyrhoi)! - Fix the field getting stuck when a search or lookup is cut short:
+
+  - Picking an address while a search is still out no longer leaves `status` at `"loading"`, so `data-loading` and the status text clear.
+  - `selectById()` closes the list and ends any search, even when it fails, and replaces a pick whose address is still loading instead of leaving it at `"loading"`.
+  - With `fields`, a `selectById()` that fails or finds no address shows the fields, like a failed pick, so the address can be typed by hand.
+  - `destroy()` settles the search or pick it cancels, since the store can be used again afterwards, as `AddressInput` does inside React's `<Activity>`.
+  - After a pick, long text in the search field no longer cuts off the postal code it searches in.
+
+- Updated dependencies [[`291de1e`](https://github.com/Dyrhoi/dk-address/commit/291de1ee4be204836c94e48f08374330ca2b5684), [`291de1e`](https://github.com/Dyrhoi/dk-address/commit/291de1ee4be204836c94e48f08374330ca2b5684)]:
+  - @dk-address/client@0.2.0
+
 ## 0.1.4
 
 ### Patch Changes
