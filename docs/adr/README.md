@@ -51,3 +51,4 @@ For an accepted ADR, first ask whether it recorded the decision badly, or record
 | [0004](0004-apply-address-id-when-it-changes.md) | Apply an address id only when it differs from the last one set or reported | Packages |
 | [0005](0005-own-types-whatever-the-provider.md)  | Keep the public types our own, whatever the provider                       | Packages |
 | [0006](0006-type-the-pick-by-kind.md)            | Type the pick by its search kind, and check what every type promises       | Packages |
+| [0007](0007-deploy-docs-with-the-release.md)     | Deploy the docs to production only when `main` matches npm                 | Tooling  |

@@ -32,6 +32,8 @@ The types `@dk-address/client` exports are our own, with English names: `normali
 
 A PR that changes what `@dk-address/client`, `core`, `react` or `web` ship (their `src`, dependencies or exports) adds a changeset in `.changeset/`. Run `bun run changeset`, or write the file by hand. The four share one version (`fixed` in `.changeset/config.json`), so naming one package is enough. We're in 0.x: `patch` for fixes and features, `minor` for breaking changes, never `major`. Changes to docs, blocks or tests don't need one. "Releasing" in `CONTRIBUTING.md` covers the rest.
 
+The docs site goes to production only from a `main` with no pending changesets, so a PR documents its own API change, and a docs change merged while a release is pending goes live with that release (ADR-0007).
+
 In the repo, a published package's `exports` points at `src`; `publishConfig.exports` points at `dist`, and `scripts/release.ts` swaps them when packing. Add new entry points to both.
 
 ## Dependencies
