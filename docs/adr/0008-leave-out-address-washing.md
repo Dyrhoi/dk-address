@@ -36,10 +36,12 @@ Don't wrap Adressevask. The field doesn't wash text, `@dk-address/client` has no
 - **A thin `wash()` in the client.** Little code, but it would pass KDS' false exact matches on as our result, and a type that promises an exact match would promise more than the code checks (ADR-0006).
 - **Our own washing on top of `/vask/`**: drop `DK-` and `nr.`, move a floor and door before the postcode, and check the result's floor and door against the input. That's parsing to maintain, and to keep in step with whatever KDS fixes, for a use nobody has asked for.
 - **Turn text into an address with search**: one hit is the address, several are candidates, like DAWA's categories. Search's candidates make this the best option if people ask, but it would be a new API to design and maintain, with no known demand.
+- **Port DAWA's datavask.** DAWA's code is MIT licensed. Its scoring runs in memory and would port: it aligns the input with each candidate's text, measures the difference field by field, and puts the result in category A (exact), B (house number, postcode, floor and door exact, street name close) or C, dropping to C when A or B has more than one hit. Its candidates came from DAWA's own database, though, with every historical version of every address, and from large-recipient postcodes and a nearest-street-name query. We'd get them from KDS search instead, so this is the option above with DAWA's scoring on top, and it has the same lack of demand. Hosting the data ourselves would make us a data provider, not a client.
 
 ## References
 
 - KDS' [Adressevask documentation](https://confluence.kds.dk/spaces/ADV/pages/273743988/Adressevask) (in Danish)
+- DAWA's datavask: [`sqlModel.js`](https://github.com/DanmarksAdresser/Dawa/blob/master/packages/server/apiSpecification/datavask/sqlModel.js) and [`adresseTextMatch.js`](https://github.com/DanmarksAdresser/Dawa/blob/master/packages/server/apiSpecification/adresseTextMatch.js)
 - `docs/kds-api.md`, for search's own quirks
 - `apps/docs/content/blog/skift-fra-dawa.mdx`, which points DAWA's washing users to KDS
 - The line on Adressevask in `AGENTS.md`
