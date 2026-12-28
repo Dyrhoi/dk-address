@@ -1,5 +1,12 @@
 # @dk-address/core
 
+## 0.2.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @dk-address/client@0.2.1
+
 ## 0.2.0
 
 ### Patch Changes
