@@ -23,10 +23,9 @@ jobs:
         with:
           node-version: 24
 
-      # Canary until `bun lint` and `bun fmt` reach a stable release.
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: canary
+          bun-version: "1.5.0"
 
       # The browser tests run in real Chrome, through Playwright. Pin it so a runner image update
       # can't change the browser under the tests; @repo/vitest-config finds it via CHROME_PATH.
