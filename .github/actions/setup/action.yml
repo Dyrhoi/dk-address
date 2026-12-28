@@ -1,5 +1,5 @@
 name: Set up Node, Bun and dependencies
-description: Node 24 for the Changesets CLI and npm, Bun canary for everything else, then a frozen install.
+description: Node 24 for the Changesets CLI and npm, Bun for everything else, then a frozen install.
 
 inputs:
   ignore-scripts:
@@ -14,10 +14,9 @@ runs:
         node-version: 24
         package-manager-cache: false
 
-    # Canary until `bun lint` and `bun fmt` reach a stable release.
     - uses: oven-sh/setup-bun@v2
       with:
-        bun-version: canary
+        bun-version: "1.5.0"
 
     - shell: bash
       run: bun install --frozen-lockfile ${{ inputs.ignore-scripts == 'true' && '--ignore-scripts' || '' }}

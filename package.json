@@ -12,9 +12,9 @@
       "@types/bun": "1.5.0",
       "@types/react": "19.3.4",
       "@types/react-dom": "19.3.0",
-      "@ui-sdk/core": "0.1.0-beta.24",
-      "@ui-sdk/react": "0.1.0-beta.24",
-      "@ui-sdk/web": "0.1.0-beta.24",
+      "@ui-sdk/core": "0.1.0-beta.26",
+      "@ui-sdk/react": "0.1.0-beta.26",
+      "@ui-sdk/web": "0.1.0-beta.26",
       "@vitest/browser-playwright": "5.1.2",
       "lucide-react": "1.96.0",
       "playwright": "1.66.1",
@@ -48,7 +48,7 @@
   "devEngines": {
     "packageManager": {
       "name": "bun",
-      "version": "1.4.6-canary.1",
+      "version": "1.5.0",
       "onFail": "warn"
     }
   },
