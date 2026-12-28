@@ -7,6 +7,7 @@ export const blogCoverNames = ["rewire", "build"] as const;
 export type BlogCoverName = (typeof blogCoverNames)[number];
 
 export const blogPageSchema = pageSchema.extend({
+  title: z.string(),
   /** Publish date. Posts are sorted by it, and the newest is featured on `/blog`. */
   date: z.iso.date().or(z.date()).optional(),
   /** Date of the last substantial change. The post shows it, but `date` still decides the order. */

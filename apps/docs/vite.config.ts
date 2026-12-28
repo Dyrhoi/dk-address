@@ -43,6 +43,8 @@ export default defineConfig({
       globalOptions: {
         mdxOptions: {
           remarkPlugins: [[remarkAutoTypeTable, { generator, options: { typeSimplifier } }]],
+          // The landing page reads a code block's lines as elements (`linesOf`), not as HTML.
+          rehypeCodeOptions: { tokens: "jsx" },
         },
       },
     }),
