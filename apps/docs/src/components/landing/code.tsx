@@ -11,7 +11,7 @@ import {
 } from "react";
 
 /*
- * The landing page's code comes from small MDX files, so Shiki highlights it at build time like
+ * The landing page's code comes from small MDX files, so Fumadocs highlights it at build time like
  * the docs' code blocks. A component in the MDX wraps the code blocks and gets them as elements:
  * `<pre>` with a `<code>`, which holds one `<span class="line">` per line.
  */

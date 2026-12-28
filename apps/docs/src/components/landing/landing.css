@@ -115,7 +115,7 @@
 
 /*
  * Highlighted code in the landing page's panels, outside Fumadocs' code blocks: the tokens
- * take Shiki's light or dark colour.
+ * take the highlighter's light or dark colour, in variables Fumadocs still names after Shiki.
  */
 .landing-code {
   & code {
