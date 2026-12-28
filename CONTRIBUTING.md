@@ -20,7 +20,7 @@ dk-address is a Bun + Turborepo monorepo.
 
 ## Requirements
 
-- Bun 1.4.6-canary.1 or newer. `bun lint` is not in a stable release yet (1.4.5 has only `bun check` and `bun fmt`). Install it with `bun upgrade --canary`.
+- Bun 1.5.0 or newer, the first stable release with `bun lint`. Update it with `bun upgrade --stable`.
 - Node.js 24+, on `PATH`. The docs build and the Vitest tests run on it.
 - Google Chrome, for the browser tests. Playwright uses the installed Chrome; set `CHROME_PATH` to use another binary.
 
@@ -47,7 +47,7 @@ bun run test   # all tests run against recorded KDS responses; no network needed
 
 The `oxlint` and `oxfmt` packages are installed only so editor extensions match. Scripts and CI go through Bun (`bun lint` and `bun fmt`), which follows oxlint 1.87 and oxfmt 0.72.
 
-CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs format check, lint, typecheck, test and build on Bun canary, with Chrome pinned to version 158 for the browser tests. Two more workflows handle releases: [`changeset-status.yml`](.github/workflows/changeset-status.yml) comments on PRs, and [`release.yml`](.github/workflows/release.yml) versions and publishes.
+CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs format check, lint, typecheck, test and build on Bun 1.5.0, with Chrome pinned to version 158 for the browser tests. Two more workflows handle releases: [`changeset-status.yml`](.github/workflows/changeset-status.yml) comments on PRs, and [`release.yml`](.github/workflows/release.yml) versions and publishes.
 
 ## Tests
 
